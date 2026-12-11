@@ -1,0 +1,32 @@
+phase: "Composition 1 : métrique dérivée morte, primaires vivantes (196) ⇒ interaction rejeu×SI de signe contextuel ; composition 2 priorité 1 (bascule) ; proposition 197 non écrite"
+objectif_experiences: 120
+axes:
+  - nom: "Composition 1 — rejeu contingent × importance paramétrique ancrée (SI)"
+    type: question
+    statut: en_cours
+    verdict: "Verdict ENREGISTRÉ en 191 sur l'instrument, non sur la composition : exp. 324 EXPERIMENT_VALID (4 cellules × 16 graines) publie I_s CONSTANTE sur les quatre cellules de chaque graine alors que les old_mse_brut diffèrent ⇒ R210 échoue, R211 s'applique ; decal_term ≡ 0 ⇒ I5 non satisfait. P1 = INVALIDE_METHODOLOGIQUEMENT. Bascule programmée : priorité 1 à la composition 2 — axe OUVERT (retour si instrument réparé)."
+    sous_axes:
+      - nom: "191-A — banc neuf à grille bouclée réalisable (4 cellules × 16 graines, phases statiques, phase neutre) ?"
+        statut: clos
+        verdict: "OUI — VALIDÉ en 191 (exp. 324) : I1, I4, I8 satisfaits, I2 formellement (4 cellules / 16 graines) ; old_mse_brut ∈ [0.042008 ; 1.565021] sur 60 lignes relues, les quatre cellules produisent des modèles distincts."
+      - nom: "191-B — I_s est-elle effectivement calculée sur les quatre cellules de la graine ?"
+        statut: clos
+        verdict: "NON — RÉFUTÉ en 191 : I_s constante sur les quatre cellules d'une graine alors que les entrées varient ⇒ le joint des quatre cellules n'existe pas dans la valeur publiée. Ligne fautive NON TRANCHÉE (code tronqué) ; diagnostic « calcul hors boucle » retiré, explication par arrondi réfutée."
+      - nom: "191-C — correction de désappariement (I5) et plancher de bruit (I9) publiés et opérants ?"
+        statut: ouvert
+        verdict: "Aucun verdict exploitable : decal_term ≡ 0 et I_s_corrige ≡ I_s sur 64 lignes ⇒ ni (a) ni (b) de I5 n'est exécutée ; I9 sans référent, I10 non consommé."
+      - nom: "196-A — les métriques PRIMAIRES de 324 vivent-elles et le mécanisme SI agit-il ?"
+        statut: clos
+        verdict: "OUI — VALIDÉ en 196 (lecture par graine de 324, 60/64 lignes) : old_mse_brut et new_mse varient avec les DEUX facteurs à graine fixée (seed 0 : 0.7687/0.2953/0.1723/0.2301 ; seed 8 : 1.1593/0.4126/0.0664/0.2142) ; SI améliore old_mse_brut à rejeu=0 et le dégrade à rejeu=1 ⇒ interaction présente, de signe contextuel ; « aucune VALID ne publie de primaires » est RÉFUTÉ pour 324. Budgets vivants et relus (si 17/0, rejeu 56/0, seeds 0–15)."
+  - nom: "Composition 2 — KV × rejeu (priorité 1 par bascule du 08/12)"
+    type: question
+    statut: ouvert
+    verdict: "Banc neuf, métrique post-fusion obligatoire ; bascule (Christophe 08/12) : priorité 1 dès que la composition 1 cesse d'être prioritaire. Acquis 193/194 sur 325/326 (VALID) : facteur KV sans effet mesurable sur les primaires de 325 ; old_mse_fusion de 325 = injection d'oracle de A ; I_s_fusion et I_s_brut constantes. Aucune composition tranchée."
+  - nom: "Chantier — discipline d'instrument des métriques dérivées"
+    type: chantier
+    statut: ouvert
+    verdict: "Règle née en 191 (R211 consommée en acte) : un contrat vérifié n'empêche pas une métrique dérivée morte ⇒ auto-test d'écart nul à seuil fixé a priori, publication par cellule ET par graine, decal_term publié et vérifié non identiquement nul. 196 : trois critères MÉCANISABLES (interaction calculée dans le code exécuté sur les primaires ; test de vie en précondition, R212 ; rétention et acquisition ensemble, O4). Non acté dans un contrat exécuté."
+  - nom: "Chantier — désignation de la suite et novelty-check sourcé"
+    type: chantier
+    statut: ouvert
+    verdict: "Verdict ENREGISTRÉ en 196 : I2 (novelty-check sourcé) NON SATISFAIT — quota web épuisé (23 échecs, tours 1–8), ressources tracées mais lu=false, non citables comme preuve ; I3 NON SATISFAIT — la proposition 197 n'a pas été écrite ; P1 = NON_CONCLUANTE, gate LIVRABLE_HOLD, bloquant infi-8-livrable-1. Risque SYNERgy 2022 (O1) non levé. Désignation de la suite à produire."

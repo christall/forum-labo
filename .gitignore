@@ -1,0 +1,13 @@
+# Secrets : JAMAIS dans git (le .env contient ADMIN_TOKEN et clés API)
+.env
+.env.*
+*.age
+# Reconstruisible / volumineux
+.venv
+__pycache__/
+*.pyc
+experiences_labo/
+# Journaux — seul etat-labo.md (le rapport lisible) est versionné
+logs/*
+!logs/etat-labo.md
+*.log

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 360">
+    <defs><marker id="fl2" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#e8e4da"/></marker></defs>
+    <text x="60" y="60" fill="#e8e4da" font-size="18">Entrées (6)</text>
+    <rect x="70" y="80" width="160" height="150" rx="8" fill="#1e252d" stroke="#6b93c7" stroke-width="2"/>
+    <text x="150" y="150" text-anchor="middle" fill="#e8e4da" font-size="17">Couche tanh</text>
+    <text x="150" y="175" text-anchor="middle" fill="#8a93a0" font-size="14">6 → 2</text>
+    <text x="150" y="200" text-anchor="middle" fill="#8a93a0" font-size="13">poids appris</text>
+    <line x1="235" y1="155" x2="330" y2="110" stroke="#e8e4da" stroke-width="2" marker-end="url(#fl2)"/>
+    <rect x="335" y="70" width="170" height="80" rx="8" fill="#1e252d" stroke="#7fb069" stroke-width="2"/>
+    <text x="420" y="100" text-anchor="middle" fill="#e8e4da" font-size="17">Sortie du réseau</text>
+    <text x="420" y="126" text-anchor="middle" fill="#8a93a0" font-size="13">ce que les poids donnent</text>
+    <rect x="70" y="250" width="200" height="80" rx="8" fill="#1e252d" stroke="#e0b458" stroke-width="2"/>
+    <text x="170" y="283" text-anchor="middle" fill="#e0b458" font-size="17">Table KV</text>
+    <text x="170" y="307" text-anchor="middle" fill="#8a93a0" font-size="13">clés → valeurs de la tâche A</text>
+    <line x1="275" y1="290" x2="360" y2="140" stroke="#e0b458" stroke-width="2.5" marker-end="url(#fl2)"/>
+    <text x="330" y="230" fill="#e0b458" font-size="15">fusion λ = 0,5</text>
+    <rect x="580" y="70" width="300" height="100" rx="8" fill="#1e252d" stroke="#7fb069" stroke-width="2"/>
+    <text x="730" y="102" text-anchor="middle" fill="#e8e4da" font-size="17">Sortie fusionnée</text>
+    <text x="730" y="128" text-anchor="middle" fill="#8a93a0" font-size="13">0,5 × réseau + 0,5 × table</text>
+    <text x="730" y="152" text-anchor="middle" fill="#7fb069" font-size="13">= ce que le système affiche</text>
+    <line x1="510" y1="110" x2="575" y2="110" stroke="#e8e4da" stroke-width="2" marker-end="url(#fl2)"/>
+  </svg>

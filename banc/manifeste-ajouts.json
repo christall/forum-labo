@@ -1,0 +1,28 @@
+{
+  "banc_quatre_bras.py": {
+    "disponible": true,
+    "objectif": "créé par corriger_banc en 066 (le labo), corrigé en 071 (--out standard, budget de pas égalisé, β par bras), restauré et complété par l'opérateur le 25/11 après 073/073bis — banc à quatre bras gele (0 pas, dérive pure) / no_replay (β=0, écrit) / contingent (β=0.05, rejeu des cibles vraies) / non_contingent (β=0.05, cibles négatées = anti-contingent). Mesure l'effet PROPRE du rejeu sur old_mse_brut et son coût sur new_mse_brut, à budget de pas égalisé (200 pas en phase 2 sauf gele). Réseau tanh 2 sorties, 8 exemplaires par tâche, cibles ±1.",
+    "origine": "corriger_banc",
+    "parametres": {
+      "--a": "défaut 0.5 — ATTENTION : non lu par le code, la grille interne est codée en dur [0.0, 0.5] (ne pas déclarer a manipulé au contrat)",
+      "--graines": "défaut 5 — nombre de graines",
+      "--graine_debut": "défaut 1000 — graines appariées entre bras (seed = graine_debut + g)",
+      "--bras": "défaut « tous » — gele / no_replay / contingent / non_contingent",
+      "--out": "transmis automatiquement par le harnais (ne pas le passer)"
+    },
+    "chemins_codes_en_dur": [],
+    "metriques": {
+      "old_mse_brut": "MSE sur les 8 exemplaires de la tâche ancienne, sortie réseau seul (tanh), mesurée en phase evaluation après phase 2 — rétention réelle dans les poids, pré-fusion (aucune table mémoire dans ce banc)",
+      "new_mse_brut": "MSE sur les 8 exemplaires de la tâche nouvelle, même instant que old_mse_brut — acquisition",
+      "conv_phase1": "MSE de convergence en fin de phase 1 — contrôle de convergence, jamais une mesure de rétention",
+      "beta_effectif": "β réellement appliqué au bras : 0 pour gele/no_replay, 0.05 pour contingent/non_contingent",
+      "norme_appariee_effective": "1.0 si β > 0 (norme du rejeu appariée par construction, β identique entre bras actifs), 0.0 sinon"
+    },
+    "limitations": [
+      "les 8 exemplaires de chaque tâche sont IDENTIQUES (mêmes cues, mêmes cibles) — le rejeu est une direction constante par tâche",
+      "gele ne fait AUCUN pas en phase 2 (contrôle de dérive pure, hors contraste)",
+      "non_contingent = cibles NÉGATÉES (anti-contingent, signe opposé au contingent) — ce n'est pas un contenu neutre : P3 conclut sur l'effet d'une direction opposée",
+      "cibles ±1 identiques sur les 8 exemplaires, sortie tanh — un old_mse_brut < conv_phase1 ne signifie pas « rétention améliorée » (polarisation possible)"
+    ]
+  }
+}

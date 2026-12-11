@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 300">
+    <circle cx="120" cy="130" r="26" fill="#1e252d" stroke="#6b93c7" stroke-width="2.5"/>
+    <text x="120" y="136" text-anchor="middle" fill="#e8e4da" font-size="14">n₁</text>
+    <circle cx="230" cy="100" r="26" fill="#1e252d" stroke="#6b93c7" stroke-width="2.5"/>
+    <text x="230" y="106" text-anchor="middle" fill="#e8e4da" font-size="14">n₂</text>
+    <circle cx="230" cy="180" r="26" fill="#1e252d" stroke="#6b93c7" stroke-width="2.5"/>
+    <text x="230" y="186" text-anchor="middle" fill="#e8e4da" font-size="14">n₃</text>
+    <circle cx="340" cy="140" r="26" fill="#1e252d" stroke="#6b93c7" stroke-width="2.5"/>
+    <text x="340" y="146" text-anchor="middle" fill="#e8e4da" font-size="14">n₄</text>
+    <line x1="146" y1="130" x2="204" y2="105" stroke="#8a93a0" stroke-width="1.6"/>
+    <line x1="146" y1="130" x2="204" y2="175" stroke="#8a93a0" stroke-width="1.6"/>
+    <line x1="256" y1="100" x2="314" y2="135" stroke="#8a93a0" stroke-width="1.6"/>
+    <line x1="256" y1="180" x2="314" y2="145" stroke="#8a93a0" stroke-width="1.6"/>
+    <text x="120" y="230" text-anchor="middle" fill="#8a93a0" font-size="13">seuil 1, fuite 0,9</text>
+    <rect x="480" y="60" width="200" height="70" rx="8" fill="#1e252d" stroke="#e0b458" stroke-width="2"/>
+    <text x="580" y="90" text-anchor="middle" fill="#e0b458" font-size="15">éligibilité pré-synaptique</text>
+    <text x="580" y="114" text-anchor="middle" fill="#8a93a0" font-size="13">trace bornée par synapse</text>
+    <rect x="480" y="170" width="200" height="70" rx="8" fill="#1e252d" stroke="#7fb069" stroke-width="2"/>
+    <text x="580" y="200" text-anchor="middle" fill="#7fb069" font-size="15">modulation M</text>
+    <text x="580" y="224" text-anchor="middle" fill="#8a93a0" font-size="13">signal global par tâche</text>
+    <line x1="366" y1="140" x2="475" y2="95" stroke="#e0b458" stroke-width="1.6"/>
+    <line x1="366" y1="140" x2="475" y2="205" stroke="#7fb069" stroke-width="1.6"/>
+    <text x="710" y="140" fill="#8a93a0" font-size="15">+ KV optionnelle (λ = 0,5)</text>
+  </svg>

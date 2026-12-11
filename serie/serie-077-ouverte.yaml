@@ -1,0 +1,30 @@
+# Série 077+ (30/11/2026) — le labo désigne sa suite (mode ouvert),
+# avec novelty-check obligatoire (mission 077), puis l'enchaîneur
+# enchaîne automatiquement les propositions du labo (078, 079, …).
+#
+# Réglages posés par l'opérateur le 30/11 dans le cadre du mandat
+# « éliminer un max de freins à l'enchaînement autonome » :
+#   budget_max_usd: 5.0     (077 + ~4-5 missions du labo à 0,7-0,9 $)
+#   missions_ouvertes_max: 5 (077 + jusqu'à 5 propositions)
+#   arret_si: LIVRABLE_REJECTED (une session rejetée arrête la chaîne)
+budget_max_usd: 5.0
+arret_si: ["LIVRABLE_REJECTED"]
+mode_ouvert: true
+missions_ouvertes_max: 5
+reglages_ouvert:
+  tours: 8
+  max_soumissions_developpement: 6
+  interdire_proposer_hypothese: false
+  contrat_impose: false
+  contrat_obligatoire: false
+  gate_propositions: ["P1"]  # propositions mono-question du labo : P1 seul
+missions:
+  - id: "077"
+    fichier: mission-077-designer-la-suite.md
+    tours: 8
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+    suivant_si: {}

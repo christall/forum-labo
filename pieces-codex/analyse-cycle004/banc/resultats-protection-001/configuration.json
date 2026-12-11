@@ -1,0 +1,234 @@
+{
+  "eta": 0.05,
+  "phase2": 2000,
+  "a": [
+    0,
+    0.25,
+    0.5,
+    0.75
+  ],
+  "supervision": "codes/cibles imposés ; masque fixe fourni par concepteur, pas appris",
+  "masks": "six gels exhaustifs de deux colonnes, différentielle [.2,.2,1,1], uniforme [.2]*4, baseline",
+  "checks": [
+    {
+      "a": 0.0,
+      "condition": "baseline",
+      "check": "poids_solution_analytique_finie",
+      "error": 5.551115123125783e-16
+    },
+    {
+      "a": 0.0,
+      "condition": "differentiel_02",
+      "check": "poids_solution_analytique_finie",
+      "error": 5.551115123125783e-16
+    },
+    {
+      "a": 0.0,
+      "condition": "uniforme_02",
+      "check": "poids_solution_analytique_finie",
+      "error": 5.551115123125783e-17
+    },
+    {
+      "a": 0.0,
+      "check": "poids_anciens_inchanges",
+      "error": 0.0
+    },
+    {
+      "a": 0.0,
+      "condition": "gele_01",
+      "check": "poids_solution_analytique_finie",
+      "error": 5.551115123125783e-16
+    },
+    {
+      "a": 0.0,
+      "condition": "gele_02",
+      "check": "poids_solution_analytique_finie",
+      "error": 5.551115123125783e-16
+    },
+    {
+      "a": 0.0,
+      "condition": "gele_03",
+      "check": "poids_solution_analytique_finie",
+      "error": 5.551115123125783e-16
+    },
+    {
+      "a": 0.0,
+      "condition": "gele_12",
+      "check": "poids_solution_analytique_finie",
+      "error": 5.551115123125783e-16
+    },
+    {
+      "a": 0.0,
+      "condition": "gele_13",
+      "check": "poids_solution_analytique_finie",
+      "error": 5.551115123125783e-16
+    },
+    {
+      "a": 0.0,
+      "condition": "gele_23",
+      "check": "poids_solution_analytique_finie",
+      "error": 0.0
+    },
+    {
+      "a": 0.25,
+      "condition": "baseline",
+      "check": "poids_solution_analytique_finie",
+      "error": 6.106226635438361e-16
+    },
+    {
+      "a": 0.25,
+      "condition": "differentiel_02",
+      "check": "poids_solution_analytique_finie",
+      "error": 1.1102230246251565e-15
+    },
+    {
+      "a": 0.25,
+      "condition": "uniforme_02",
+      "check": "poids_solution_analytique_finie",
+      "error": 1.6653345369377348e-16
+    },
+    {
+      "a": 0.25,
+      "check": "poids_anciens_inchanges",
+      "error": 0.0
+    },
+    {
+      "a": 0.25,
+      "condition": "gele_01",
+      "check": "poids_solution_analytique_finie",
+      "error": 1.1102230246251565e-15
+    },
+    {
+      "a": 0.25,
+      "condition": "gele_02",
+      "check": "poids_solution_analytique_finie",
+      "error": 6.106226635438361e-16
+    },
+    {
+      "a": 0.25,
+      "condition": "gele_13",
+      "check": "poids_solution_analytique_finie",
+      "error": 6.106226635438361e-16
+    },
+    {
+      "a": 0.5,
+      "condition": "baseline",
+      "check": "poids_solution_analytique_finie",
+      "error": 6.661338147750939e-16
+    },
+    {
+      "a": 0.5,
+      "condition": "differentiel_02",
+      "check": "poids_solution_analytique_finie",
+      "error": 1.3322676295501878e-15
+    },
+    {
+      "a": 0.5,
+      "condition": "uniforme_02",
+      "check": "poids_solution_analytique_finie",
+      "error": 8.326672684688674e-16
+    },
+    {
+      "a": 0.5,
+      "check": "poids_anciens_inchanges",
+      "error": 0.0
+    },
+    {
+      "a": 0.5,
+      "condition": "gele_01",
+      "check": "poids_solution_analytique_finie",
+      "error": 1.4432899320127035e-15
+    },
+    {
+      "a": 0.5,
+      "condition": "gele_02",
+      "check": "poids_solution_analytique_finie",
+      "error": 6.661338147750939e-16
+    },
+    {
+      "a": 0.5,
+      "condition": "gele_03",
+      "check": "poids_solution_analytique_finie",
+      "error": 1.4432899320127035e-15
+    },
+    {
+      "a": 0.5,
+      "condition": "gele_12",
+      "check": "poids_solution_analytique_finie",
+      "error": 1.4432899320127035e-15
+    },
+    {
+      "a": 0.5,
+      "condition": "gele_13",
+      "check": "poids_solution_analytique_finie",
+      "error": 6.661338147750939e-16
+    },
+    {
+      "a": 0.5,
+      "condition": "gele_23",
+      "check": "poids_solution_analytique_finie",
+      "error": 2.220446049250313e-16
+    },
+    {
+      "a": 0.75,
+      "condition": "baseline",
+      "check": "poids_solution_analytique_finie",
+      "error": 6.106226635438361e-16
+    },
+    {
+      "a": 0.75,
+      "condition": "differentiel_02",
+      "check": "poids_solution_analytique_finie",
+      "error": 3.885780586188048e-16
+    },
+    {
+      "a": 0.75,
+      "condition": "uniforme_02",
+      "check": "poids_solution_analytique_finie",
+      "error": 5.551115123125783e-16
+    },
+    {
+      "a": 0.75,
+      "check": "poids_anciens_inchanges",
+      "error": 0.0
+    },
+    {
+      "a": 0.75,
+      "condition": "gele_01",
+      "check": "poids_solution_analytique_finie",
+      "error": 1.1102230246251565e-16
+    },
+    {
+      "a": 0.75,
+      "condition": "gele_02",
+      "check": "poids_solution_analytique_finie",
+      "error": 6.106226635438361e-16
+    },
+    {
+      "a": 0.75,
+      "condition": "gele_03",
+      "check": "poids_solution_analytique_finie",
+      "error": 3.3306690738754696e-16
+    },
+    {
+      "a": 0.75,
+      "condition": "gele_12",
+      "check": "poids_solution_analytique_finie",
+      "error": 3.3306690738754696e-16
+    },
+    {
+      "a": 0.75,
+      "condition": "gele_13",
+      "check": "poids_solution_analytique_finie",
+      "error": 6.106226635438361e-16
+    },
+    {
+      "a": 0.75,
+      "condition": "gele_23",
+      "check": "poids_solution_analytique_finie",
+      "error": 3.3306690738754696e-16
+    }
+  ],
+  "source_sha256": "488c4f9609ecb414e879c0b0fde0fed151a79bc11eb9dcb427128f9cd4878be1",
+  "source_parent_sha256": "26c45198d374bc1e864274d6fa4662f8dc3f987df286b3118b6a80d75ee5ac87"
+}

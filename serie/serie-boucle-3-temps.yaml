@@ -1,0 +1,116 @@
+# Série BOUCLE 3 TEMPS (30/11/2026, demande Christophe) : étude → bilan
+# (superviseur, à la fin de chaque mission) → désignation/validation/lancement.
+# Après une étude SANS proposition, l'enchaîneur lance AUTOMATIQUEMENT la
+# désignation suivante (gabarit mission-designation.md, placeholder remplacé),
+# qui produit la proposition de l'étude d'après. Une désignation sans
+# proposition valide = pause (fail closed).
+#
+# Réglages opérateur : budget 10,0 $ (~5 cycles désignation 0,7 + étude 0,9),
+# 8 missions ouvertes max, arret_si LIVRABLE_REJECTED.
+budget_max_usd: 10.0
+arret_si: ["LIVRABLE_REJECTED"]
+mode_ouvert: true
+missions_ouvertes_max: 16
+reglages_ouvert:
+  tours: 8
+  max_soumissions_developpement: 6
+  interdire_proposer_hypothese: false
+  contrat_impose: false
+  contrat_obligatoire: false
+  gate_propositions: ["P1"]
+  # 01/12/2026 (tours adaptatifs, demande Christophe) : l'étude s'étend
+  # jusqu'à +4 tours si une soumission attend d'être exploitée sans décision
+  # convergée (borné, jamais une boucle).
+  extension_etude: true
+designation:
+  fichier: mission-designation.md
+  role: designation
+  tours: 8
+  max_soumissions_developpement: 0
+  interdire_proposer_hypothese: true
+  contrat_impose: false
+  contrat_obligatoire: false
+  gate_propositions: ["P1"]
+  # 01/12/2026 (tours adaptatifs) : arrêt précoce MÉCANIQUE dès que les
+  # décisions P1 convergent (2 tours consécutifs) et que la proposition est
+  # encadrée — plancher tour 4, jamais auto-déclaré.
+  arret_precoce_designation: true
+missions:
+  # 07/12/2026 : MISSION STRATÉGIE (demande Christophe) — le labo produit
+  # la feuille de route des assemblages + l'objectif chiffré de fin d'étape.
+  - id: "218"
+    fichier: mission-218-designation.md
+    role: etude
+    tours: 8
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+  # 09/12/2026 : MISSION STRATÉGIE ÉTAPE 3 (arbitrage Christophe après la méta 231) —
+  # le labo produit la feuille de route : fonction, design initial, baselines, objectif chiffré.
+  - id: "232"
+    fichier: mission-232-strategie.md
+    role: etude
+    tours: 8
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+  # 09/12/2026 : DÉSIGNATION 233 — le labo désigne le fil constructif de l étape 3
+  # (choix de la fonction, novelty-check exploiteur, proposition 234 = mission constructive).
+  - id: "233"
+    fichier: mission-233-designation.md
+    role: designation
+    tours: 8
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+  # 09/12/2026 : DÉSIGNATION 244 — bilan après l arrêt de la 243 (obstacle module importable levé : code_proto)
+  - id: "244"
+    fichier: mission-244-designation.md
+    role: designation
+    tours: 8
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+  # 10/12/2026 : DÉSIGNATION 250 — bilan après la 249 (348 VALID, premier banc d appel du prototype réussi)
+  - id: "250"
+    fichier: mission-250-designation.md
+    role: designation
+    tours: 8
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+  # 10/12/2026 : DÉSIGNATION 252 — bilan après la 251 (350 VALID, contraste signe-flip établi ; rejet = mention fautive d un marqueur)
+  - id: "252"
+    fichier: mission-252-designation.md
+    role: designation
+    tours: 8
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+  # 10/12/2026 : DÉSIGNATION 258 — bilan après l intervention opérateur (v003 cascade de persistance, p002)
+  - id: "258"
+    fichier: mission-258-designation.md
+    role: designation
+    tours: 8
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+    arret_precoce_designation: true
+    arret_precoce_designation: true
+    arret_precoce_designation: true
+    arret_precoce_designation: true
+    arret_precoce_designation: true

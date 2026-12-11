@@ -1,0 +1,81 @@
+# Série 052+ (24/11/2026) — ÉTAPE 2 : ouverture.
+# 052 (opérateur) est une session de DÉCISION : le labo désigne son
+# programme et rédige la mission 053. Ensuite le mode ouvert enchaîne les
+# propositions du labo, avec les réglages EXPÉRIMENTAUX de reglages_ouvert
+# (quota de développement 6, hypothèses permises — les missions 053+ testent
+# des expériences, contrairement aux 039-051 qui consolidaient).
+budget_max_usd: 8.0
+arret_si: ["LIVRABLE_REJECTED"]
+mode_ouvert: true
+missions_ouvertes_max: 10
+reglages_ouvert:
+  tours: 8
+  max_soumissions_developpement: 6
+  interdire_proposer_hypothese: false
+  contrat_impose: false
+  contrat_obligatoire: false
+  gate_propositions: ["P1", "P2", "P3"]
+missions:
+  - id: "052"
+    fichier: mission-052-etape2-programme.md
+    tours: 8
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1", "P2", "P3"]
+    suivant_si: {}
+  - id: "054"
+    fichier: mission-054-reprise-trois-bras.md
+    tours: 8
+    max_soumissions_developpement: 2
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1", "P2", "P3"]
+    suivant_si: {}
+  - id: "056"
+    fichier: mission-056-soumission-trois-bras.md
+    tours: 8
+    max_soumissions_developpement: 2
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1", "P2", "P3"]
+    suivant_si: {}
+  - id: "057"
+    fichier: mission-057-soumission-corrigee.md
+    tours: 8
+    max_soumissions_developpement: 2
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1", "P2", "P3"]
+    suivant_si: {}
+  - id: "059"
+    fichier: mission-059-gabarit-trois-bras.md
+    tours: 8
+    max_soumissions_developpement: 2
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1", "P2", "P3"]
+    suivant_si: {}
+  - id: "070"
+    fichier: mission-070-execution-minutée.md
+    tours: 12
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1", "P2", "P3"]
+    suivant_si: {}
+  - id: "060"
+    fichier: mission-060-banc-via-demandeur.md
+    tours: 8
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1", "P2", "P3"]
+    suivant_si: {}

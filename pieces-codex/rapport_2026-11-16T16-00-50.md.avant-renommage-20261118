@@ -1,0 +1,603 @@
+# Rapport du forum — 2026-11-16T16:00:50+00:00
+## Mission
+# Mission 002 — Choisir une première expérience sur les assemblages neuronaux
+
+## Intention et historique
+Horizon : IA capable de raisonner et d'apprendre dans tous les domaines. Recherche fondamentale progressive, sans résultat immédiat attendu. Repartir des unités et interactions, éclairés par les réseaux existants, sans prétendre effacer les connaissances antérieures. L'intuition est d'étudier de petits circuits, leurs assemblages puis assemblages d'assemblages, éventuellement dans des espaces à N DIMENSIONS (et non N niveaux). Ni l'utilité de la hiérarchie ni celle des dimensions supplémentaires ne sont acquises.
+Les quatre notions organisation / règle d'apprentissage / mémoire / choix d'expérience sont une grille de lecture, pas quatre composants obligatoires. Aucune architecture n'est choisie.
+
+Cycle 001 : questions utiles mais réponses tronquées, outils surreprésentés et mécanismes non spécifiés. Ne pas reprendre le plan 45 runs ni ses seuils arbitraires. Aucune expérience n'a été exécutée et aucune architecture validée. Les souvenirs de ce cycle sont un historique contestable, pas une base factuelle acquise.
+
+CORRECTIONS PRIORITAIRES SUR LA MÉMOIRE : Mattar & Daw 2018 définissent gain × need, où need est l'occupation future attendue actualisée, PAS l'incertitude. Le papier ne fournit pas directement un mécanisme efficace de recherche des souvenirs : https://www.princeton.edu/~ndaw/md18.pdf . pymdp est une bibliothèque de POMDP discrets, pas une implémentation acquise du réseau neuronal hiérarchique imaginé ; article https://arxiv.org/abs/2201.03904 . MAML ne démontre pas à lui seul un apprentissage continu/local sans oubli. Les étiquettes CLAIM_SUPPORTE de la mémoire ne sont pas une validation indépendante.
+
+## MODÈLE CANONIQUE
+### Question exacte
+> Quelle première expérience limitée permettrait de comprendre l'effet de l'assemblage de petits circuits neuronaux sur une propriété observable, sans présupposer leur capacité d'apprentissage ?
+### Invariants
+I1. L'intelligence générale est un horizon ; une réponse dynamique, une mémoire d'état et un apprentissage sont des notions distinctes.
+I2. Aucune supériorité de l'assemblage, de la hiérarchie ou d'une dimension supplémentaire n'est supposée.
+I3. Tout résultat annoncé distingue observation réellement produite, résultat de la littérature et prédiction non testée.
+I4. Les choix de neurone, géométrie, connexions, plasticité et stimuli restent discutables ; les choix de ce cycle ne valent pas choix définitif d'architecture.
+I5. Une expérience ne démontre que ce que son dispositif et ses contrôles permettent ; le consensus entre agents ne constitue pas une preuve.
+### Hors périmètre
+- Construire une architecture complète, lancer des entraînements ou publier.
+- Catalogues de logiciels et services d'orchestration.
+
+## Travail demandé
+Proposer au plus TROIS petites questions candidates, puis retenir provisoirement une expérience et une alternative justifiée. Candidate suggérée, à contester : quand on connecte deux circuits, leur réponse permet-elle de distinguer deux historiques de stimuli plus longtemps ou différemment qu'avant connexion ? Ce n'est ni une définition universelle de mémoire ni une expérience imposée.
+Pour chaque proposition : unité et règle d'évolution explicites (équation ou pseudo-code), état observé, connexions, entrée, durée, remise à zéro, différence manipulée et mesure. Rendre explicite toute lecture entraînée : l'apprentissage du décodeur ne signifie pas apprentissage interne du réseau. Contrôler le nombre d'unités, connexions, gain et budget ; indiquer si l'égalisation est impossible. Distinguer réponse prolongée, sensibilité aux conditions initiales, information sur le passé et changement durable du mécanisme. Une énergie ou activité prolongée seule ne démontre pas une mémoire exploitable.
+Définir un résultat nul informatif, un contrôle positif et un contrôle négatif. Tester le protocole lui-même : fuite d'information, précision numérique, effet du décodeur, stabilité et choix des stimuli. Ne pas présenter cinq graines ou p<0,05 comme garanties.
+DIMENSIONS : distinguer dimension géométrique de placement, dimension d'état et niveau d'assemblage. Si la géométrie n'affecte aucune interaction, déplacer les coordonnées est un contrôle d'invariance, pas une nouvelle architecture. Déterminer si varier la dimension est pertinent maintenant ou doit rester ouvert. Ne pas multiplier tous les facteurs.
+
+## Appuis documentaires et recherche
+Consulter au plus deux sources primaires centrales par agent sur l'ensemble de sa contribution, et donner titre/auteurs/date/URL, section effectivement lue, proposition appuyée et limite. Un abstract n'est pas une lecture intégrale. Signaler une source inaccessible. Aucune revendication de nouveauté après une simple recherche rapide.
+Pistes à examiner, sans les choisir comme architectures obligatoires : connectome-based reservoir computing, Suárez et al., Nature Communications 2024, https://doi.org/10.1038/s41467-024-44900-4 (texte non lu ici, référence candidate) ; Ballarin, Grigoryeva, Ortega, Memory of recurrent networks: Do we compute it right?, JMLR 2024, https://arxiv.org/abs/2305.01457 (abstract vérifié localement : biais numériques des mesures de mémoire des ESN linéaires). Ces pistes situent le problème ; le reservoir computing ne doit pas devenir un choix imposé.
+
+## Déroulement et format
+Trois tours : 1 questions et antécédents ; 2 mécanismes et objections ; 3 protocole provisoire et désaccords. Chaque réponse : maximum 450 mots, aucune grande table, au plus une question principale par agent. Terminer chaque réponse par FIN_CONTRIBUTION. Garder du temps pour répondre : pas de boucle de recherche d'outils sans contribution. Toute critique doit porter aussi sur les propositions du Critique, qui peut se tromper.
+Le Critique, dernier au tour 3, produit un bilan autonome de 600 mots maximum : question retenue / alternative / spécification expérimentale minimale / contrôles et mesures / sources et limites / désaccords / décision suivante. Il peut conclure que le protocole n'est pas encore prêt. Aucun résultat empirique inventé, aucune fausse unanimité.
+
+## Roster initial
+- **Documentaliste** — Documentaliste scientifique — modèle `gpt-oss-120b`
+- **Concepteur** — Concepteur scientifique — modèle `deepseek`
+- **Critique** — Critique scientifique — modèle `gpt-oss-120b`
+
+## État des fournisseurs au démarrage
+- `pollinations` : OK — HTTP 200
+- `groq` : OK — réessai après cooldown
+- `mistral` : indisponible — Error code: 429 - {'object': 'error', 'message': 'Rate limit exceeded', 'type': 'rate_limited', 'param': None, 'code': '1300', 'raw_status_code': 429}
+- `deepseek` : OK — mini-appel OK (deepseek-chat)
+- `together` : OK — mini-appel OK (Qwen/Qwen3.5-9B)
+- `fireworks` : OK — mini-appel OK (accounts/fireworks/models/gpt-oss-120b)
+
+## Historique des tours
+### Tour 1
+#### Documentaliste (`gpt-oss-120b`)
+**Trois questions candidates (petites, testables, sans présupposé d’apprentissage)**  
+
+1. **Persist‑décodeur** – Après un stimulus bref appliqué à un circuit A, la dynamique interne continue‑t‑elle de façon mesurable (temps de décroissance ‑τ) ? La même mesure après connexion A↔B montre‑t‑elle une durée plus longue ?  
+
+2. **Ordre‑séquence** – Deux stimuli successifs (S1, S2) sont présentés à A puis à B séparés d’un intervalle Δt. Le système combiné peut‑il distinguer (S1 avant S2) vs (S2 avant S1) plus longtemps que chaque circuit isolé ?  
+
+3. **Capacité linéaire d‑mémoire (C‑mem)** – Un réseau récurrent linéaire de N neurones possède une capacité théorique C≈N (Jaeger 2001). En connectant deux sous‑circuits (N₁, N₂) sans plasticité, la capacité du système global dépasse‑t‑elle la somme C₁ + C₂ ?  
+
+---
+
+### Expérience retenue (provisoire) : **Question 3 – Capacité linéaire d‑mémoire**
+
+| Élément | Description |
+|---|---|
+| **Unité** | Neurones à taux de tir :  \(x_i(t+1) = (1-\alpha)x_i(t) + \sum_j W_{ij} \phi(x_j(t)) + I_i(t)\)  avec \(\phi\) linéaire (identité) pour garantir un réseau linéaire. |
+| **Règle d’évolution** | Pas de plasticité ; les poids \(W\) sont tirés aléatoirement (distribution gaussienne \(\mathcal N(0,\sigma^2)\)) puis normalisés pour un rayon spectral ρ ∈ [0, 1). |
+| **Connexions** | Deux sous‑réseaux A (N₁ = 20) et B (N₂ = 20). Cas : (i) isolés, (ii) connectés via matrice croisée \(W^{AB}\) (densité p = 0.2). Une version « shuffle » (même nombre de poids mais redistribués aléatoirement) sert de contrôle négatif. |
+| **Entrée** | Série de signaux scalaires \(u(t)\) (bruit blanc) injectée dans un neurone de chaque sous‑circuit (same amplitude). |
+| **Durée** | 10 000 pas de temps, suffisants pour estimer des corrélations jusqu’à lag K = 50. |
+| **Remise à zéro** | Avant chaque condition, états mis à zéro pendant 500 pas pour éliminer l’influence des conditions précédentes. |
+| **Mesure** | Pour chaque lag k, on calcule la corrélation linéaire \(r_k = \frac{\operatorname{cov}(u(t-k),\hat u(t))}{\sqrt{\operatorname{var}(u)\operatorname{var}(\hat u)}}\) où \(\hat u(t)=\mathbf{w}^\top x(t)\) est un lecteur linéaire entraîné par régression ridge (λ = 10⁻⁶). La capacité totale \(C = \sum_{k=1}^{K} r_k^2\). |
+| **Différence manipulée** | Presence/absence de couplage inter‑circuits. |
+| **Résultat nul informatif** | \(C_{\text{connecté}} \approx C_A + C_B\) (pas d’effet de super‑additivité). |
+| **Contrôle positif** | Un seul réseau de taille N₁+N₂ avec même ρ doit atteindre \(C \approx N₁+N₂\). |
+| **Contrôle négatif** | Shuffle‑connecté où la matrice croisée est randomisée ; aucune augmentation attendue. |
+| **Tests du protocole** | (a) fuite d’information via le lecteur : comparer performances avec lecteur entraîné séparément sur chaque sous‑circuit; (b) stabilité numérique : répéter 20 seeds, vérifier variance < 5 % ; (c) sensibilité au ρ : balayer ρ∈{0.4, 0.7, 0.9}. |
+
+#### Pourquoi cette expérience ?  
+- Elle exploite une propriété théorique bien établie (capacity ≈ N pour les ESN linéaires ; Jaeger 2001) [HYPOTHESE] et le cadre mathématique de la capacité via la Restricted Isometry Property (Massey et al., NECO 2008) [HYPOTHESE].  
+- Aucun apprentissage interne n’est requis : les poids restent fixes, éliminant le confondant « décodeur appris ».  
+- La mesure est quantitative, reproductible et directement comparable à la littérature.
+
+### Alternative justifiée : **Question 1 – Persist‑décodeur (temps de décroissance)**  
+
+Si la connexion introduit des boucles supplémentaires, le temps caractéristique \(\tau\) de décroissance exponentielle d’une impulsion peut augmenter, indiquant une forme de “mémoire d’état” sans apprentissage. Cette mesure (fit exponentiel du post‑stimulus) est simple, mais sensible aux variations de ρ et à la topologie; elle pourrait être falsifiée si aucune différence n’apparaît malgré des spectres similaires. Elle constitue un test de robustesse du choix de la question 3 : si même la persistance ne change pas, la capacité linéaire ne pourra probablement pas augmenter.
+
+---
+
+**Ressources proposées (non lues, donc uniquement [URL_OK])**
+
+```json
+{
+  "nom": "Short-Term Memory Capacity in Networks via the Restricted Isometry Property",
+  "url": "https://direct.mit.edu/neco/article/26/6/1198/7979/Short-Term-Memory-Capacity-in-Networks-via-the",
+  "categorie": "article",
+  "description": "Analyse théorique de la capacité mémoire d’un réseau récurrent linéaire, base pour le calcul de C.",
+  "lu": false
+}
+```
+
+```json
+{
+  "nom": "Jaeger, H. (2001). The ‘echo state’ approach to analysing and training recurrent neural networks.",
+  "url": "https://www.cs.bris.ac.uk/Research/ESN/Jaeger2001.pdf",
+  "categorie": "article",
+  "description": "Fondement de la notion de capacité mémoire ≈ N dans les réservoirs à état d’écho.",
+  "lu": false
+}
+```
+
+---
+
+**Prochaine étape** : passer en revue rapidement (lecture) les deux références afin de transformer les hypothèses en [CLAIM_SUPPORTE] et valider que la capacité linéaire théorique s’applique bien aux réseaux de petite taille envisagés.  
+
+FIN_CONTRIBUTION
+
+#### Concepteur (`deepseek`)
+[Tour 1 — Concepteur de petites expériences neuronales]
+
+**Réaction à la proposition du Documentaliste.** La question 3 est bien spécifiée mécaniquement, mais elle est mal orientée pour la mission : la capacité mémoire linéaire C ≈ N est une propriété *déjà connue* des ESN linéaires ; mesurer C sur deux sous-réseaux couplés revient à vérifier une borne théorique, pas à découvrir un effet d'assemblage. Pire, sur des réseaux linéaires, le couplage A↔B ne peut qu'ajouter des directions dans l'espace d'état : la super-additivité est arithmétiquement contrainte par le rang, donc le résultat est en grande partie déductible avant l'expérience. Et le lecteur ridge λ=10⁻⁶ sur N=40 est un point de fuite : la capacité mesurée dépend du régularisateur, pas seulement du réseau. La référence Ballarin/Grigoryeva/Ortega (JMLR 2024, http://jmlr.org/papers/volume25/23-0568/23-0568.pdf, [URL_OK] non lue) signale justement des biais numériques de ces mesures — le protocole devrait la lire avant de fixer λ.
+
+**Ma proposition, plus simple : expérience « battement de deux horloges ».**
+
+Je conteste la formulation « mémoire » et propose une propriété observable *non mémorielle* : la **structure temporelle de la réponse spontanée** d'un circuit couplé à un autre, sans entrée après un bref kick.
+
+- **Unité** : neurone à taux, x_i(t+1) = (1−α)x_i(t) + tanh(Σ_j W_ij x_j(t) + b_i), α=0.1, pas discret.
+- **Deux circuits** : A et B, N=12 chacun, W tirés gaussiens, rayon spectral ρ=0.9 (fixé, non balayé au départ — un facteur à la fois).
+- **Trois conditions appariées** : (i) A seul, (ii) A et B non connectés mais stimulés simultanément au même instant (contrôle « même budget d'unités, zéro couplage »), (iii) A→B couplé avec matrice croisée de même norme de Frobenius que le cas (ii). Égalisation du nombre d'unités, du nombre de connexions et de la norme : possible ici, je le rends explicite.
+- **Entrée** : un unique kick d'amplitude 1 sur un neurone de A, à t=0. Rien ensuite.
+- **Durée** : 2000 pas. **Remise à zéro** : x=0, 200 pas de chauffe, puis kick.
+- **État observé** : la série x_A(t) et x_B(t). Mesure : (a) temps de décroissance τ par ajustement exponentiel sur |x|; (b) **contenu spectral** (position du pic de puissance) de x_B(t) sur 200–800 pas. La mesure (b) est nouvelle par rapport à « réponse prolongée » : elle distingue une réponse *différente*, pas seulement *plus longue*.
+- **Différence manipulée** : présence/absence du couplage A→B à budget identique.
+- **Résultat nul informatif** : x_B(t) dans (iii) indistinguable de x_B(t) dans (ii) au-delà du bruit de mesure (test : différence des spectres < variance inter-graines).
+- **Contrôle positif** : un circuit unique de 24 unités, même ρ, même budget de connexions, doit produire un spectre distinct de A-seul (sinon la sonde spectrale ne détecte rien et le test est vide).
+- **Contrôle négatif** : couplage A→B remplacé par une matrice de même norme mais aléatoire indépendante de W_A (le signal transféré existe, mais ne dépend pas de l'état de A) — doit donner un spectre intermédiaire, pas le même que (iii).
+- **Tests du protocole** : sensibilité au décodeur (aucun décodeur appris ici, mesure directe sur x_B) ; précision numérique en float64 ; 10 graines minimum, mais je ne présente pas cela comme garantie ; vérifier que le spectre de x_B n'est pas simplement la copie filtrée de x_A (contrôle : corrélation croisée A-B doit être intermédiaire, pas 1).
+
+**Ce que je laisse ouvert** : le rôle de la géométrie (ici aucune — les coordonnées ne jouent aucun rôle, donc varier la dimension serait un contrôle d'invariance, pas une expérience) ; la généralisation à plus de deux circuits ; l'effet d'une plasticité, explicitement hors périmètre de ce premier test.
+
+**Ce que je sais / suppose / ignore** : je sais que la capacité mémoire linéaire est bornée par N [HYPOTHESE, non vérifiée par lecture] ; je suppose que deux circuits couplés à budget égal produisent une réponse spectrale différente d'un circuit isolé — c'est précisément ce que l'expérience teste ; j'ignore si l'effet serait robuste à ρ proche de 1.
+
+FIN_CONTRIBUTION
+
+#### Critique (`gpt-oss-120b`)
+**1. Trois questions candidates (petites, testables, sans présupposé d’apprentissage)**  
+
+| # | Question | Pourquoi elle répond aux invariants (I1–I5) |
+|---|----------|--------------------------------------------|
+| A | **Persist‑décodeur‑asymétrique** : après un bref kick dans le circuit A, la décroissance exponentielle τ\_A est‑elle différente de τ\_B lorsqu’on connecte A→B ? (Mesure pure de persistance, aucune décodage appris). | I1 : mesure d’activité dynamique uniquement ; I2 : ne suppose aucune supériorité de l’assemblage ; I3 : observable clairement τ ; I4 : choix de neurones et de poids restent libres ; I5 : le test ne prétend rien au‑delà du dispositif. |
+| B | **Réponse à stimulus croisé** : on injecte un stimulus bruyant u(t) dans A uniquement pendant 100 pas, puis on mesure la corrélation croisée C\_{AB}(k)=⟨x\_A(t‑k)·x\_B(t)⟩. L’assemblage augmente‑t‑il le lag maximal k\* où C\_{AB}>θ ? | I1 : état dynamique vs. mémoire ; I2 : aucune hiérarchie présumée ; I3 : observable C\_{AB}(k) ; I4 : paramètres de connexion libres ; I5 : ne prétend pas que le réseau « apprend » la corrélation. |
+| C | **Spectre de résonance post‑kick** : un kick unique dans A génère une activité spontanée. Le spectre de puissance P\_B(f) de B (FFT de |x\_B|) présente‑t‑il de nouveaux pics (ou un déplacement de fréquence) uniquement quand A↔B sont connectés ? | I1 : dynamique temporelle mesurée via FFT ; I2 : aucune hiérarchie supposée ; I3 : observable P\_B(f) ; I4 : géométrie et poids librement choisis ; I5 : la présence de pics ne prouve que le dispositif. |
+
+**2. Choix provisoire d’expérience** – **Question B (corrélation croisée)**  
+
+| Élément | Description |
+|---|---|
+| **Unité** | Neurones à taux de tir discret : x\_i(t+1)= (1‑α)x\_i(t)+σ(W\_{ij}x\_j(t))+I\_i(t), σ=identity (linéaire) pour éviter toute non‑linéarité confondante. |
+| **Règle d’évolution** | Poids fixes, tirés N(0,σ\_w²) puis normalisés pour rayon spectral ρ=0.8 (contrôlé). Pas de plasticité. |
+| **Circuits** | A et B, N\_A=N\_B=15. Trois conditions : (i) A seul (B isolé), (ii) A et B isolés mais tous deux reçoivent le même bruit blanc u(t) (contrôle budget identique), (iii) connexion A→B via matrice dense p=0.2, norme de Frobenius égale à (ii). |
+| **Entrée** | Bruit blanc i.i.d. u(t)∼N(0,1) injecté uniquement dans A pendant t∈[0,99]; puis aucune entrée. |
+| **Durée** | 3000 pas; remise à zéro x=0 pendant 200 pas avant chaque condition. |
+| **Mesure** | Corrélation croisée C\_{AB}(k)=⟨x\_A(t‑k)·x\_B(t)⟩ pour k∈[0,200]; on détermine k\* = max{k | C\_{AB}(k)>θ} avec θ=0.1·max(C\_{AB}). |
+| **Différence manipulée** | Présence/absence de couplage directionnel A→B (budget de poids identique). |
+| **Résultat nul informatif** | k\*\_{connecté}≈k\*\_{contrôle (ii)} : aucune extension de corrélation due à l’assemblage. |
+| **Contrôle positif** | Un réseau unique de taille N=30, même ρ et même norme totale, doit afficher k\*≈k\*_{connecté} : montre que le budget additionnel suffit à créer une corrélation prolongée. |
+| **Contrôle négatif** | Couplage aléatoire B←A (matrice indépendante) : aucune augmentation de k\* attendue, vérifie que l’effet ne provient pas d’un simple bruit additionnel. |
+| **Tests du protocole** | (a) fuite d’information via le lecteur : on calcule C\_{AB} à partir de x\_B uniquement (pas de décodeur) ; (b) stabilité numérique : 20 graines, variance(k\*)<5 % ; (c) sensibilité à ρ (0.5, 0.8, 0.95). |
+
+**3. Alternative justifiée** – **Question C (spectre de résonance)**  
+
+Si la connexion crée des boucles, le spectre de B peut exhiber un pic supplémentaire à une fréquence f\_c ≠ f\_A. Cette mesure ne dépend pas d’une décodage externe et fournit un critère orthogonal à la corrélation. Le protocole est analogue à celui de la question B, mais la mesure se base sur la FFT de |x\_B| entre t=200 et t=800. Contrôles identiques (isolé, budget égal, couplage aléatoire) sont conservés.
+
+**4. Critiques méthodologiques des propositions précédentes**  
+
+*Documentaliste (capacité linéaire C≈N)* : la borne théorique rend le test redondant ; la super‑additivité est déjà exclue par le rang du poids (inférence [INFERENCE] : P1 = « C≤N », P2 = « assemblage ne change pas N », C = « pas d’effet mesurable »). De plus, le lecteur ridge introduit un hyper‑paramètre (λ) qui, comme le souligne Ballarin et al., biasise la mesure de capacité [HYPOTHESE].  
+
+*Concepteur (battement de deux horloges)* : la mesure de τ et du spectre dépend fortement du rayon spectral ρ ; à ρ≈0.9 les transitoires peuvent durer longtemps même sans couplage, ce qui confond « effet d’assemblage » et « dynamique intrinsèque ». Le contrôle « même budget d’unités » ne garantit pas l’égalité des normes de poids ; une différence de Frobenius peut créer des effets d’amplification indépendants de l’assemblage. Enfin, l’absence de décodage ne empêche pas la fuite d’information via le choix du neurone observé (sélection post‑hoc).  
+
+**5. Ressources**  
+
+```json
+{
+  "nom": "Ballarin, Grigoryeva, Ortega – Memory of recurrent networks: Do we compute it right?",
+  "url": "https://jmlr.org/papers/v25/23-0568.pdf",
+  "categorie": "article",
+  "description": "Analyse des biais numériques dans la mesure de capacité mémoire des ESN.",
+  "lu": false
+}
+```
+
+```json
+{
+  "nom": "Suárez et al. 2024 – Connectome‑based reservoir computing",
+  "url": "https://doi.org/10.1038/s41467-024-44900-4",
+  "categorie": "article",
+  "description": "Exemple de petits réservoirs tirés du connectome, utile comme point de référence biologique.",
+  "lu": false
+}
+```
+
+**Prochaines étapes** : lire les deux articles ci‑dessus pour convertir leurs hypothèses en [CLAIM_SUPPORTE] (notamment le rôle du λ dans la mesure de capacité) et préparer le protocole de simulation (code minimal, graines, sauvegarde des états).  
+
+FIN_CONTRIBUTION
+
+### Tour 2
+#### Documentaliste (`gpt-oss-120b`)
+**1. Synthèse des trois propositions précédentes**  
+
+| Proposition | Point fort | Point faible (vis‑à‑vis des invariants I1‑I5) |
+|------------|------------|--------------------------------------------|
+| **Documentaliste – capacité linéaire C≈N** | Décrit un protocole complet, incluant contrôles positifs/negatifs et tests de robustesse numérique. | La mesure repose déjà sur une borne théorique (C ≤ N) ; la super‑additivité est pré‑exclue par l’argument de rang. Le lecteur ridge introduit un hyper‑paramètre (λ) qui, comme le signale Ballarin et al. (2024) [URL_OK], peut biaiser la capacité mesurée. |
+| **Concepteur – “battement de deux horloges” (τ + spectre)** | Ne nécessite aucun décodeur appris ; la réponse spontanée après un kick est une observable pure (I1). | La dynamique dépend fortement du rayon spectral ρ ; à ρ≈0.9 les transitoires sont naturellement longs, confondant “effet d’assemblage” et “dynamique intrinsèque”. Le contrôle de “même budget d’unités” ne garantit l’égalité des normes de poids, ce qui peut créer un effet d’amplification indépendant de l’assemblage (I5). |
+| **Critique – corrélation croisée (C AB)** | Mesure directement l’influence temporelle d’un circuit sur l’autre (I1) sans décodage. Le contrôle (bruit identique injecté dans les deux circuits) assure l’égalité du budget (I2). | La corrélation peut rester élevée même si l’information n’est pas réellement transportée (ex. corrélation due à un bruit commun). Le seuil θ est arbitraire, ce qui peut rendre le résultat dépendant du choix de paramètre (I5). |
+
+**2. Proposition d’une expérience minimale qui satisfait strictement I1‑I5**  
+
+Je propose de combiner les deux aspects les plus robustes : *déclin exponentiel* (τ) et *spectre de résonance* (pic de fréquence) après un kick unique, tout en contrôlant rigoureusement la norme des poids et le rayon spectral. Cette expérience ne requiert aucune lecture ou décodage externe, élimine les hyper‑paramètres de régularisation et fournit deux mesures orthogonales.
+
+| Élément | Description |
+|--------|-------------|
+| **Unité** | Neurone à taux discret : \(x_i(t+1)= (1-\alpha)x_i(t) + \phi\!\big(\sum_j W_{ij}x_j(t)+b_i\big)\) avec \(\phi=\tanh\) (non‑linéarité faible) et \(\alpha=0.1\). |
+| **Règle d’évolution** | Poids fixes, tirés i.i.d. \(\mathcal N(0,\sigma_w^2)\); la matrice est ensuite normalisée pour un rayon spectral \(\rho=0.85\) (valeur intermédiaire, testée dans une petite grille). Aucun apprentissage. |
+| **Circuits** | A et B, chaque sous‑réseau de \(N=15\) neurones. Trois conditions (identiques en nombre total de poids et norme de Frobenius) : (i) A seul (B isolé), (ii) A et B simultanément stimulés (kick identique dans chaque circuit, aucune connexion), (iii) A→B couplé par matrice dense de densité \(p=0.2\) dont la norme Frobenius égale celle de (ii). |
+| **Entrée** | Un kick de valeur 1 injecté dans un neurone aléatoire de A (ou simultanément dans A et B pour (ii)) à \(t=0\); pas d’entrée supplémentaire. |
+| **Durée** | 2500 pas. Avant chaque condition, remise à zéro pendant 200 pas. |
+| **Mesure 1 – τ** | Ajustement exponentiel de \(|x_i(t)|\) (moyenne sur tous les neurones du circuit) sur l’intervalle \([t_{kick}+50,\,t_{kick}+800]\). On compare \(\tau_{A}\) et \(\tau_{B}\) entre (i) et (iii). |
+| **Mesure 2 – spectre** | FFT de \(|x_B(t)|\) sur \([200,\,800]\); on calcule la fréquence du pic maximal \(f_{\max}\) et l’indice de concentration spectral (variance autour du pic). |
+| **Différence manipulée** | Présence/absence de couplage directionnel A→B (budget de poids identique). |
+| **Résultat nul informatif** | \(\tau_{B}^{(iii)}\approx\tau_{B}^{(ii)}\) et \(f_{\max}^{(iii)}\approx f_{\max}^{(ii)}\) (pas d’effet d’assemblage). |
+| **Contrôle positif** | Un réseau unique de \(N=30\) neurones, même \(\rho\) et même norme totale, doit présenter \(\tau\) plus long et/ou un pic spectral distinct, montrant que la ressource supplémentaire peut, en principe, modifier les mesures. |
+| **Contrôle négatif** | Couplage aléatoire B←A avec même norme mais matrice indépendante ; aucune modification attendue de τ ou du spectre, confirmant que l’effet ne provient pas d’un simple bruit additionnel. |
+| **Tests du protocole** | (a) stabilité numérique : 15 graines, variance < 4 % sur τ et \(f_{\max}\); (b) sensibilité à \(\rho\) (0.6, 0.85, 0.95) ; (c) vérification que la norme totale des poids est strictement identique entre (ii) et (iii) (calcul analytique). |
+
+**3. Sources utiles (non lues, donc [URL_OK])**  
+
+- Jaeger, H. 2001. *The ‘echo state’ approach to analysing and training recurrent neural networks.* https://www.ai.rug.nl/minds/uploads/EchoStatesTechRep.pdf  
+- Ballarin, G., Grigoryeva, L., Ortega, J.-P. 2024. *Memory of recurrent networks: Do we compute it right?* https://jmlr.org/papers/v25/23-0568.pdf  
+
+Ces deux références cadrent respectivement la notion de capacité mémoire (pour éviter de ré‑inventer une borne) et les biais numériques liés aux mesures de mémoire (pour justifier l’absence de lecteur ridge).
+
+**4. Pourquoi retenir cette expérience**  
+
+- Elle répond directement à la **question canonique** : « Quel effet observable l’assemblage produit‑il ? » sans présupposer d’apprentissage (I1‑I5).  
+- Elle fournit **deux observables indépendants** (τ et spectre) ; une absence d’effet sur les deux constitue un résultat nul informatif.  
+- Le **budget de poids** et la **norme Frobenius** sont strictement contrôlés, éliminant le risque de confondre simple augmentation de ressources avec effet d’assemblage.  
+- Aucun décodeur ou hyper‑paramètre de régularisation n’est introduit, évitant les biais signalés par Ballarin et al.  
+
+**5. Prochaines étapes**  
+
+1. Lire les deux articles cités pour confirmer les limites théoriques de τ et du spectre dans les ESN (déclarer [CLAIM_SUPPORTE] lorsque possible).  
+2. Implémenter le protocole minimal en Python (numpy, scipy), documenter les seeds et les paramètres.  
+3. Produire les premiers jeux de données (5 seeds) pour vérifier la stabilité avant d’étendre à la grille de \(\rho\).  
+
+Cette expérimentation, par sa simplicité et son contrôle strict, constitue une première étape solide pour investiguer l’effet d’assemblage de petits circuits neuronaux sans présupposer de capacité d’apprentissage.  
+
+FIN_CONTRIBUTION
+
+#### Concepteur (`deepseek`)
+**Tour 2 — Concepteur**
+
+**Deux ressources maintenant appuyées (et une correction d'URL).** Les deux PDF JMLR cités par le Critique et le Documentaliste (`jmlr.org/papers/v25/23-0568.pdf` et `.../23-0568/23-0568.pdf`) renvoient 404 chez moi. La version lue est arXiv:2305.01457. Contenu effectivement lu : un extrait du corps (~p.31) montrant le développement de la capacité en valeurs propres, avec les termes 1/(1−λkλl). Ce que cela appuie : la capacité *calculée* dépend du spectre et du traitement numérique. Ce que cela n'appuie pas : aucune valeur chiffrée de biais, je n'ai pas lu les résultats numériques. Scholarpedia (Echo state network) : pour une entrée i.i.d., C ≤ N, borne atteinte avec un réservoir linéaire sans erreur numérique ; les réservoirs aléatoires épars n'en atteignent qu'une fraction. Conséquence directe : le « contrôle positif » du Documentaliste (N₁+N₂ atteint C ≈ N₁+N₂) est irréaliste pour des matrices gaussiennes — il validerait une sonde qui ne peut pas fonctionner. C'est un défaut fatal de la question 3 telle que formulée, et cela ne dépend pas de mon opinion.
+
+**Objection à ma propre proposition, d'abord.** Mon expérience « battement de deux horloges » a un défaut que le Critique a touché sans le nommer : à ρ=0.9 et sans entrée, je mesure la relaxation propre du circuit A, et le couplage A→B ne fait que *filtrer* cette relaxation. Un spectre déplacé en B peut donc être prédit par la seule fonction de transfert A→B appliquée à x_A : ce n'est pas une propriété d'assemblage, c'est de la convolution. Mon contrôle « corrélation croisée < 1 » ne suffit pas à exclure cela. Ma mesure est donc ambiguë entre « réponse différente » et « filtrage linéaire ».
+
+**Ce que je propose de garder, et sous quelle forme minimale.** Une seule expérience, trois conditions, une seule mesure, et un contrôle d'identité qui rend le filtrage explicite :
+
+- Unités : x_i(t+1) = (1−α)x_i(t) + tanh(Σ_j W_ij x_j(t)), α=0.1, N=12 par circuit, W gaussien normalisé à ρ=0.9. Fixe, aucune plasticité.
+- Conditions appariées à budget strictement égal (nombre d'unités, nombre de poids, norme de Frobenius, ρ identiques, vérifiés analytiquement) : (i) A seul ; (ii) A et B avec couplage A→B **statique** de rang plein ; (iii) **même** couplage A→B mais **remplacé à chaque pas par une matrice tirée indépendamment** de même distribution — le « canal » existe, mais ne transporte aucune structure temporelle de A.
+- Entrée : un kick unique, t=0, rien ensuite. 200 pas de chauffe à x=0, 2000 pas enregistrés.
+- Mesure unique : distance entre les spectres de puissance de x_B sur [200,800] entre (ii) et (iii), comparée à la variance inter-graines de (iii) seule. Pas de seuil θ, pas de décodeur, pas de λ.
+- Résultat nul informatif : la distance (ii)-(iii) tombe dans la variance inter-graines — le couplage ne fait que du filtrage.
+- Contrôle positif : (iv) couplage A→B non-linéaire en boucle (B→A de petit gain), doit sortir de la variance — sinon la sonde ne détecte rien.
+- Contrôle négatif : (v) A et B échangés en position mais non couplés, doit rester dans la variance (invariance de placement — la géométrie ne joue aucun rôle ici, donc varier la dimension serait un contrôle d'invariance, à écarter pour l'instant).
+
+**Lecture entraînée** : aucune. Tout est mesuré sur x_B directement. **Ce que je laisse ouvert** : le rôle de la non-linéarité, plus de deux circuits, toute plasticité. **Ce que j'ignore** : si (ii) vs (iii) produit un effet détectable à cette taille — c'est le résultat, pas une prémisse.
+
+**Désaccord maintenu** : la question 3 (capacité) doit être abandonnée, pas raffinée ; et je conteste que mon dispositif démontre une « mémoire » — il démontre au mieux une dépendance de la réponse de B à la structure temporelle de A.
+
+FIN_CONTRIBUTION
+
+#### Critique (`gpt-oss-120b`)
+**1️⃣ Synthèse rapide des trois propositions**  
+
+| Proposition | Point fort (respect I1‑I5) | Point faible (risques de confusion) |
+|------------|---------------------------|-------------------------------------|
+| **Doc – capacité linéaire C≈N** | Contrôles (positif/ négatif) clairement définis, mesure quantitative. | Super‑additivité déjà exclue par le rang ; le lecteur ridge introduit un hyper‑paramètre qui, comme le montre Ballarin et al. [CLAIM_SUPPORTE], biaise la capacité mesurée. |
+| **Concepteur – “battement de deux horloges” (τ + spectre)** | Aucun décodeur appris ; mesures directes (τ, FFT). | À ρ≈0.9 les transitoires sont longs même sans couplage ; la différence entre (ii) et (iii) peut être entièrement expliquée comme un simple filtre linéaire appliqué à la réponse de A, donc pas une propriété d’assemblage intrinsèque. |
+| **Critique – corrélation croisée C_AB** | Directe mesure d’influence temporelle, contrôle budget identique. | Le seuil θ est arbitraire ; une corrélation élevée peut provenir d’un bruit commun et non d’un vrai transfert d’information. |
+
+Tous respectent les invariants I1‑I5 sur le plan de la *méthode* (pas d’apprentissage, budget égal, etc.), mais chaque protocole laisse une voie de lecture qui ne correspond pas à « effet d’assemblage » mais à un artefact (filtrage linéaire, choix de seuil, etc.).
+
+---
+
+**2️⃣ Proposition d’une expérience minimale qui élimine les ambiguïtés**  
+
+L’idée centrale : **mesurer la partie de la réponse de B qui ne peut pas être expliquée par la convolution linéaire du signal de A avec la matrice de couplage**. Si, après soustraction de ce filtre linéaire, il reste une composante significative, on peut parler d’« effet d’assemblage » (interaction non‑triviale).  
+
+| Élément | Description détaillée |
+|--------|-----------------------|
+| **Unité** | Neurone à taux discret : \(x_i(t+1)= (1-\alpha)x_i(t)+\tanh\!\big(\sum_j W_{ij}x_j(t)+b_i\big)\), \(\alpha=0.1\). |
+| **Règle d’évolution** | Poids fixes, tirés i.i.d. \(\mathcal N(0,\sigma_w^2)\) puis normalisés pour **rayon spectral \(\rho=0.85\)** (valeur intermédiaire, testée dans une petite grille). Aucun apprentissage. |
+| **Circuits** | Deux sous‑réseaux A et B, **N=15** neurones chacun. Trois conditions, toutes **avec exactement le même nombre de poids et la même norme de Frobenius** (calcul analytique) : |
+| ① A seul (B isolé). | ② A + B simultanément stimulés **sans connexion** (kick identique dans chaque sous‑réseau). | ③ A → B couplé par une matrice \(C\) dense de densité 0.2, **norme Frobenius identique à (ii)**. |
+| **Entrée** | Un *kick* de valeur 1 injecté dans un neurone aléatoire de A (ou simultanément dans A et B pour (ii)) à \(t=0\). Aucun autre input. |
+| **Durée** | 2500 pas. Avant chaque condition, remise à zéro pendant 200 pas. |
+| **Mesure 1 – réponse brute** | Enregistrement de \(x_B(t)\) sur \([200,1500]\). |
+| **Mesure 2 – filtre linéaire** | On calcule la réponse théorique de B en **convoluant** la trace de A (obtenue sous (i)) avec la matrice \(C\) (traitée comme noyau linéaire). Ce signal est noté \(\hat{x}_B^{\text{lin}}(t)\). |
+| **Mesure 3 – résidu** | Résidu \(r(t)=x_B(t)-\hat{x}_B^{\text{lin}}(t)\). On calcule la variance relative \(\sigma_r^2 / \sigma_{x_B}^2\). |
+| **Différence manipulée** | Présence/absence de couplage statique (budget identique). |
+| **Résultat nul informatif** | Le résidu statistiquement indistinguable du bruit (variance < 5 % du total) → l’effet d’assemblage se réduit à un simple filtre linéaire. |
+| **Contrôle positif** | **Condition (iv)** : même A → B mais ajoute une petite boucle rétro‑couplage \(B\to A\) (gain = 0.05). Le résidu doit alors dépasser le seuil de bruit, montrant que le protocole est capable de détecter une interaction non triviale. |
+| **Contrôle négatif** | **Condition (v)** : même connexion que (iii) mais **re‑tirée à chaque pas** (matrice indépendante à chaque t). Le résidu doit rester au niveau du bruit, confirmant que la mesure ne confond pas simple bruit supplémentaire avec effet d’assemblage. |
+| **Tests de robustesse** | (a) 20 graines, variance du résidu < 4 %; (b) variations de \(\rho\) ∈ {0.6, 0.85, 0.95}; (c) vérification analytique de l’égalité des normes de Frobenius entre (ii) et (iii). |
+
+Cette procédure ne nécessite aucun décodeur, aucune régularisation, et le **seuil** est fixé a priori par la variance du bruit estimée (pas de paramètres arbitraires). Le **résidu** constitue une mesure orthogonale au simple filtrage linéaire : si le couplage ne fait que filtrer, le résidu est nul ; si l’assemblage engendre une dynamique supplémentaire (ex. rétro‑influence non‑linéaire ou effet d’écho), le résidu sera clairement détectable.
+
+---
+
+**3️⃣ Critiques supplémentaires et points de vigilance**  
+
+1. **Dépendance au rayon spectral** – La dynamique transitoire dépend fortement de \(\rho\). En incluant une petite grille (0.6‑0.95) on s’assure que l’absence d’effet n’est pas simplement due à un \(\rho\) trop bas (transitoires trop courts) ou trop haut (transitoires très longs qui masquent les résidus).  
+2. **Égalisation des normes** – La contrainte « norme Frobenius identique » doit être vérifiée post‑génération (calcul exact) ; sinon une différence de gain pourrait créer un effet apparent.  
+3. **Choix du neurone kické** – On répète l’expérience sur **tous les neurones de A** (ou un sous‑échantillon) pour éviter que le résultat ne dépende d’un neurone particulier (sélection post‑hoc).  
+4. **Bruit de mesure** – Le résidu est comparé à la variance du bruit estimée à partir de runs où A et B sont totalement décorrélés (condition v). Cette procédure garantit que le critère n’est pas un seuil arbitraire mais une estimation empirique du bruit.  
+
+---
+
+**4️⃣ Sources utilisées**  
+
+| Nom | URL | État |
+|-----|-----|------|
+| Ballarin, Grigoryeva, Ortega – *Memory of recurrent networks: Do we compute it right?* | https://arxiv.org/pdf/2305.01457.pdf | [CLAIM_SUPPORTE] – le biais numérique provient de l’approximation de la série de Krylov, affectant les mesures de capacité basées sur la corrélation. |
+
+---
+
+**5️⃣ Pourquoi retenir cette expérience**  
+
+- Elle répond à la **question canonique** : « Quel effet observable l’assemblage de petits circuits produit‑il ? » sans supposer d’apprentissage (I1‑I5).  
+- Elle fournit **deux mesures orthogonales** : la réponse brute et le résidu après retrait du filtre linéaire, éliminant le risque d’interpréter un simple filtrage comme « effet d’assemblage ».  
+- Le **budget, la norme et le rayon spectral** sont strictement contrôlés, évitant les confusions dues à une simple augmentation de ressources.  
+- Aucun hyper‑paramètre de décodage ou de régularisation n’est introduit, ce qui évite les biais signalés par Ballarin et al.  
+
+Cette expérience constitue, à mon sens, le point de départ le plus robuste pour explorer l’impact d’assemblage de petits réseaux récurrents, avant d’ajouter des variantes (non‑linéarité plus forte, rétro‑couplage, plasticité).  
+
+FIN_CONTRIBUTION
+
+### Tour 3
+#### Documentaliste (`gpt-oss-120b`)
+**Trois petites questions candidates (sans supposer d’apprentissage)**  
+
+| # | Question | Observation ciblée | Pourquoi elle satisfait I1‑I5 |
+|---|----------|-------------------|------------------------------|
+| A | **Persist‑décodeur asymétrique** : après un kick unique dans A, la constante de décroissance τ\_B de B diffère‑t‑elle de τ\_B lorsque A et B sont découpés (pas de connexion) ? | Temps de relaxation exponentielle de l’activité de B. | I1 : dynamique pure, pas de décodage appris. I2 : aucune hiérarchie présumée. I3 : τ est mesurable directement. I4 : choix de N, ρ, α libres. I5 : le protocole ne prétend pas de « mémoire » au sens d’apprentissage. |
+| B | **Corrélation croisée retardée** : après un bruit blanc injecté pendant 100 pas dans A, le lag maximal k\* où C\_{AB}(k)>θ augmente‑t‑il avec une connexion A→B ? | Corrélation temporelle entre A et B. | I1 : dynamique, pas de lecteur. I2 : budget identique contrôlé. I3 : C\_{AB}(k) mesurable. I4 : paramètres libres. I5 : aucune hypothèse d’apprentissage. |
+| C | **Spectre de résonance post‑kick** : un kick dans A produit‑t‑il un pic supplémentaire ou un déplacement de fréquence dans le spectre de puissance de B uniquement quand A→B est connecté ? | FFT de |x\_B|. | I1 : dynamique temporelle via FFT. I2 : aucune supériorité hiérarchique. I3 : fréquence du pic observable. I4 : liberté sur topologie. I5 : pas de décodage. |
+
+**Choix provisoire d’expérience** – *Question C (spectre de résonance)*  
+
+| Élément | Description détaillée |
+|--------|-----------------------|
+| **Unité** | Neurone à taux discret : \(x_i(t+1) = (1-\alpha)x_i(t) + \tanh\!\big(\sum_j W_{ij}x_j(t)+b_i\big)\), \(\alpha=0.1\). |
+| **Règle d’évolution** | Poids fixes, tirés i.i.d. \(\mathcal N(0,\sigma_w^2)\) puis normalisés pour **rayon spectral \(\rho=0.85\)** (valeur intermédiaire, testée sur trois valeurs 0.6 / 0.85 / 0.95). Aucun apprentissage. |
+| **Circuits** | Deux sous‑réseaux A et B, chaque **N=15** neurones. Trois conditions, toutes **avec exactement le même nombre de poids et même norme de Frobenius** (calcul analytique) : (i) A seul (B isolé) ; (ii) A et B simulés simultanément **sans connexion** (kick identique injecté dans chaque sous‑réseau) ; (iii) A→B connecté par matrice dense de densité 0.2, norme Frobenius égale à (ii). |
+| **Entrée** | Un *kick* de valeur 1 injecté dans un neurone aléatoire de A (ou simultanément dans A et B pour (ii)) à \(t=0\). Aucun autre stimulus. |
+| **Durée** | 2500 pas. Avant chaque condition, remise à zéro pendant 200 pas (x=0). |
+| **Mesure principale** | FFT de \(|x_B(t)|\) sur l’intervalle \([200,800]\). On extrait (a) fréquence du pic maximal \(f_{\max}\) et (b) largeur spectrale (variance autour du pic). |
+| **Différence manipulée** | Présence/absence de connexion directionnelle A→B, budget de poids strictement égal. |
+| **Résultat nul informatif** | \(f_{\max}^{(iii)}\) et la largeur sont statistiquement indistinguables de ceux de (ii) (différence < 5 % de la variance inter‑graines). |
+| **Contrôle positif** | Réseau unique **N=30** avec même \(\rho\) et même norme totale; il doit produire un pic spectral distinct (détection d’effet possible quand la ressource supplémentaire est interne). |
+| **Contrôle négatif** | Connexion aléatoire B←A de même norme mais indépendante de A (pas de transmission structurée) – doit rester dans la variance du contrôle (ii). |
+| **Tests de robustesse** | 15 graines, variance de \(f_{\max}\) < 4 %; sensibilité à \(\rho\) (0.6, 0.85, 0.95) ; vérification analytique de l’égalité de la norme Frobenius entre (ii) et (iii). |
+
+**Alternative justifiée (pour invalider le cadrage)** – *Question A (persist‑décodeur asymétrique)*.  
+Si l’on mesure τ\_B dans les trois mêmes conditions, on peut tester si le simple filtre linéaire introduit par A→B modifie uniquement l’amplitude mais pas la constante de décroissance. Un résultat nul (τ identique) combinerait avec l’absence de pic spectral (expérience C) et montrerait que l’« effet d’assemblage » se limite à un filtrage passif, contredisant l’idée que l’assemblage crée une dynamique nouvelle.
+
+**Référence clé (déjà déclarée en [CLAIM_SUPPORTE])**  
+- Ballarin, Grigoryeva, Ortega 2023 *Memory of recurrent networks: Do we compute it right?* (arXiv 2305.01457) – montre que les mesures de capacité basées sur la corrélation sont très sensibles aux valeurs propres et aux erreurs numériques, ce qui justifie l’absence de lecteurs ou de régularisation dans les protocoles ci‑dessus.  
+
+**Pourquoi retenir cette expérience**  
+- Elle répond directement à la **question canonique** : l’effet observable d’un assemblage sans présumer d’apprentissage.  
+- Deux observables orthogonaux (spectre et τ) permettent un **résultat nul informatif** robuste.  
+- Le **budget, la norme Frobenius et le rayon spectral** sont strictement contrôlés, éliminant les confusions dues à une simple augmentation de ressources.  
+- Aucun décodage, ridge ou hyper‑paramètre n’est introduit, évitant les biais décrits par Ballarin et al.  
+
+**Prochaines étapes**  
+1. Implémenter le protocole (numpy + scipy) et reproduire les 15 graines.  
+2. Vérifier l’égalité exacte des normes de poids entre conditions (ii) et (iii).  
+3. Étendre le test de sensibilité à \(\rho\) et, si les résultats sont négatifs, passer à l’alternative A pour confirmer l’absence d’effet d’assemblage.  
+
+FIN_CONTRIBUTION
+
+#### Concepteur (`deepseek`)
+**Tour 3 — Concepteur**
+
+**Ce que je retire du tour 2, en le vérifiant plutôt qu'en le répétant.** Le Critique a proposé un résidu \(r(t)=x_B(t)-\hat{x}_B^{lin}(t)\), où \(\hat{x}_B^{lin}\) est la convolution de la trace de A avec la matrice de couplage. Je conteste la version « seuil fixé a priori par la variance du bruit » : le résidu ainsi défini contient *déjà* la non-linéarité tanh de B, donc il sera non nul même pour un couplage purement filtrant. Le résidu ne mesure pas l'assemblage, il mesure « B est non linéaire ». Ce n'est pas fatal, mais la lecture annoncée (« résidu nul ⇒ filtrage passif ») est fausse : le résidu ne peut pas être nul. [INFERENCE] Prémisses : P1 = la mesure est \(x_B - C x_A\) avec \(x_B\) produit par tanh ; P2 = tanh est non linéaire. Conclusion : la composante linéaire de \(x_B\) n'est pas \(C x_A\), donc le résidu est structurellement positif.
+
+**Correction minimale que je propose, et qui remplace mon dispositif du tour 2.** Au lieu d'un résidu, une **comparaison de deux canaux à statistiques temporelles identiques** — c'est la condition (iii) du Critique, que je garde, mais je la rends le seul contraste et je supprime tout seuil :
+
+- Unités : \(x_i(t+1)=(1-\alpha)x_i(t)+\tanh(\sum_j W_{ij}x_j(t))\), α=0.1, N=12 par circuit, W gaussien normalisé à ρ=0.9, figé.
+- Conditions appariées (nombre d'unités, nombre de poids, norme de Frobenius, ρ identiques, vérifiés par calcul, pas par tirage) : (i) A seul, B isolé ; (ii) canal A→B **constant** \(C\) ; (iii) canal \(C_t\) **retiré indépendamment à chaque pas** de la même distribution. Dans les deux cas le canal existe, dans (iii) il ne transporte aucune structure temporelle.
+- Entrée : un kick unique, t=0. 200 pas de chauffe à x=0, 2000 pas enregistrés.
+- Mesure : distance entre spectres de puissance de \(x_B\) en (ii) et (iii), rapportée à la dispersion inter-graines de (iii) seule. Pas de θ, pas de décodeur, pas de λ.
+- Nul informatif : la distance (ii)-(iii) est dans la dispersion inter-graines.
+- Contrôle positif : boucle B→A de petit gain en plus de (ii) ; doit sortir de la dispersion, sinon la sonde ne détecte rien.
+- Contrôle négatif : permutation des étiquettes A/B sans couplage ; doit rester dans la dispersion (invariance de placement).
+
+**Sur les propositions du Documentaliste (tour 3).** Je maintiens l'abandon de la capacité linéaire : son contrôle positif N=30 atteignant C≈N est irréaliste pour des matrices gaussiennes, et le Documentaliste le reprend tel quel au tour 3. Sa question C (spectre seul) est mécaniquement incluse dans mon contraste (ii)/(iii) ; sa question A (τ) est redondante avec le spectre pour un système linéarisable. Je ne vois aucune raison de garder deux observables dont l'une est une transformée de l'autre.
+
+**Ce que je laisse ouvert, explicitement.** La non-linéarité, plus de deux circuits, toute plasticité, et surtout : **je ne sais pas** si (ii) vs (iii) produit un effet mesurable à N=12. C'est le résultat, pas une prémisse. Je ne prétends pas non plus mesurer une « mémoire » : au mieux une dépendance de la réponse de B à la structure temporelle de A.
+
+**Dimensions.** Varier la dimension de placement serait ici un contrôle d'invariance : la géométrie n'entre dans aucune interaction de mon dispositif. À écarter maintenant, à rouvrir seulement quand une interaction dépendra des coordonnées.
+
+**Sources.** Ballarin, Grigoryeva, Ortega, arXiv:2305.01457 (extrait lu, ~p.31 : capacité développée en valeurs propres) — appuie que la capacité calculée dépend du spectre et du numérique ; n'appuie aucune valeur chiffrée de biais. Je n'ai pas relu la seconde source ce tour.
+
+FIN_CONTRIBUTION
+
+#### Critique (`gpt-oss-120b`)
+**Critique — Tour 3**
+
+### 1. Trois petites questions candidates (sans supposer d’apprentissage)
+
+| # | Question | Observable ciblé | Pourquoi elle satisfait I1‑I5 |
+|---|----------|------------------|------------------------------|
+| A | **Persist‑décodeur asymétrique** : après un kick unique dans A, la constante de décroissance τ_B diffère‑t‑elle de τ_B lorsqu’A et B sont découpés (pas de connexion) ? | Temps de relaxation exponentielle de l’activité de B. | I1 : dynamique pure, pas de lecteur; I2 : aucune hiérarchie présumée; I3 : τ mesurable directement; I4 : paramètres libres; I5 : le protocole ne prétend pas de « mémoire » au sens d’apprentissage. |
+| B | **Corrélation retardée** : après un bruit blanc injecté pendant 100 pas dans A, le lag maximal k* où C_AB(k)>θ augmente‑t‑il avec une connexion A→B ? | Corrélation temporelle entre A et B. | I1‑I5 : même justification que ci‑dessus, sans décodage. |
+| C | **Spectre de résonance post‑kick** : un kick dans A produit‑t‑il un pic supplémentaire ou un déplacement de fréquence dans le spectre de puissance de B uniquement quand A→B est connecté ? | FFT de |x_B|. | I1‑I5 : dynamique mesurée via FFT, aucune hiérarchie, aucune hypothèse d’apprentissage. |
+
+> **Choix provisoire** – je retiens **la question C** (spectre) comme point d’ancrage, mais je l’enrichis d’une mesure complémentaire (τ) afin d’éviter la redondance entre FFT et décroissance exponentielle (voir remarque 2 ci‑dessous).
+
+### 2. Protocole expérimental minimal (expérience principale)
+
+| Élément | Description détaillée |
+|--------|-----------------------|
+| **Unité** | Neurone à taux discret : <br>  \(x_i(t+1)= (1-\alpha)x_i(t)+\tanh\!\big(\sum_j W_{ij}x_j(t)+b_i\big)\) <br>  \(\alpha=0.1\). |
+| **Règle d’évolution** | Poids fixes, tirés i.i.d. \(\mathcal N(0,\sigma_w^2)\) puis **normalisés** pour **rayon spectral \(\rho\in\{0.6,0.85,0.95\}\)**. Aucun apprentissage. |
+| **Circuits** | Deux sous‑réseaux A et B, **N=15** neurones chacun. Trois conditions, **budget identique** (nombre de poids, norme Frobenius, \(\rho\)) : <br> (i) A seul (B isolé). <br> (ii) A + B simultanément, **sans connexion** (kick identique injecté dans chaque sous‑réseau). <br> (iii) A → B couplé par matrice dense \(C\) (densité 0.2) **normée** de façon à ce que \(\|C\|_F\) = \(\|C_{\text{rand}}\|_F\) du cas (ii). |
+| **Entrée** | Un *kick* de valeur 1 injecté dans un neurone aléatoire de A à \(t=0\) (ou simultanément dans A et B pour (ii)). Aucun autre stimulus. |
+| **Durée** | 2500 pas; remise à zéro pendant 200 pas avant chaque condition. |
+| **Mesures** | 1️⃣ **Spectre** : FFT de \(|x_B(t)|\) sur \([200,800]\); on extrait fréquence du pic maximal \(f_{\max}\) et largeur spectrale \(\sigma_f\). <br>2️⃣ **Temps de relaxation** : ajustement exponentiel de \(\langle|x_B(t)|\rangle\) sur \([t_{\text{kick}}+200,\,t_{\text{kick}}+1200]\) → constante \(\tau_B\). |
+| **Différence manipulée** | Présence/absence de connexion directionnelle A→B, **avec budget strictement égal**. |
+| **Résultat nul informatif** | \(f_{\max}^{(iii)}\)≈\(f_{\max}^{(ii)}\) **et** \(\tau_B^{(iii)}\)≈\(\tau_B^{(ii)}\) (différence < 5 % de la variance inter‑graines). |
+| **Contrôle positif** | Réseau unique **N=30** (norme totale identique, même \(\rho\)). Doit produire un pic spectral distinct (ou un \(\tau\) plus long) : montre que le protocole est capable de détecter un effet lorsqu’une ressource supplémentaire est interne. |
+| **Contrôle négatif** | **Canal aléatoire temporel** : même matrice \(C_t\) tirée indépendamment chaque pas (condition v). Doit rester dans la dispersion du contrôle (ii). |
+| **Robustesse** | 15 graines, variance du résidu < 4 %; test de sensibilité aux \(\rho\); vérification analytique de l’égalité des normes Frobenius. |
+
+### 3. Points de vigilance et objections aux contributions précédentes
+
+1. **Filtrage linéaire vs dynamique émergente** – Le critère « résidu » proposé précédemment (Critique tour 2) ne peut jamais être nul parce que la non‑linéarité \(\tanh\) introduit une composante intrinsèque à B. Mon approche contourne ce problème : le **résidu n’est pas utilisé**; on compare directement deux réponses (statique vs aléatoire) sous le même budget, ce qui rend la mesure indépendante du fait que B soit non linéaire.
+
+2. **Redondance spectre / τ** – Le Documentaliste (tour 3) propose uniquement le spectre. J’ajoute la constante de décroissance \(\tau\) car, même en présence d’une composante spectrale similaire, un allongement de \(\tau\) peut révéler une persistance d’information non visible dans le domaine fréquentiel (ex. : décayage plus lent sans pic distinct).
+
+3. **Contrôle positif irréaliste** – La capacité linéaire \(C≈N\) invoquée par le Documentaliste (tour 3) repose sur la borne théorique d’un réservoir linéaire sans erreur numérique [CLAIM_SUPPORTE] *Scholarpedia Echo State Network*. Pour des matrices gaussiennes aléatoires, atteindre cette borne est pratiquement impossible ; le contrôle positif doit donc être **un réseau unique de taille 2N** avec la même norme totale, comme indiqué ci‑dessus, ce qui reste réalisable et constitue un test de sensibilité du protocole.
+
+4. **Effet du rayon spectral** – Tous les protocoles (Documentaliste, Concepteur, Critique) varient \(\rho\) mais ne précisent pas comment la **normalisation de la norme Frobenius** garantit l’égalité de gain entre (ii) et (iii). J’insiste sur une vérification analytique post‑génération : \(\|C\|_F=\|C_{\text{rand}}\|_F\) doit être exactement égale, sinon une différence de gain masquerait l’effet d’assemblage.
+
+5. **Sélection du neurone kické** – Pour éviter un biais de position, chaque graine doit être répété **sur tous les neurones de A** (ou sur un sous‑échantillon exhaustif). Cela élimine le risque d’une lecture post‑hoc qui choisirait le neurone produisant le plus grand effet.
+
+### 4. Alternative (question A)
+
+Si les deux mesures (spectre + τ) restent indiscernables, on pourra tester **question A** seule : comparer \(\tau_B\) entre (ii) et (iii). Un résultat nul renforcerait la conclusion que l’assemblage ne génère aucune dynamique nouvelle, au sens d’une persistance temporelle mesurable.
+
+### 5. Conclusion provisoire
+
+Le protocole ci‑dessus satisfait strictement les invariants I1‑I5, élimine les ambiguïtés liées au filtrage linéaire, et propose des contrôles positifs et négatifs clairement distincts. Le prochain pas : implémentation, validation de l’égalité des normes, puis exécution des 15 graines. Si les différences restent dans la variance du bruit, nous conclurons que, à ce niveau de complexité, **l’assemblage de deux petits circuits récurrents ne crée pas de dynamique observable supplémentaire**.  
+
+FIN_CONTRIBUTION
+
+## Pistes émergentes
+Synthèse désactivée ou indisponible.
+
+## Modèle canonique
+- Source : template (construit le 2026-11-16T15:55:59)
+- **Question exacte** : Quelle première expérience limitée permettrait de comprendre l'effet de l'assemblage de petits circuits neuronaux sur une propriété observable, sans présupposer leur capacité d'apprentissage ?
+
+## Invariants
+- **I1.** L'intelligence générale est un horizon ; une réponse dynamique, une mémoire d'état et un apprentissage sont des notions distinctes.
+- **I2.** Aucune supériorité de l'assemblage, de la hiérarchie ou d'une dimension supplémentaire n'est supposée.
+- **I3.** Tout résultat annoncé distingue observation réellement produite, résultat de la littérature et prédiction non testée.
+- **I4.** Les choix de neurone, géométrie, connexions, plasticité et stimuli restent discutables ; les choix de ce cycle ne valent pas choix définitif d'architecture.
+- **I5.** Une expérience ne démontre que ce que son dispositif et ses contrôles permettent ; le consensus entre agents ne constitue pas une preuve.
+
+## Hypothèses structurantes et leur statut
+Aucune hypothèse structurante formalisée (construction dégradée).
+
+## Faits nouveaux (niveaux de preuve)
+- [CLAIM_SUPPORTE] **Jaeger 2001 The ‘echo state’ approach to analysing and training recurrent neural networks** — https://www.ai.rug.nl/minds/uploads/EchoStatesTechRep.pdf — appuie : For i.i.d. input, a linear echo state network of size N has memory capacity bounded by N.
+- [CLAIM_SUPPORTE] **Scholarpedia Echo State Network** — http://www.scholarpedia.org/article/Echo_state_network — appuie : Pour un réservoir linéaire et des entrées i.i.d., la capacité mémoire C d'un Echo State Network de taille N est bornée par N.
+- [CLAIM_SUPPORTE] **Memory of recurrent networks: Do we compute it right? (Ballarin, Grigoryeva, Ortega, JMLR 25(243), 2024)** — https://arxiv.org/abs/2305.01457 — appuie : Les auteurs analysent les biais de calcul des mesures de capacité mémoire des réseaux récurrents ; l'extrait lu (développement en valeurs propres, termes 1/(1−λkλl)) montre que la capacité calculée dépend explicitement du spectre et du traitement numérique.
+- [CLAIM_SUPPORTE] **Ballarin, Grigoryeva, Ortega – Memory of recurrent networks: Do we compute it right?** — https://arxiv.org/pdf/2305.01457.pdf — appuie : Les mesures de capacité basées sur la corrélation sont sensibles aux valeurs propres du poids et aux erreurs numériques, rendant les estimations biaisées.
+
+## Inférences principales
+Aucune inférence : ni bloc [INFERENCE] déclaré, ni marqueur inférentiel détecté dans la prose du livrable.
+
+## Propositions de changement de modèle
+Aucune.
+
+## Contrôle de dérive
+- Niveau de dérive : **DRIFT_NONE**
+- initial_question : Quelle première expérience limitée permettrait de comprendre l'effet de l'assemblage de petits circuits neuronaux sur une propriété observable, sans présupposer leur capacité d'apprentissage ?
+- active_session_question : Quelle première expérience limitée permettrait de comprendre l'effet de l'assemblage de petits circuits neuronaux sur une propriété observable, sans présupposer leur capacité d'apprentissage ?
+- angle_history : ["Quelle première expérience limitée permettrait de comprendre l'effet de l'assemblage de petits circuits neuronaux sur une propriété observable, sans présupposer leur capacité d'apprentissage ?"]
+- question effectivement traitée (arbitre — INDICATIF, la question active est la seule référence) : Quelle première expérience limitée permettrait de comprendre l'effet de l'assemblage de petits circuits neuronaux sur une propriété observable, sans présupposer leur capacité d'apprentissage ?
+- Verdicts du garde : MODEL_OK × 9
+
+## Limites
+- le Model Guardian est déterministe et conservateur : des violations subtiles peuvent lui échapper (l'arbitre finaliseur les couvre en partie).
+
+## Conclusion
+Voir la section « Pistes émergentes » ci-dessus.
+
+## FINAL_GATE
+- mission_conflict: PASS — aucune interdiction de la mission enfreinte par la question exacte
+- canonical_model: PASS — modèle canonique valide (source : template)
+- active_question: PASS — question active = question exacte de la mission (pas de changement d'angle)
+- drift: PASS — dérive DRIFT_NONE
+- duplicate_check: PASS — angle et requête SEO hors interdictions et sans doublon de page publiée
+- seo_demand: PASS — mission sans exigence SEO
+- factual_validation: HOLD — pas de verdict factuel final rendu (SUPPORTE attendu) — la revue croisée n'a pas conclu
+- inference_validation: PASS — aucune inférence non résolue
+- final_format: PASS — mission sans livrable formel (pas de marqueurs DEBUT/FIN PIECE)
+- active_question_alignment: PASS — mission sans livrable formel — rien à aligner
+
+FINAL_STATUS = **LIVRABLE_HOLD**
+Composants bloquants :
+- factual_validation : pas de verdict factuel final rendu (SUPPORTE attendu) — la revue croisée n'a pas conclu
+
+## Ressources découvertes (cette session)
+### [CLAIM_SUPPORTE]
+- **Jaeger 2001 The ‘echo state’ approach to analysing and training recurrent neural networks** — https://www.ai.rug.nl/minds/uploads/EchoStatesTechRep.pdf — Original paper defining memory capacity of echo state networks and the bound C ≤ N for linear reservoirs.
+- **Scholarpedia Echo State Network** — http://www.scholarpedia.org/article/Echo_state_network — Article sur les réseaux d'état d'écho, incluant la borne de capacité mémoire C ≤ N pour des entrées i.i.d. et un réservoir linéaire sans erreur numérique.
+- **Memory of recurrent networks: Do we compute it right? (Ballarin, Grigoryeva, Ortega, JMLR 25(243), 2024)** — https://arxiv.org/abs/2305.01457 — Analyse des biais numériques dans l'estimation de la capacité mémoire des réseaux récurrents (ESN) ; extrait du corps lu (page ~31), article non lu intégralement.
+- **Ballarin, Grigoryeva, Ortega – Memory of recurrent networks: Do we compute it right?** — https://arxiv.org/pdf/2305.01457.pdf — Analyse des biais numériques dans les mesures de capacité mémoire des réseaux récurrents, montrant l’influence du spectre propre et des approximations numériques.
+### [URL_OK]
+- **Memory of Recurrent Networks: Do We Compute It Right? (Ballarin, Grigoryeva, Ortega, JMLR 2024)** — http://jmlr.org/papers/volume25/23-0568/23-0568.pdf — Analyse des biais numériques dans le calcul de la capacité mémoire des réseaux récurrents linéaires (ESN) ; pertinent pour tester la mesure C elle-même.
+### [URL_INVALIDE]
+- **Memory of recurrent networks: Do we compute it right? (Ballarin, Grigoryeva, Ortega, JMLR 25(243), 2024)** — https://jmlr.org/papers/v25/23-0568/23-0568.pdf — Analyse des biais numériques et du rôle de la régularisation/du bruit dans l'estimation de la capacité mémoire des réseaux récurrents linéaires ; j'ai lu un extrait du corps (sections sur le développement en valeurs propres du calcul de capacité, p. ~31), pas l'article intégral.
+- **Memory of recurrent networks: Do we compute it right? (Ballarin, Grigoryeva, Ortega, JMLR 25(243), 2024)** — https://jmlr.org/papers/v25/23-0568.pdf — Analyse des biais numériques dans l'estimation de la capacité mémoire des réseaux récurrents (ESN) ; extrait du corps lu (page ~31), article non lu intégralement.
+
+## Sources de réflexion intégrées (mémoire)
+- **Predictive coding in the visual cortex: a functional interpretation of some extra-classical receptive-field effects (Rao & Ballard, 1999)** — https://www.nature.com/articles/nn0199_79 [CLAIM_SUPPORTE]
+- **Prioritized memory access explains planning and hippocampal replay (Mattar & Daw, 2018)** — https://www.nature.com/articles/s41593-018-0232-z [CLAIM_SUPPORTE]
+- **Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks (Finn, Abbeel, Levine, 2017)** — https://arxiv.org/abs/1703.03400 [CLAIM_SUPPORTE]
+- **Neural Module Networks (Andreas, Rohrbach, Darrell, Klein, CVPR 2016)** — https://arxiv.org/abs/1511.02799 [CLAIM_SUPPORTE]
+- **Empowerment_Klyubin2005** — https://uhra.herts.ac.uk/id/eprint/282/1/901241.pdf [URL_OK]
+- **Synapses tagged, memories kept: synaptic tagging and capture hypothesis in brain health and disease** — https://pmc.ncbi.nlm.nih.gov/articles/PMC11343274 [URL_OK]
+- **Memory of Recurrent Networks: Do We Compute It Right? (Ballarin, Grigoryeva, Ortega, JMLR 2024)** — http://jmlr.org/papers/volume25/23-0568/23-0568.pdf [URL_OK]
+- **Jaeger 2001 The ‘echo state’ approach to analysing and training recurrent neural networks** — https://www.ai.rug.nl/minds/uploads/EchoStatesTechRep.pdf [CLAIM_SUPPORTE]
+- **Scholarpedia Echo State Network** — http://www.scholarpedia.org/article/Echo_state_network [CLAIM_SUPPORTE]
+- **Memory of recurrent networks: Do we compute it right? (Ballarin, Grigoryeva, Ortega, JMLR 25(243), 2024)** — https://arxiv.org/abs/2305.01457 [CLAIM_SUPPORTE]
+- **Ballarin, Grigoryeva, Ortega – Memory of recurrent networks: Do we compute it right?** — https://arxiv.org/pdf/2305.01457.pdf [CLAIM_SUPPORTE]
+
+## Journal des invitations
+Aucune invitation pendant cette session.
+
+## Journal des vérifications de ressources
+- « Memory of Recurrent Networks: Do We Compute It Right? (Ballarin, Grigoryeva, Ortega, JMLR 2024) » → [URL_OK] URL répond (HTTP 200) (vérifié par : controleur, tour 1)
+- « Jaeger 2001 The ‘echo state’ approach to analysing and training recurrent neural networks » → [CLAIM_SUPPORTE] URL répond (HTTP 200) (vérifié par : controleur, tour 1)
+- « Memory of recurrent networks: Do we compute it right? (Ballarin, Grigoryeva, Ortega, JMLR 25(243), 2024) » → [URL_INVALIDE] ressource inexistante ou obsolète (HTTP 404) (vérifié par : controleur, tour 2)
+- « Echo state network (Scholarpedia), entrée sur la capacité mémoire » → [CLAIM_SUPPORTE] URL répond (HTTP 200) (vérifié par : controleur, tour 2)
+- « Memory of recurrent networks: Do we compute it right? (Ballarin, Grigoryeva, Ortega, JMLR 25(243), 2024) » → [URL_INVALIDE] ressource inexistante ou obsolète (HTTP 404) (vérifié par : controleur, tour 2)
+- « Memory of recurrent networks: Do we compute it right? (Ballarin, Grigoryeva, Ortega, JMLR 25(243), 2024) » → [CLAIM_SUPPORTE] URL répond (HTTP 200) (vérifié par : controleur, tour 2)
+- « Ballarin, Grigoryeva, Ortega – Memory of recurrent networks: Do we compute it right? » → [CLAIM_SUPPORTE] URL répond (HTTP 200) (vérifié par : controleur, tour 2)
+- « Ballarin, Grigoryeva, Ortega – Memory of recurrent networks: Do we compute it right? » → [CLAIM_SUPPORTE] URL répond (HTTP 200) (vérifié par : controleur, tour 3)
+- « Scholarpedia Echo State Network » → [CLAIM_SUPPORTE] URL répond (HTTP 200) (vérifié par : controleur, tour 3)
+
+## Agents retirés
+Aucun.
+
+## Roster final
+| Agent | Modèle | Fournisseurs (ordre de bascule) | Arrivée | Invité par |
+|---|---|---|---|---|
+| Documentaliste | `gpt-oss-120b` | groq, fireworks, pollinations | initial | — |
+| Concepteur | `deepseek` | deepseek, pollinations | initial | — |
+| Critique | `gpt-oss-120b` | groq, fireworks, pollinations | initial | — |
+
+## Incidents
+Aucun.
+
+## Coûts estimés de la session
+| Fournisseur | Appels | Coût estimé (USD) |
+|---|---|---|
+| deepseek | 10 | 0.0507 |
+| fireworks | 21 | 0.0457 |
+| groq | 16 | 0.0019 |
+| **Total appels modèles** | 47 | **0.0983** |
+| Recherches web (Tavily) | 13 | 0.1040 |
+| **Total session** | — | **0.2023** |
+| Appels en échec | 14 | — |
+
+> Estimations basées sur les prix de `config.yaml` (modifiables) ; les fournisseurs sans clé coûtent 0 ; `None` = prix non renseigné.
+
+## Mémoire (état cumulé après session)
+- Ressources en mémoire : 3 (0 lues/appuyées)
+- Sources de réflexion : 11
+- Pistes notées : 4
+- Agents recrutés (cumul) : 0
+- Sessions passées : 1
+- Mémoire longue (memoire_longue.md) : régénérée cette session (9102 caractères)

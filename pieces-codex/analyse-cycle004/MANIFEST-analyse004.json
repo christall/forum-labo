@@ -1,0 +1,32 @@
+{
+  "files": [
+    {
+      "path": "rapport-004.md",
+      "sha256": "9fa98f59fe33c1bbe7f2baa6f5639a916d9333053e0e985863be5b1bc1d7c727"
+    },
+    {
+      "path": "analyse-004.md",
+      "sha256": "d6e823f208759e069d2d73f5bd88534a1c55236546a444e385f1ab0a0d8badf7"
+    },
+    {
+      "path": "banc/protection.py",
+      "sha256": "488c4f9609ecb414e879c0b0fde0fed151a79bc11eb9dcb427128f9cd4878be1"
+    },
+    {
+      "path": "banc/interference_partage.py",
+      "sha256": "26c45198d374bc1e864274d6fa4662f8dc3f987df286b3118b6a80d75ee5ac87"
+    },
+    {
+      "path": "banc/resultats-protection-001/configuration.json",
+      "sha256": "e4777122555bf7de891fdd9b55ab43afe3b7f0934fe336f64ffe16b240ab3c44"
+    },
+    {
+      "path": "banc/resultats-protection-001/donnees.npz",
+      "sha256": "c4f744b2a864601f187426e58124c51f309130c2ef575f22bc9073d4813001f0"
+    },
+    {
+      "path": "banc/resultats-protection-001/mesures.csv",
+      "sha256": "20c9b7b8b4ebf4fa671be227dab2088ab04fc4a38150c211a0230b6912718b30"
+    }
+  ]
+}

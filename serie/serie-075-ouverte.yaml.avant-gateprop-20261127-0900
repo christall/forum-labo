@@ -1,0 +1,31 @@
+# Série 075+ (26/11/2026) — REPRISE : le labo choisit sa suite (mode ouvert).
+# 075 est une session de DÉCISION : le labo désigne son fil successeur et
+# rédige la proposition 076, que l'enchaîneur valide mécaniquement puis lance.
+# Ensuite le mode ouvert enchaîne les propositions du labo.
+#
+# Valeurs par défaut posées par l'opérateur le 26/11 — À CONFIRMER PAR
+# CHRISTOPHE avant lancement :
+#   budget_max_usd: 3.0        (~4 sessions à 0,5-0,9 $)
+#   missions_ouvertes_max: 3   (075 + jusqu'à 3 missions du labo)
+#   arret_si: LIVRABLE_REJECTED (une session rejetée arrête la chaîne)
+budget_max_usd: 3.0
+arret_si: ["LIVRABLE_REJECTED"]
+mode_ouvert: true
+missions_ouvertes_max: 3
+reglages_ouvert:
+  tours: 8
+  max_soumissions_developpement: 6
+  interdire_proposer_hypothese: false
+  contrat_impose: false
+  contrat_obligatoire: false
+  gate_propositions: ["P1", "P2", "P3"]
+missions:
+  - id: "075"
+    fichier: mission-075-designer-la-suite.md
+    tours: 8
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+    suivant_si: {}

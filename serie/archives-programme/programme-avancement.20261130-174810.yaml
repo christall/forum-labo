@@ -1,0 +1,65 @@
+phase: "Mission 077 : aucun verdict expérimental (quota 0) ; verdict bibliographique enregistré (contenu nul) et question 078 désignée. Gate : LIVRABLE_REJECTED."
+axes:
+  - nom: "Fil principal — rejeu contingent vs non_contingent à norme L2 égale (hypothèse 195)"
+    statut: clos
+    verdict: "SOUTENUE — exp 228 EXPERIMENT_VALID en 073quater ; hypothèse 195 confirmée au registre (première clôture du fil principal)."
+    sous_axes:
+      - nom: "P1 — contraste mené sur le régime non saturé (a=0) avec plancher (gele) en référence"
+        statut: clos
+        verdict: "SOUTENUE (073quater) — conduite du contraste en régime non saturé avec plancher gelé en référence."
+      - nom: "P2 — coût d'acquisition mesuré sur le même design"
+        statut: clos
+        verdict: "SOUTENUE (073quater)."
+      - nom: "P3 — validité du contraste (table_zeros déclaré, bras réellement exécutés)"
+        statut: clos
+        verdict: "SOUTENUE (073quater) — exp 228 EXPERIMENT_VALID."
+  - nom: "Protection DANS les poids par la mémoire KV fusionnée (fil ouvert depuis 036/050)"
+    statut: clos
+    verdict: "RÉFUTÉ — hypothèse 195 tranchée et fil clos depuis 073quater : la mémoire protège la sortie, pas les poids (036, 050 ; exp 228)."
+  - nom: "Contraste contenu-nul — bras β>0 à table de zéros (questions des missions 076 et 077)"
+    statut: clos
+    verdict: "VERDICT BIBLIOGRAPHIQUE ENREGISTRÉ (077) — le SENS de l'effet est établi hors du labo depuis 1995 (pseudo-rehearsal, Robins) et son désavantage de couverture est admis (synthèse Brenndoerfer) ; le fil ne peut plus être proposé pour tester le seul sens de l'effet. Côté labo : exp 233 INVALID, 232 UNVALIDATED, bras contenu_nul NON TESTÉ sur données valides."
+    sous_axes:
+      - nom: "Banc cinq bras avec bras contenu_nul (β>0, table de zéros) ajouté aux quatre bras de 228"
+        statut: clos
+        verdict: "EXÉCUTÉ mais INVALIDE — exp 233 (hyp 204, 8 graines, a ∈ {0 ; 0.5}) est EXPERIMENT_INVALID : aucun chiffre citable comme preuve."
+      - nom: "Variante secondaire à norme initiale appariée (exigée par I3 pour interpréter (g))"
+        statut: clos
+        verdict: "DÉGÉNÉRÉE PAR CONSTRUCTION (négatif propre) — init_reseau(seed, a) partagé entre bras : ecart_relatif_norme = 0.000000, facteur secondaire = 1.0 ; le secondaire ne discrimine rien."
+      - nom: "Traçabilité par graine et portée de (f)/(g)"
+        statut: clos
+        verdict: "RÉFUTÉ sur le run 233 — colonne seed à None partout ; melange_cues ne consomme pas la graine : 8 graines = 8 initialisations, pas 8 scènes de cues."
+      - nom: "Novelty-check littérature du pseudo-rehearsal (existence, couverture, dose)"
+        statut: clos
+        verdict: "TRANCHE PAR LA LITTÉRATURE — existence établie (Robins 1995, [CLAIM_SUPPORTE]) ; protection plus faible par non-couverture de la vraie distribution ([CLAIM_SUPPORTE], Brenndoerfer) ; borne de dose NON CONCLUANTE (sources non lues, Robins & McCallum 1999 en HTTP 403)."
+      - nom: "Localisation du motif d'invalidité t/u/s de l'exp 233"
+        statut: ouvert
+        verdict: "NON CONCLUANT — t, u, s absents de la partie visible du code exécuté de 233 (réseau réduit à W 2×6 et b 2) ; fin du fichier non lue (R75)."
+      - nom: "Classification (g) du bras contenu_nul et DECISION P1"
+        statut: ouvert
+        verdict: "NON TESTÉ — aucune médiane citable du bras contenu_nul ; classification par enveloppes non appliquée."
+  - nom: "Question successeur désignée — interaction volume × nature du contenu nul (proposition 078)"
+    statut: en_cours
+    verdict: "DÉSIGNÉE PAR NOVELTY-CHECK SOURCÉ (077) — contraste apparié à volume constant {contenu nul aléatoire, contenu nul tiré de la distribution des cues, no_replay, gele} × {volume faible, volume élevé}, cibles = sortie du réseau courant, évaluation séparée clés stockées vs non stockées ; clôture : discriminer la zone « intermédiaire basse » de 076 OU démontrer que le banc ne peut la discriminer. Aucun verdict expérimental (quota 0)."
+    sous_axes:
+      - nom: "Novelty-check du candidat (d) — borne de dose/coût du contenu nul"
+        statut: clos
+        verdict: "RETENU — deux sources citables ([CLAIM_SUPPORTE] Robins 1995 ; synthèse Brenndoerfer) ; recadré sur l'interaction volume × nature, jamais le seul sens de l'effet (I2)."
+      - nom: "Novelty-check du candidat (a) — organisation acquise (A2)"
+        statut: clos
+        verdict: "NON DÉSIGNÉ — nouveauté INDÉTERMINÉE : travaux 2025 adjacents repérés (arXiv 2607.10430 ; Fractured Entangled Representation), [URL_OK] seulement, non lus."
+      - nom: "Novelty-check du candidat (b) — σ sur les cues nouveaux"
+        statut: clos
+        verdict: "NON DÉSIGNÉ — aucune couverture littéraire obtenue (quota de recherches) : nouveauté INDÉTERMINÉE, ni étendue ni écartée."
+      - nom: "Écriture de la proposition 078 (bloc canonique, marqueurs de découpe, deux sources citées)"
+        statut: ouvert
+        verdict: "NON CONCLUANT au gate — gate final LIVRABLE_REJECTED : le livrable n'a pas été accepté dans sa forme."
+  - nom: "Interface et contrat expérimental (poids_concernes structuré, défauts argparse, phases attestées)"
+    statut: en_cours
+    verdict: "Règles R68, R71, R75, R82 enregistrées ; le motif d'invalidité de 233 confirme que la déclaration des poids appris reste le point faible du contrat."
+  - nom: "Lecture des données exécutées avant conclusion"
+    statut: en_cours
+    verdict: "Règles R67, R73, R79, R80 enregistrées ; R80 appliquée (code de 228 lu avant de conclure au partage d'init) ; R75 appliquée en 077 (source HTTP 403 déclarée non citable) ; aucun verdict expérimental propre à cet axe."
+  - nom: "Discipline de registre et de novelty-check (non-duplication d'hypothèses, sourçage avant désignation)"
+    statut: en_cours
+    verdict: "R66, R72 enregistrées ; en 077 le novelty-check a précédé la désignation et le biais de disponibilité a été explicitement écarté comme argument ; pas de verdict scientifique."

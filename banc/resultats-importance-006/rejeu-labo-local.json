@@ -1,0 +1,55 @@
+{
+  "checks": 387,
+  "rows": 364,
+  "summary": [
+    {
+      "condition": "baseline",
+      "median_old_mse": 0.10986328125044756,
+      "median_new_mse": 2.294319197402577e-31,
+      "min_old_mse": 0.109863281250447,
+      "max_old_mse": 0.10986328125044792
+    },
+    {
+      "condition": "axes_fournis",
+      "median_old_mse": 0.3517454101910308,
+      "median_new_mse": 1.9754985980228487e-05,
+      "min_old_mse": 0.02950001584488158,
+      "max_old_mse": 1.2202233129810027
+    },
+    {
+      "condition": "diag_activite",
+      "median_old_mse": 0.09401833101941234,
+      "median_new_mse": 0.0006012814023228474,
+      "min_old_mse": 0.006868694148957407,
+      "max_old_mse": 1.0517892190746607
+    },
+    {
+      "condition": "cov_activite",
+      "median_old_mse": 6.6151234638566545e-24,
+      "median_new_mse": 1.2007385212192664e-20,
+      "min_old_mse": 6.61148947925544e-24,
+      "max_old_mse": 6.618960413781184e-24
+    },
+    {
+      "condition": "oracle_tourne",
+      "median_old_mse": 6.6142649074651815e-24,
+      "median_new_mse": 1.2007384767539634e-20,
+      "min_old_mse": 6.6121965261174815e-24,
+      "max_old_mse": 6.620070619410244e-24
+    },
+    {
+      "condition": "aleatoire_fixe",
+      "median_old_mse": 0.2812973268995623,
+      "median_new_mse": 8.92906049665145e-06,
+      "min_old_mse": 0.018150170692484337,
+      "max_old_mse": 1.231758057808602
+    },
+    {
+      "condition": "uniforme_02",
+      "median_old_mse": 0.10985379558541357,
+      "median_new_mse": 3.6401496151953475e-10,
+      "min_old_mse": 0.1098537955854133,
+      "max_old_mse": 0.10985379558541378
+    }
+  ]
+}

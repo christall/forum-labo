@@ -1,0 +1,89 @@
+phase: "Composition 1 close ; composition 2 (KV × rejeu) exécutée en 201 (exp. 330) mais INVALIDE_METHODOLOGIQUEMENT : hypothèse OUVERTE, instrument à refaire ; novelty-check non sourcé (14e session)"
+objectif_experiences: 120
+axes:
+  - nom: "Composition 1 — rejeu contingent × importance paramétrique ancrée (SI)"
+    type: question
+    statut: clos
+    verdict: "Verdict ENREGISTRÉ en 198, clos en 199 ; 200 et 201 n'apportent aucun fait nouveau. 329 (VALID, 60/64) : I_s_cellule positive 16/16 (0.0437–0.8027) ; I_s_new_cellule de signe mixte (10+/6−) ⇒ interaction CONDITIONNELLE au régime d'acquisition ; effet net INDÉTERMINÉ (O4)."
+    sous_axes:
+      - nom: "191-A — banc neuf à grille bouclée réalisable ?"
+        statut: clos
+        verdict: "OUI — VALIDÉ en 191 (324) : I1, I4, I8 satisfaits ; quatre cellules distinctes."
+      - nom: "191-B — I_s calculée sur les quatre cellules de la graine ?"
+        statut: clos
+        verdict: "NON — RÉFUTÉ en 191 ; 197 localise la ligne fautive : liste_I_s accumulées HORS de la boucle cellule."
+      - nom: "191-C — correction de désappariement (I5) et plancher de bruit (I9) opérants ?"
+        statut: clos
+        verdict: "NON — RÉFUTÉ : decal_term ≡ 0 et I_s_corrige ≡ I_s sur 64 lignes ⇒ ni (a) ni (b) de I5 exécutée."
+      - nom: "196-A — les primaires de 324 vivent-elles et SI agit-il ?"
+        statut: clos
+        verdict: "OUI — VALIDÉ en 196 : old_mse_brut et new_mse varient avec les DEUX facteurs à graine fixée (seed 0 : 0.7687/0.2953/0.1723/0.2301) ; budgets vivants (si 17/0, rejeu 56/0)."
+      - nom: "197-A — la dérivation de la double différence est-elle en cause ?"
+        statut: clos
+        verdict: "NON — RÉFUTÉ en 197 par 329 (VALID) : formule standard, arithmétique reproduite (seed 0 : 0.531231)."
+      - nom: "198-A — l'interaction rejeu×SI est-elle estimée, et avec quel statut ?"
+        statut: clos
+        verdict: "OUI — VALIDÉ en 198 : positive 16/16 en rétention, de signe mixte en acquisition ⇒ interaction conditionnelle au régime d'acquisition."
+      - nom: "199-A — le fil rejeu×SI se clôt-il sur un verdict écrit d'avance ?"
+        statut: clos
+        verdict: "OUI — CLOS en 199 : verdict NON MESURÉE au sens strict d'I10 ; réouverture conditionnée à six exigences."
+  - nom: "Composition 2 — KV × rejeu (priorité 1 par bascule du 08/12)"
+    type: question
+    statut: ouvert
+    verdict: "Exécutée en 201 (exp. 330, 2×2 × 16 graines, table non gelée en P2, sans oracle en cellule principale) mais P1 = INVALIDE_METHODOLOGIQUEMENT : l'instrument ne mesure pas la composition. Acquis : primaires vivantes, new_mse dégradée 16/16 par chaque facteur pris séparément ⇒ aucun bénéfice net revendicable (I8). Défauts : témoin ni déclaré ni lisible (I5), kv non identifié, dérivée non rendue. Hypothèse OUVERTE (I10)."
+    sous_axes:
+      - nom: "201-A — banc 2×2 KV×rejeu à table non gelée en P2 exécuté sous contrat ?"
+        statut: clos
+        verdict: "OUI — FAIT en 201 : exp. 330, 16 graines, table mise à jour en P1 non gelée en P2, aucun terme λ·yA en cellule principale, old_mse_brut mesurée après P2. Une soumission consommée (1/6)."
+      - nom: "201-B — dérivée publiée et identité arithmétique par graine (I6) ?"
+        statut: clos
+        verdict: "NON — RÉFUTÉ : _labo.serie('derivations') jamais appelé ⇒ aucune valeur d'interaction citable ; identité reproduite sur un artefact, pas sur une variation inter-cellules."
+      - nom: "201-C — témoin déclaré au contrat et effectivement exécuté (I5) ?"
+        statut: clos
+        verdict: "NON — RÉFUTÉ : registre temoins : — et lire_resultats ne rend aucun témoin ; écrire le témoin dans `lignes` n'est pas l'exécuter au sens du contrat."
+      - nom: "201-D — le facteur kv est-il identifié ?"
+        statut: clos
+        verdict: "NON — RÉFUTÉ : append de slots, ni gel ni gradient, trois mécanismes confondus ⇒ non-conformité d'identification."
+      - nom: "201-E — les primaires vivent-elles, et que disent-elles sur l'acquisition ?"
+        statut: clos
+        verdict: "OUI — VALIDÉ en 201 : new_mse dégradée 16/16 par kv seul (seed 0 : 0.023389 → 0.4676) et 16/16 par rejeu seul (seed 0 : 0.023389 → 0.270015), sans inversion ; réserve 60/80 lignes. Aucun bénéfice net revendicable (I8)."
+      - nom: "201-F — banc séparant les trois mécanismes confondus ?"
+        statut: ouvert
+        verdict: "NON TESTÉ : conditions d'acceptabilité d'une 202 posées et non testées (séparer gamma, ne pas réécrire la table post-P2, budget_kv variable selon kv, témoin lisible et déclaré, appeler _labo.serie('derivations'))."
+  - nom: "Chantier — discipline d'instrument des métriques dérivées"
+    type: chantier
+    statut: clos
+    verdict: "Verdict ENREGISTRÉ en 201 : discipline gravée dans un contrat EXÉCUTÉ (330) et verdict NÉGATIF PROPRE sur l'instrument (I5 non satisfait, dérivée non rendue, identité sur artefact). Règles nouvelles : écrire un témoin dans les résultats n'est pas l'exécuter au sens du contrat ; trois agents lisant le même fichier ne font pas trois preuves."
+    sous_axes:
+      - nom: "191/196 — énoncé des trois critères mécanisables de vie d'une dérivée"
+        statut: clos
+        verdict: "ÉNONCÉ — 196 : interaction calculée dans le code exécuté sur les primaires ; test de vie en précondition ; rétention et acquisition rapportées ensemble."
+      - nom: "197 — réfutation du test de vie tel qu'énoncé"
+        statut: clos
+        verdict: "RÉFUTÉ en 197 : constance ×4 cellules à graine fixée = signature d'une dérivée calculée par graine, pas d'une métrique morte."
+      - nom: "198 — critère correct de vie d'une dérivée"
+        statut: clos
+        verdict: "RÉFUTÉ puis corrigé en 198 : étendue inter-cellules non nulle déclarerait MORT un banc correct ; critère correct = identité dérivée↔arithmétique par graine + variance INTER-GRAINES."
+      - nom: "199 — deux règles d'instrument (témoin validant, IC exécuté)"
+        statut: clos
+        verdict: "ÉNONCÉ en 199 : témoin reproduisant par construction la faute d'origine = instructif mais NON VALIDANT ; un IC non exécuté ne peut être écrit."
+      - nom: "Discipline actée dans un contrat EXÉCUTÉ"
+        statut: clos
+        verdict: "APPLIQUÉE en 201 avec verdict NÉGATIF PROPRE : sur 330, la discipline a prononcé INVALIDE_METHODOLOGIQUEMENT."
+  - nom: "Chantier — désignation de la suite et novelty-check sourcé"
+    type: chantier
+    statut: en_cours
+    verdict: "Verdict ENREGISTRÉ en 196, CONFIRMÉ en 197–201 : I2 NON SATISFAIT — quota web épuisé pour la 14e session consécutive (0 recherche, 0 ressource lu=true). Fait NÉGATIF consigné : aucune source lue sur KV×rejeu dans les archives. Risque SYNERgy 2022 (O1) non levé. I3 SATISFAIT : proposition 201 écrite en 200 puis exécutée en 201."
+    sous_axes:
+      - nom: "196/197 — échec répété de la désignation pure"
+        statut: clos
+        verdict: "ÉNONCÉ en 197 : deux désignations pures consécutives sans livrable lançable ; I3 non satisfait, P1 NON_CONCLUANTE."
+      - nom: "198 — proposition 199 écrite et complète (I3 satisfait)"
+        statut: clos
+        verdict: "FAIT en 198 : proposition 199 au format du parseur, SOUTENUE trois fois, NON_CONCLUANTE pour le seul motif du novelty-check non sourcé."
+      - nom: "199/200 — chaîne de propositions lançables maintenue"
+        statut: clos
+        verdict: "FAIT : proposition 200 écrite en 199 ; proposition 201 écrite en 200 et exécutée en 201 (330)."
+      - nom: "Novelty-check sourcé (I2) obtenu par recherche web"
+        statut: ouvert
+        verdict: "NON SATISFAIT : 14 sessions sans recherche web aboutie ; en 201, 0 recherche, 0 ressource proposée."

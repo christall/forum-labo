@@ -1,0 +1,41 @@
+{
+  "version": "p001",
+  "justification": "Protocole initial de qualification du MÉCANISME prototype (09/12/2026) : motifs binaires 16 bits, 3 tâches de 4 motifs, bruit de 2 bits, 3 pas par tâche. Minimal par construction — la mission de stratégie de l'étape 3 définira le protocole du premier vrai prototype.",
+  "metriques": [
+    {
+      "nom": "acquisition",
+      "direction": "max",
+      "seuil_rel": 0.02,
+      "sens": "précision moyenne sur la tâche courante (motifs bruités)"
+    },
+    {
+      "nom": "retention",
+      "direction": "max",
+      "seuil_rel": 0.02,
+      "sens": "précision moyenne sur les tâches antérieures (motifs bruités)"
+    },
+    {
+      "nom": "generalisation",
+      "direction": "max",
+      "seuil_rel": 0.02,
+      "sens": "précision sur un bruitage de test jamais vu (graine distincte)"
+    },
+    {
+      "nom": "cout",
+      "direction": "min",
+      "seuil_rel": 0.1,
+      "sens": "exemples vus cumulés"
+    }
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "hash_runner": "e4fb211cee5ebe04",
+  "dim": 16,
+  "n_taches": 3,
+  "motifs_par_tache": 4,
+  "bruit_bits": 2,
+  "pas_par_tache": 3
+}

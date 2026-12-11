@@ -1,0 +1,5 @@
+{
+  "protocoles": [
+    {"version": "p001", "hash_runner": "e4fb211cee5ebe04", "justification": "Protocole initial de qualification du mecanisme (09/12/2026)", "date": "2026-12-09T00:00:00+00:00"}
+  ]
+}

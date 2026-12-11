@@ -1,0 +1,47 @@
+# Série 032-035 (23/11/2026) — fin de l'étape 1 « structures élémentaires »,
+# lancement surveillé (supervision événementielle, bouton Stop actif).
+# 032 inclut la PROPOSITION DE MISSION SUIVANTE rédigée par le labo : les
+# fichiers 033/034 ci-dessous sont des REPLIS opérateur, remplacés à la
+# ratification par la proposition du labo.
+budget_max_usd: 4.0
+arret_si: ["LIVRABLE_REJECTED"]
+missions:
+  - id: "032"
+    fichier: mission-032-requalification-bancs.md
+    tours: 6
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+    suivant_si:
+      defaut: "033"
+  - id: "033"
+    fichier: mission-033-sigma-cues-nouveaux.md
+    tours: 6
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P2"]
+    suivant_si:
+      defaut: "034"
+  - id: "034"
+    fichier: mission-034-identite-exemple.md
+    tours: 6
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+    suivant_si:
+      defaut: "035"
+  - id: "035"
+    fichier: mission-035-certification-8sur8.md
+    tours: 6
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1", "P2", "P3"]
+    suivant_si: {}

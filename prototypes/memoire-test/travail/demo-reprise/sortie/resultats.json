@@ -1,0 +1,29 @@
+{
+  "protocole": "p002",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "reprise": [
+    "/home/ubuntu/forum-themes/labo-autonome/prototypes/memoire-test/etat/demo-reprise.npz",
+    5
+  ],
+  "courbe": [
+    {
+      "etape": 6,
+      "acquisition": 0.0,
+      "retention": 0.6,
+      "retention_tache_suivie": 1.0,
+      "generalisation": 0.0,
+      "exemples_vus": 72
+    }
+  ],
+  "final": {
+    "acquisition": 0.0,
+    "generalisation": 0.0,
+    "retention": 0.6,
+    "retention_tache_suivie": 1.0,
+    "cout": 72.0
+  }
+}

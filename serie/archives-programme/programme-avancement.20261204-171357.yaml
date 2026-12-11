@@ -1,0 +1,39 @@
+phase: "Mission 139 CLOSE — LIVRABLE_OK : P1 NON_TESTEE ; exp 290 EXPERIMENT_INVALID (R169), aucun acquis expérimental nouveau."
+objectif_experiences: 120
+axes:
+  - nom: "Fil principal — rejeu contingent vs non_contingent à norme L2 égale (hypothèse 195)"
+    statut: clos
+    verdict: "SOUTENUE — exp 228 EXPERIMENT_VALID (073quater) ; hypothèse 195 confirmée au registre (P1/P2/P3 clos)."
+  - nom: "Protection DANS les poids par la mémoire KV fusionnée (depuis 036/050)"
+    statut: clos
+    verdict: "RÉFUTÉ — la mémoire protège la sortie, pas les poids (036, 050 ; exp 228)."
+  - nom: "Contraste contenu-nul — bras β>0 à table de zéros (076 et 077)"
+    statut: clos
+    verdict: "VERDICT BIBLIOGRAPHIQUE (077) — sens établi hors labo depuis 1995 ; 234/235 VALID, 076 NON_CONCLUANTE, 233 INVALID ; variante appariée DÉGÉNÉRÉE ; traçabilité par graine RÉFUTÉE."
+  - nom: "Question 078 — pseudorehearsal vs attraction vers une cible nulle"
+    statut: clos
+    verdict: "NON_CONCLUANTE (078) — exp 237 VALID (8 graines) : cible_nulle meilleur 8/8 (sens INVERSE) ; 236 INVALID ; Robins 403."
+  - nom: "Désignations de la suite (081, 085, 087) — propositions 82, 086, 088"
+    statut: clos
+    verdict: "081 SOUTENUE (proposition 82 autonome, canonique ; cible inerte dans 238) ; 085 NON_CONCLUANTE (086 sourcée mais pièce mal formée, DRIFT_MAJOR) ; 087 SOUTENUE (088 encadrée une seule fois, LIVRABLE_OK, DRIFT_NONE) ; quota 0 sur les trois."
+  - nom: "Question 080 — dissociation support d'entrée × règle de cible (banc 237)"
+    statut: clos
+    verdict: "NON_TESTEE (080) — métriques d'appariement par graine non rendues par aucun canal ; aucune valeur citée."
+  - nom: "Question 084 — plan factoriel support × règle de cible sur banc neuf (240)"
+    statut: clos
+    verdict: "NON_CONCLUANTE (084) — exp 240 VALID mais deux des trois cellules par support sont des doublons ; coût et témoin d'équivalence RÉFUTÉS (R90, R91)."
+  - nom: "Question 088 — la borne d'équivalence interne est-elle effectivement confrontée ?"
+    statut: clos
+    verdict: "NON_CONCLUANTE (088, LIVRABLE_HOLD) — trois maillons vérifiés en valeurs, le quatrième invérifiable ; σ du code non conforme à I5 ; reprise spécifiée NON EXÉCUTÉE."
+  - nom: "Question 090 — profil de delta par bloc à dose appariée sur tanh 6→2"
+    statut: clos
+    verdict: "NON_CONCLUANTE (090, LIVRABLE_HOLD) — 245 EXPERIMENT_INVALID (lr_cible hors _labo.parametre) ; 244 VALID mais deltas ancrés sur init, donc hors question ; profil d'oubli par bloc NON MESURÉ."
+  - nom: "Question 128 — banc 282 : la racine de résolution explique-t-elle l'échec de lecture de 278 ?"
+    statut: clos
+    verdict: "NON_CONCLUANTE (128, LIVRABLE_HOLD) — 282 ne tranche rien : boucle for racine in RACINES sans argument, cellule « absolue » résolue sur le chemin relatif joint à os.getcwd(), chemin_tente depuis IDS codés en dur ; 3 inférences réfutées ; cause non tranchée ; R137–R139."
+  - nom: "Question 129 — désignation de la suite + novelty-check de la proposition 130"
+    statut: clos
+    verdict: "SOUTENUE (129, LIVRABLE_HOLD de forme) — 130 encadrée, autonome, I1–I6 dont I5 (clôture) et I6 (réfutation) ; novelty-check sourcé ; P1 SOUTENUE (17 décisions) ; 52 valides ni relues ; 0.8603 USD."
+  - nom: "Question 139 — granularité de la divergence bit-à-bit intra-process"
+    statut: clos
+    verdict: "NON_TESTEE (139, LIVRABLE_OK) — aucune expérience valide : exp 290 EXPERIMENT_INVALID (R169 : métriques déclarées émises seulement sous forme suffixée = « jamais mesurées ») ; aucun chiffre de divergence, aucun témoin exploitable ; fil clos par son propre critère. Acquis : R169 (appariement nom-déclaré↔nom-écrit à l'ÉMISSION)."

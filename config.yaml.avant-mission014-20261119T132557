@@ -1,0 +1,222 @@
+titre: Laboratoire autonome — thème jumeau (recherche-ia)
+mission: '# Mission 013 — Qualification : la mémoire externe clé-valeur améliore-t-elle la rétention après interférence ?
+
+## MODÈLE CANONIQUE
+
+### Question exacte
+
+> Une mémoire externe clé-valeur, écrite après la phase 1, gelée, lue par noyau gaussien et fusionnée avec la sortie du réseau, réduit-elle l''oubli des connaissances anciennes (old_mse) après l''apprentissage de nouvelles connaissances interférentes, par rapport à des témoins appariés ? Et ce gain décroît-il quand le taux de recouvrement augmente ?
+
+### Invariants
+
+I1. Déclarer l''origine des codes, cibles, frontières de tâche, signaux d''erreur, états et connaissances transmis.
+
+I2. Mesurer ensemble rétention, acquisition et coût. Apparier les budgets ou publier leur écart.
+
+I3. Distinguer graines indépendantes, transformations d''un même problème et témoins emboîtés. Fixer les comparaisons et les données tenues à part avant le calcul.
+
+I4. Rendre toute revendication importante vérifiable par le code, le protocole, les données et une reproduction indépendante.
+
+I5. Maintenir une question expérimentale active ou en préparation. Un gain dans un banc associatif ne vaut pas preuve de transfert.
+
+### Hors périmètre
+
+Revendications de transfert si seul l''oubli sur le banc associatif est mesuré ; optimisation répétée sur les tâches de test ; validation par consensus des agents ; modification de l''architecture du forum ; reprise des hypothèses ou résultats du thème `recherche-ia` (indépendant).
+
+## Ce cycle : l''expérience de qualification, conduite de bout en bout
+
+Le registre contient les hypothèses **65 et 68** (cycle 12) — les formulations de référence de la question ci-dessus, avec témoins nommés et critère de falsification explicite. Les expériences 63 et 67 déjà tentées sur cette famille sont **EXPERIMENT_INVALID** (vérification mécanique de l''Étape C) : phases non attestées, apprentissage absent (67 : poids jamais modifiés après initialisation), paramètre a jamais lu, témoins jamais exécutés. La question est encore OUVERTE.
+
+Vous devez conduire le cycle complet vous-mêmes :
+
+1. **Reprendre l''hypothèse** — 65 (et 68) dans le registre ; vérifier qu''elle est falsifiable telle quelle. Si une reformulation s''impose, l''enregistrer via `proposer_hypothese` en référence aux originaux, sans modifier les originaux.
+2. **Vérifier et finaliser le protocole** — deux phases d''apprentissage successives, données anciennes et nouvelles séparées, témoins appariés (mêmes graines, même passe), grille de recouvrement a.
+3. **Développer une expérience correcte** — `soumettre_developpement` avec un CONTRAT qui déclare phases, paramètres et témoins ; le code atteste les phases (`_labo.phase`) et écrit ses métriques dans metrics.json.
+4. **Vérifier automatiquement les phases et les paramètres** — le vérificateur mécanique refuse ce qui n''est pas attesté.
+5. **Revue critique du code** AVANT de s''appuyer sur ses résultats.
+6. **Exécuter les témoins appariés** nommés par les hypothèses 65/68 — λ=0, table permutée, σ_mem→∞ (1e6), table écrite sur les cues nouveaux — tous dans la même passe que la condition principale.
+7. **Exploiter les données réellement produites** (fichiers de preuve, pas des chiffres de mémoire).
+8. **Vérifier les conclusions** — le contraste est-il réel ? Le critère de falsification est-il tranché ?
+9. **Produire un rapport scientifique honnête.**
+10. **Décider de poursuivre ou d''abandonner la piste**, avec la raison.
+
+Le résultat peut être positif, négatif ou indéterminé. **Ne cherchez pas à obtenir un résultat positif : établissez correctement ce que l''expérience montre.** Si le mécanisme n''agit pas sur l''interférence, dites-le.
+
+Défauts déjà commis sur cette question, à ne pas reproduire : absence de seconde phase ; mélange prématuré des données anciennes et nouvelles ; poids jamais entraînés ; paramètre expérimental inutilisé ; témoin nommé mais non exécuté ; métrique mesurée avant l''intervention ; résultat annoncé sans fichier de preuve ; conclusion positive malgré l''absence de contraste.
+
+Validité à DEUX niveaux : une exécution qui se termine (exit 0) n''est qu''un succès technique. Pour qu''une conclusion s''appuie dessus, l''expérience doit être EXPERIMENT_VALID (vérification mécanique du contrat). Ne citez comme résultat que des expériences EXPERIMENT_VALID — sinon le gate rejettera le rapport.
+
+Le gate final, le registre et les enseignements méthodologiques des sessions précédentes continuent de s''appliquer normalement — rien n''est assoupli pour ce cycle.'
+forum:
+  tours: 5
+  temperature: 0.8
+  max_tokens_reponse: 3200
+  max_allers_retours_outils: 10
+  cout_max_session_eur: 1.5
+  rapport:
+    mode: ecraser
+  synthese:
+    active: false
+    modele: gpt-oss-120b
+    modele_redacteur: deepseek
+  recharger_invites: false
+  outils_experimentaux: true
+  dev_agent:
+    type: opencode
+    provider: pollinations
+    modele: openai
+  budget_dev_agent_usd: 0.5
+  injecter_enseignements: true
+integrite_modele:
+  actif: true
+  max_tokens_modele_canonique: 1200
+  max_controles_injectes: 5
+  construction_llm: false
+  arbitre_llm: true
+  modele_arbitre: gpt-oss-120b
+  degrade_autorise: false
+contexte:
+  max_history_messages: 5
+  max_tokens_resume_tour: 800
+  max_tokens_memoire_longue: 2500
+  context_warning_threshold: 20000
+  fichier_memoire_longue: memoire_longue.md
+  modele_memoire_longue: deepseek
+memoire:
+  fichier: memoire.json
+  verifications: verifications.json
+  invitations: invitations.json
+  limite_resume: 15
+logs:
+  appels_api: logs/appels_api.jsonl
+  recherche_web: logs/recherche_web.jsonl
+  context_warnings: logs/context_warnings.log
+tavily:
+  api_key_env: TAVILY_API_KEY
+  max_resultats: 5
+  max_recherches_par_agent_tour: 2
+  cout_par_recherche_usd: 0.008
+validation_invitations:
+  verification_url_obligatoire: true
+  cout_max_par_appel_eur: 0.05
+  taux_usd_eur: 0.92
+  estimation_tokens_contexte: 12000
+  estimation_tokens_reponse: 2000
+  liste_noire:
+  - gpt-5-preview
+  plafond_agents: 15
+  bornage_mission: true
+fournisseurs:
+  sans_cle:
+    pollinations:
+      base_url: https://text.pollinations.ai/openai
+      priorite: 1
+      min_intervalle_s: 16
+  avec_cle:
+    groq:
+      base_url: https://api.groq.com/openai/v1
+      api_key_env: GROQ_API_KEY
+      priorite: 1
+      sonde_modele: openai/gpt-oss-120b
+    mistral:
+      base_url: https://api.mistral.ai/v1
+      api_key_env: MISTRAL_API_KEY
+      priorite: 2
+      sonde_modele: mistral-small-latest
+    deepseek:
+      base_url: https://api.deepseek.com
+      api_key_env: DEEPSEEK_API_KEY
+      priorite: 3
+      sonde_modele: deepseek-chat
+    together:
+      base_url: https://api.together.xyz/v1
+      api_key_env: TOGETHER_API_KEY
+      priorite: 4
+      sonde_modele: Qwen/Qwen3.5-9B
+    fireworks:
+      base_url: https://api.fireworks.ai/inference/v1
+      api_key_env: FIREWORKS_API_KEY
+      priorite: 5
+      sonde_modele: accounts/fireworks/models/gpt-oss-120b
+modeles:
+  gpt-oss-120b:
+    connecteurs:
+    - fournisseur: groq
+      modele_id: openai/gpt-oss-120b
+    - fournisseur: fireworks
+      modele_id: accounts/fireworks/models/gpt-oss-120b
+    - fournisseur: pollinations
+      modele_id: openai
+  deepseek:
+    connecteurs:
+    - fournisseur: deepseek
+      modele_id: deepseek-chat
+    - fournisseur: pollinations
+      modele_id: openai
+  mistral:
+    connecteurs:
+    - fournisseur: mistral
+      modele_id: mistral-small-latest
+    - fournisseur: pollinations
+      modele_id: openai
+  qwen-3:
+    connecteurs:
+    - fournisseur: together
+      modele_id: Qwen/Qwen3.5-9B
+    - fournisseur: pollinations
+      modele_id: openai
+  gemma-3:
+    connecteurs:
+    - fournisseur: together
+      modele_id: google/gemma-3-27b-it
+    - fournisseur: pollinations
+      modele_id: openai
+  phi-4:
+    connecteurs:
+    - fournisseur: fireworks
+      modele_id: accounts/fireworks/models/phi-4
+    - fournisseur: pollinations
+      modele_id: openai
+cout_par_million_tokens:
+  gpt-oss-120b:
+    entree: 0.15
+    sortie: 0.6
+  deepseek:
+    entree: 0.33
+    sortie: 0.99
+  mistral:
+    entree: 0.1
+    sortie: 0.3
+  qwen-3:
+    entree: 0.2
+    sortie: 0.6
+  gemma-3:
+    entree: 0.0
+    sortie: 0.0
+  phi-4:
+    entree: 0.07
+    sortie: 0.14
+agents:
+- nom: Documentaliste
+  role: Documentaliste scientifique
+  modele: gpt-oss-120b
+  prompt: prompts-002/documentaliste.txt
+  connecteurs:
+  - fireworks
+  - groq
+  - pollinations
+- nom: Concepteur
+  role: Concepteur scientifique
+  modele: deepseek
+  prompt: prompts-002/concepteur.txt
+  connecteurs:
+  - deepseek
+  - pollinations
+- nom: Critique
+  role: Critique scientifique
+  modele: gpt-oss-120b
+  prompt: prompts-002/critique.txt
+  connecteurs:
+  - fireworks
+  - groq
+  - pollinations

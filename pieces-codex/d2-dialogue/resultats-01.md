@@ -1,0 +1,5 @@
+# Résultats de développement transmis par Codex après le premier échange
+
+Sur 32 mondes F2 de développement, au budget zéro d'adaptation, D2 remplace avec succès la procédure historique dans 111 des 128 occasions. q neutralisé donne aussi 111/128, et q seul 106/128. Sur tous les buts, D2 atteint 71,68 % avec ou sans q, le planificateur exhaustif 77,93 %. Dans cette première phase à dynamique constante, nous n'observons aucun gain entre 0 et 128 pas d'adaptation. Aucune réserve finale n'a été consultée. Le Critique de la première discussion a rappelé que la seule similitude des sorties laisse ouvertes plusieurs explications et a recommandé d'apparier aussi les efforts de mise à jour et d'exploration.
+
+Quelle interprétation concurrente de cette égalité mérite un essai qui pourrait la réfuter ? Un contre-exemple précis ou une organisation entièrement différente sont bienvenus. Une objection justifiée peut conduire à abandonner D2. Distinguez nettement les constats de Codex de vos hypothèses et les tests proposés des tests exécutés. Cette réunion porte uniquement sur des travaux de développement.

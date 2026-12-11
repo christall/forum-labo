@@ -1,0 +1,29 @@
+{
+  "nom": "memoire-test",
+  "versions": [
+    {
+      "version": "v001",
+      "statut": "executee",
+      "mission": "237",
+      "date": "2026-12-09T13:19:19+00:00",
+      "hash_code": "73354cbc42ed1d3c",
+      "protocole": "p001",
+      "resultats": "historique/v001/resultats.json",
+      "comparaison": null,
+      "motif_echec": null,
+      "promotion": null
+    },
+    {
+      "version": "v002",
+      "statut": "executee",
+      "mission": "239",
+      "date": "2026-12-09T14:00:01+00:00",
+      "hash_code": "b45b2333c7f8e03a",
+      "protocole": "p001",
+      "resultats": "historique/v002/resultats.json",
+      "comparaison": null,
+      "motif_echec": null,
+      "promotion": null
+    }
+  ]
+}

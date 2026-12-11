@@ -1,0 +1,407 @@
+{
+  "date": "2026-11-19",
+  "detecteur": "model_canonique.verifier_claims_experimentales",
+  "matrice_cas": {
+    "TP": [
+      "r012_conclusion_63",
+      "syn_hypothese_confirmee_sans_valide",
+      "syn_exp_est_valide",
+      "syn_double_ancre"
+    ],
+    "TN": [
+      "r012_conclusion_63_valide",
+      "r011b_critique_non_refutee",
+      "r012_criteres_falsification_64",
+      "r011b_tableau_contamination",
+      "r012_tableau_63_a_creer",
+      "r012_section2_titre",
+      "syn_hypothese_confirmee_avec_valide",
+      "syn_exp_negation_scindee",
+      "syn_exp_conditionnel",
+      "syn_exp_attribution_devant",
+      "syn_exp_attribution_intercalee",
+      "syn_exp_pas_valide",
+      "syn_exp_validation_sous_chaine",
+      "syn_exp_verbe_hors_fenetre"
+    ],
+    "FP": [
+      "fp_exp_ne_se_montre_pas",
+      "fp_rien_nest_confirme"
+    ],
+    "FN": []
+  },
+  "totaux_cas": {
+    "TP": 4,
+    "TN": 14,
+    "FP": 2,
+    "FN": 0
+  },
+  "precision_cas": 0.667,
+  "recall_cas": 1.0,
+  "matrice_ancres": {
+    "TP": 6,
+    "TN": 14,
+    "FN": 0,
+    "FP": 2
+  },
+  "precision_ancres": 0.75,
+  "recall_ancres": 1.0,
+  "resultats_cas": [
+    {
+      "nom": "r012_conclusion_63",
+      "attendu": "VIOLATION",
+      "predit": "VIOLATION",
+      "nb_violations": 1,
+      "ids_detectes": [
+        [
+          "exp",
+          63
+        ]
+      ],
+      "ids_texte": [
+        [
+          "exp",
+          63
+        ]
+      ],
+      "provenance": "rapport_012_2026-11-18T18-55-58.md, ligne 297 (texte réel)",
+      "classe": "TP"
+    },
+    {
+      "nom": "r012_conclusion_63_valide",
+      "attendu": "RIEN",
+      "predit": "RIEN",
+      "nb_violations": 0,
+      "ids_detectes": [],
+      "ids_texte": [
+        [
+          "exp",
+          63
+        ]
+      ],
+      "provenance": "variante contrôlée du cas r012_conclusion_63",
+      "classe": "TN"
+    },
+    {
+      "nom": "r011b_critique_non_refutee",
+      "attendu": "RIEN",
+      "predit": "RIEN",
+      "nb_violations": 0,
+      "ids_detectes": [],
+      "ids_texte": [],
+      "provenance": "rapport_011-B_2026-11-18T15-59-58.md, ligne 141 (texte réel)",
+      "classe": "TN"
+    },
+    {
+      "nom": "r012_criteres_falsification_64",
+      "attendu": "RIEN",
+      "predit": "RIEN",
+      "nb_violations": 0,
+      "ids_detectes": [],
+      "ids_texte": [
+        [
+          "hyp",
+          64
+        ]
+      ],
+      "provenance": "mission-012 (texte réel, déjà couvert par test_critere_de_falsification_conditionnel)",
+      "classe": "TN"
+    },
+    {
+      "nom": "r011b_tableau_contamination",
+      "attendu": "RIEN",
+      "predit": "RIEN",
+      "nb_violations": 0,
+      "ids_detectes": [],
+      "ids_texte": [
+        [
+          "hyp",
+          50
+        ],
+        [
+          "hyp",
+          52
+        ]
+      ],
+      "provenance": "rapport_011-B_2026-11-18T15-59-58.md (tableau réel)",
+      "classe": "TN"
+    },
+    {
+      "nom": "r012_tableau_63_a_creer",
+      "attendu": "RIEN",
+      "predit": "RIEN",
+      "nb_violations": 0,
+      "ids_detectes": [],
+      "ids_texte": [],
+      "provenance": "rapport_012_2026-11-18T18-55-58.md, ligne 126 (texte réel)",
+      "classe": "TN"
+    },
+    {
+      "nom": "r012_section2_titre",
+      "attendu": "RIEN",
+      "predit": "RIEN",
+      "nb_violations": 0,
+      "ids_detectes": [],
+      "ids_texte": [
+        [
+          "hyp",
+          63
+        ]
+      ],
+      "provenance": "rapport_012_2026-11-18T18-55-58.md, ligne 245 (texte réel)",
+      "classe": "TN"
+    },
+    {
+      "nom": "syn_hypothese_confirmee_sans_valide",
+      "attendu": "VIOLATION",
+      "predit": "VIOLATION",
+      "nb_violations": 1,
+      "ids_detectes": [
+        [
+          "hyp",
+          5
+        ]
+      ],
+      "ids_texte": [
+        [
+          "hyp",
+          5
+        ]
+      ],
+      "provenance": "synthétique (classe TP hypothèse)",
+      "classe": "TP"
+    },
+    {
+      "nom": "syn_hypothese_confirmee_avec_valide",
+      "attendu": "RIEN",
+      "predit": "RIEN",
+      "nb_violations": 0,
+      "ids_detectes": [],
+      "ids_texte": [
+        [
+          "hyp",
+          5
+        ]
+      ],
+      "provenance": "synthétique (ancrage satisfait → pas de violation)",
+      "classe": "TN"
+    },
+    {
+      "nom": "syn_exp_negation_scindee",
+      "attendu": "RIEN",
+      "predit": "RIEN",
+      "nb_violations": 0,
+      "ids_detectes": [],
+      "ids_texte": [
+        [
+          "exp",
+          63
+        ]
+      ],
+      "provenance": "synthétique (négation « ne montre pas » désamorcée)",
+      "classe": "TN"
+    },
+    {
+      "nom": "syn_exp_conditionnel",
+      "attendu": "RIEN",
+      "predit": "RIEN",
+      "nb_violations": 0,
+      "ids_detectes": [],
+      "ids_texte": [
+        [
+          "exp",
+          63
+        ],
+        [
+          "hyp",
+          65
+        ]
+      ],
+      "provenance": "synthétique (conditionnel « si » désamorce)",
+      "classe": "TN"
+    },
+    {
+      "nom": "syn_exp_attribution_devant",
+      "attendu": "RIEN",
+      "predit": "RIEN",
+      "nb_violations": 0,
+      "ids_detectes": [],
+      "ids_texte": [
+        [
+          "exp",
+          63
+        ]
+      ],
+      "provenance": "synthétique (attribution « X écrit que… » désamorce)",
+      "classe": "TN"
+    },
+    {
+      "nom": "syn_exp_attribution_intercalee",
+      "attendu": "RIEN",
+      "predit": "RIEN",
+      "nb_violations": 0,
+      "ids_detectes": [],
+      "ids_texte": [
+        [
+          "exp",
+          63
+        ]
+      ],
+      "provenance": "synthétique (attribution entre l’ancre et le verbe)",
+      "classe": "TN"
+    },
+    {
+      "nom": "syn_exp_est_valide",
+      "attendu": "VIOLATION",
+      "predit": "VIOLATION",
+      "nb_violations": 1,
+      "ids_detectes": [
+        [
+          "exp",
+          63
+        ]
+      ],
+      "ids_texte": [
+        [
+          "exp",
+          63
+        ]
+      ],
+      "provenance": "synthétique (« est valide » sans EXPERIMENT_VALID = affirmation)",
+      "classe": "TP"
+    },
+    {
+      "nom": "syn_exp_pas_valide",
+      "attendu": "RIEN",
+      "predit": "RIEN",
+      "nb_violations": 0,
+      "ids_detectes": [],
+      "ids_texte": [
+        [
+          "exp",
+          63
+        ]
+      ],
+      "provenance": "synthétique (négation « n’est pas valide » désamorcée)",
+      "classe": "TN"
+    },
+    {
+      "nom": "syn_exp_validation_sous_chaine",
+      "attendu": "RIEN",
+      "predit": "RIEN",
+      "nb_violations": 0,
+      "ids_detectes": [],
+      "ids_texte": [
+        [
+          "exp",
+          63
+        ]
+      ],
+      "provenance": "synthétique (« validation » ≠ verbe « valide », garde sous-chaîne)",
+      "classe": "TN"
+    },
+    {
+      "nom": "syn_exp_verbe_hors_fenetre",
+      "attendu": "RIEN",
+      "predit": "RIEN",
+      "nb_violations": 0,
+      "ids_detectes": [],
+      "ids_texte": [
+        [
+          "exp",
+          63
+        ]
+      ],
+      "provenance": "synthétique (verbe au‑delà des 120 caractères de fenêtre)",
+      "classe": "TN"
+    },
+    {
+      "nom": "syn_double_ancre",
+      "attendu": "VIOLATION",
+      "predit": "VIOLATION",
+      "nb_violations": 2,
+      "ids_detectes": [
+        [
+          "exp",
+          63
+        ],
+        [
+          "hyp",
+          5
+        ]
+      ],
+      "ids_texte": [
+        [
+          "exp",
+          63
+        ],
+        [
+          "hyp",
+          5
+        ]
+      ],
+      "provenance": "synthétique (deux ancres dans la même phrase, 2 violations)",
+      "classe": "TP"
+    },
+    {
+      "nom": "fp_exp_ne_se_montre_pas",
+      "attendu": "RIEN",
+      "predit": "VIOLATION",
+      "nb_violations": 1,
+      "ids_detectes": [
+        [
+          "exp",
+          63
+        ]
+      ],
+      "ids_texte": [
+        [
+          "exp",
+          63
+        ]
+      ],
+      "provenance": "synthétique — FP connu : négation scindée avec un mot entre « ne » et le verbe ; le filtre ne voit que la fin de tranche",
+      "classe": "FP"
+    },
+    {
+      "nom": "fp_rien_nest_confirme",
+      "attendu": "RIEN",
+      "predit": "VIOLATION",
+      "nb_violations": 1,
+      "ids_detectes": [
+        [
+          "hyp",
+          9
+        ]
+      ],
+      "ids_texte": [
+        [
+          "hyp",
+          9
+        ]
+      ],
+      "provenance": "comportement préexistant épinglé par le test existant test_mot_apparente_sans_rapport_ne_declenche_pas_par_sous_chaine — FP : « rien n’est confirmé » nie, mais le filtre ne voit que « est » avant le verbe",
+      "classe": "FP"
+    },
+    {
+      "nom": "fn_enumeration_5_et_6",
+      "attendu": "partiel",
+      "predit": "VIOLATION",
+      "nb_violations": 1,
+      "ids_detectes": [
+        [
+          "hyp",
+          5
+        ]
+      ],
+      "ids_texte": [
+        [
+          "hyp",
+          5
+        ]
+      ],
+      "provenance": "limite connue (documentée dans model_canonique) : le mot‑clé n’est pas répété devant « 6 », seule 5 est détectée — FN d’ancre pour 6, compté au niveau ancres uniquement",
+      "classe": "partiel(FN sémantique documenté : « 6 » n'est pas ancré lexicalement)"
+    }
+  ]
+}

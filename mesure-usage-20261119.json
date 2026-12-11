@@ -1,0 +1,160 @@
+{
+  "regles": {
+    "1": {
+      "categorie": "erreur_technique",
+      "citations_id": 0,
+      "citations_categorie": 1,
+      "citations_r": 0,
+      "denominateur": 36,
+      "extraits": [
+        {
+          "agent": "Critique",
+          "horodatage": "2026-11-18T18:21:11+00:00",
+          "marqueur": "[erreur_technique]",
+          "texte": "ilité (I5). | Découper les runs par valeur d’`a` et par seed, puis agréger séparément. |\n| **Ré‑exécution du même code après succès** | Redondance inutile, consomme les quotas d’appels d’outils (voir enseignement [erreur_technique]). | Ne pas soumettre de nouveau le même script une fois le résultat valide obtenu. |\n\n---\n\n### 4. Proposition d’étape suivante (respect des invariants)\n\n1. **Enregistrement de l’hypothèse** – L’hypot"
+        }
+      ]
+    },
+    "2": {
+      "categorie": "erreur_scientifique",
+      "citations_id": 0,
+      "citations_categorie": 4,
+      "citations_r": 0,
+      "denominateur": 36,
+      "extraits": [
+        {
+          "agent": "Critique",
+          "horodatage": "2026-11-18T18:21:11+00:00",
+          "marqueur": "[erreur_scientifique]",
+          "texte": "ection_apprise.py`” | Correct : le script ne possède aucun mécanisme de stockage externe ; il ne fait qu’un ré‑entraînement des cues. | Cette observation rappelle l’erreur scientifique décrite dans l’enseignement [erreur_scientifique] (métrique de rétention calculée avant la phase qui l’érode). |\n\n**Conclusion** : les deux contributions contiennent des affirmations non corroborées par le code ou le registre. Elles doivent être rec"
+        },
+        {
+          "agent": "Concepteur",
+          "horodatage": "2026-11-18T18:28:07+00:00",
+          "marqueur": "[erreur_scientifique]",
+          "texte": "re deux designs « presque identiques » doit être expliqué avant d'être cité.\n- Le script a vraisemblablement mesuré `old_mse` **avant** la phase 2, ou avec la phase 2 trop courte : c'est exactement l'enseignement [erreur_scientifique] du cycle 9 (rétention calculée avant l'étape qui l'érode). Le Documentaliste écrit lui-même « la table n'est pas modifiée pendant la phase d'apprentissage » — si la phase 2 est identique à la phase 1"
+        },
+        {
+          "agent": "Critique",
+          "horodatage": "2026-11-18T18:40:03+00:00",
+          "marqueur": "[erreur_scientifique]",
+          "texte": "e des fichiers avec des noms littéraux (`metrics.json`, `manifest.json`) ;<br>‑ Aucun accès à des chemins externes. <br>Ce script calcule **toutes** les métriques **après** la phase 2 (conformité à l’enseignement [erreur_scientifique] : la rétention doit être mesurée après la phase qui pourrait l’éroder). |\n| **5. Retour du sandbox** | Malgré la conformité apparente, le sandbox a de nouveau renvoyé *« DÉVELOPPEMENT SANS CODE EXÉCU"
+        },
+        {
+          "agent": "Critique",
+          "horodatage": "2026-11-18T18:55:45+00:00",
+          "marqueur": "[erreur_scientifique]",
+          "texte": "ortées précédemment (ex. `old_mse ≈ 8.45e‑6`) sont très faibles mais plausibles uniquement si la métrique est calculée **avant** la phase 2 – ce qui aurait déjà été signalé comme erreur scientifique (enseignement [erreur_scientifique]). Le script final (déposé par le Documentaliste T4) calcule les MSE après la phase 2, mais il faut vérifier dans les données brutes que le champ `phase` indiqué correspond bien à « post‑phase 2 ». Un"
+        }
+      ]
+    },
+    "3": {
+      "categorie": "controle_utile",
+      "citations_id": 0,
+      "citations_categorie": 0,
+      "citations_r": 0,
+      "denominateur": 36,
+      "extraits": []
+    },
+    "4": {
+      "categorie": "methode_inefficace",
+      "citations_id": 0,
+      "citations_categorie": 1,
+      "citations_r": 0,
+      "denominateur": 36,
+      "extraits": [
+        {
+          "agent": "Critique",
+          "horodatage": "2026-11-18T15:02:21+00:00",
+          "marqueur": "[methode_inefficace]",
+          "texte": "ires (ex. `protection_apprise.py`) sont de l’ordre de 0.1‑0.3. Si l’on observe des marges > 2 ou des `weights_changed_frob` de plusieurs centaines, cela indiquerait une **instabilité numérique** (cf. enseignement [methode_inefficace] sur les MSE irréalistes). Aucun résultat n’est encore présenté, mais il faut rester vigilant.  \n\n### 5. Recommandations pratiques  \n1. **Re‑mesurer la rétention** : ajouter une étape de calcul de `ol"
+        }
+      ]
+    },
+    "5": {
+      "categorie": "controle_utile",
+      "citations_id": 1,
+      "citations_categorie": 0,
+      "citations_r": 0,
+      "denominateur": 18,
+      "extraits": [
+        {
+          "agent": "Documentaliste",
+          "horodatage": "2026-11-18T15:49:01+00:00",
+          "marqueur": "#<5>",
+          "texte": "x_abs_weight` (coût) ni le nombre de poids gelés. Cette lacune empêche de satisfaire l’invariant I2 (rétention + acquisition + coût) et a été soulignée à plusieurs reprises (Documentaliste, Critique, Enseignement #5).\n\n2. **Comparaisons biaisées** – Les tableaux publiés (baseline vs axes_fournis) mélangent des conditions qui n’ont jamais été appariées par graine ni par budget de poids (Critique tour 1, point (a)"
+        }
+      ]
+    },
+    "6": {
+      "categorie": "controle_utile",
+      "citations_id": 0,
+      "citations_categorie": 0,
+      "citations_r": 0,
+      "denominateur": 17,
+      "extraits": []
+    },
+    "7": {
+      "categorie": "amelioration_procedure",
+      "citations_id": 0,
+      "citations_categorie": 1,
+      "citations_r": 0,
+      "denominateur": 12,
+      "extraits": [
+        {
+          "agent": "Documentaliste",
+          "horodatage": "2026-11-18T18:20:33+00:00",
+          "marqueur": "[amelioration_procedure]",
+          "texte": "ent explicite**, de **coopération entre modules**, ni de **re‑organisation architecturale**.  \n\n*Sources*  \n- Synthèse opérateur 008‑009‑010 : registre des 28 hypothèses (voir registre du forum).  \n- Enseignement [amelioration_procedure] (source : synthèse cycles 006‑010).  \n\nCes travaux montrent que la **plasticité synaptique** améliore modestement la rétention (Δ old_mse ≈ ‑0.02) mais augmente le **coût** (max_abs_weight ≈ 0.41) de"
+        }
+      ]
+    }
+  },
+  "propositions": [
+    {
+      "agent": "Critique",
+      "horodatage": "2026-11-18T15:50:04+00:00",
+      "marqueur": "#8",
+      "texte": "xplosion de poids**.  \n* Examiner la distribution de `new_mse` : des valeurs exactement nulles indiqueront un **bug de génération de nouvelles cues**.  \n\n---  \n\n### 6. Enseignement à consigner  \n\n> **Enseignement #8** – *Ne jamais supposer que les métriques agrégées dans `resume.json` reflètent l’ensemble du jeu de données. Vérifier explicitement la présence des colonnes d’intérêt (a, max_abs_weight) dans le fic"
+    },
+    {
+      "agent": "Documentaliste",
+      "horodatage": "2026-11-18T15:59:02+00:00",
+      "marqueur": "#9",
+      "texte": "ont artefactuelles, et tout mécanisme de protection doit être évalué sur l’ensemble des valeurs de `a` (ou au moins sur plusieurs points).  \n\n4. **Enseignement à consigner** (post‑analyse) :  \n   - **Enseignement #9** : *Toujours vérifier que les agrégats présentés (`resume.json`) reflètent l’ensemble des données brutes avant de généraliser un résultat. Un script d’analyse simple permet de le faire sans toucher "
+    },
+    {
+      "agent": "Critique",
+      "horodatage": "2026-11-18T15:59:45+00:00",
+      "marqueur": "#10",
+      "texte": "n veillant à enregistrer à chaque pas le nombre de poids gelés (`num_frozen_weights`) afin de disposer d’un coût plus complet.\n\n### 7. Recommandations méthodologiques (enseignement à consigner)  \n- **Enseignement #10** : *Toujours analyser la corrélation entre la métrique de coût et la métrique de rétention avant d’interpréter un gain de performance comme attribuable au mécanisme testé.*  \n- **Enseignement #11** "
+    },
+    {
+      "agent": "Critique",
+      "horodatage": "2026-11-18T15:59:45+00:00",
+      "marqueur": "#11",
+      "texte": " **Enseignement #10** : *Toujours analyser la corrélation entre la métrique de coût et la métrique de rétention avant d’interpréter un gain de performance comme attribuable au mécanisme testé.*  \n- **Enseignement #11** : *Éviter de se baser exclusivement sur `resume.json` ; les agrégats partiels peuvent masquer des relations cruciales présentes dans les données brutes.*  \n\n### 8. Action immédiate  \nNous allons do"
+    }
+  ],
+  "references_cycle": [
+    {
+      "agent": "Critique",
+      "horodatage": "2026-11-18T15:19:19+00:00",
+      "marqueur": "9",
+      "texte": " **b. Mesure de rétention « pré‑phase 2 »** | Mesurer `old_mse_pre` avant la phase 2 ne capture pas la persistance de la mémoire après un possible effacement ; c’est en fait une mesure d’acquisition (enseignement 9). La vraie rétention doit être évaluée **après** la phase 2 (conforme aux travaux de Zenke & Gerstner 2017). | Violation de I2 : la métrique de rétention ne correspond pas à ce qui est prétendu mesur"
+    }
+  ],
+  "archives": [
+    "logs/evenements_20261117-190642-labo-autonome-001.jsonl",
+    "logs/evenements_20261117-200850-labo-autonome-002.jsonl",
+    "logs/evenements_20261118-081656.jsonl",
+    "logs/evenements_20261118-082329.jsonl",
+    "logs/evenements_20261118-091720.jsonl",
+    "logs/evenements_20261118-100232.jsonl",
+    "logs/evenements_20261118-134326.jsonl",
+    "logs/evenements_20261118-150024.jsonl",
+    "logs/evenements_20261118-152651.jsonl",
+    "logs/evenements_20261118-181854.jsonl"
+  ],
+  "nb_chunks_total": 102
+}

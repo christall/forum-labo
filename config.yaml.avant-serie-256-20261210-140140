@@ -1,0 +1,345 @@
+titre: Laboratoire autonome — thème jumeau (recherche-ia)
+mission: |
+  # Mission 255 — PROPOSITION DU LABO (mode ouvert)
+
+  ## MODÈLE CANONIQUE DE LA MISSION
+
+  ## Proposition de mission suivante (255)
+
+  ### Question exacte
+
+  > Un état appris du prototype memoire-test, sérialisé par etat_vers puis reconstruit par etat_depuis, produit-il des sorties identiques à l'état d'origine sur les motifs mémorisés, et la rétention mesurée sur l'état restauré égale-t-elle celle d'avant sérialisation ?
+
+  (Question : 254 caractères — sous la borne de 400, comptée.)
+
+  ### Invariants
+
+  I1. ÉTAT = SOURCES VIVANTES. Lire d'abord `lire_prototype("memoire-test")` (registre des versions, protocole, documentation de l'interface canonique), `inventaire_experiences`, et les deux synthèses vivantes. Ne pas ré-établir l'état depuis zéro ; ne contredire ces sources qu'avec un retour d'outil du jour.
+
+  I2. NOVELTY-CHECK : STATUT EXACT, SANS EMPHASE. Le novelty-check du **mécanisme** est atteint (deux sources lues : le format binaire préserve dtype et shape, les formats texte non ; la performance dépend du moment de l'évaluation en apprentissage perpétuel). La **question de fond** — une mémoire associative bruitée survit-elle à la restauration — n'est tranchée par **aucune** source lue : la mission le déclare et ne s'en prévaut pas.
+
+  I3. CONTRÔLE DE PREMIER PAS AVANT TOUTE CONCLUSION. Établir et publier : (a) `etat_vers`/`etat_depuis` sont-ils exerçables depuis le canal d'exécution ? (b) le format exact de la sortie de `repondre` (type, forme, domaine). Si (a) échoue, publier le fait comme **résultat négatif à part entière** (précédent 247 : « un chemin de répertoire n'est pas un point d'entrée ») et, si un repli est utilisé, sérialiser par un format neutre du banc en **nommant dans le titre du résultat** que la conclusion porte sur le banc, pas sur le prototype.
+
+  I4. DEUX MESURES SÉPARÉES, JAMAIS CONFONDUES. (i) `etat_relu_identique` : égalité exacte des tableaux relus avec l'état d'origine. (ii) `n_desaccords_reprise` : nombre de couples (motif, position) dont la sortie de `repondre` diffère après restauration, borné [0, n_couples]. La métrique de validité `dtype_relu_identique` (booléen par clé) est publiée ; `n_desaccords_reprise` n'est **interprétée** que si elle vaut vrai — sinon un désaccord peut être un artefact de conversion de dtype.
+
+  I5. TÉMOINS INTERNES, JAMAIS EXTERNES. Aucune comparaison aux baselines `mlp/`, `rejeu/`, `kv_table/` (247). (T1) reprise sans altération → 0 désaccord attendu. (T2) corruption volontaire d'un champ **effectivement lu par `repondre`**, champ nommé et publié → désaccords > 0 attendus ; si 0, publier que la mesure est inerte **ou** que le champ choisi ne participait pas à la décision — les deux cas sont distingués, pas confondus.
+
+  I6. MOMENT EXACT DE LA RÉTENTION. `retention_apres_reprise_pos<k>` = précision sur les motifs de la position k, mesurée **sur l'état restauré, immédiatement après `etat_depuis`, avant tout nouvel `apprendre`**, bornée [0,1] (une valeur hors bornes est un signal d'alarme, pas un résultat). Toute mesure prise après un apprentissage postérieur porte un autre nom et n'entre pas dans la conclusion sur la reprise (précédent 343).
+
+  I7. MÉTRIQUES ATTESTÉES ET ÉCRITES. Toute métrique déclarée au contrat doit apparaître dans metrics.json (motif d'invalidité de 345, 346, 347, 349).
+
+  I8. GRILLE DÉCLARÉE AVANT EXÉCUTION. Le banc boucle lui-même sur sa grille ; exécution principale sans argument, chaque paramètre argparse avec un default. Nombre de graines et grille déclarés au contrat avant exécution ; p001 déclare `seeds [0,1,2]`, toute extension est déclarée, pas héritée.
+
+  I9. UNE CONCLUSION PAR MÉCANISME, PÉRIMÈTRE NOMMÉ. Un désaccord nul n'établit pas une préservation qualitative de la mémoire ; un désaccord non nul n'établit pas que le prototype est mauvais. Chaque affirmation nomme l'état, la position et le moment mesurés.
+
+  I10. RÉGIME B (EXPLORATION) DÉCLARÉ. Mesures reproductibles, sans contrat de qualification ; aucun résultat présenté comme preuve qualifiée.
+
+  ### Hors périmètre
+
+  Projection aléatoire, dimension, recouvrement (fil fermé par le novelty-check). Nouvelle architecture ou nouveau prototype. Exécution des baselines. Toute promotion de version. L'unité d'échangeabilité (hors sujet pour une égalité exacte).
+
+  ### Ce que vous avez à faire
+
+  1. Lire `lire_prototype("memoire-test")` et les synthèses vivantes ; rapporter l'état réel (registre, protocole, référence courante).
+  2. Exécuter le contrôle de premier pas (I3) et publier son résultat avant toute mesure.
+  3. Concevoir et soumettre un banc (régime B) qui : crée un état par `apprendre` sur les 3 tâches de p001, mesure la rétention d'avant sérialisation, sérialise par `etat_vers`, reconstruit par `etat_depuis`, mesure la rétention sur l'état restauré **avant tout nouvel apprentissage**, compare les sorties de `repondre` motif par motif, publie `etat_relu_identique`, `dtype_relu_identique`, `n_desaccords_reprise`, et exécute T1 et T2 (champ corrompu nommé).
+  4. Vérifier à la relecture que chaque métrique attestée est présente dans metrics.json (I7) et que chaque mesure est prise au moment déclaré (I6).
+  5. Publier le résultat avec son statut de régime B et clore explicitement : reprise identique, partielle, ou non exerçable (résultat négatif nommé).
+
+  ### Contraintes
+
+  Quota de développement : 2 soumissions maximum, dont au plus 1 correction technique documentée (cause / correction / trace). Aucune nouvelle hypothèse exigée : si le registre n'en porte pas, rattacher l'essai à l'hypothèse existante désignée par la mission et passer à l'action. Toute affirmation de résultat s'écrit sous forme marquée (`##H<id>#CONFIRMEE#`, `##H<id>#REFUTEE#`, `##E<id>#VALID#`, `##E<id>#INVALID#`) ; un marqueur sans preuve au registre est rejeté. Une valeur dont l'ordre de grandeur surprend est signalée comme suspecte, jamais citée comme acquise.
+
+  Cette mission sert la finalité parce qu'une IA apprenante durable doit d'abord survivre à sa propre sauvegarde : la reprise d'état est la capacité la plus élémentaire de la durabilité, elle est falsifiable par égalité exacte, et aucune expérience du registre ne l'a jamais exercée.
+forum:
+  tours: 8
+  temperature: 0.8
+  max_tokens_reponse: 6000
+  max_allers_retours_outils: 16
+  cout_max_session_eur: 2.5
+  rapport:
+    mode: ecraser
+  synthese:
+    active: false
+    modele: gpt-oss-120b
+    modele_redacteur: deepseek
+  recharger_invites: false
+  meta:
+    actif: true
+    evaluateur:
+      modele: deepseek
+    architecte:
+      modele: deepseek
+  outils_experimentaux: true
+  prototypes: true  # 09/12/2026 — réorientation A/B (outils prototype)
+  angles_autorises: false  # 09/12/2026 (dérive 236) : l'angle est éditorial, interdit sur le labo
+  dev_agent:
+    type: opencode
+    provider: deepseek
+    modele: deepseek-v4-pro
+  budget_dev_agent_usd: 0.5
+  dev_agent_timeout_s: 1800  # relevé 900->1800 le 30/11 (076 : dev agent tué à 900s en pleine exploration, step 37)
+  max_echecs_infra: 2  # arrêt automatique de la session au 2e échec d infrastructure (timeout/absence de code dev agent), 30/11
+  injecter_enseignements: true
+  # --- Correctif 014f (20/11/2026) : protections mécaniques de la mission 014.
+  # Mur du contrat : 6/6 soumissions de 014e sans contrat valide, donc 0
+  # expérience vérifiable possible. Trou « instructions vides » : la
+  # soumission #2 de 014e est partie sans tâche, le dev agent a recopié la
+  # #1 octet pour octet. Anti-dispersion : 133 hypothèses reformulées en
+  # 014e malgré l'interdiction en prose. Les trois clés ne s'appliquent
+  # qu'à CE thème (config par thème) — les autres thèmes gardent l'ancien
+  # comportement (recherche-ia et son cron du lundi notamment).
+  contrat_obligatoire: false
+  # 014g (20/11/2026) : le contrat canonique REMPLACE tout contrat
+  # fourni par l'agent — en 014f les contrats agents valides en forme
+  # étaient incohérents avec le script du dev agent (--mem vs --witness,
+  # poids t/o/u jamais modifiés) → 2× EXPERIMENT_INVALID.
+  max_soumissions_developpement: 6
+  inventaire_experiences: true
+  couverture_preuves:
+    requise: false
+  resoudre_inference: true
+  synthese_reconciliation: true
+  contrat_impose: false
+  lire_resultats: true
+  lire_archives: true
+  mettre_a_jour_synthese: true
+  mettre_a_jour_programme: true
+  sonde_execution: true
+  corriger_banc: true
+  superviseur:
+    actif: true
+    modele: deepseek
+    prompt: prompts-002/superviseur.txt
+    periode: 1
+    max_tokens: 8192  # 30/11 : défaut 2500 tronquait la réécriture des synthèses → retry aveugle (17 appels) ; 8192 = plafond sortie deepseek-chat, doc complet + marge
+  soumettre_obligatoire: true
+  arret_precoce_designation: false  # 01/12 : arrêt précoce mécanique des désignations (tours adaptatifs)
+  extension_etude: true  # 01/12 : extension bornée des études (+4 tours max)
+  interdire_proposer_hypothese: false
+  # Contrat canonique = transcription mécanique de « L'expérience exigée »
+  # de la mission (2 phases + table mémoire gelée + 5 témoins appariés).
+  # Appliqué automatiquement quand l'agent ne fournit pas de contrat ;
+  # validé par valider_contrat au démarrage (refus = incident affiché).
+  contrat_canonique:
+    phenomene: "L'apprentissage d'une table mémoire clé-valeur W en phase 1 est-il protégé contre l'oubli catastrophique pendant la phase 2 (apprentissage de nouvelles paires) ?"
+    variables_manipulees:
+      - nom: a
+        valeurs: [0.0, 1.0]
+    variables_controlees:
+      - "graine identique entre témoins (3 graines par condition)"
+    phases:
+      - nom: phase1
+        poids_concernes: ["W"]
+      - nom: memoire
+      - nom: phase2
+        poids_concernes: ["W"]
+      - nom: evaluation
+    # « vraie » en premier : c'est le DEFAULT transmis au dev agent — les
+    # exécutions de contraste a=0.0/a=1.0 tournent avec ce default, le
+    # contraste en a s'établit donc sur la mémoire vraie.
+    temoins:
+      - {nom: "Témoin vraie", parametre: temoin, valeur: vraie}
+      - {nom: "Témoin sans_memoire", parametre: temoin, valeur: sans_memoire}
+      - {nom: "Témoin permutee", parametre: temoin, valeur: permutee}
+      - {nom: "Témoin non_selective", parametre: temoin, valeur: non_selective}
+      - {nom: "Témoin nouveaux", parametre: temoin, valeur: nouveaux}
+      - {nom: "Témoin memoire_seule", parametre: temoin, valeur: memoire_seule}
+    metriques:
+      - {nom: old_mse_phase1, moment: apres_phase1}
+      - {nom: old_mse, moment: apres_phase2}
+      - {nom: new_mse, moment: apres_phase2}
+    predictions_falsifiables:
+      - "Si la mémoire est protégée, old_mse reste proche de old_mse_phase1 quelle que soit la valeur de a."
+      - "Sans protection, old_mse croît fortement avec a."
+    criteres_validite:
+      - "Les 5 témoins exécutés avec graines appariées"
+      - "Phases attestées dans l'ordre déclaré"
+    criteres_soutien:
+      - "old_mse reste bas après phase2 pour toutes les valeurs de a"
+    criteres_refutation:
+      - "old_mse croît avec a"
+    criteres_ouverte:
+      - "Résultat ambigu (gain non monotone en a)"
+    archive_predictions: true
+integrite_modele:
+  # Mission 024bis : reprise 024 — décision P1 par contrastes sur le
+  # banc neuro (exécutions sans contrat, I6), mode scientifique.
+  gate:
+    propositions: [P1]
+  actif: true
+  max_tokens_modele_canonique: 1200
+  max_controles_injectes: 5
+  construction_llm: false
+  arbitre_llm: true
+  modele_arbitre: gpt-oss-120b
+  degrade_autorise: true
+contexte:
+  max_history_messages: 5
+  max_tokens_resume_tour: 800
+  max_tokens_memoire_longue: 2500
+  context_warning_threshold: 20000
+  fichier_memoire_longue: memoire_longue.md
+  modele_memoire_longue: deepseek
+memoire:
+  fichier: memoire.json
+  verifications: verifications.json
+  invitations: invitations.json
+  limite_resume: 15
+logs:
+  appels_api: logs/appels_api.jsonl
+  recherche_web: logs/recherche_web.jsonl
+  context_warnings: logs/context_warnings.log
+tavily:
+  api_key_env: TAVILY_API_KEY
+  max_resultats: 5
+  max_recherches_par_agent_tour: 2
+  cout_par_recherche_usd: 0.008
+validation_invitations:
+  verification_url_obligatoire: true
+  cout_max_par_appel_eur: 0.05
+  taux_usd_eur: 0.92
+  estimation_tokens_contexte: 12000
+  estimation_tokens_reponse: 2000
+  liste_noire:
+  - gpt-5-preview
+  plafond_agents: 15
+  bornage_mission: true
+fournisseurs:
+  sans_cle:
+    pollinations:
+      base_url: https://text.pollinations.ai/openai
+      priorite: 1
+      min_intervalle_s: 16
+  avec_cle:
+    groq:
+      base_url: https://api.groq.com/openai/v1
+      api_key_env: GROQ_API_KEY
+      priorite: 1
+      sonde_modele: openai/gpt-oss-120b
+    mistral:
+      base_url: https://api.mistral.ai/v1
+      api_key_env: MISTRAL_API_KEY
+      priorite: 2
+      sonde_modele: mistral-small-latest
+    deepseek:
+      base_url: https://api.deepseek.com
+      api_key_env: DEEPSEEK_API_KEY
+      priorite: 3
+      sonde_modele: deepseek-chat
+    together:
+      base_url: https://api.together.xyz/v1
+      api_key_env: TOGETHER_API_KEY
+      priorite: 4
+      sonde_modele: Qwen/Qwen3.5-9B
+    fireworks:
+      base_url: https://api.fireworks.ai/inference/v1
+      api_key_env: FIREWORKS_API_KEY
+      priorite: 5
+      sonde_modele: accounts/fireworks/models/gpt-oss-120b
+modeles:
+  gpt-oss-120b:
+    # 23/11/2026 : groq RETIRÉ de cette chaîne. Son plafond TPM est de 8 000
+    # alors que nos prompts font 11 000 à 35 000 tokens (mesuré sur les
+    # journaux) : tout appel groq était structurellement impossible (413).
+    # Together sert le MÊME modèle au même tarif (0.15/0.60), contexte 131k,
+    # sans plafond — vérifié à 21 134 tokens avec function-calling.
+    connecteurs:
+    - fournisseur: together
+      modele_id: openai/gpt-oss-120b
+    - fournisseur: deepseek
+      modele_id: deepseek-chat
+    - fournisseur: together
+      modele_id: zai-org/GLM-5.3-Flash
+  deepseek:
+    connecteurs:
+    - fournisseur: deepseek
+      modele_id: deepseek-chat
+    - fournisseur: together
+      modele_id: Qwen/Qwen3.5-9B
+    - fournisseur: together
+      modele_id: zai-org/GLM-5.3-Flash
+  mistral:
+    connecteurs:
+    - fournisseur: mistral
+      modele_id: mistral-small-latest
+    - fournisseur: pollinations
+      modele_id: openai
+  qwen-3:
+    connecteurs:
+    - fournisseur: together
+      modele_id: Qwen/Qwen3.5-9B
+    - fournisseur: deepseek
+      modele_id: deepseek-chat
+    - fournisseur: together
+      modele_id: zai-org/GLM-5.3-Flash
+  # 4e famille (23/11/2026) : lignée Zhipu, distincte des trois autres.
+  # 0.15/0.50 $ par Mtok, contexte 1 M, vérifiée à 36 574 tokens avec outils.
+  # Sert de secours partout et reste disponible pour un agent recruté.
+  glm-5:
+    connecteurs:
+    - fournisseur: together
+      modele_id: zai-org/GLM-5.3-Flash
+    - fournisseur: deepseek
+      modele_id: deepseek-chat
+    - fournisseur: together
+      modele_id: Qwen/Qwen3.5-9B
+  gemma-3:
+    connecteurs:
+    - fournisseur: together
+      modele_id: google/gemma-3-27b-it
+    - fournisseur: pollinations
+      modele_id: openai
+  phi-4:
+    connecteurs:
+    - fournisseur: fireworks
+      modele_id: accounts/fireworks/models/phi-4
+    - fournisseur: pollinations
+      modele_id: openai
+cout_par_million_tokens:
+  glm-5: { entree: 0.15, sortie: 0.50 }   # zai-org/GLM-5.3-Flash chez Together, tarif lu dans /v1/models le 23/11/2026
+  gpt-oss-120b:
+    entree: 0.15
+    sortie: 0.6
+  deepseek:
+    entree: 0.33
+    sortie: 0.99
+  mistral:
+    entree: 0.1
+    sortie: 0.3
+  qwen-3:
+    entree: 0.2
+    sortie: 0.6
+  gemma-3:
+    entree: 0.0
+    sortie: 0.0
+  phi-4:
+    entree: 0.07
+    sortie: 0.14
+agents:
+# 22/11/2026 — DIVERSITÉ DES MODÈLES : une famille différente par agent.
+# Avant, 2 agents sur 3 partageaient gpt-oss-120b via groq/fireworks : la
+# mission 024 a perdu 56 appels sur 113 (groq TPM 8000 dépassé, fireworks 404)
+# et deepseek a porté la session seul — monoculture de fait. Un seul agent
+# reste sur groq, ce qui divise d'autant la pression TPM.
+- nom: Documentaliste
+  role: Documentaliste scientifique
+  modele: qwen-3
+  prompt: prompts-002/documentaliste.txt
+  connecteurs:
+  - together
+  - deepseek
+- nom: Concepteur
+  role: Concepteur scientifique
+  modele: deepseek
+  prompt: prompts-002/concepteur.txt
+  connecteurs:
+  - deepseek
+  - together
+- nom: Critique
+  role: Critique scientifique
+  modele: deepseek
+  prompt: prompts-002/critique.txt
+  connecteurs:
+  - together
+  - deepseek

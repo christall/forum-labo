@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le laboratoire autonome — briques et assemblages neuronaux</title>
+<style>
+  :root { --fond:#14181d; --carte:#1e252d; --texte:#e8e4da; --accent:#e0b458;
+          --vert:#7fb069; --rouge:#c76b5e; --bleu:#6b93c7; --gris:#8a93a0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fond); color:var(--texte);
+         font-family:Georgia, "Times New Roman", serif; }
+  .diapo { display:none; min-height:100vh; padding:3.5rem 4rem 5rem;
+           max-width:1150px; margin:0 auto; }
+  .diapo.active { display:block; }
+  h1 { font-size:2.6rem; color:var(--accent); margin:0 0 .4rem; font-weight:normal; }
+  h2 { font-size:1.9rem; color:var(--accent); margin:0 0 1.2rem; font-weight:normal; }
+  h3 { font-size:1.2rem; color:var(--bleu); margin:1.6rem 0 .6rem; font-weight:normal; }
+  p, li { line-height:1.55; font-size:1.05rem; }
+  .sous { color:var(--gris); font-size:1.1rem; }
+  .carte { background:var(--carte); border-radius:10px; padding:1.4rem 1.6rem;
+           margin:1.2rem 0; border-left:4px solid var(--accent); }
+  .carte.vert { border-left-color:var(--vert); }
+  .carte.rouge { border-left-color:var(--rouge); }
+  table { border-collapse:collapse; width:100%; margin:1rem 0; font-size:.98rem; }
+  th, td { border:1px solid #3a4350; padding:.55rem .8rem; text-align:left;
+           vertical-align:top; }
+  th { background:#28313b; color:var(--accent); font-weight:normal; }
+  .t { color:var(--vert); } .nt { color:var(--rouge); }
+  .src { color:var(--gris); font-size:.85rem; }
+  svg { width:100%; height:auto; display:block; margin:1rem 0; }
+  .barre { position:fixed; bottom:0; left:0; right:0; height:44px;
+           background:#0d1116; display:flex; align-items:center;
+           justify-content:space-between; padding:0 2rem; font-size:.95rem;
+           color:var(--gris); }
+  .barre b { color:var(--texte); }
+  .barre .touche { border:1px solid #4a5560; border-radius:5px; padding:.15rem .5rem; }
+  code { background:#28313b; padding:.1rem .35rem; border-radius:4px;
+         font-family:ui-monospace, Menlo, monospace; font-size:.92em; }
+  .deux { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  @media (max-width:900px) { .deux { grid-template-columns:1fr; }
+    .diapo { padding:2rem 1.2rem 5rem; } }
+</style>
+</head>
+<body>
+
+<!-- ============ 1. TITRE ============ -->
+<section class="diapo active">
+  <h1>Le laboratoire autonome</h1>
+  <p class="sous">Briques neuronales certifiées et premiers assemblages — ce qu'on leur a trouvé, ce qu'on ne leur a pas trouvé.</p>
+  <div class="carte">
+    <p><b>Qu'est-ce que le laboratoire ?</b> Un collectif d'agents (Documentaliste, Concepteur, Critique) qui tourne en continu sur un serveur, sans opérateur entre les sessions. Il choisit ses questions, écrit ses protocoles, exécute ses expériences dans un bac à sable isolé, vérifie mécaniquement ses résultats, et décide de la suite. Chaque affirmation de ce document est sourcée vers une expérience vérifiée du registre (mention entre parenthèses).</p>
+    <p><b>Sa question de fond</b> : comment protéger ce qu'un petit réseau a appris quand on lui apprend autre chose ensuite — le problème de l'oubli catastrophique — et que se passe-t-il quand on <b>combine</b> plusieurs mécanismes de protection.</p>
+  </div>
+  <div class="carte vert">
+    <p><b>État au 07/12/2026</b> — 346 hypothèses, 303 expériences, <b>68 validées / 44 invalidées</b>, 198 enseignements méthodologiques, ~120 USD cumulés. La phase « structures élémentaires » est <b>certifiée 8/8 par le labo lui-même</b> (24/11). Le premier assemblage a été tenté (missions 164-167) : son bilan, honnête, est raconté en fin de document.</p>
+  </div>
+  <p class="src">Navigation : flèches ← → ou PageUp/PageDown. Chaque valeur chiffrée est lue dans le registre ou les synthèses tenues par le laboratoire.</p>
+</section>
+
+<!-- ============ 2. PARADIGME ============ -->
+<section class="diapo">
+  <h2>Le paradigme : deux tâches qui se succèdent</h2>
+  <svg viewBox="0 0 940 300" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="fl" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#e0b458"/></marker></defs>
+    <rect x="30" y="90" width="180" height="90" rx="10" fill="#1e252d" stroke="#7fb069" stroke-width="2"/>
+    <text x="120" y="125" text-anchor="middle" fill="#e8e4da" font-size="19">Tâche A</text>
+    <text x="120" y="152" text-anchor="middle" fill="#8a93a0" font-size="14">6 entrées → 2 sorties</text>
+    <line x1="215" y1="135" x2="285" y2="135" stroke="#e0b458" stroke-width="2.5" marker-end="url(#fl)"/>
+    <text x="250" y="122" text-anchor="middle" fill="#e0b458" font-size="14">apprentissage</text>
+    <rect x="290" y="90" width="180" height="90" rx="10" fill="#1e252d" stroke="#6b93c7" stroke-width="2"/>
+    <text x="380" y="125" text-anchor="middle" fill="#e8e4da" font-size="19">Tâche B</text>
+    <text x="380" y="152" text-anchor="middle" fill="#8a93a0" font-size="14">apprise APRÈS A</text>
+    <line x1="475" y1="135" x2="545" y2="135" stroke="#e0b458" stroke-width="2.5" marker-end="url(#fl)"/>
+    <text x="510" y="122" text-anchor="middle" fill="#e0b458" font-size="14">apprentissage</text>
+    <rect x="550" y="55" width="170" height="70" rx="10" fill="#1e252d" stroke="#c76b5e" stroke-width="2"/>
+    <text x="635" y="86" text-anchor="middle" fill="#e8e4da" font-size="18">Test de A</text>
+    <text x="635" y="110" text-anchor="middle" fill="#c76b5e" font-size="14">old_mse_brut</text>
+    <rect x="740" y="55" width="170" height="70" rx="10" fill="#1e252d" stroke="#7fb069" stroke-width="2"/>
+    <text x="825" y="86" text-anchor="middle" fill="#e8e4da" font-size="18">Test de B</text>
+    <text x="825" y="110" text-anchor="middle" fill="#7fb069" font-size="14">new_mse_brut</text>
+    <text x="470" y="240" text-anchor="middle" fill="#e8e4da" font-size="20">L'oubli = la performance sur A après avoir appris B</text>
+    <text x="470" y="272" text-anchor="middle" fill="#8a93a0" font-size="16">Chaque mécanisme de protection est jugé sur old_mse_brut : la rétention RÉELLE dans les poids, avant toute fusion</text>
+  </svg>
+  <div class="carte">
+    <p><b>Pourquoi « brut » ?</b> Le laboratoire a appris (et consigné) que la mesure doit être prise <i>dans les poids</i>, avant la fusion de sortie : une mémoire externe peut masquer l'oubli des poids en corrigeant la sortie. « old_mse_brut » distingue donc ce que les poids ont retenu de ce que le système affiche.</p>
+  </div>
+</section>
+
+<!-- ============ 3. BRIQUE KV ============ -->
+<section class="diapo">
+  <h2>Brique 1 — la mémoire externe KV</h2>
+  <p class="sous">Une table clés→valeurs apprise sur la tâche A, relue et <b>fusionnée à la sortie</b> pendant la tâche B. Le réseau n'a rien à retenir : la table retient pour lui.</p>
+  <svg viewBox="0 0 940 360" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="fl2" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#e8e4da"/></marker></defs>
+    <text x="60" y="60" fill="#e8e4da" font-size="18">Entrées (6)</text>
+    <rect x="70" y="80" width="160" height="150" rx="8" fill="#1e252d" stroke="#6b93c7" stroke-width="2"/>
+    <text x="150" y="150" text-anchor="middle" fill="#e8e4da" font-size="17">Couche tanh</text>
+    <text x="150" y="175" text-anchor="middle" fill="#8a93a0" font-size="14">6 → 2</text>
+    <text x="150" y="200" text-anchor="middle" fill="#8a93a0" font-size="13">poids appris</text>
+    <line x1="235" y1="155" x2="330" y2="110" stroke="#e8e4da" stroke-width="2" marker-end="url(#fl2)"/>
+    <rect x="335" y="70" width="170" height="80" rx="8" fill="#1e252d" stroke="#7fb069" stroke-width="2"/>
+    <text x="420" y="100" text-anchor="middle" fill="#e8e4da" font-size="17">Sortie du réseau</text>
+    <text x="420" y="126" text-anchor="middle" fill="#8a93a0" font-size="13">ce que les poids donnent</text>
+    <rect x="70" y="250" width="200" height="80" rx="8" fill="#1e252d" stroke="#e0b458" stroke-width="2"/>
+    <text x="170" y="283" text-anchor="middle" fill="#e0b458" font-size="17">Table KV</text>
+    <text x="170" y="307" text-anchor="middle" fill="#8a93a0" font-size="13">clés → valeurs de la tâche A</text>
+    <line x1="275" y1="290" x2="360" y2="140" stroke="#e0b458" stroke-width="2.5" marker-end="url(#fl2)"/>
+    <text x="330" y="230" fill="#e0b458" font-size="15">fusion λ = 0,5</text>
+    <rect x="580" y="70" width="300" height="100" rx="8" fill="#1e252d" stroke="#7fb069" stroke-width="2"/>
+    <text x="730" y="102" text-anchor="middle" fill="#e8e4da" font-size="17">Sortie fusionnée</text>
+    <text x="730" y="128" text-anchor="middle" fill="#8a93a0" font-size="13">0,5 × réseau + 0,5 × table</text>
+    <text x="730" y="152" text-anchor="middle" fill="#7fb069" font-size="13">= ce que le système affiche</text>
+    <line x1="510" y1="110" x2="575" y2="110" stroke="#e8e4da" stroke-width="2" marker-end="url(#fl2)"/>
+  </svg>
+  <div class="deux">
+    <div class="carte vert"><h3 style="margin-top:0">Trouvé (validé)</h3>
+      <ul><li>La table <b>protège la sortie, pas les poids</b> : old_mse_brut ne bouge pas (212/213/217/219/223).</li>
+      <li>Le <b>contenu</b> de la table compte : permuté, il ne protège plus (66-69).</li>
+      <li>Gain de rétention croissant avec la force de fusion a, plafonnant près du plafond arithmétique (1−λ)² = 4× (66-69, 014g).</li></ul></div>
+    <div class="carte rouge"><h3 style="margin-top:0">Non trouvé (réfuté)</h3>
+      <ul><li><b>Aucune protection des poids eux-mêmes</b> : la fusion masque, elle ne préserve pas.</li>
+      <li>La sortie fusionnée n'est <b>pas</b> la rétention (post-fusion = rétention — RÉFUTÉ, 024bis).</li></ul></div>
+  </div>
+</section>
+
+<!-- ============ 4. BRIQUE REJEU ============ -->
+<section class="diapo">
+  <h2>Brique 2 — le rejeu dans les poids (banc quatre bras)</h2>
+  <p class="sous">Pendant l'apprentissage de B, on rejoue des exemples de A <i>dans les poids</i>. Quatre bras comparent les stratégies ; les chiffres sont ceux de l'expérience 228 (VALID, 40 enregistrements).</p>
+  <svg viewBox="0 0 940 430" xmlns="http://www.w3.org/2000/svg">
+    <text x="470" y="40" text-anchor="middle" fill="#e8e4da" font-size="18">Un même réseau tanh 6→2, quatre façons d'apprendre la tâche B :</text>
+    <g>
+      <rect x="30" y="70" width="200" height="120" rx="8" fill="#1e252d" stroke="#8a93a0" stroke-width="2"/>
+      <text x="130" y="105" text-anchor="middle" fill="#e8e4da" font-size="17">gelé</text>
+      <text x="130" y="132" text-anchor="middle" fill="#8a93a0" font-size="13">poids figés pendant B</text>
+      <text x="130" y="160" text-anchor="middle" fill="#8a93a0" font-size="13">plancher : old ≈ 0,00227</text>
+    </g>
+    <g>
+      <rect x="255" y="70" width="200" height="120" rx="8" fill="#1e252d" stroke="#c76b5e" stroke-width="2"/>
+      <text x="355" y="105" text-anchor="middle" fill="#e8e4da" font-size="17">no_replay</text>
+      <text x="355" y="132" text-anchor="middle" fill="#8a93a0" font-size="13">apprend B, rien d'autre</text>
+      <text x="355" y="160" text-anchor="middle" fill="#c76b5e" font-size="13">oubli fort : 0,030–0,068</text>
+    </g>
+    <g>
+      <rect x="480" y="70" width="200" height="120" rx="8" fill="#1e252d" stroke="#7fb069" stroke-width="2"/>
+      <text x="580" y="105" text-anchor="middle" fill="#e8e4da" font-size="17">contingent</text>
+      <text x="580" y="132" text-anchor="middle" fill="#8a93a0" font-size="13">rejoue les VRAIS exemples de A</text>
+      <text x="580" y="160" text-anchor="middle" fill="#7fb069" font-size="13">0,0054–0,0064</text>
+    </g>
+    <g>
+      <rect x="705" y="70" width="200" height="120" rx="8" fill="#1e252d" stroke="#c76b5e" stroke-width="2"/>
+      <text x="805" y="105" text-anchor="middle" fill="#e8e4da" font-size="17">non_contingent</text>
+      <text x="805" y="132" text-anchor="middle" fill="#8a93a0" font-size="13">rejoue des exemples PERMUTÉS</text>
+      <text x="805" y="160" text-anchor="middle" fill="#c76b5e" font-size="13">≈ 3,73 (détruit A)</text>
+    </g>
+    <text x="470" y="240" text-anchor="middle" fill="#e8e4da" font-size="19">Rejouer ce qui a vraiment été appris compte :</text>
+    <text x="470" y="272" text-anchor="middle" fill="#7fb069" font-size="17">contingent ≪ no_replay — et le contenu permuté détruit autant que l'oubli total</text>
+    <text x="470" y="330" text-anchor="middle" fill="#8a93a0" font-size="15">⚠ le paramètre --a du banc n'était pas lu par le code (paramètre mort, découvert par le labo)</text>
+    <text x="470" y="370" text-anchor="middle" fill="#c76b5e" font-size="16">Le rejeu réduit l'oubli, mais ne bat pas le plancher gelé en rétention absolue (0,0054 vs 0,00227)</text>
+  </svg>
+  <div class="deux">
+    <div class="carte vert"><h3 style="margin-top:0">Trouvé (validé)</h3>
+      <ul><li>Le rejeu <b>contingent bat le non-contingent à norme égale</b> (228).</li>
+      <li>Rejouer des exemples permutés équivaut à ne rien protéger (228, 3,73).</li></ul></div>
+    <div class="carte rouge"><h3 style="margin-top:0">Non trouvé</h3>
+      <ul><li>Le rejeu n'<b>améliore pas la rétention absolue</b> face au gelé (228 : contingent PIRE que gelé).</li>
+      <li><b>--a</b> du banc : déclaré mais jamais lu (grille en dur) — paramètre mort corrigé.</li></ul></div>
+  </div>
+</section>
+
+<!-- ============ 5. BRIQUE LIF ============ -->
+<section class="diapo">
+  <h2>Brique 3 — le réseau à impulsions LIF (64 neurones)</h2>
+  <p class="sous">Des neurones qui « déchargent » quand leur potentiel atteint un seuil — avec éligibilité synaptique, modulation, et une table KV optionnelle.</p>
+  <svg viewBox="0 0 940 300" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="120" cy="130" r="26" fill="#1e252d" stroke="#6b93c7" stroke-width="2.5"/>
+    <text x="120" y="136" text-anchor="middle" fill="#e8e4da" font-size="14">n₁</text>
+    <circle cx="230" cy="100" r="26" fill="#1e252d" stroke="#6b93c7" stroke-width="2.5"/>
+    <text x="230" y="106" text-anchor="middle" fill="#e8e4da" font-size="14">n₂</text>
+    <circle cx="230" cy="180" r="26" fill="#1e252d" stroke="#6b93c7" stroke-width="2.5"/>
+    <text x="230" y="186" text-anchor="middle" fill="#e8e4da" font-size="14">n₃</text>
+    <circle cx="340" cy="140" r="26" fill="#1e252d" stroke="#6b93c7" stroke-width="2.5"/>
+    <text x="340" y="146" text-anchor="middle" fill="#e8e4da" font-size="14">n₄</text>
+    <line x1="146" y1="130" x2="204" y2="105" stroke="#8a93a0" stroke-width="1.6"/>
+    <line x1="146" y1="130" x2="204" y2="175" stroke="#8a93a0" stroke-width="1.6"/>
+    <line x1="256" y1="100" x2="314" y2="135" stroke="#8a93a0" stroke-width="1.6"/>
+    <line x1="256" y1="180" x2="314" y2="145" stroke="#8a93a0" stroke-width="1.6"/>
+    <text x="120" y="230" text-anchor="middle" fill="#8a93a0" font-size="13">seuil 1, fuite 0,9</text>
+    <rect x="480" y="60" width="200" height="70" rx="8" fill="#1e252d" stroke="#e0b458" stroke-width="2"/>
+    <text x="580" y="90" text-anchor="middle" fill="#e0b458" font-size="15">éligibilité pré-synaptique</text>
+    <text x="580" y="114" text-anchor="middle" fill="#8a93a0" font-size="13">trace bornée par synapse</text>
+    <rect x="480" y="170" width="200" height="70" rx="8" fill="#1e252d" stroke="#7fb069" stroke-width="2"/>
+    <text x="580" y="200" text-anchor="middle" fill="#7fb069" font-size="15">modulation M</text>
+    <text x="580" y="224" text-anchor="middle" fill="#8a93a0" font-size="13">signal global par tâche</text>
+    <line x1="366" y1="140" x2="475" y2="95" stroke="#e0b458" stroke-width="1.6"/>
+    <line x1="366" y1="140" x2="475" y2="205" stroke="#7fb069" stroke-width="1.6"/>
+    <text x="710" y="140" fill="#8a93a0" font-size="15">+ KV optionnelle (λ = 0,5)</text>
+  </svg>
+  <div class="deux">
+    <div class="carte vert"><h3 style="margin-top:0">Trouvé (validé)</h3>
+      <ul><li>La grille de validation fait bouger la modulation (ch. 4).</li>
+      <li>Budget égal garanti entre bras ; graine contrôlable ; σ_mem croisable.</li></ul></div>
+    <div class="carte rouge"><h3 style="margin-top:0">Non trouvé (réfuté)</h3>
+      <ul><li>« L'assemblage dépasse ses composants » — RÉFUTÉ (029) : la composition n'a pas montré d'effet propre au-delà de ses pièces.</li>
+      <li>Le témoin « sans mémoire » du banc était invalide — RÉFUTÉ (031).</li></ul></div>
+  </div>
+</section>
+
+<!-- ============ 6. RÉFUTATIONS TRANSVERSES ============ -->
+<section class="diapo">
+  <h2>Ce que le laboratoire n'a PAS trouvé — les réfutations comptent</h2>
+  <p class="sous">La phase élémentaire a autant invalidé qu'établi. Ces « non trouvés » sont des connaissances : ils ferment des pistes.</p>
+  <table>
+    <tr><th>Hypothèse testée</th><th>Verdict</th><th>Preuve</th></tr>
+    <tr><td>Une plasticité <b>apprise par méta-gradient</b> bat un coefficient réglé, à budget égal</td><td class="nt">RÉFUTÉE</td><td>025 — à effort égal, le réglé suffit</td></tr>
+    <tr><td>Les <b>projecteurs</b> contraignant les poids apportent un avantage spécifique</td><td class="nt">RÉFUTÉ</td><td>étape 1 (axe projecteurs)</td></tr>
+    <tr><td>La mémoire externe protège <b>les poids</b></td><td class="nt">RÉFUTÉ</td><td>212/213/217/219/223 — la sortie seulement</td></tr>
+    <tr><td>Le rejeu améliore la <b>rétention absolue</b> (vs gelé)</td><td class="nt">RÉFUTÉ</td><td>228 — 0,0054 vs 0,00227</td></tr>
+    <tr><td>Le rejeu <b>contingent bat le non-contingent</b> à norme égale</td><td class="t">VALIDÉ</td><td>228 — la seule voie de rejeu qui tient</td></tr>
+    <tr><td>Le <b>contenu</b> de la table KV compte (permuté = inutile)</td><td class="t">VALIDÉ</td><td>66-69</td></tr>
+  </table>
+  <div class="carte">
+    <p><b>La leçon de méthode la plus précieuse</b> : le laboratoire a appris à séparer ce que les <i>poids</i> retiennent de ce que le <i>système</i> affiche (old_mse_brut vs sortie fusionnée) — et à écrire ses critères de réfutation AVANT d'exécuter. La plupart de ses « non trouvés » sont des réfutations propres, pas des échecs de mesure.</p>
+  </div>
+</section>
+
+<!-- ============ 7. ASSEMBLAGE ============ -->
+<section class="diapo">
+  <h2>Le premier assemblage : rejeu dans les poids + KV de sortie</h2>
+  <p class="sous">Missions 164-167. La question : l'interaction rejeu × KV est-elle <b>additive</b> (chacun protège sa voie) ou <b>synergique</b> ?</p>
+  <svg viewBox="0 0 940 380" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="fl3" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#e8e4da"/></marker></defs>
+    <rect x="60" y="60" width="200" height="200" rx="8" fill="#1e252d" stroke="#6b93c7" stroke-width="2"/>
+    <text x="160" y="110" text-anchor="middle" fill="#e8e4da" font-size="17">Couche tanh 6→2</text>
+    <text x="160" y="140" text-anchor="middle" fill="#e8e4da" font-size="15">+ rejeu contingent</text>
+    <text x="160" y="165" text-anchor="middle" fill="#7fb069" font-size="14">dans les POIDS (tâche A rejouée)</text>
+    <text x="160" y="195" text-anchor="middle" fill="#8a93a0" font-size="13">→ protège les poids</text>
+    <rect x="400" y="60" width="200" height="200" rx="8" fill="#1e252d" stroke="#e0b458" stroke-width="2"/>
+    <text x="500" y="110" text-anchor="middle" fill="#e8e4da" font-size="17">Table KV</text>
+    <text x="500" y="140" text-anchor="middle" fill="#e0b458" font-size="15">fusion λ = 0,5</text>
+    <text x="500" y="165" text-anchor="middle" fill="#8a93a0" font-size="13">à la SORTIE</text>
+    <text x="500" y="195" text-anchor="middle" fill="#8a93a0" font-size="13">→ protège la sortie</text>
+    <line x1="265" y1="160" x2="395" y2="160" stroke="#e8e4da" stroke-width="2" marker-end="url(#fl3)"/>
+    <rect x="700" y="110" width="190" height="100" rx="8" fill="#1e252d" stroke="#7fb069" stroke-width="2"/>
+    <text x="795" y="150" text-anchor="middle" fill="#7fb069" font-size="16">Interaction ?</text>
+    <text x="795" y="176" text-anchor="middle" fill="#8a93a0" font-size="13">additive ou synergique ?</text>
+    <line x1="605" y1="160" x2="695" y2="160" stroke="#e8e4da" stroke-width="2" marker-end="url(#fl3)"/>
+    <text x="470" y="310" text-anchor="middle" fill="#e8e4da" font-size="19">Le design : bras rejeu_kv vs kv_seule vs contingent vs gelé, appariés par graine,</text>
+    <text x="470" y="342" text-anchor="middle" fill="#e8e4da" font-size="19">budget d'état compté en scalaires des deux côtés, critère d'interaction écrit d'avance</text>
+  </svg>
+  <div class="carte rouge">
+    <h3 style="margin-top:0">Bilan honnête (167) : le fil est clos — sans effet mesuré</h3>
+    <p><b>Pas un échec de la composition, un défaut de l'instrument.</b> Trois inférences vérifiées indépendamment établissent qu'aucune expérience du fil n'est à la fois <b>VALID + canal de mécanisme actif attesté + témoin déclaré</b> : 305 VALID (120 enregistrements, 12 graines) mais témoins absents et canal d'importance <b>inerte</b> ; 306 INVALID (témoin non exécuté) ; 298/299/303/304 INVALID. Le labo conclut : <i>« il n'a jamais eu un bras de mécanisme complet »</i> — et en tire R200 : <b>une métrique rendue n'est pas une métrique dérivée</b> (la clé existait, la valeur n'était pas calculée depuis l'objet itéré).</p>
+  </div>
+</section>
+
+<!-- ============ 8. DÉFAUT D'INSTRUMENT ============ -->
+<section class="diapo">
+  <h2>Ce que l'assemblage a révélé : l'instrument, pas le principe</h2>
+  <svg viewBox="0 0 940 330" xmlns="http://www.w3.org/2000/svg">
+    <rect x="60" y="80" width="260" height="140" rx="8" fill="#1e252d" stroke="#6b93c7" stroke-width="2"/>
+    <text x="190" y="120" text-anchor="middle" fill="#e8e4da" font-size="17">Bras « importance » (SI)</text>
+    <text x="190" y="148" text-anchor="middle" fill="#8a93a0" font-size="14">poids protégés ∝ importance</text>
+    <text x="190" y="176" text-anchor="middle" fill="#c76b5e" font-size="15">β ∈ {0 ; 0,05} seulement</text>
+    <text x="190" y="200" text-anchor="middle" fill="#c76b5e" font-size="14">canal INERTE — n'itère rien</text>
+    <line x1="330" y1="150" x2="430" y2="150" stroke="#c76b5e" stroke-width="3" stroke-dasharray="8 6"/>
+    <rect x="440" y="80" width="200" height="140" rx="8" fill="#1e252d" stroke="#c76b5e" stroke-width="2"/>
+    <text x="540" y="120" text-anchor="middle" fill="#e8e4da" font-size="17">Métrique rendue</text>
+    <text x="540" y="148" text-anchor="middle" fill="#c76b5e" font-size="14">clé présente…</text>
+    <text x="540" y="176" text-anchor="middle" fill="#c76b5e" font-size="14">…valeur NON dérivée</text>
+    <text x="540" y="200" text-anchor="middle" fill="#8a93a0" font-size="13">(R200, sur 305)</text>
+    <rect x="700" y="80" width="180" height="140" rx="8" fill="#1e252d" stroke="#e0b458" stroke-width="2"/>
+    <text x="790" y="120" text-anchor="middle" fill="#e0b458" font-size="16">Témoin</text>
+    <text x="790" y="148" text-anchor="middle" fill="#8a93a0" font-size="14">déclaré au registre ?</text>
+    <text x="790" y="176" text-anchor="middle" fill="#c76b5e" font-size="14">« — » sur 305/295/296/297</text>
+    <text x="470" y="280" text-anchor="middle" fill="#e8e4da" font-size="19">Trois exigences, jamais satisfaites ensemble : VALID + canal actif + témoin déclaré</text>
+    <text x="470" y="312" text-anchor="middle" fill="#8a93a0" font-size="16">La proposition 168 (réparation de l'instrument) est écrite, SOUTENUE, non encore exécutée</text>
+  </svg>
+  <div class="carte vert">
+    <p><b>Ce que ça dit du laboratoire</b> : il a détecté lui-même que ses propres expériences ne mesuraient pas ce qu'elles annonçaient — par relecture du code exécuté et convergence indépendante de trois inférences — puis a clos le fil plutôt que de publier un effet fantôme. C'est exactement le comportement pour lequel il a été construit.</p>
+  </div>
+</section>
+
+<!-- ============ 9. RÉCAPITULATIF ============ -->
+<section class="diapo">
+  <h2>Récapitulatif</h2>
+  <table>
+    <tr><th>Structure</th><th>Composition</th><th>Caractéristiques trouvées</th><th>Caractéristiques non trouvées</th></tr>
+    <tr><td><b>KV</b> (brique)</td><td>tanh 6→2 + table clés/valeurs fusionnée λ=0,5</td>
+        <td>protège la sortie ; le contenu compte ; gain ∝ a, plafond 4×</td>
+        <td>protection des poids ; fusion = rétention</td></tr>
+    <tr><td><b>Rejeu</b> (brique)</td><td>quatre bras : gelé / no_replay / contingent / non_contingent</td>
+        <td>contingent ≪ no_replay ; permuté = destructeur</td>
+        <td>rétention absolue > gelé ; --a fonctionnel</td></tr>
+    <tr><td><b>LIF 64</b> (brique)</td><td>impulsions + éligibilité + modulation + KV optionnelle</td>
+        <td>grille bouge m ; budget égal ; graines contrôlables</td>
+        <td>assemblage > composants ; témoin sans_memoire</td></tr>
+    <tr><td><b>Méta / projecteurs</b></td><td>plasticité apprise ; contrainte des poids</td>
+        <td>—</td>
+        <td>méta ne bat pas le réglé ; projecteurs sans avantage</td></tr>
+    <tr><td><b>rejeu_kv</b> (assemblage)</td><td>rejeu dans les poids + KV de sortie, simultanés</td>
+        <td>instrument pris en défaut (R200) ; fil clos proprement</td>
+        <td>interaction additive vs synergique — non mesurée à ce jour</td></tr>
+  </table>
+  <div class="carte">
+    <p><b>La suite</b> : la proposition 168 répare l'instrument de composition (canal relu dans la boucle de mise à jour, témoin déclaré, budget compté avant/après) puis le fil pourra être rouvert. Le laboratoire tourne en continu ; ses synthèses vivantes racontent l'état au jour le jour.</p>
+    <p class="src">Sources : registre du laboratoire (experiences 66-69, 212-228, 295-306), synthèses vivantes SYNTHESE-TECHNIQUE.md / SYNTHESE-BANALISEE.md (à jour au 07/12/2026), rapports des missions 014g, 024bis, 025, 029, 031, 084, 164-167. Document généré le 07/12/2026.</p>
+  </div>
+</section>
+
+<div class="barre"><span><b>Le laboratoire autonome</b> — briques et assemblages</span>
+  <span><span class="touche">←</span> <span class="touche">→</span> naviguer &nbsp;·&nbsp; <span id="num">1</span>/<span id="tot">9</span></span></div>
+
+<script>
+  const d = [...document.querySelectorAll('.diapo')];
+  let i = 0;
+  document.getElementById('tot').textContent = d.length;
+  function aller(n) { d[i].classList.remove('active');
+    i = (n + d.length) % d.length; d[i].classList.add('active');
+    document.getElementById('num').textContent = i + 1; window.scrollTo(0, 0); }
+  addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') aller(i + 1);
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') aller(i - 1);
+  });
+</script>
+</body>
+</html>

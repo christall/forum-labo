@@ -1,0 +1,129 @@
+phase: "Mission 085 CLOSE — gate LIVRABLE_HOLD : désignation faite et sourcée, proposition 086 rédigée mais pièce mal formée ; P1 NON_CONCLUANTE ; quota 0."
+axes:
+  - nom: "Fil principal — rejeu contingent vs non_contingent à norme L2 égale (hypothèse 195)"
+    statut: clos
+    verdict: "SOUTENUE — exp 228 EXPERIMENT_VALID en 073quater ; hypothèse 195 confirmée au registre."
+    sous_axes:
+      - nom: "P1 — contraste en régime non saturé (a=0) avec plancher gele"
+        statut: clos
+        verdict: "SOUTENUE (073quater)."
+      - nom: "P2 — coût d'acquisition mesuré sur le même design"
+        statut: clos
+        verdict: "SOUTENUE (073quater)."
+      - nom: "P3 — validité du contraste (table_zeros déclaré, bras réellement exécutés)"
+        statut: clos
+        verdict: "SOUTENUE (073quater) — exp 228 EXPERIMENT_VALID."
+  - nom: "Protection DANS les poids par la mémoire KV fusionnée (depuis 036/050)"
+    statut: clos
+    verdict: "RÉFUTÉ — la mémoire protège la sortie, pas les poids (036, 050 ; exp 228)."
+  - nom: "Contraste contenu-nul — bras β>0 à table de zéros (076 et 077)"
+    statut: clos
+    verdict: "VERDICT BIBLIOGRAPHIQUE ENREGISTRÉ (077) — sens établi hors labo depuis 1995 (Robins) ; labo : 234/235 VALID, 076 NON_CONCLUANTE, 233 INVALID."
+    sous_axes:
+      - nom: "Banc cinq bras avec bras contenu_nul"
+        statut: clos
+        verdict: "EXÉCUTÉ mais INVALIDE — exp 233 EXPERIMENT_INVALID."
+      - nom: "Variante secondaire à norme initiale appariée"
+        statut: clos
+        verdict: "DÉGÉNÉRÉE PAR CONSTRUCTION — ecart_relatif_norme = 0.000000."
+      - nom: "Traçabilité par graine et portée de (f)/(g)"
+        statut: clos
+        verdict: "RÉFUTÉ sur 233 — colonne seed à None."
+      - nom: "Novelty-check littérature (existence, couverture, dose)"
+        statut: clos
+        verdict: "TRANCHE PAR LA LITTÉRATURE ; dose NON CONCLUANTE (HTTP 403)."
+      - nom: "Localisation du motif d'invalidité t/u/s"
+        statut: clos
+        verdict: "CAUSE ÉTABLIE — poids_concernes en PROSE ; valider_contrat refuse toute valeur non-liste."
+      - nom: "Classification (g) du bras contenu_nul et DECISION P1"
+        statut: clos
+        verdict: "NON_CONCLUANTE (076) — 0.004370/0.004424 à a=0, chevauchant no_replay."
+  - nom: "Question 078 — pseudorehearsal (entrées i.i.d.) vs attraction vers une cible nulle"
+    statut: clos
+    verdict: "NON_CONCLUANTE (078) — exp 237 VALID (8 graines) réfute la prédiction croisée : cible_nulle meilleur 8/8 (sens INVERSE) ; exp 236 INVALID."
+    sous_axes:
+      - nom: "Sourçage I6 — Robins 1995 et French 1999"
+        statut: clos
+        verdict: "NON CONCLUANT — HTTP 403, aucun contenu citable (R75)."
+      - nom: "Écriture du banc à quatre bras et de son contrat"
+        statut: clos
+        verdict: "EXÉCUTÉ — exp 236 (INVALID) puis 237 (VALID)."
+      - nom: "Couverture de mise à jour par bras et bande gele mécanique"
+        statut: clos
+        verdict: "NON TESTÉ — prédiction annoncée, non lue dans 237."
+      - nom: "Dissociation des deux axes confondus"
+        statut: clos
+        verdict: "LIMITE CONSIGNÉE puis REPRISE — 079 la désigne comme question 080."
+      - nom: "Exécution et lecture des résultats"
+        statut: clos
+        verdict: "EXÉCUTÉ — 237 relue par graine : réfutation croisée 8/8."
+  - nom: "Question 080 — dissociation support d'entrée × règle de cible sur le banc 237"
+    statut: clos
+    verdict: "NON_TESTEE (080) — métriques d'appariement par graine non rendues par aucun canal ; aucune valeur citée, aucune expérience exécutée."
+    sous_axes:
+      - nom: "Novelty-check de la dissociation entrée × cible"
+        statut: clos
+        verdict: "ÉTABLI (079) — Atkinson ; Li & Hoiem [CLAIM_SUPPORTE] ne tracent pas le croisement."
+      - nom: "Couverture littéraire du support i.i.d."
+        statut: clos
+        verdict: "NON CONCLUANT — quota épuisé, nouveauté INDÉTERMINÉE (R75)."
+      - nom: "Exécution de l'expérience croisée 2×2"
+        statut: clos
+        verdict: "NON EXÉCUTÉE — aucun chiffre produit."
+      - nom: "Lecture de la couverture et de la bande gele"
+        statut: clos
+        verdict: "NON TESTÉ — motif de la décision NON_TESTEE."
+      - nom: "Cartographie bras ↔ cellules du plan 2×2 (code)"
+        statut: clos
+        verdict: "ÉTABLIE PAR LECTURE DE CODE — levier confiné au biais à support nul."
+      - nom: "Provenance des chiffres du banc 078 (« 0 enreg. »)"
+        statut: clos
+        verdict: "INFÉRENCE VÉRIFIÉE — défaut de format d'enregistrement."
+  - nom: "Question 081 — désignation de la suite + novelty-check de la proposition 82"
+    statut: clos
+    verdict: "SOUTENUE (081) — proposition 82 écrite, autonome, au format canonique ; novelty-check à deux [CLAIM_SUPPORTE] mais NON définitif ; quota 0/0."
+    sous_axes:
+      - nom: "Bilan, inférence sur 238, novelty-check, rédaction de 82, exécution"
+        statut: clos
+        verdict: "TOUT CLOS — bilan conforme à I1 ; règle de cible inerte dans 238 ; seuil I2 atteint avec réserve ; 82 écrite ; aucune exécution."
+  - nom: "Question 084 — plan factoriel support × règle de cible sur banc neuf (240)"
+    statut: clos
+    verdict: "NON_CONCLUANTE (084) — exp 240 VALID mais deux des trois cellules par support sont des doublons mécaniques : séparabilité non identifiable."
+    sous_axes:
+      - nom: "Écrire et exécuter le banc 240"
+        statut: clos
+        verdict: "EXÉCUTÉ — exp 240 EXPERIMENT_VALID, 8 graines, 72 enregistrements."
+      - nom: "Trace non dupliquée par facteur (vérification sur le code)"
+        statut: clos
+        verdict: "RÉFUTÉ — gele ≡ no_replay bit-pour-bit ; nul_recalculee ≡ nul|courante au chiffre ; aucun delta par bloc."
+      - nom: "Métrique de coût honnête dans 240"
+        statut: clos
+        verdict: "RÉFUTÉ — ops_rule constant (= 8) et non rendu par lire_resultats."
+      - nom: "Témoin d'équivalence falsifiable (atol_nul_recalculee)"
+        statut: clos
+        verdict: "RÉFUTÉ — atol ≈ 44.8 > max old_mse 8.77 : non falsifiable (R91)."
+      - nom: "Agrégat de cellule non pollué"
+        statut: clos
+        verdict: "RÉFUTÉ — (iid,courante) mélange 8 runs actifs et 16 rows témoins (R90)."
+      - nom: "Prémisse « cible courante = auto-distillation en ligne »"
+        statut: clos
+        verdict: "RÉFUTÉ par le code exécuté — y_rep calculé avant la boucle : cible figée."
+  - nom: "Question 085 — désignation de la suite + novelty-check de la proposition 086"
+    statut: clos
+    verdict: "NON_CONCLUANTE (085, gate LIVRABLE_HOLD) — proposition 086 rédigée et novelty-check sourcé, mais pièce ferme mal formée (multiples_debuts ; multiples_fins) et DRIFT_MAJOR ; quota 0."
+    sous_axes:
+      - nom: "Bilan des acquis (I1) et novelty-check des finalistes (I2)"
+        statut: clos
+        verdict: "FAIT — 6 sources citables ([CLAIM_SUPPORTE] Brignac, Chaudhry, GRASP, Fedus, 2506.04377, 2404.10758 ; 2 [URL_OK]) ; Robins 403."
+      - nom: "Désignation de la suite (fil retenu et justification)"
+        statut: clos
+        verdict: "DÉSIGNÉ — trace mesurable non dupliquée par facteur + coût réel par bloc, croisé avec la dose ; consolidation recadrée."
+      - nom: "Rédaction de la proposition 086 (livrable lançable)"
+        statut: clos
+        verdict: "ÉCRITE mais PIÈCE MAL FORMÉE — marqueurs dupliqués, alignement non vérifiable."
+      - nom: "Exécution d'expérience en 085"
+        statut: clos
+        verdict: "NON EXÉCUTÉE — quota 0."
+  - nom: "Interface, contrat expérimental et discipline de lecture/novelty-check"
+    statut: en_cours
+    verdict: "R66, R67, R68, R71, R72, R73, R75, R79, R80, R82, R84, R86, R90, R91 ; 085 : un marqueur de découpe ne se duplique jamais (R92)."

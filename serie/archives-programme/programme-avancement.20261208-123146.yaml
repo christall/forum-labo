@@ -1,0 +1,45 @@
+phase: "Composition 1 : point de calcul de I_s localisé hors boucle cellule (197), formule de double différence validée par le banc 329 ; composition 2 priorité 1 ; proposition 197 non écrite"
+objectif_experiences: 120
+axes:
+  - nom: "Composition 1 — rejeu contingent × importance paramétrique ancrée (SI)"
+    type: question
+    statut: en_cours
+    verdict: "Verdict ENREGISTRÉ sur l'INSTRUMENT, non sur la composition : 324 (VALID) publie I_s constante ×4 cellules à graine fixée alors que les primaires diffèrent ⇒ R211 s'applique ; decal_term ≡ 0 ⇒ I5 non satisfait. 197 : point de calcul localisé (liste_I_s accumulée hors boucle cellule) et banc 329 montrant la formule correcte et vivante ⇒ défaut d'implémentation, pas interaction nulle. Bascule : priorité 1 à la composition 2 — axe OUVERT."
+    sous_axes:
+      - nom: "191-A — banc neuf à grille bouclée réalisable (4 cellules × 16 graines, phases statiques, phase neutre) ?"
+        statut: clos
+        verdict: "OUI — VALIDÉ en 191 (exp. 324) : I1, I4, I8 satisfaits, I2 formellement (4 cellules / 16 graines) ; old_mse_brut ∈ [0.042008 ; 1.565021] sur 60 lignes relues, les quatre cellules produisent des modèles distincts."
+      - nom: "191-B — I_s est-elle effectivement calculée sur les quatre cellules de la graine ?"
+        statut: clos
+        verdict: "NON — RÉFUTÉ en 191 : I_s constante sur les quatre cellules d'une graine alors que les entrées varient. 197 : ligne fautive LOCALISÉE — liste_I_s / liste_I_s_corrige accumulées HORS de la boucle cellule, au niveau graine, alors que les primaires sont émises dans la boucle cellule (code exécuté, fenêtre 8000–11768 ; réserve : la ligne de formule est au-delà de la fenêtre)."
+      - nom: "191-C — correction de désappariement (I5) et plancher de bruit (I9) publiés et opérants ?"
+        statut: clos
+        verdict: "NON — RÉFUTÉ : decal_term ≡ 0 et I_s_corrige ≡ I_s sur 64 lignes ⇒ ni (a) ni (b) de I5 n'est exécutée ; I9 sans référent, I10 non consommé. Clos en 197 comme non exécuté, non comme non mesurable."
+      - nom: "196-A — les métriques PRIMAIRES de 324 vivent-elles et le mécanisme SI agit-il ?"
+        statut: clos
+        verdict: "OUI — VALIDÉ en 196 (lecture par graine de 324, 60/64 lignes) : old_mse_brut et new_mse varient avec les DEUX facteurs à graine fixée (seed 0 : 0.7687/0.2953/0.1723/0.2301 ; seed 8 : 1.1593/0.4126/0.0664/0.2142) ; SI améliore old_mse_brut à rejeu=0 et le dégrade à rejeu=1 ⇒ interaction présente, de signe contextuel. Budgets vivants et relus (si 17/0, rejeu 56/0, seeds 0–15)."
+      - nom: "197-A — la dérivation de la double différence est-elle en cause ?"
+        statut: clos
+        verdict: "NON — RÉFUTÉ en 197 par le banc de contrôle 329 (EXPERIMENT_VALID) : le code exécuté (lu 0–8000/8798) contient la formule standard (old(0,0)−old(1,0))−(old(0,1)−old(1,1)) ; l'arithmétique reproduit les valeurs publiées (seed 0 : 0.531231 ; seed 12 : 0.043654) ; primaires vivantes ×4 cellules, diff_simple vivante (0.596437 = 0.768723 − 0.172286), témoin figee non tautologique (−0.007431). Diagnostic « défaut de formule » retiré par son auteur."
+  - nom: "Composition 2 — KV × rejeu (priorité 1 par bascule du 08/12)"
+    type: question
+    statut: ouvert
+    verdict: "Banc neuf, métrique post-fusion obligatoire ; bascule (Christophe 08/12) : priorité 1 dès que la composition 1 cesse d'être prioritaire. Acquis 193/194 sur 325/326 (VALID) : facteur KV sans effet mesurable sur les primaires de 325 ; old_mse_fusion de 325 = injection d'oracle de A ; I_s_fusion et I_s_brut constantes. Aucune composition tranchée."
+  - nom: "Chantier — discipline d'instrument des métriques dérivées"
+    type: chantier
+    statut: en_cours
+    verdict: "Règle née en 191 : un contrat vérifié n'empêche pas une métrique dérivée morte ⇒ auto-test d'écart nul à seuil a priori, publication par cellule ET par graine, decal_term non identiquement nul. 196 : trois critères mécanisables. 197 : critère AMENDÉ — la constance ×4 cellules à graine fixée n'est PAS une preuve de mort ; vérifier la formule et reproduire l'arithmétique avant de conclure. Non acté dans un contrat exécuté."
+    sous_axes:
+      - nom: "191/196 — énoncé des trois critères mécanisables de vie d'une dérivée"
+        statut: clos
+        verdict: "ÉNONCÉ — acquis 196 : (i) interaction calculée dans le code exécuté sur les primaires ; (ii) test de vie en précondition (non identique entre cellules à graine fixée) ; (iii) rétention et acquisition rapportées ensemble."
+      - nom: "197 — réfutation du test de vie tel qu'énoncé (constance ×4 cellules ≠ mort)"
+        statut: clos
+        verdict: "RÉFUTÉ en 197 : sur 329, I_s_cellule est identique ×4 cellules à graine fixée ALORS QUE la formule est correcte et l'arithmétique reproduite ⇒ la constance ×4 cellules est la signature d'une dérivée calculée par graine, pas d'une métrique morte. Le critère (ii) doit être complété par la vérification de formule et le recalcul arithmétique."
+      - nom: "Discipline actée dans un contrat EXÉCUTÉ (auto-test de vie en précondition)"
+        statut: ouvert
+        verdict: "Aucun contrat exécuté à ce jour n'implémente l'auto-test de vie en précondition ; le critère amendé n'est pas encore gravé dans un banc."
+  - nom: "Chantier — désignation de la suite et novelty-check sourcé"
+    type: chantier
+    statut: ouvert
+    verdict: "Verdict ENREGISTRÉ en 196 puis CONFIRMÉ en 197 : I2 (novelty-check sourcé) NON SATISFAIT — quota web épuisé (23 échecs en 196, 13 en 197, tours 1–8), ressources tracées mais lu=false, non citables comme preuve ; I3 NON SATISFAIT — proposition 197 non écrite (deuxième désignation pure consécutive sans livrable lançable) ; P1 = NON_CONCLUANTE en 196 (LIVRABLE_HOLD) et en 197 (LIVRABLE_OK, mission sans livrable formel). Risque SYNERgy 2022 (O1) non levé."

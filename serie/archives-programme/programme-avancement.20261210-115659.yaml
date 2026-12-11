@@ -1,0 +1,76 @@
+phase: "étape 3 — première structure neuronale fonctionnelle (méta 231 arbitrée, stratégie 232 SOUTENUE, suite désignée en 233 : proposition 234 pour la première version du prototype)"
+objectif_experiences: 120
+axes:
+  - nom: "Question 001 — Composition rejeu contingent × importance paramétrique ancrée (SI)"
+    type: question
+    statut: clos
+    verdict: "Verdict ENREGISTRÉ en 198, clos en 199, CONFIRMÉ en 211 (334 VALID : effet simple SI = +0.002013, IC [−0.010226 ; 0.012429], 12/16 ⇒ NON ÉTABLI) ; fil CLOS comme NON TRANCHABLE sur P=17."
+    sous_axes:
+      - nom: "191/196/197 — I_s morte, primaires vivantes, point de calcul localisé"
+        statut: clos
+        verdict: "324 VALID : I_s identique ×4 cellules (MORTE), primaires variant avec les DEUX facteurs ; 197 localise la faute."
+      - nom: "198/199 — interaction estimée puis fil clos sur verdict écrit d'avance"
+        statut: clos
+        verdict: "198 : interaction positive 16/16 en rétention, signe mixte en acquisition ; 199 : CLOS ; pseudo-IC « de main » INVALIDE_METHODOLOGIQUEMENT."
+      - nom: "211-A/B — effet simple du SI et validité du témoin si_permute"
+        statut: clos
+        verdict: "211-A : RÉFUTÉ comme établi (ess +0.002013, 12/16 ; ess − esp +0.000351, 11/16) ⇒ NON TRANCHABLE. 211-B : OUI pour la lettre (écarts non nuls 16/16), NON pour l'esprit (colonne publiée constante 0.0, témoin non apparié en dose)."
+  - nom: "Question 002 — Composition KV × rejeu"
+    type: question
+    statut: ouvert
+    verdict: "BORNÉE : 333 (209, VALID) publie I_kr = +0.0104 (sd 0.0479), 10/16, IC (−0.0126 ; 0.0327) ⇒ NON CONCLUANTE, borne ≲ 0.05 ; quatre artefacts sans verdict ⇒ I2 interdit un cinquième banc. En 228, le recalcul PAR GRAINE de 330 RÉFUTE « aucune interaction » (I_old +1.1596, I_new −0.1960, 16/16) sans rien certifier : 330 reste INVALIDE."
+    sous_axes:
+      - nom: "201-A→E — 330 : témoin, dérivée, kv, primaires"
+        statut: clos
+        verdict: "330 exécuté (16 graines, table non gelée en P2) ; dérivations jamais publiées ; registre temoins : — ; append de slots ⇒ trois mécanismes confondus. 201-E : new_mse dégradée 16/16 par kv et par rejeu, aucun bénéfice net (228 : rejeu→new +0.5413, rejeu→old −1.6986)."
+      - nom: "209-A / 228-A — interaction estimée puis recalculée par graine"
+        statut: clos
+        verdict: "209-A : RÉFUTÉ comme tranchée par 333 (IC contenant zéro ; 0.0 en cellule / 0.2045 par graine). 228-A : « interaction nulle » RÉFUTÉE, identité additive = artefact de moyenne."
+      - nom: "201-F — banc séparant les trois mécanismes confondus ?"
+        statut: ouvert
+        verdict: "NON TESTÉ : aucune soumission consommée ; design KV × rejeu jugé NON RECEVABLE en l'état (exigerait le code de 335 et une dispersion attendue CALCULÉE — R274)."
+  - nom: "Question 003 — Politique de tampon (équilibré vs déséquilibré) à capacité fixée"
+    type: question
+    statut: ouvert
+    verdict: "OUVERTE, bornée par un verdict ENREGISTRÉ en 221 (exp. 340, VALID) : écart déséquilibre − équilibre sur la MSE de A après B→C = IC [+0.000166 ; +0.003157], 12/16, dispersion 1.787 × ⇒ critère d'I6 ÉCHOUÉ ⇒ NON_CONCLUANTE ; axe testé ≠ axe sourcé (capacité/rang)."
+    sous_axes:
+      - nom: "221-A/B/C — banc exécuté, budget apparié, bras séparés"
+        statut: clos
+        verdict: "221-A OUI (seed 48/48, graines 0..15, phases A→B puis B→C, H=16/K=32/taux 0.8) ; 221-B SATISFAIT mais NON DISCRIMINANT (3200/3200/0, égalité par construction, R267) ; 221-C OUI, colonne bras DÉCORATIVE."
+      - nom: "221-D — le classement équilibré > déséquilibré se reproduit-il ou s'inverse-t-il ?"
+        statut: ouvert
+        verdict: "NON CONCLUANT (I6) : IC excluant zéro mais du côté DÉSÉQUILIBRÉ (12/16), dispersion 1.787 × > 0.5 × ; deux lectures REFUSÉES ; validité externe NON ÉTABLIE."
+  - nom: "Question 004 — Informativité de p001 : les baselines de référence discriminent-elles ?"
+    type: question
+    statut: clos
+    verdict: "CLOSE en 247 par DÉFAUT D'ATTESTATION : aucun chemin d'exécution des trois baselines (mlp/, rejeu/, kv_table/) sur p001 n'est exposé aux agents ; quota 6/6 INTACT ⇒ le quota n'est pas le blocage ; issue (iii) d'I8, fil CLOS, chiffres NON produits (aucun triplet 0/1/2, saturation NON TESTÉE, cout sans valeur)."
+    sous_axes:
+      - nom: "247-A — un point d'entrée d'exécution des baselines existe-t-il pour les agents ?"
+        statut: clos
+        verdict: "NON ATTESTÉ : lire_prototype = trois chemins de répertoires sans nom de module importable ; decrire_experience = 13+6 scripts, aucun ne désigne les baselines ; ou_sont_les_scripts = le code soumis s'exécute une fois dans dev-* et n'est JAMAIS ajouté à banc/ ⇒ « absence d'INSTRUMENT EXPOSÉ AUX AGENTS », NON preuve d'inaccessibilité de eval/."
+      - nom: "247-B — la voie « banc soumis » contourne-t-elle l'absence d'instrument ?"
+        statut: clos
+        verdict: "NON — deux motifs : (a) import RETIRÉ, un échec d'import serait INVALID/EXECUTED_UNVALIDATED (cf. 345/346 à 0 enregistrement) et ne fournit pas le « motif cité textuellement » d'I8(iii) ; (b) réimplémentation FERMÉE PAR I4, non par la technique."
+      - nom: "247-C — les métriques de p001 sont-elles publiées par graine et saturées ?"
+        statut: clos
+        verdict: "NON TESTÉ — aucun run : aucun triplet acquisition/retention/generalisation par graine 0/1/2, donc ni écart max−min ni saturation ; plafond nominal 1.0 DÉCLARÉ, non instancié ; cout sans valeur observée."
+  - nom: "Chantier — discipline d'instrument des métriques dérivées"
+    type: chantier
+    statut: clos
+    verdict: "Verdict ENREGISTRÉ en 201 (NÉGATIF PROPRE) : 196→199 (calcul dans le code exécuté, test de vie, identité par graine, témoin NON VALIDANT si la faute d'origine est reproduite) ; discipline APPLIQUÉE en 201, CONFIRMÉE en 211, ÉTENDUE en 218, 221, 228 et 247 — un EXPERIMENT_VALID atteste contrat↔code, ni l'activation du facteur, ni la lisibilité, ni la discrimination des compteurs ; une MOYENNE ne remplace pas le PAR GRAINE ; un artefact INVALID à 0 enregistrement n'est pas un motif opposable."
+  - nom: "Chantier — désignation de la suite et novelty-check sourcé"
+    type: chantier
+    statut: clos
+    verdict: "CLOS : sous-livrable ouvert en 228 SATISFAIT en 233 (proposition 234 complète et autonome, P1 SOUTENUE, LIVRABLE_OK) ; reconduit avec succès en 238, 240, 242, 244 et 246 (P1 SOUTENUE, novelty-checks de 21, 6, 3+5, 22 et 27 recherches ; écartées : AI-AGENT-Skills [404], FeynmanWiki [404]) ; P1 canonique FAIT en 218, CONFIRMÉ jusqu'en 247."
+  - nom: "Chantier — faisabilité instrumentale : un instrument non exposé n'est pas un objet inexistant"
+    type: chantier
+    statut: clos
+    verdict: "Verdict ENREGISTRÉ en 247 (NÉGATIF PROPRE) : la clôture d'un fil d'exécution se fait sur le DÉFAUT D'ATTESTATION, avec périmètre nommé (« aucun instrument exposé aux agents »), sans conclure à l'inaccessibilité de eval/ ni à l'inexistence des baselines ; un chemin de répertoire n'est pas un point d'entrée ; la fermeture par l'invariant (I4) n'est pas la fermeture par la technique ; une synthèse d'agent est un document de SECONDE MAIN (« testée sans trace », non « refermée »)."
+    sous_axes:
+      - nom: "247-1 — nommer le périmètre de la clôture au lieu de la sur-lire"
+        statut: clos
+        verdict: "APPLIQUÉ : « absence d'instrument exposé » ≠ « eval/ inaccessible » ≠ « baselines inexistantes » ; porte « point d'entrée de runner exposé par l'opérateur » NON TESTÉE POSITIVEMENT."
+      - nom: "247-2 — quatre contrôles consignés pour toute collecte future"
+        statut: clos
+        verdict: "ÉNONCÉS : moment de retention ; non-mélange des mécanismes ; plausibilité d'ordre de grandeur ; cohérence de grille (précision dans [0,1], à 12 essais sur {0, 1/12, …, 1} ; cout entier positif croissant) — NON APPLIQUÉS faute de run."
+indicateur_etape: prototypes

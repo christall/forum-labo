@@ -1,0 +1,284 @@
+titre: Laboratoire autonome — thème jumeau (recherche-ia)
+mission: '# Mission 012 — Recentrage scientifique : au-delà de la plasticité synaptique
+
+
+  ## MODÈLE CANONIQUE
+
+
+  ### Question exacte
+
+
+  > Quels mécanismes d''apprentissage, de mémoire, de plasticité, d''organisation
+  ou de coopération peuvent améliorer durablement les capacités d''un système intelligent
+  ?
+
+
+  ### Invariants
+
+
+  I1. Déclarer l''origine des codes, cibles, frontières de tâche, signaux d''erreur,
+  états et connaissances transmis.
+
+  I2. Mesurer ensemble rétention, acquisition et coût. Apparier les budgets ou publier
+  leur écart.
+
+  I3. Distinguer graines indépendantes, transformations d''un même problème et témoins
+  emboîtés. Fixer les comparaisons et les données tenues à part avant le calcul.
+
+  I4. Rendre toute revendication importante vérifiable par le code, le protocole,
+  les données et une reproduction indépendante.
+
+  I5. Maintenir une question expérimentale active ou en préparation. Un gain dans
+  un banc associatif ne vaut pas preuve de transfert.
+
+
+  ### Hors périmètre
+
+
+  Revendications biologiques ou générales sans preuve directe, optimisation répétée
+  sur les tâches de test, validation par consensus des agents, modification de l''architecture
+  du forum, reprise des hypothèses ou résultats du thème `recherche-ia` (indépendant,
+  mené par un autre agent).
+
+
+  ## Constat factuel qui motive ce cycle
+
+
+  Les cycles 006 à 010 (28 hypothèses enregistrées au nom du forum) ont **tous** exploré
+  des variantes de plasticité synaptique ou de protection locale des poids — crédit
+  synaptique, méta-plasticité à seuil glissant, gating modulaire. Aucune direction
+  sur la mémoire, le raisonnement, la coopération entre agents ou la réorganisation
+  architecturale n''a encore été choisie, malgré la liberté qui vous a toujours été
+  donnée de le faire. Ce n''est le signe d''aucune faute : chaque hypothèse était
+  légitime et testée sérieusement. Mais une recherche qui ne corrige et n''affine
+  qu''un seul type de mécanisme, cycle après cycle, dérive vers la correction successive
+  de variantes spécialisées plutôt que l''exploration large que ce laboratoire est
+  censé permettre.
+
+
+  Vous restez entièrement libres de vos choix. Rien ne vous interdit de revenir à
+  la plasticité synaptique si vous avez une raison scientifique de le faire. Mais
+  avant de choisir, considérez explicitement les directions suivantes, qui n''ont
+  encore jamais été tentées par ce forum :
+
+
+  - **Mémoire** : consolidation hors ligne, mémoire associative distincte des poids
+  synaptiques, rejeu (replay) d''expériences passées.
+
+  - **Raisonnement** : composition d''étapes, résolution de sous-problèmes, transfert
+  d''une procédure de raisonnement plutôt que d''un résultat.
+
+  - **Coopération** : plusieurs modules ou agents qui échangent de l''information,
+  partagent ou divisent une tâche, et dont la performance collective diffère de la
+  somme de leurs performances individuelles.
+
+  - **Organisation architecturale** : composition de modules réutilisables, réorganisation
+  de la structure elle-même en réponse à une tâche nouvelle (pas seulement l''ajustement
+  de poids à structure fixe).
+
+
+  ## Ce cycle n''a aucun protocole pré-écrit
+
+
+  C''est aux agents de ce forum, et à eux seuls, de :
+
+
+  1. **Choisir une direction** — en tenant compte du constat ci-dessus. Si vous choisissez
+  malgré tout une variante de plasticité synaptique, justifiez explicitement pourquoi
+  elle apporte quelque chose de nouveau par rapport aux 28 hypothèses déjà enregistrées
+  (consultables dans le registre).
+
+  2. **Formuler vous-mêmes une hypothèse testable et falsifiable**, puis l''enregistrer
+  avec `proposer_hypothese` **avant** tout appel à `demander_experience` ou `soumettre_developpement`.
+
+  3. **Consulter `decrire_experience` avant d''utiliser un script existant de `banc/`.**
+  Si aucun script existant ne convient — ce qui est probable pour une direction nouvelle
+  —, utiliser `soumettre_developpement`. Rappel : il exécute le code UNE SEULE FOIS
+  et rend le résultat dans sa propre réponse ; il n''installe rien de réutilisable
+  dans `banc/`.
+
+  4. **Exécuter, rapporter les métriques réellement définies par le script (en vérifiant
+  où elles sont calculées dans le code), et conclure honnêtement** — un contraste
+  nul, une hypothèse réfutée ou un échec d''interface sont des résultats valides.
+
+  5. **Enregistrer avec `proposer_enseignement`** toute erreur technique, erreur scientifique,
+  méthode efficace ou inefficace, ou contrôle utile que vous identifiez.
+
+
+  Le gate final (model_canonique) et toutes les protections existantes continuent
+  de s''appliquer normalement — rien n''est assoupli pour ce cycle.
+
+  '
+forum:
+  tours: 3
+  temperature: 0.8
+  max_tokens_reponse: 3200
+  max_allers_retours_outils: 10
+  cout_max_session_eur: 1.0
+  rapport:
+    mode: ecraser
+  synthese:
+    active: false
+    modele: gpt-oss-120b
+    modele_redacteur: deepseek
+  recharger_invites: false
+  outils_experimentaux: true
+  dev_agent:
+    type: opencode
+    provider: pollinations
+    modele: openai
+  budget_dev_agent_usd: 0.5
+  injecter_enseignements: true
+integrite_modele:
+  actif: true
+  max_tokens_modele_canonique: 1200
+  max_controles_injectes: 5
+  construction_llm: false
+  arbitre_llm: true
+  modele_arbitre: gpt-oss-120b
+  degrade_autorise: false
+contexte:
+  max_history_messages: 5
+  max_tokens_resume_tour: 800
+  max_tokens_memoire_longue: 2500
+  context_warning_threshold: 20000
+  fichier_memoire_longue: memoire_longue.md
+  modele_memoire_longue: deepseek
+memoire:
+  fichier: memoire.json
+  verifications: verifications.json
+  invitations: invitations.json
+  limite_resume: 15
+logs:
+  appels_api: logs/appels_api.jsonl
+  recherche_web: logs/recherche_web.jsonl
+  context_warnings: logs/context_warnings.log
+tavily:
+  api_key_env: TAVILY_API_KEY
+  max_resultats: 5
+  max_recherches_par_agent_tour: 2
+  cout_par_recherche_usd: 0.008
+validation_invitations:
+  verification_url_obligatoire: true
+  cout_max_par_appel_eur: 0.05
+  taux_usd_eur: 0.92
+  estimation_tokens_contexte: 12000
+  estimation_tokens_reponse: 2000
+  liste_noire:
+  - gpt-5-preview
+  plafond_agents: 15
+  bornage_mission: true
+fournisseurs:
+  sans_cle:
+    pollinations:
+      base_url: https://text.pollinations.ai/openai
+      priorite: 1
+      min_intervalle_s: 16
+  avec_cle:
+    groq:
+      base_url: https://api.groq.com/openai/v1
+      api_key_env: GROQ_API_KEY
+      priorite: 1
+      sonde_modele: openai/gpt-oss-120b
+    mistral:
+      base_url: https://api.mistral.ai/v1
+      api_key_env: MISTRAL_API_KEY
+      priorite: 2
+      sonde_modele: mistral-small-latest
+    deepseek:
+      base_url: https://api.deepseek.com
+      api_key_env: DEEPSEEK_API_KEY
+      priorite: 3
+      sonde_modele: deepseek-chat
+    together:
+      base_url: https://api.together.xyz/v1
+      api_key_env: TOGETHER_API_KEY
+      priorite: 4
+      sonde_modele: Qwen/Qwen3.5-9B
+    fireworks:
+      base_url: https://api.fireworks.ai/inference/v1
+      api_key_env: FIREWORKS_API_KEY
+      priorite: 5
+      sonde_modele: accounts/fireworks/models/gpt-oss-120b
+modeles:
+  gpt-oss-120b:
+    connecteurs:
+    - fournisseur: groq
+      modele_id: openai/gpt-oss-120b
+    - fournisseur: fireworks
+      modele_id: accounts/fireworks/models/gpt-oss-120b
+    - fournisseur: pollinations
+      modele_id: openai
+  deepseek:
+    connecteurs:
+    - fournisseur: deepseek
+      modele_id: deepseek-chat
+    - fournisseur: pollinations
+      modele_id: openai
+  mistral:
+    connecteurs:
+    - fournisseur: mistral
+      modele_id: mistral-small-latest
+    - fournisseur: pollinations
+      modele_id: openai
+  qwen-3:
+    connecteurs:
+    - fournisseur: together
+      modele_id: Qwen/Qwen3.5-9B
+    - fournisseur: pollinations
+      modele_id: openai
+  gemma-3:
+    connecteurs:
+    - fournisseur: together
+      modele_id: google/gemma-3-27b-it
+    - fournisseur: pollinations
+      modele_id: openai
+  phi-4:
+    connecteurs:
+    - fournisseur: fireworks
+      modele_id: accounts/fireworks/models/phi-4
+    - fournisseur: pollinations
+      modele_id: openai
+cout_par_million_tokens:
+  gpt-oss-120b:
+    entree: 0.15
+    sortie: 0.6
+  deepseek:
+    entree: 0.33
+    sortie: 0.99
+  mistral:
+    entree: 0.1
+    sortie: 0.3
+  qwen-3:
+    entree: 0.2
+    sortie: 0.6
+  gemma-3:
+    entree: 0.0
+    sortie: 0.0
+  phi-4:
+    entree: 0.07
+    sortie: 0.14
+agents:
+- nom: Documentaliste
+  role: Documentaliste scientifique
+  modele: gpt-oss-120b
+  prompt: prompts-002/documentaliste.txt
+  connecteurs:
+  - fireworks
+  - groq
+  - pollinations
+- nom: Concepteur
+  role: Concepteur scientifique
+  modele: deepseek
+  prompt: prompts-002/concepteur.txt
+  connecteurs:
+  - deepseek
+  - pollinations
+- nom: Critique
+  role: Critique scientifique
+  modele: gpt-oss-120b
+  prompt: prompts-002/critique.txt
+  connecteurs:
+  - fireworks
+  - groq
+  - pollinations

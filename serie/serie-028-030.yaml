@@ -1,0 +1,36 @@
+# Série 028-030 (23/11/2026) — enchaînement conditionnel niveau 2.
+# Suit les décisions de 027 : 028 ferme le fil ouvert (attribution vs accès,
+# désigné prioritaire), 029 reprend le fil neuro sur la métrique non
+# confondue, 030 consolide la phase à 8/8.
+budget_max_usd: 4.0
+arret_si: ["LIVRABLE_REJECTED"]
+missions:
+  - id: "028"
+    fichier: mission-028-attribution-acces.md
+    tours: 6
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1", "P2"]
+    suivant_si:
+      defaut: "029"
+  - id: "029"
+    fichier: mission-029-neuro-prefusion.md
+    tours: 6
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+    suivant_si:
+      defaut: "030"
+  - id: "030"
+    fichier: mission-030-consolidation-finale.md
+    tours: 6
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1", "P2", "P3"]
+    suivant_si: {}

@@ -1,0 +1,316 @@
+titre: Laboratoire autonome — thème jumeau (recherche-ia)
+mission: |
+  # Mission 141 — PROPOSITION DU LABO (mode ouvert)
+
+  ## MODÈLE CANONIQUE DE LA MISSION
+
+  ## Proposition de mission suivante (141)
+
+  ## MODÈLE CANONIQUE DE LA MISSION
+
+  **Question exacte** : Sur un banc numpy/BLAS figé, quel backend est chargé, sur quel chemin (GEMM ou GEMV) et dans quelle unité le seuil de dispatch s'applique-t-il, et la divergence bit-à-bit entre threads=1 et threads=4 (k=5) est-elle observable et attribuable — ou l'effectivité du multithread reste-t-elle non démontrable sur ce banc ?
+
+  **Invariants** :
+  - **I1. ÉTAT = SOURCES VIVANTES.** Lire `lire_archives` (SYNTHESE-TECHNIQUE.md puis SYNTHESE-BANALISEE.md) et `inventaire_experiences` avant tout. Exp 290 (cycle 139) est **EXPERIMENT_INVALID** (R169) : seules ses observations techniques sont citables.
+  - **I2. EFFECTIVITÉ À TROIS NIVEAUX, LE TROISIÈME DÉCLARÉ FAIBLE.** (a) variable d'env = *demande* ; (b) `threadpool_info()`/`num_threads`/`np.show_config()` = *existence du pool et identité du backend*, **jamais dispatch d'un appel** [CLAIM_SUPPORTE, README threadpoolctl] ; (c) observation d'appel : seul le ratio wall-clock t1/t4 est disponible, **contrôle de cohérence seulement**, jamais preuve du seuil (circulaire). Le contrat sépare « pool présent » de « appel dispatché ».
+  - **I3. BACKEND ET CHEMIN IDENTIFIÉS AVANT TOUTE COURBE.** Phase P1, lecture seule : backend (OpenBLAS/MKL) et **chemin + unité** du seuil — `GEMM_MULTITHREAD_THRESHOLD` est homogène à une taille dans `gemv.c` mais à un nombre d'opérations flottantes dans `gemm.c` [CLAIM_SUPPORTE, OpenBLAS #742]. Si MKL identifié : « variabilité nulle » seulement si CNR **activé** (`MKL_CBWR`/`mkl_cbwr_set`) ET threads **fixés intra-bras** [CLAIM_SUPPORTE, doc oneMKL CNR] ; CNR ne prédit rien entre threads différents.
+  - **I4. SÉQUENCEMENT VERROUILLÉ.** Toute métrique d'effectivité est écrite AVANT la première cellule de divergence ; une métrique d'identification écrite après la phase qu'elle conditionne ne teste rien. Le contrat déclare l'ordre, le code l'atteste par `_labo.phase()`.
+  - **I5. ÉMISSION SUFFIXÉE DÈS LA DÉCLARATION.** Chaque métrique déclarée sous son nom final avec suffixe littéral (ex. `divergence__gemm_t4_grande`), jamais de gabarit `__<bras>` (R160, R167, R169). Sortie = un **nombre** (comptes de runs distincts sur k=5, positions de bits divergentes), jamais un booléen. Métrique identique sur toutes les cellules ⇒ explication exigée (R120).
+  - **I6. SORTIES PRÉ-DÉCLARÉES, ASYMÉTRIQUES, SANS TROU, SANS SORTIE MORTE (R170, R171).** Toute sortie est un **prédicat binaire par cellule** (divergence observée oui/non à chaque (taille, chemin) déclaré) : aucune sortie ne dépend d'une tendance, donc la grille de 2 tailles suffit (R171). (1) durées t1/t4 indistinguables à grande taille, k=5 ⇒ **NON_CONCLUANTE bornée, fil clos sur ce banc** ; cette sortie n'autorise JAMAIS « le multithread n'est pas effectif » — k=5 borne un effet, il ne prouve pas une absence. (2) divergence observée sur toutes les cellules déclarées avec cohérence de durée ⇒ SOUTENUE. (3) divergence observée sur certaines cellules et pas d'autres, sans cohérence de durée ⇒ NON_CONCLUANTE. (4) backend non identifiable ⇒ NON_TESTEE, pas INVALID. (5) divergence observée MAIS ratio t1/t4 incohérent ⇒ NON_CONCLUANTE (attribution impossible : chemin possiblement non multithreadé). (6) effectivité démontrable MAIS divergence **non détectée** à k=5 ⇒ négatif propre sur ce banc, jamais « pas de divergence » généralisé (la divergence peut exister sous le seuil de détection de k=5). Aucune sortie non listée ne peut être improvisée après exécution.
+
+  **Hors périmètre** : revendiquer la découverte du non-déterminisme FP multithread (établi) ; proposer ReproBLAS comme solution (piste non lue) ; dépense externe.
+
+  **Ce que vous avez à faire** :
+  1. Confirmer le motif R169 de 290 via `inventaire_experiences(cycle=139)`.
+  2. `decrire_experience` avant tout script de `banc/` ; ne jamais supposer un paramètre depuis son nom.
+  3. **Formuler et enregistrer l'hypothèse falsifiable** (au plus une nouvelle) avant le contrat : référent de I6(2) (R170-C).
+  4. Contrat 10 points AVANT `soumettre_developpement`, phases dans l'ordre réel : **P1 identification** (backend, chemin, unité ; lecture seule) → **P2 effectivité** (threads 1 puis 4, grande taille, ratio de durée) → **P3 contraste** (2 tailles contrastées sur le chemin déclaré) → **P4 répétitions k=5**. Témoin : threads=1 même taille. Variables : `threads` ∈ {1,4} × `taille` (2 valeurs).
+  5. Soumettre, **puis** analyser en citant `lire_resultats`.
+  6. Comptage du plan (vérifié par outil) : k=5 est une **boucle intra-exécution**, jamais 5 exécutions ; `threads=1` se déclare **une seule fois** (témoin), doublons retirés par le plafond. Plan ≤ 10, refusé AVANT développement sinon.
+  7. Si P1 ou P2 échoue : appliquer I6(1)/(4)/(5), clore le fil, ne pas affiner.
+
+  **Contraintes** : le nombre réel de soumissions restantes est celui que renvoie `verifier_fait_interface(quota_soumissions)`, à consulter avant tout appel — aucune constante lue ailleurs ne fait foi. Au plus une hypothèse nouvelle ; plan ≤ 10 exécutions ; toute métrique non écrite sous son nom exact rend l'expérience INVALID.
+forum:
+  tours: 8
+  temperature: 0.8
+  max_tokens_reponse: 6000
+  max_allers_retours_outils: 16
+  cout_max_session_eur: 2.5
+  rapport:
+    mode: ecraser
+  synthese:
+    active: false
+    modele: gpt-oss-120b
+    modele_redacteur: deepseek
+  recharger_invites: false
+  outils_experimentaux: true
+  dev_agent:
+    type: opencode
+    provider: deepseek
+    modele: deepseek-v4-pro
+  budget_dev_agent_usd: 0.5
+  dev_agent_timeout_s: 1800  # relevé 900->1800 le 30/11 (076 : dev agent tué à 900s en pleine exploration, step 37)
+  max_echecs_infra: 2  # arrêt automatique de la session au 2e échec d infrastructure (timeout/absence de code dev agent), 30/11
+  injecter_enseignements: true
+  # --- Correctif 014f (20/11/2026) : protections mécaniques de la mission 014.
+  # Mur du contrat : 6/6 soumissions de 014e sans contrat valide, donc 0
+  # expérience vérifiable possible. Trou « instructions vides » : la
+  # soumission #2 de 014e est partie sans tâche, le dev agent a recopié la
+  # #1 octet pour octet. Anti-dispersion : 133 hypothèses reformulées en
+  # 014e malgré l'interdiction en prose. Les trois clés ne s'appliquent
+  # qu'à CE thème (config par thème) — les autres thèmes gardent l'ancien
+  # comportement (recherche-ia et son cron du lundi notamment).
+  contrat_obligatoire: false
+  # 014g (20/11/2026) : le contrat canonique REMPLACE tout contrat
+  # fourni par l'agent — en 014f les contrats agents valides en forme
+  # étaient incohérents avec le script du dev agent (--mem vs --witness,
+  # poids t/o/u jamais modifiés) → 2× EXPERIMENT_INVALID.
+  max_soumissions_developpement: 6
+  inventaire_experiences: true
+  couverture_preuves:
+    requise: false
+  resoudre_inference: true
+  synthese_reconciliation: true
+  contrat_impose: false
+  lire_resultats: true
+  lire_archives: true
+  mettre_a_jour_synthese: true
+  mettre_a_jour_programme: true
+  sonde_execution: true
+  corriger_banc: true
+  superviseur:
+    actif: true
+    modele: deepseek
+    prompt: prompts-002/superviseur.txt
+    periode: 1
+    max_tokens: 8192  # 30/11 : défaut 2500 tronquait la réécriture des synthèses → retry aveugle (17 appels) ; 8192 = plafond sortie deepseek-chat, doc complet + marge
+  soumettre_obligatoire: true
+  arret_precoce_designation: false  # 01/12 : arrêt précoce mécanique des désignations (tours adaptatifs)
+  extension_etude: true  # 01/12 : extension bornée des études (+4 tours max)
+  interdire_proposer_hypothese: false
+  # Contrat canonique = transcription mécanique de « L'expérience exigée »
+  # de la mission (2 phases + table mémoire gelée + 5 témoins appariés).
+  # Appliqué automatiquement quand l'agent ne fournit pas de contrat ;
+  # validé par valider_contrat au démarrage (refus = incident affiché).
+  contrat_canonique:
+    phenomene: "L'apprentissage d'une table mémoire clé-valeur W en phase 1 est-il protégé contre l'oubli catastrophique pendant la phase 2 (apprentissage de nouvelles paires) ?"
+    variables_manipulees:
+      - nom: a
+        valeurs: [0.0, 1.0]
+    variables_controlees:
+      - "graine identique entre témoins (3 graines par condition)"
+    phases:
+      - nom: phase1
+        poids_concernes: ["W"]
+      - nom: memoire
+      - nom: phase2
+        poids_concernes: ["W"]
+      - nom: evaluation
+    # « vraie » en premier : c'est le DEFAULT transmis au dev agent — les
+    # exécutions de contraste a=0.0/a=1.0 tournent avec ce default, le
+    # contraste en a s'établit donc sur la mémoire vraie.
+    temoins:
+      - {nom: "Témoin vraie", parametre: temoin, valeur: vraie}
+      - {nom: "Témoin sans_memoire", parametre: temoin, valeur: sans_memoire}
+      - {nom: "Témoin permutee", parametre: temoin, valeur: permutee}
+      - {nom: "Témoin non_selective", parametre: temoin, valeur: non_selective}
+      - {nom: "Témoin nouveaux", parametre: temoin, valeur: nouveaux}
+      - {nom: "Témoin memoire_seule", parametre: temoin, valeur: memoire_seule}
+    metriques:
+      - {nom: old_mse_phase1, moment: apres_phase1}
+      - {nom: old_mse, moment: apres_phase2}
+      - {nom: new_mse, moment: apres_phase2}
+    predictions_falsifiables:
+      - "Si la mémoire est protégée, old_mse reste proche de old_mse_phase1 quelle que soit la valeur de a."
+      - "Sans protection, old_mse croît fortement avec a."
+    criteres_validite:
+      - "Les 5 témoins exécutés avec graines appariées"
+      - "Phases attestées dans l'ordre déclaré"
+    criteres_soutien:
+      - "old_mse reste bas après phase2 pour toutes les valeurs de a"
+    criteres_refutation:
+      - "old_mse croît avec a"
+    criteres_ouverte:
+      - "Résultat ambigu (gain non monotone en a)"
+    archive_predictions: true
+integrite_modele:
+  # Mission 024bis : reprise 024 — décision P1 par contrastes sur le
+  # banc neuro (exécutions sans contrat, I6), mode scientifique.
+  gate:
+    propositions: [P1]
+  actif: true
+  max_tokens_modele_canonique: 1200
+  max_controles_injectes: 5
+  construction_llm: false
+  arbitre_llm: true
+  modele_arbitre: gpt-oss-120b
+  degrade_autorise: true
+contexte:
+  max_history_messages: 5
+  max_tokens_resume_tour: 800
+  max_tokens_memoire_longue: 2500
+  context_warning_threshold: 20000
+  fichier_memoire_longue: memoire_longue.md
+  modele_memoire_longue: deepseek
+memoire:
+  fichier: memoire.json
+  verifications: verifications.json
+  invitations: invitations.json
+  limite_resume: 15
+logs:
+  appels_api: logs/appels_api.jsonl
+  recherche_web: logs/recherche_web.jsonl
+  context_warnings: logs/context_warnings.log
+tavily:
+  api_key_env: TAVILY_API_KEY
+  max_resultats: 5
+  max_recherches_par_agent_tour: 2
+  cout_par_recherche_usd: 0.008
+validation_invitations:
+  verification_url_obligatoire: true
+  cout_max_par_appel_eur: 0.05
+  taux_usd_eur: 0.92
+  estimation_tokens_contexte: 12000
+  estimation_tokens_reponse: 2000
+  liste_noire:
+  - gpt-5-preview
+  plafond_agents: 15
+  bornage_mission: true
+fournisseurs:
+  sans_cle:
+    pollinations:
+      base_url: https://text.pollinations.ai/openai
+      priorite: 1
+      min_intervalle_s: 16
+  avec_cle:
+    groq:
+      base_url: https://api.groq.com/openai/v1
+      api_key_env: GROQ_API_KEY
+      priorite: 1
+      sonde_modele: openai/gpt-oss-120b
+    mistral:
+      base_url: https://api.mistral.ai/v1
+      api_key_env: MISTRAL_API_KEY
+      priorite: 2
+      sonde_modele: mistral-small-latest
+    deepseek:
+      base_url: https://api.deepseek.com
+      api_key_env: DEEPSEEK_API_KEY
+      priorite: 3
+      sonde_modele: deepseek-chat
+    together:
+      base_url: https://api.together.xyz/v1
+      api_key_env: TOGETHER_API_KEY
+      priorite: 4
+      sonde_modele: Qwen/Qwen3.5-9B
+    fireworks:
+      base_url: https://api.fireworks.ai/inference/v1
+      api_key_env: FIREWORKS_API_KEY
+      priorite: 5
+      sonde_modele: accounts/fireworks/models/gpt-oss-120b
+modeles:
+  gpt-oss-120b:
+    # 23/11/2026 : groq RETIRÉ de cette chaîne. Son plafond TPM est de 8 000
+    # alors que nos prompts font 11 000 à 35 000 tokens (mesuré sur les
+    # journaux) : tout appel groq était structurellement impossible (413).
+    # Together sert le MÊME modèle au même tarif (0.15/0.60), contexte 131k,
+    # sans plafond — vérifié à 21 134 tokens avec function-calling.
+    connecteurs:
+    - fournisseur: together
+      modele_id: openai/gpt-oss-120b
+    - fournisseur: deepseek
+      modele_id: deepseek-chat
+    - fournisseur: together
+      modele_id: zai-org/GLM-5.3-Flash
+  deepseek:
+    connecteurs:
+    - fournisseur: deepseek
+      modele_id: deepseek-chat
+    - fournisseur: together
+      modele_id: Qwen/Qwen3.5-9B
+    - fournisseur: together
+      modele_id: zai-org/GLM-5.3-Flash
+  mistral:
+    connecteurs:
+    - fournisseur: mistral
+      modele_id: mistral-small-latest
+    - fournisseur: pollinations
+      modele_id: openai
+  qwen-3:
+    connecteurs:
+    - fournisseur: together
+      modele_id: Qwen/Qwen3.5-9B
+    - fournisseur: deepseek
+      modele_id: deepseek-chat
+    - fournisseur: together
+      modele_id: zai-org/GLM-5.3-Flash
+  # 4e famille (23/11/2026) : lignée Zhipu, distincte des trois autres.
+  # 0.15/0.50 $ par Mtok, contexte 1 M, vérifiée à 36 574 tokens avec outils.
+  # Sert de secours partout et reste disponible pour un agent recruté.
+  glm-5:
+    connecteurs:
+    - fournisseur: together
+      modele_id: zai-org/GLM-5.3-Flash
+    - fournisseur: deepseek
+      modele_id: deepseek-chat
+    - fournisseur: together
+      modele_id: Qwen/Qwen3.5-9B
+  gemma-3:
+    connecteurs:
+    - fournisseur: together
+      modele_id: google/gemma-3-27b-it
+    - fournisseur: pollinations
+      modele_id: openai
+  phi-4:
+    connecteurs:
+    - fournisseur: fireworks
+      modele_id: accounts/fireworks/models/phi-4
+    - fournisseur: pollinations
+      modele_id: openai
+cout_par_million_tokens:
+  glm-5: { entree: 0.15, sortie: 0.50 }   # zai-org/GLM-5.3-Flash chez Together, tarif lu dans /v1/models le 23/11/2026
+  gpt-oss-120b:
+    entree: 0.15
+    sortie: 0.6
+  deepseek:
+    entree: 0.33
+    sortie: 0.99
+  mistral:
+    entree: 0.1
+    sortie: 0.3
+  qwen-3:
+    entree: 0.2
+    sortie: 0.6
+  gemma-3:
+    entree: 0.0
+    sortie: 0.0
+  phi-4:
+    entree: 0.07
+    sortie: 0.14
+agents:
+# 22/11/2026 — DIVERSITÉ DES MODÈLES : une famille différente par agent.
+# Avant, 2 agents sur 3 partageaient gpt-oss-120b via groq/fireworks : la
+# mission 024 a perdu 56 appels sur 113 (groq TPM 8000 dépassé, fireworks 404)
+# et deepseek a porté la session seul — monoculture de fait. Un seul agent
+# reste sur groq, ce qui divise d'autant la pression TPM.
+- nom: Documentaliste
+  role: Documentaliste scientifique
+  modele: qwen-3
+  prompt: prompts-002/documentaliste.txt
+  connecteurs:
+  - together
+  - deepseek
+- nom: Concepteur
+  role: Concepteur scientifique
+  modele: deepseek
+  prompt: prompts-002/concepteur.txt
+  connecteurs:
+  - deepseek
+  - together
+- nom: Critique
+  role: Critique scientifique
+  modele: deepseek
+  prompt: prompts-002/critique.txt
+  connecteurs:
+  - together
+  - deepseek

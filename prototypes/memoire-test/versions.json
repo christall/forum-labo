@@ -1,0 +1,55 @@
+{
+  "nom": "memoire-test",
+  "versions": [
+    {
+      "version": "v001",
+      "statut": "executee",
+      "mission": "237",
+      "date": "2026-12-09T13:19:19+00:00",
+      "hash_code": "73354cbc42ed1d3c",
+      "protocole": "p001",
+      "resultats": "historique/v001/resultats.json",
+      "comparaison": null,
+      "motif_echec": null,
+      "promotion": null
+    },
+    {
+      "version": "v002",
+      "statut": "reference",
+      "mission": "239",
+      "date": "2026-12-09T14:00:01+00:00",
+      "hash_code": "b45b2333c7f8e03a",
+      "protocole": "p001",
+      "resultats": "historique/v002/resultats.json",
+      "comparaison": null,
+      "motif_echec": null,
+      "promotion": {
+        "par": "operateur",
+        "motif": "bootstrap opérateur 10/12/2026 : capacité bornée + éviction LRU, mesurée sous p001 — référence initiale de l axe B ; la prochaine candidature (v003+) sera comparée mécaniquement à cette référence",
+        "date": "2026-12-10T14:05:18+00:00"
+      }
+    },
+    {
+      "version": "v003",
+      "statut": "evaluee",
+      "mission": "operateur-10-12",
+      "date": "2026-12-10T14:56:31+00:00",
+      "hash_code": "1c354d03b01c42eb",
+      "protocole": "p002",
+      "resultats": "historique/v003/resultats.json",
+      "comparaison": {
+        "vs": "v002",
+        "deltas": {
+          "acquisition": -0.4,
+          "retention": 0.18421052631578952,
+          "retention_tache_suivie": 0.3333333333333333,
+          "generalisation": -0.4,
+          "cout": -0.0
+        },
+        "passe_regle": false
+      },
+      "motif_echec": null,
+      "promotion": null
+    }
+  ]
+}

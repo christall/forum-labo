@@ -1,0 +1,229 @@
+titre: Laboratoire autonome — thème jumeau (recherche-ia)
+mission: "# Mission006 — Importance par connexion, premier essai avec exécution réelle\n\
+  \n## Intention\nPremière session du thème `labo-autonome` (jumeau de `recherche-ia`,\
+  \ qui reste\nl'organisation manuelle de référence pour comparaison). Même horizon\
+  \ de recherche\n(unités et organisations neuronales, apprentissage/raisonnement\
+  \ général, aucune\narchitecture présupposée) et même lignée scientifique que les\
+  \ cycles 1-5 — mais\nvous disposez maintenant d'outils d'exécution réelle (voir\
+  \ « Accès » ci-dessous).\n\n## MODÈLE CANONIQUE\n### Question exacte\n> Une information\
+  \ par connexion apporte-t-elle une meilleure préservation qu'une\n> simple modulation\
+  \ par activité ou déplacement, à acquisition nouvelle comparable ?\n### Invariants\n\
+  I1. Les codes et cibles des essais sont imposés ; aucune représentation ni autonomie\n\
+  \    générale n'est apprise.\nI2. Toute règle d'importance ou de protection doit\
+  \ déclarer le signe de convention\n    qu'elle utilise AVANT tout calcul — l'ambiguïté\
+  \ de signe du cycle 5 (forum005) ne\n    doit pas se répéter sans contrôle explicite.\n\
+  I3. Un hyperparamètre (eta, seuil, taux) ne change pas sans justification écrite\
+  \ ;\n    partir de eta=0.05 (valeur du banc commun), le changer est un changement\
+  \ de\n    protocole, pas un réglage libre.\nI4. Un facteur aléatoire uniforme n'est\
+  \ pas, par défaut, de même distribution qu'un\n    facteur appris — toute comparaison\
+  \ entre les deux doit le démontrer, pas le\n    supposer.\nI5. Les conclusions distinguent\
+  \ données calculées, propriété analytique, hypothèse et\n    protocole non exécuté.\n\
+  ### Hors périmètre\n- Catalogues d'outils, revendications de découverte cérébrale\
+  \ ou d'intelligence\n  générale, exécution du « grand plan SI-correct » refusé au\
+  \ cycle 5 tel quel.\n\n## Accès — NOUVEAU par rapport aux cycles 1-5 : exécution\
+  \ réelle disponible\nVous disposez de deux outils réels, pas d'une simulation :\n\
+  - `demander_experience` : relance un script déjà relu dans `banc/` (ex.\n  `plasticite.py`,\
+  \ `protection_apprise.py`, `interference_partage.py`,\n  `audit_importance.py`)\
+  \ avec de nouveaux paramètres déclarés. Isolé (réseau coupé,\n  ressources bornées),\
+  \ résultat et manifeste SHA256 renvoyés directement.\n- `soumettre_developpement`\
+  \ : demande du code NEUF à un agent de développement\n  externe. Ce code passe par\
+  \ un contrôle mécanique (imports autorisés, écriture\n  bornée à son dossier) puis\
+  \ le même bac à sable avant toute exécution — vous\n  recevez le résultat, jamais\
+  \ un code à exécuter vous-même.\nRègles pour cette première session réelle : n'utilisez\
+  \ ces outils que pour une\nquestion précise, décidée collectivement au tour 2, pas\
+  \ en exploration libre. Un\nessai refusé par le contrôle mécanique ou qui échoue\
+  \ à l'exécution n'est PAS un\néchec de la mission — c'est une information à analyser\
+  \ comme telle. Ne prétendez\njamais avoir exécuté quelque chose que vous n'avez\
+  \ pas réellement demandé via ces\noutils, et ne recopiez pas un résultat d'outil\
+  \ en l'attribuant à une « lecture »\ndes données — c'est une exécution, pas une\
+  \ inspection.\n\n## Rappels méthodologiques du cycle 5 (analyse locale du forum005,\
+  \ à ne pas répéter)\nAvant tout essai basé sur l'importance d'une connexion : le\
+  \ signe de la mise à jour\n(gradient de perte vs direction de descente) est ambigu\
+  \ tant qu'il n'est pas\nexplicité — vérifiez-le avec `demander_experience` sur `audit_importance.py`\
+  \ avant\nde construire une règle dessus. Un facteur uniforme aléatoire renouvelé\
+  \ à chaque pas\nn'est pas équivalent à un facteur fixe permuté. Un témoin à spectre\
+  \ conservé exige\nune transformation appropriée (ex. conjugaison orthogonale), pas\
+  \ une modification\nindépendante des coordonnées.\n\n## Trois tours\nTour1 : chacun\
+  \ propose une interprétation de la question ou un essai décisif,\nen précisant s'il\
+  \ nécessite `demander_experience` (script existant + nouveaux\nparamètres) ou `soumettre_developpement`\
+  \ (code neuf) — pas d'appel d'outil au\ntour 1, seulement la proposition.\nTour2\
+  \ : le forum choisit AU PLUS un essai à exécuter réellement (via l'outil\napproprié),\
+  \ avec son signe de convention explicite et son budget d'information\ndéclaré. Discuter\
+  \ le résultat obtenu.\nTour3 : bilan du Critique — fiable/plausible/invalide/recalcul\
+  \ requis, ce que\nl'essai réel a montré ou non montré, budget et coût réels (modèles\
+  \ + outil de dev),\nune question suivante. Le Critique n'est pas autorité finale\
+  \ ; ses affirmations\ndoivent être testables.\n\nRéponses ≤450 mots, FIN_CONTRIBUTION.\
+  \ Dernier Critique ≤650 mots. Le coordinateur\nlocal vérifie le résultat réel après\
+  \ coup — ce n'est pas une confirmation\nautomatique de validité scientifique.\n"
+forum:
+  tours: 3
+  temperature: 0.8
+  max_tokens_reponse: 3200
+  max_allers_retours_outils: 5
+  cout_max_session_eur: 1.0
+  rapport:
+    mode: ecraser
+  synthese:
+    active: false
+    modele: gpt-oss-120b
+    modele_redacteur: deepseek
+  recharger_invites: false
+  outils_experimentaux: true
+  dev_agent:
+    type: opencode
+    provider: pollinations
+    modele: openai
+  budget_dev_agent_usd: 0.5
+integrite_modele:
+  actif: true
+  max_tokens_modele_canonique: 1200
+  max_controles_injectes: 5
+  construction_llm: false
+  arbitre_llm: true
+  modele_arbitre: gpt-oss-120b
+  degrade_autorise: false
+contexte:
+  max_history_messages: 5
+  max_tokens_resume_tour: 800
+  max_tokens_memoire_longue: 2500
+  context_warning_threshold: 20000
+  fichier_memoire_longue: memoire_longue.md
+  modele_memoire_longue: deepseek
+memoire:
+  fichier: memoire.json
+  verifications: verifications.json
+  invitations: invitations.json
+  limite_resume: 15
+logs:
+  appels_api: logs/appels_api.jsonl
+  recherche_web: logs/recherche_web.jsonl
+  context_warnings: logs/context_warnings.log
+tavily:
+  api_key_env: TAVILY_API_KEY
+  max_resultats: 5
+  max_recherches_par_agent_tour: 2
+  cout_par_recherche_usd: 0.008
+validation_invitations:
+  verification_url_obligatoire: true
+  cout_max_par_appel_eur: 0.05
+  taux_usd_eur: 0.92
+  estimation_tokens_contexte: 12000
+  estimation_tokens_reponse: 2000
+  liste_noire:
+  - gpt-5-preview
+  plafond_agents: 15
+  bornage_mission: true
+fournisseurs:
+  sans_cle:
+    pollinations:
+      base_url: https://text.pollinations.ai/openai
+      priorite: 1
+      min_intervalle_s: 16
+  avec_cle:
+    groq:
+      base_url: https://api.groq.com/openai/v1
+      api_key_env: GROQ_API_KEY
+      priorite: 1
+      sonde_modele: openai/gpt-oss-120b
+    mistral:
+      base_url: https://api.mistral.ai/v1
+      api_key_env: MISTRAL_API_KEY
+      priorite: 2
+      sonde_modele: mistral-small-latest
+    deepseek:
+      base_url: https://api.deepseek.com
+      api_key_env: DEEPSEEK_API_KEY
+      priorite: 3
+      sonde_modele: deepseek-chat
+    together:
+      base_url: https://api.together.xyz/v1
+      api_key_env: TOGETHER_API_KEY
+      priorite: 4
+      sonde_modele: Qwen/Qwen3.5-9B
+    fireworks:
+      base_url: https://api.fireworks.ai/inference/v1
+      api_key_env: FIREWORKS_API_KEY
+      priorite: 5
+      sonde_modele: accounts/fireworks/models/gpt-oss-120b
+modeles:
+  gpt-oss-120b:
+    connecteurs:
+    - fournisseur: groq
+      modele_id: openai/gpt-oss-120b
+    - fournisseur: fireworks
+      modele_id: accounts/fireworks/models/gpt-oss-120b
+    - fournisseur: pollinations
+      modele_id: openai
+  deepseek:
+    connecteurs:
+    - fournisseur: deepseek
+      modele_id: deepseek-chat
+    - fournisseur: pollinations
+      modele_id: openai
+  mistral:
+    connecteurs:
+    - fournisseur: mistral
+      modele_id: mistral-small-latest
+    - fournisseur: pollinations
+      modele_id: openai
+  qwen-3:
+    connecteurs:
+    - fournisseur: together
+      modele_id: Qwen/Qwen3.5-9B
+    - fournisseur: pollinations
+      modele_id: openai
+  gemma-3:
+    connecteurs:
+    - fournisseur: together
+      modele_id: google/gemma-3-27b-it
+    - fournisseur: pollinations
+      modele_id: openai
+  phi-4:
+    connecteurs:
+    - fournisseur: fireworks
+      modele_id: accounts/fireworks/models/phi-4
+    - fournisseur: pollinations
+      modele_id: openai
+cout_par_million_tokens:
+  gpt-oss-120b:
+    entree: 0.15
+    sortie: 0.6
+  deepseek:
+    entree: 0.33
+    sortie: 0.99
+  mistral:
+    entree: 0.1
+    sortie: 0.3
+  qwen-3:
+    entree: 0.2
+    sortie: 0.6
+  gemma-3:
+    entree: 0.0
+    sortie: 0.0
+  phi-4:
+    entree: 0.07
+    sortie: 0.14
+agents:
+- nom: Documentaliste
+  role: Documentaliste scientifique
+  modele: gpt-oss-120b
+  prompt: prompts-002/documentaliste.txt
+  connecteurs:
+  - groq
+  - fireworks
+  - pollinations
+- nom: Concepteur
+  role: Concepteur scientifique
+  modele: deepseek
+  prompt: prompts-002/concepteur.txt
+  connecteurs:
+  - deepseek
+  - pollinations
+- nom: Critique
+  role: Critique scientifique
+  modele: gpt-oss-120b
+  prompt: prompts-002/critique.txt
+  connecteurs:
+  - groq
+  - fireworks
+  - pollinations

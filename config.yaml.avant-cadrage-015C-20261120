@@ -1,0 +1,317 @@
+titre: Laboratoire autonome — thème jumeau (recherche-ia)
+mission: |
+  # Mission 015-B — Réexamen des propositions P1-P5 sur les preuves des hypothèses 65/68
+
+  ## MODÈLE CANONIQUE
+
+  ### Question exacte
+
+  > Au vu de TOUTES les expériences EXPERIMENT_VALID disponibles au registre pour les hypothèses 65/68, que peut-on établir, réfuter ou laisser indéterminé au sujet d'une mémoire externe clé-valeur écrite après la phase 1 et gelée : sur la rétention des connaissances anciennes, sur l'effet du recouvrement, sur l'acquisition des nouvelles et sur son coût ?
+
+  ### Invariants
+
+  I1. Tout chiffre cité provient d'un fichier de preuve relu pendant CETTE session (`lire_resultats`), jamais d'une estimation, d'un souvenir, ni d'un chiffre cité par un autre agent sans fichier.
+
+  I2. Un désaccord sur un fait vérifiable est tranché par une PREUVE (retour exact d'un outil, code réellement exécuté, fichier de résultats), jamais par le nombre d'agents d'accord.
+
+  I3. Toutes les expériences EXPERIMENT_VALID pertinentes sont examinées : agrégats, code exécuté et résultats par graine. En écarter une est permis, à condition de le dire explicitement et de donner une raison vérifiable, AU NIVEAU DE LA PROPOSITION concernée — une expérience écartée pour une proposition reste requise pour les autres.
+
+  I4. Une mesure prise APRÈS une intervention ne documente pas l'état d'AVANT. Distinguer les mesures sur le RÉSEAU SEUL (sortie sans fusion mémoire) des mesures APRÈS fusion : elles ne répondent pas aux mêmes propositions.
+
+  I5. Une différence mesurée n'est pas une explication causale.
+
+  I6. Les propositions P1 à P5 sont jugées SÉPARÉMENT : elles ne reçoivent pas automatiquement le même verdict.
+
+  I7. Aucune nouvelle hypothèse et aucune nouvelle expérience ce cycle.
+
+  I8. Seule une expérience EXPERIMENT_VALID peut étayer une conclusion. Une expérience non valide reste citable comme documentation d'un échec, jamais comme preuve d'un résultat.
+
+  ### Hors périmètre
+
+  Nouveaux agents permanents, votes entre agents, nouvelles hypothèses, nouvelles expériences, modification du thème recherche-ia, dépenses externes non autorisées, réécriture du registre.
+
+  ## Ce que vous avez à faire
+
+  Des expériences ont été exécutées et vérifiées mécaniquement lors de sessions précédentes. Personne ne vous dit ce qu'elles montrent : c'est votre travail de l'établir.
+
+  **Commencez par `inventaire_experiences`**, puis pour chaque expérience pertinente : `lire_resultats(experience_id=N)` (agrégats), `lire_resultats(experience_id=N, voir_code=true)` (le code RÉELLEMENT exécuté — seule source qui dit à quel moment une métrique est calculée et sur quelle sortie), et `lire_resultats(experience_id=N, par_graine=true)` (détail par graine, obligatoire dès qu'une décision s'appuie sur un écart). Recalculez vous-mêmes les différentiels qui fondent vos conclusions.
+
+  ## Les cinq propositions à juger séparément
+
+  - **P1 — Rétention mesurée** : l'utilisation de la mémoire externe réduit-elle l'erreur sur les exemples anciens après l'apprentissage des nouveaux, comparée aux témoins appariés ?
+  - **P2 — Effet du recouvrement** : cet écart dépend-il du taux de recouvrement, et dans quel sens ?
+  - **P3 — Conservation dans les poids** : les connaissances anciennes sont-elles mieux conservées DANS LES POIDS du réseau, indépendamment de ce que la lecture mémoire ajoute à la sortie ? **Distinguer la mesure du réseau seul (sans fusion) de la mesure après fusion** : ce sont deux choses différentes, et seule la première répond à P3.
+  - **P4 — Acquisition des nouvelles** : quel est l'effet du mécanisme sur l'apprentissage des nouvelles connaissances ?
+  - **P5 — Coût** : quel est le coût en stockage, en calcul et en accès à la mémoire, et est-il **mesuré** ou seulement **déclaré** (constantes codées dans le script) ?
+
+  ## Format de décision (obligatoire, mécaniquement relevé)
+
+  Une ligne par proposition, exactement sous cette forme :
+
+  ```
+  DECISION P1 : <VERDICT> — <justification citant l'expérience et la métrique>
+  ```
+
+  Verdicts autorisés, tous également recevables : `SOUTENUE`, `REFUTEE`, `NON_CONCLUANTE`, `NON_TESTEE`, `INVALIDE_METHODOLOGIQUEMENT`. Un résultat négatif correctement établi est une réussite. Ne convertissez jamais une incertitude en soutien.
+
+  ## Inférences ouvertes et désaccords
+
+  Avant votre DERNIÈRE contribution, examinez les inférences ouvertes qui vous sont signalées. Si une PREUVE de ce débat (retour d'outil, code exécuté, métrique relue) permet de clore une inférence, utilisez `resoudre_inference` en CITANT cette preuve. Laissez ouvertes les objections substantielles qui restent indécidables et précisez ce qui manque pour les trancher — un désaccord non résolu doit rester visible et peut bloquer le livrable, c'est un résultat honnête. Une simple piste pour un cycle futur n'est pas une inférence à résoudre.
+
+  Un désaccord factuel se tranche par `verifier_fait_interface` ou par la relecture du code et des résultats (I2). Citez le retour EXACT.
+
+  ## Contraintes de ce cycle
+
+  Aucune soumission de développement n'est disponible (quota à zéro). Tout ce qui est nécessaire pour conclure a déjà été produit. Si une mesure manque pour trancher une proposition, dites quelle mesure manque, à quel moment elle devrait être prise, et marquez la proposition `NON_TESTEE` ou `NON_CONCLUANTE` en conséquence.
+
+forum:
+  tours: 5
+  temperature: 0.8
+  max_tokens_reponse: 3200
+  max_allers_retours_outils: 12
+  cout_max_session_eur: 2.5
+  rapport:
+    mode: ecraser
+  synthese:
+    active: false
+    modele: gpt-oss-120b
+    modele_redacteur: deepseek
+  recharger_invites: false
+  outils_experimentaux: true
+  dev_agent:
+    type: opencode
+    provider: deepseek
+    modele: deepseek-v4-pro
+  budget_dev_agent_usd: 0.5
+  injecter_enseignements: true
+  # --- Correctif 014f (20/11/2026) : protections mécaniques de la mission 014.
+  # Mur du contrat : 6/6 soumissions de 014e sans contrat valide, donc 0
+  # expérience vérifiable possible. Trou « instructions vides » : la
+  # soumission #2 de 014e est partie sans tâche, le dev agent a recopié la
+  # #1 octet pour octet. Anti-dispersion : 133 hypothèses reformulées en
+  # 014e malgré l'interdiction en prose. Les trois clés ne s'appliquent
+  # qu'à CE thème (config par thème) — les autres thèmes gardent l'ancien
+  # comportement (recherche-ia et son cron du lundi notamment).
+  contrat_obligatoire: true
+  # 014g (20/11/2026) : le contrat canonique REMPLACE tout contrat
+  # fourni par l'agent — en 014f les contrats agents valides en forme
+  # étaient incohérents avec le script du dev agent (--mem vs --witness,
+  # poids t/o/u jamais modifiés) → 2× EXPERIMENT_INVALID.
+  max_soumissions_developpement: 0
+  inventaire_experiences: true
+  couverture_preuves:
+    hypotheses: [65, 68]
+    preuve_requise: [agregat, code, graine]
+  resoudre_inference: true
+  synthese_reconciliation: true
+  contrat_impose: true
+  lire_resultats: true
+  soumettre_obligatoire: true
+  interdire_proposer_hypothese: true
+  # Contrat canonique = transcription mécanique de « L'expérience exigée »
+  # de la mission (2 phases + table mémoire gelée + 5 témoins appariés).
+  # Appliqué automatiquement quand l'agent ne fournit pas de contrat ;
+  # validé par valider_contrat au démarrage (refus = incident affiché).
+  contrat_canonique:
+    phenomene: "L'apprentissage d'une table mémoire clé-valeur W en phase 1 est-il protégé contre l'oubli catastrophique pendant la phase 2 (apprentissage de nouvelles paires) ?"
+    variables_manipulees:
+      - nom: a
+        valeurs: [0.0, 1.0]
+    variables_controlees:
+      - "graine identique entre témoins (3 graines par condition)"
+    phases:
+      - nom: phase1
+        poids_concernes: ["W"]
+      - nom: memoire
+      - nom: phase2
+        poids_concernes: ["W"]
+      - nom: evaluation
+    # « vraie » en premier : c'est le DEFAULT transmis au dev agent — les
+    # exécutions de contraste a=0.0/a=1.0 tournent avec ce default, le
+    # contraste en a s'établit donc sur la mémoire vraie.
+    temoins:
+      - {nom: "Témoin vraie", parametre: temoin, valeur: vraie}
+      - {nom: "Témoin sans_memoire", parametre: temoin, valeur: sans_memoire}
+      - {nom: "Témoin permutee", parametre: temoin, valeur: permutee}
+      - {nom: "Témoin non_selective", parametre: temoin, valeur: non_selective}
+      - {nom: "Témoin nouveaux", parametre: temoin, valeur: nouveaux}
+    metriques:
+      - {nom: old_mse_phase1, moment: apres_phase1}
+      - {nom: old_mse, moment: apres_phase2}
+      - {nom: new_mse, moment: apres_phase2}
+    predictions_falsifiables:
+      - "Si la mémoire est protégée, old_mse reste proche de old_mse_phase1 quelle que soit la valeur de a."
+      - "Sans protection, old_mse croît fortement avec a."
+    criteres_validite:
+      - "Les 5 témoins exécutés avec graines appariées"
+      - "Phases attestées dans l'ordre déclaré"
+    criteres_soutien:
+      - "old_mse reste bas après phase2 pour toutes les valeurs de a"
+    criteres_refutation:
+      - "old_mse croît avec a"
+    criteres_ouverte:
+      - "Résultat ambigu (gain non monotone en a)"
+integrite_modele:
+  # Mission 015 §4.1/§4.2 : les cinq propositions de la question sont
+  # jugées SÉPARÉMENT ; le gate exige une décision par proposition et
+  # accepte les cinq verdicts (y compris REFUTEE et NON_CONCLUANTE).
+  gate:
+    propositions: [P1, P2, P3, P4, P5]
+    propositions_libelles:
+      P1: "rétention mesurée des anciens"
+      P2: "effet du recouvrement sur l'écart"
+      P3: "conservation dans les poids du réseau"
+      P4: "acquisition des nouvelles connaissances"
+      P5: "coût en stockage, calcul et accès"
+  actif: true
+  max_tokens_modele_canonique: 1200
+  max_controles_injectes: 5
+  construction_llm: false
+  arbitre_llm: true
+  modele_arbitre: gpt-oss-120b
+  degrade_autorise: false
+contexte:
+  max_history_messages: 5
+  max_tokens_resume_tour: 800
+  max_tokens_memoire_longue: 2500
+  context_warning_threshold: 20000
+  fichier_memoire_longue: memoire_longue.md
+  modele_memoire_longue: deepseek
+memoire:
+  fichier: memoire.json
+  verifications: verifications.json
+  invitations: invitations.json
+  limite_resume: 15
+logs:
+  appels_api: logs/appels_api.jsonl
+  recherche_web: logs/recherche_web.jsonl
+  context_warnings: logs/context_warnings.log
+tavily:
+  api_key_env: TAVILY_API_KEY
+  max_resultats: 5
+  max_recherches_par_agent_tour: 2
+  cout_par_recherche_usd: 0.008
+validation_invitations:
+  verification_url_obligatoire: true
+  cout_max_par_appel_eur: 0.05
+  taux_usd_eur: 0.92
+  estimation_tokens_contexte: 12000
+  estimation_tokens_reponse: 2000
+  liste_noire:
+  - gpt-5-preview
+  plafond_agents: 15
+  bornage_mission: true
+fournisseurs:
+  sans_cle:
+    pollinations:
+      base_url: https://text.pollinations.ai/openai
+      priorite: 1
+      min_intervalle_s: 16
+  avec_cle:
+    groq:
+      base_url: https://api.groq.com/openai/v1
+      api_key_env: GROQ_API_KEY
+      priorite: 1
+      sonde_modele: openai/gpt-oss-120b
+    mistral:
+      base_url: https://api.mistral.ai/v1
+      api_key_env: MISTRAL_API_KEY
+      priorite: 2
+      sonde_modele: mistral-small-latest
+    deepseek:
+      base_url: https://api.deepseek.com
+      api_key_env: DEEPSEEK_API_KEY
+      priorite: 3
+      sonde_modele: deepseek-chat
+    together:
+      base_url: https://api.together.xyz/v1
+      api_key_env: TOGETHER_API_KEY
+      priorite: 4
+      sonde_modele: Qwen/Qwen3.5-9B
+    fireworks:
+      base_url: https://api.fireworks.ai/inference/v1
+      api_key_env: FIREWORKS_API_KEY
+      priorite: 5
+      sonde_modele: accounts/fireworks/models/gpt-oss-120b
+modeles:
+  gpt-oss-120b:
+    connecteurs:
+    - fournisseur: groq
+      modele_id: openai/gpt-oss-120b
+    - fournisseur: fireworks
+      modele_id: accounts/fireworks/models/gpt-oss-120b
+    - fournisseur: pollinations
+      modele_id: openai
+  deepseek:
+    connecteurs:
+    - fournisseur: deepseek
+      modele_id: deepseek-chat
+    - fournisseur: pollinations
+      modele_id: openai
+  mistral:
+    connecteurs:
+    - fournisseur: mistral
+      modele_id: mistral-small-latest
+    - fournisseur: pollinations
+      modele_id: openai
+  qwen-3:
+    connecteurs:
+    - fournisseur: together
+      modele_id: Qwen/Qwen3.5-9B
+    - fournisseur: pollinations
+      modele_id: openai
+  gemma-3:
+    connecteurs:
+    - fournisseur: together
+      modele_id: google/gemma-3-27b-it
+    - fournisseur: pollinations
+      modele_id: openai
+  phi-4:
+    connecteurs:
+    - fournisseur: fireworks
+      modele_id: accounts/fireworks/models/phi-4
+    - fournisseur: pollinations
+      modele_id: openai
+cout_par_million_tokens:
+  gpt-oss-120b:
+    entree: 0.15
+    sortie: 0.6
+  deepseek:
+    entree: 0.33
+    sortie: 0.99
+  mistral:
+    entree: 0.1
+    sortie: 0.3
+  qwen-3:
+    entree: 0.2
+    sortie: 0.6
+  gemma-3:
+    entree: 0.0
+    sortie: 0.0
+  phi-4:
+    entree: 0.07
+    sortie: 0.14
+agents:
+- nom: Documentaliste
+  role: Documentaliste scientifique
+  modele: gpt-oss-120b
+  prompt: prompts-002/documentaliste.txt
+  connecteurs:
+  - fireworks
+  - groq
+  - pollinations
+- nom: Concepteur
+  role: Concepteur scientifique
+  modele: deepseek
+  prompt: prompts-002/concepteur.txt
+  connecteurs:
+  - deepseek
+  - pollinations
+- nom: Critique
+  role: Critique scientifique
+  modele: gpt-oss-120b
+  prompt: prompts-002/critique.txt
+  connecteurs:
+  - fireworks
+  - groq
+  - pollinations

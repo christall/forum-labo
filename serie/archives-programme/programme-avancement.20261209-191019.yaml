@@ -1,0 +1,89 @@
+phase: "étape 3 — première structure neuronale fonctionnelle (méta 231 arbitrée, stratégie 232 SOUTENUE, suite désignée en 233 : proposition 234 pour la première version du prototype)"
+objectif_experiences: 120
+axes:
+  - nom: "Question 001 — Composition rejeu contingent × importance paramétrique ancrée (SI)"
+    type: question
+    statut: clos
+    verdict: "Verdict ENREGISTRÉ en 198, clos en 199, CONFIRMÉ en 211 (334 VALID : effet simple SI sans rejeu = +0.002013, IC [−0.010226 ; 0.012429], 12/16 ⇒ NON ÉTABLI) ; fil CLOS comme NON TRANCHABLE sur P=17."
+    sous_axes:
+      - nom: "191/196/197 — I_s morte, primaires vivantes, point de calcul localisé"
+        statut: clos
+        verdict: "324 VALID : I_s identique ×4 cellules (MORTE), primaires variant avec les DEUX facteurs ; 197 localise la faute."
+      - nom: "198/199 — interaction estimée puis fil clos sur verdict écrit d'avance"
+        statut: clos
+        verdict: "198 : interaction positive 16/16 en rétention, signe mixte en acquisition ; 199 : CLOS ; pseudo-IC « de main » INVALIDE_METHODOLOGIQUEMENT."
+      - nom: "211-A — l'effet simple du SI est-il un effet de mécanisme ?"
+        statut: clos
+        verdict: "NON — RÉFUTÉ comme établi : ess = +0.002013 (12/16), ess − esp = +0.000351 (11/16) ⇒ fil clos NON TRANCHABLE."
+      - nom: "211-B — témoin si_permute valide et dérivées recalculables ?"
+        statut: clos
+        verdict: "OUI pour la lettre, NON pour l'esprit : écarts non nuls 16/16 mais colonne publiée constante à 0.0, témoin non apparié en dose."
+  - nom: "Question 002 — Composition KV × rejeu"
+    type: question
+    statut: ouvert
+    verdict: "BORNÉE : 333 (209, VALID) publie I_kr = +0.0104 (sd 0.0479), 10/16, IC (−0.0126 ; 0.0327) ⇒ NON CONCLUANTE, borne ≲ 0.05 ; quatre artefacts sans verdict ⇒ I2 interdit un cinquième banc. En 228 le recalcul PAR GRAINE de 330 RÉFUTE « aucune interaction » (I_old = +1.1596, 16/16 ; I_new = −0.1960, 16/16) sans rien certifier : 330 reste INVALIDE, contraste cumulatif (R277)."
+    sous_axes:
+      - nom: "201-A/B/C/D — banc 330 : témoin non exécuté, dérivée non publiée, kv non identifié"
+        statut: clos
+        verdict: "330 exécuté (16 graines, table non gelée en P2) ; derivations jamais publiées ; registre temoins : — ; append de slots ⇒ trois mécanismes confondus."
+      - nom: "201-E — les primaires vivent-elles, et que disent-elles sur l'acquisition ?"
+        statut: clos
+        verdict: "OUI — VALIDÉ en 201 : new_mse dégradée 16/16 par kv et par rejeu, aucun bénéfice net ; confirmé en 228 (rejeu→new = +0.5413 ; rejeu→old = −1.6986)."
+      - nom: "209-A — l'interaction KV × rejeu est-elle estimée et tranchée ?"
+        statut: clos
+        verdict: "NON — RÉFUTÉ comme tranchée par 333 : IC contenant zéro ; 0.0 en cellule / 0.2045 par graine."
+      - nom: "228-A — « interaction nulle » tirée des moyennes de 330 survit-elle au recalcul par graine ?"
+        statut: clos
+        verdict: "NON — RÉFUTÉE : identité additive = artefact de moyenne ; par graine l'écart à l'additivité est non nul et de signe homogène."
+      - nom: "201-F — banc séparant les trois mécanismes confondus ?"
+        statut: ouvert
+        verdict: "NON TESTÉ : aucune soumission consommée ; en 228 un design KV × rejeu est jugé NON RECEVABLE en l'état (exigerait le code intégral de 335 et une dispersion attendue CALCULÉE — R274)."
+  - nom: "Question 003 — Politique de tampon (équilibré vs déséquilibré) à capacité fixée"
+    type: question
+    statut: ouvert
+    verdict: "OUVERTE, bornée par un verdict ENREGISTRÉ en 221 (exp. 340, VALID) : écart déséquilibre − équilibre sur la MSE de A après B→C = IC [+0.000166 ; +0.003157], 12/16, dispersion 1.787 × ⇒ critère d'I6 ÉCHOUÉ ⇒ NON_CONCLUANTE. Axe testé (politique de tampon) ≠ axe sourcé (capacité/rang)."
+    sous_axes:
+      - nom: "221-A — banc exécuté sous contrat, graine publiée et appariée ?"
+        statut: clos
+        verdict: "OUI — 340 : seed sur 48/48, graines 0..15 dans les trois bras ; phases A→B puis B→C ; capacité fixée publiée (H=16, K=32, taux 0.8)."
+      - nom: "221-B — budget d'exemples apparié et discriminant ?"
+        statut: clos
+        verdict: "SATISFAIT mais NON DISCRIMINANT : 0 % d'écart sur n_exemples_reinjectes (3200/3200/0), égalité ATTENDUE PAR CONSTRUCTION (R267)."
+      - nom: "221-C — les trois bras sont-ils réellement exécutés séparément ?"
+        statut: clos
+        verdict: "OUI — VALIDÉ : réinjections et composition DIFFÈRENT entre bras à graine fixée ; diagnostic « absence d'exécution séparée » RETIRÉ ; colonne bras DÉCORATIVE."
+      - nom: "221-D — le classement équilibré > déséquilibré se reproduit-il ou s'inverse-t-il ?"
+        statut: ouvert
+        verdict: "NON CONCLUANT (I6) : IC excluant zéro mais du côté DÉSÉQUILIBRÉ (12/16), dispersion 1.787 × > 0.5 × ; deux lectures REFUSÉES ; validité externe NON ÉTABLIE."
+  - nom: "Chantier — discipline d'instrument des métriques dérivées"
+    type: chantier
+    statut: clos
+    verdict: "Verdict ENREGISTRÉ en 201 (NÉGATIF PROPRE). Étendu en 211, 218, 221 et 228 : un EXPERIMENT_VALID atteste contrat↔code, ni l'activation du facteur, ni la lisibilité par l'axe d'enregistrement, ni la discrimination des compteurs ; une MOYENNE de cellule ne remplace pas le calcul PAR GRAINE."
+    sous_axes:
+      - nom: "191/196/197/198 — critères de vie d'une dérivée, énoncés puis corrigés"
+        statut: clos
+        verdict: "196 : calcul dans le code exécuté, test de vie en précondition ; 197 RÉFUTE le test (constance ×4 cellules) ; 198 CORRIGE : identité par graine + variance INTER-GRAINES."
+      - nom: "199 — deux règles d'instrument (témoin validant, IC exécuté)"
+        statut: clos
+        verdict: "ÉNONCÉ en 199 : témoin reproduisant la faute d'origine = NON VALIDANT ; IC non exécuté ne peut être écrit."
+      - nom: "Discipline actée dans un contrat EXÉCUTÉ"
+        statut: clos
+        verdict: "APPLIQUÉE en 201 (330 INVALIDE) ; CONFIRMÉE en 211 sur 334 ; ÉTENDUE en 218, 221 et 228."
+  - nom: "Chantier — désignation de la suite et novelty-check sourcé"
+    type: chantier
+    statut: clos
+    verdict: "CLOS : le sous-livrable resté ouvert en 228 (proposition 229 non produite, P1 NON_CONCLUANTE) est SATISFAIT en 233 — proposition 234 écrite, complète et autonome, novelty-check sourcé (15 recherches web), P1 = SOUTENUE (onze décisions), FINAL_GATE LIVRABLE_OK, DRIFT_NONE, aucun incident."
+    sous_axes:
+      - nom: "196/197/198/199-200 — désignation pure puis proposition lançable"
+        statut: clos
+        verdict: "197 : deux désignations pures sans livrable ; 198 : proposition 199 au format du parseur, SOUTENUE trois fois ; 199/200 : proposition 201 écrite et exécutée en 201."
+      - nom: "Novelty-check sourcé obtenu par recherche web"
+        statut: clos
+        verdict: "OBTENU en 210 (22 recherches), RÉPÉTÉ en 218 (14), en 224 (8), RENOUVELÉ en 228 (18) et en 233 (15 : [URL_OK] Springer Cognitive Computation, sfp paradigmxyz, arXiv:2607.07847, Emergent Mind ; [CLAIM_SUPPORTE] BWT/FWT, stability gap, RULE NeurIPS 2025, Snorkel CL Bench, paired bootstrap ; écartées : Pengxiang Wang [URL_INVALIDE], Prototype Recalls [URL_NON_CONFIRMEE])."
+      - nom: "218-A — décision P1 au format canonique et inférences statuées"
+        statut: clos
+        verdict: "FAIT en 218 ; CONFIRMÉ en 220, 221, 224, 226 et 233 (inf-8-Critique-1 RETIRÉE par son auteur, aucune inférence non résolue au gate)."
+      - nom: "228-B — la proposition 229 est-elle écrite, complète et autonome ?"
+        statut: clos
+        verdict: "NON en 228 (treize décisions, dernière NON_CONCLUANTE, LIVRABLE_HOLD) ; REPRIS ET SATISFAIT en 233 : proposition 234 produite, jugée complète et autonome (P1 = SOUTENUE, LIVRABLE_OK)."
+indicateur_etape: prototypes

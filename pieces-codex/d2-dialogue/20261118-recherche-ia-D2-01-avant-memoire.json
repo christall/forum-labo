@@ -1,0 +1,326 @@
+{
+  "version": 1,
+  "ressources": [
+    {
+      "nom": "pymdp: A Python library for active inference in discrete state spaces",
+      "url": "https://arxiv.org/abs/2201.03904",
+      "categorie": "outil",
+      "description": "Article (et dépôt https://github.com/infer-actively/pymdp) présentant pymdp, bibliothèque Python open-source pour simuler des agents d'inférence active sur des processus de décision markoviens partiellement observables (POMDP) à états discrets. Utile au débat comme instrument d'implémentation du bras « hiérarchie prédictive » du plan factoriel : c'est un outil, pas une preuve de supériorité. ATTENTION : l'URL proposée par l'Explorateur (https://github.com/tebeka/pymdp) ne correspond pas au dépôt officiel, qui est infer-actively/pymdp — à corriger dans la mémoire du forum.",
+      "statut": "URL_OK",
+      "date_verification": "2026-11-16T15:39:07+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Batisseur",
+      "tour": 3
+    },
+    {
+      "nom": "OpenRL",
+      "url": "https://arxiv.org/abs/2312.16189",
+      "categorie": "outil",
+      "description": "Framework open-source unifié pour le reinforcement learning, supporte les environnements Gym et l'orchestration multi‑agent, utile pour automatiser le pipeline d'expériences.",
+      "statut": "URL_OK",
+      "date_verification": "2026-11-16T15:39:36+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Automatiseur",
+      "tour": 3
+    },
+    {
+      "nom": "Weights & Biases",
+      "url": "https://wandb.ai/site",
+      "categorie": "service",
+      "description": "Plateforme de suivi d'expériences, visualisation en temps réel, stockage de métriques, comparaison d'exécutions, utile pour orchestrer les runs du plan factoriel.",
+      "statut": "URL_OK",
+      "date_verification": "2026-11-16T15:39:42+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Automatiseur",
+      "tour": 3
+    }
+  ],
+  "sources_reflexion": [
+    {
+      "nom": "Predictive coding in the visual cortex: a functional interpretation of some extra-classical receptive-field effects (Rao & Ballard, 1999)",
+      "url": "https://www.nature.com/articles/nn0199_79",
+      "categorie": "etude",
+      "description": "Article fondateur du predictive coding : un modèle hiérarchique où les niveaux supérieurs envoient des prédictions descendantes et les niveaux inférieurs renvoient les erreurs de prédiction résiduelles, reproduisant des effets de champ récepteur extra-classique. Antécédent direct de l'hypothèse « hiérarchie de prédiction active ».",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-11-16T15:36:45+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Batisseur",
+      "tour": 1,
+      "lu": true,
+      "claim": "Le modèle de Rao & Ballard (1999) formalise un réseau cortical hiérarchique où les connexions descendantes transportent des prédictions et les connexions ascendantes les erreurs de prédiction ; il rend compte d'effets de champ récepteur extra-classique observés en V1."
+    },
+    {
+      "nom": "Prioritized memory access explains planning and hippocampal replay (Mattar & Daw, 2018)",
+      "url": "https://www.nature.com/articles/s41593-018-0232-z",
+      "categorie": "etude",
+      "description": "Modèle normatif de la sélection du replay hippocampique : un souvenir est rejoué en priorité selon sa « valeur de gain » (utilité future multipliée par la nécessité de l'apprendre). Fournit un principe de sélection du replay directement réutilisable comme brique algorithmique dans l'hypothèse RM-Meta, et un critère quantitatif pour son volet « quelle expérience rejouer ».",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-11-16T15:36:46+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Batisseur",
+      "tour": 1,
+      "lu": true,
+      "claim": "Mattar & Daw (2018) proposent que la priorité de replay d'une expérience soit proportionnelle au produit de son gain futur attendu et de sa « nécessité » d'apprentissage (incertitude), et montrent que ce modèle reproduit des propriétés du replay hippocampique chez le rongeur."
+    },
+    {
+      "nom": "Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks (Finn, Abbeel, Levine, 2017)",
+      "url": "https://arxiv.org/abs/1703.03400",
+      "categorie": "article",
+      "description": "Article MAML : méta-apprentissage d'une initialisation de paramètres permettant une adaptation rapide par quelques pas de gradient. C'est le composant « méta-optimiseur » de l'hypothèse RM-Meta ; il faut le citer correctement comme antécédent documenté et non comme nouveauté.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-11-16T15:37:52+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Batisseur",
+      "tour": 2,
+      "lu": true,
+      "claim": "MAML propose un algorithme de méta-apprentissage « model-agnostic », compatible avec tout modèle entraîné par descente de gradient, qui optimise une initialisation de paramètres pour permettre une adaptation rapide avec peu d'exemples."
+    },
+    {
+      "nom": "Neural Module Networks (Andreas, Rohrbach, Darrell, Klein, CVPR 2016)",
+      "url": "https://arxiv.org/abs/1511.02799",
+      "categorie": "article",
+      "description": "Antécédent direct de l'hypothèse « réseau modulaire dynamique » : un ensemble de modules réutilisables assemblés en graphe par un analyseur, pour des questions compositionnelles en VQA. Permet de situer DMN par rapport à un travail existant et d'identifier ce qui reste ouvert (croissance de modules, plasticité).",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-11-16T15:37:52+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Batisseur",
+      "tour": 2,
+      "lu": true,
+      "claim": "Les Neural Module Networks assemblent des modules neuronaux réutilisables en structures de réseau différentes selon la question posée, afin de traiter la nature compositionnelle de la réponse visuelle à des questions."
+    },
+    {
+      "nom": "Empowerment_Klyubin2005",
+      "url": "https://uhra.herts.ac.uk/id/eprint/282/1/901241.pdf",
+      "categorie": "article",
+      "description": "Klyubin, A.S., Polani, D., Nehaniv, C.L. (2005). Empowerment: A universal agent-centric measure of control. IEEE Congress on Evolutionary Computation. Introduces empowerment as mutual information between actions and future states, proposed as intrinsic motivation for exploration.",
+      "statut": "URL_OK",
+      "date_verification": "2026-11-16T15:38:41+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Explorateur",
+      "tour": 3
+    },
+    {
+      "nom": "Synapses tagged, memories kept: synaptic tagging and capture hypothesis in brain health and disease",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11343274",
+      "categorie": "article",
+      "description": "Revue (PMC, accès libre) de l'hypothèse « synaptic tagging and capture » (STC). Pertinente pour la question du forum uniquement comme hypothèse biologique à traduire en principe computationnel : elle décrit un mécanisme par lequel une potentialisation faible et brève devient persistante si des produits liés à la plasticité (PRP) sont disponibles dans une fenêtre temporelle — donc un couplage entre « événement local » et « ressource globale » avec contrainte temporelle. Signalée par l'Explorateur au tour 3 ; je ne l'ai pas lue, et je note que l'URL qu'il a donnée (PMC7977149) diffère de celle-ci — à trancher par le coordinateur.",
+      "statut": "URL_OK",
+      "date_verification": "2026-11-16T15:39:08+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Batisseur",
+      "tour": 3
+    },
+    {
+      "nom": "Memory of Recurrent Networks: Do We Compute It Right? (Ballarin, Grigoryeva, Ortega, JMLR 2024)",
+      "url": "http://jmlr.org/papers/volume25/23-0568/23-0568.pdf",
+      "categorie": "article",
+      "description": "Analyse des biais numériques dans le calcul de la capacité mémoire des réseaux récurrents linéaires (ESN) ; pertinent pour tester la mesure C elle-même.",
+      "statut": "URL_OK",
+      "date_verification": "2026-11-16T15:56:59+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 1
+    },
+    {
+      "nom": "Jaeger_2001_Echo_State_Technical_Report",
+      "url": "https://www.ai.rug.nl/minds/uploads/EchoStatesTechRep.pdf",
+      "categorie": "article",
+      "description": "Technical report introducing Echo State Networks, showing contraction governed by spectral radius.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-11-16T16:44:16+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Critique",
+      "tour": 3,
+      "lu": true,
+      "claim": "spectral radius controls contraction speed in linear reservoir dynamics"
+    },
+    {
+      "nom": "Scholarpedia Echo State Network",
+      "url": "http://www.scholarpedia.org/article/Echo_state_network",
+      "categorie": "article",
+      "description": "Article sur les réseaux d'état d'écho, incluant la borne de capacité mémoire C ≤ N pour des entrées i.i.d. et un réservoir linéaire sans erreur numérique.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-11-16T16:00:08+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Critique",
+      "tour": 3,
+      "lu": true,
+      "claim": "Pour un réservoir linéaire et des entrées i.i.d., la capacité mémoire C d'un Echo State Network de taille N est bornée par N."
+    },
+    {
+      "nom": "Memory of recurrent networks: Do we compute it right? (Ballarin, Grigoryeva, Ortega, JMLR 25(243), 2024)",
+      "url": "https://arxiv.org/abs/2305.01457",
+      "categorie": "article",
+      "description": "Analyse des biais numériques dans l'estimation de la capacité mémoire des réseaux récurrents (ESN) ; extrait du corps lu (page ~31), article non lu intégralement.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-11-16T15:58:31+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 2,
+      "lu": true,
+      "claim": "Les auteurs analysent les biais de calcul des mesures de capacité mémoire des réseaux récurrents ; l'extrait lu (développement en valeurs propres, termes 1/(1−λkλl)) montre que la capacité calculée dépend explicitement du spectre et du traitement numérique."
+    },
+    {
+      "nom": "Ballarin, Grigoryeva, Ortega – Memory of recurrent networks: Do we compute it right?",
+      "url": "https://arxiv.org/pdf/2305.01457.pdf",
+      "categorie": "article",
+      "description": "Analyse des biais numériques dans les mesures de capacité mémoire des réseaux récurrents, montrant l’influence du spectre propre et des approximations numériques.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-11-16T15:59:23+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 3,
+      "lu": true,
+      "claim": "Les mesures de capacité basées sur la corrélation sont sensibles aux valeurs propres du poids et aux erreurs numériques, rendant les estimations biaisées."
+    },
+    {
+      "nom": "Trefethen_Embree_2005_Spectra_Pseudospectra",
+      "url": "https://www.karlin.mff.cuni.cz/~kaplicky/pages/pages/2021l/book.pdf",
+      "categorie": "article",
+      "description": "Book describing behavior of non‑normal matrices, including transient amplification despite ρ<1.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-11-16T16:44:27+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Critique",
+      "tour": 3,
+      "lu": true,
+      "claim": "non‑normal matrices can exhibit transient growth even when spectral radius is below one"
+    },
+    {
+      "nom": "Elastic Weight Consolidation (EWC) paper",
+      "url": "https://arxiv.org/pdf/1612.00796",
+      "categorie": "article",
+      "description": "Original paper proposing quadratic penalty based on Fisher information to protect old tasks.",
+      "statut": "URL_OK",
+      "date_verification": "2026-11-17T09:31:46+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 1
+    },
+    {
+      "nom": "Continual Learning Through Synaptic Intelligence (Zenke, Poole, Ganguli, ICML 2017, PMLR v70)",
+      "url": "https://proceedings.mlr.press/v70/zenke17a/zenke17a.pdf",
+      "categorie": "article",
+      "description": "Source primaire de la règle SI invoquée au tour 1 : importance par intégrale de chemin le long de la trajectoire d'apprentissage, et son lien au Hessien pour une loss quadratique. Sert à juger si la règle est bien « disponible en avant/arrière » et ce qu'elle consomme comme information.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-11-17T09:32:12+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 1,
+      "lu": true,
+      "claim": "L'importance d'un paramètre y est définie comme l'intégrale de chemin, le long de la trajectoire d'apprentissage, de la contribution du paramètre à la variation de la loss (produit gradient × incrément de paramètre) ; pour une loss quadratique le Hessien est constant le long de la trajectoire et l'i"
+    }
+  ],
+  "pistes": [
+    {
+      "titre": "Ablation du couplage : un même signal sert-il à apprendre ET à choisir d'apprendre ?",
+      "statut": "active",
+      "notes": "Test minimal et bon marché : perturber (bruit gaussien / randomisation) la quantité utilisée comme modulateur d'apprentissage et d'exploration (gain de précision en HC-PA, priorité de replay en RM-Meta, empowerment en ED-AL) et mesurer la dégradation SIMULTANÉE des deux capacités. Si seule l'une chute, le couplage est un artefact de vocabulaire : les trois hypothèses ne sont alors pas concurrentes sur cet axe. Reste à faire : définir la métrique d'exploration non circulaire (voir objection n°1 ci-dessous).",
+      "date": "2026-11-16T15:37:57+00:00",
+      "agent": "Batisseur",
+      "tour": 2
+    },
+    {
+      "titre": "Métriques : remplacer les ratios normalisés et l'indice composite pondéré par des mesures absolues à budget fixé",
+      "statut": "a_creuser",
+      "notes": "Objections du Bâtisseur (tour 1) acceptées par l'Automatiseur ; l'Explorateur réintroduit au tour 2 un indice composite IC pondéré 0.4/0.3/0.3 et des seuils (+15 % d'entropie, transfert ≥ 10 %). Problème : les poids sont arbitraires et un indice unique masque les profils (une hypothèse peut gagner en transfert et perdre en exploration). Proposition : rapport de dominance de Pareto + table de mesures absolues, budget d'échantillons et nombre de paramètres fixés, ≥5 graines, IC95. À trancher au cycle 1.",
+      "date": "2026-11-16T15:37:57+00:00",
+      "agent": "Batisseur",
+      "tour": 2
+    },
+    {
+      "titre": "Plan factoriel organisation × signal, avec ablation du signal comme cellule de contrôle",
+      "statut": "active",
+      "notes": "Accepté au tour 3 : le débat ne compare plus 3 ou 4 « organisations » mais un plan 3 organisations × 3 signaux de couplage + 3 cellules d'ablation (signal remplacé par un bruit de même distribution). Objectif : mesurer l'INTERACTION organisation × signal, seule façon de tester « le couplage apprendre ↔ choisir d'apprendre apporte-t-il quelque chose ». Reste à faire : (1) trancher le budget de calcul, pas seulement le budget d'échantillons ; (2) décider si les 9 cellules sont exécutées ou si un plan fractionnaire (3 org × 1 signal + ablations) suffit pour le premier cycle ; (3) fixer la règle de décision sur front de Pareto SANS indice composite.",
+      "date": "2026-11-16T15:39:11+00:00",
+      "agent": "Batisseur",
+      "tour": 3
+    },
+    {
+      "titre": "Métrique E2 « rendement d'exploration » : gain de transfert aval par pas dépensés, à budget total constant",
+      "statut": "active",
+      "notes": "Issue de l'objection du Bâtisseur (tour 2) : mesurer l'entropie d'états visités quand l'objectif optimisé est l'empowerment est quasi circulaire. L'Explorateur a repris l'idée au tour 3 sous le nom EE = ΔT / budget_exploration. Reste à spécifier : le dénominateur doit inclure TOUT le budget (exploration + exploitation), sinon un agent qui explore peu paraît efficace ; et il faut une baseline « bonus d'entropie » (SAC-like) comme contrôle négatif.",
+      "date": "2026-11-16T15:39:11+00:00",
+      "agent": "Batisseur",
+      "tour": 3
+    }
+  ],
+  "agents_recrutes": [],
+  "sessions": [
+    {
+      "date": "2026-11-16T15:40:17+00:00",
+      "tours": 3,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_001_2026-11-16T15-40-17.md",
+      "cout_estime_usd": 0.2401,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_HOLD"
+      }
+    },
+    {
+      "date": "2026-11-16T16:00:50+00:00",
+      "tours": 3,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_002_2026-11-16T16-00-50.md",
+      "cout_estime_usd": 0.2023,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_HOLD"
+      }
+    },
+    {
+      "date": "2026-11-16T16:45:02+00:00",
+      "tours": 3,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_003_2026-11-16T16-45-02.md",
+      "cout_estime_usd": 0.1602,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_HOLD"
+      }
+    },
+    {
+      "date": "2026-11-17T08:10:49+00:00",
+      "tours": 3,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_004_2026-11-17T08-10-49.md",
+      "cout_estime_usd": 0.1316,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_HOLD"
+      }
+    },
+    {
+      "date": "2026-11-17T09:34:31+00:00",
+      "tours": 3,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_005_2026-11-17T09-34-31.md",
+      "cout_estime_usd": 0.1199,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_HOLD"
+      }
+    }
+  ]
+}

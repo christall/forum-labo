@@ -1,0 +1,60 @@
+{
+  "campaign": "003",
+  "files": [
+    {
+      "path": "mission-005.md",
+      "sha256": "5429189ac72bdde0c848acfb9f55417f80b39f8ed4b2346d0d83eb54f3d3d42d",
+      "bytes": 8588
+    },
+    {
+      "path": "banc/protection_apprise.py",
+      "sha256": "389dd57c73ce6c659d80fc59c7c4295ab8865edddf4fc7e1ac2f110097073b75",
+      "bytes": 6626
+    },
+    {
+      "path": "banc/graphique_protection_apprise.py",
+      "sha256": "212fd926096419f9d48466fd4e236bbfff1cac3065aaacb59679f4d64d82e12c",
+      "bytes": 1163
+    },
+    {
+      "path": "banc/interference_partage.py",
+      "sha256": "26c45198d374bc1e864274d6fa4662f8dc3f987df286b3118b6a80d75ee5ac87",
+      "bytes": 7845
+    },
+    {
+      "path": "banc/requirements.txt",
+      "sha256": "7f23be70c09a55aa5d8fae7a4ae2a74cd6d50e19e23ace52f2a6437ac078ce5a",
+      "bytes": 32
+    },
+    {
+      "path": "banc/bilan-protection-apprise-001.md",
+      "sha256": "9cf3598a40d24ba6e01a9abdb0aa6f933a2c735b661d77f842880f53ef8bc3f5",
+      "bytes": 5103
+    },
+    {
+      "path": "banc/resultats-protection-apprise-001/configuration.json",
+      "sha256": "9a3ea76fc9e0ca0569905a117edda7584cf0b8e0030fc894edb8915ff284cee3",
+      "bytes": 58697
+    },
+    {
+      "path": "banc/resultats-protection-apprise-001/donnees.npz",
+      "sha256": "9c8b4a1cd7a376585089d03794bfafef54f85c554487af6be0989c085c712644",
+      "bytes": 25458531
+    },
+    {
+      "path": "banc/resultats-protection-apprise-001/mesures.csv",
+      "sha256": "9e10aa9b0628b0c3202f7a13ca16b99e338e8d74b315d9853acbd2c637ea9e90",
+      "bytes": 52161
+    },
+    {
+      "path": "banc/resultats-protection-apprise-001/observations.png",
+      "sha256": "a21ac1a4e82e7d2bf5edcda8a1d3180850b04408b25143ba93c2c72d71e909ce",
+      "bytes": 92006
+    },
+    {
+      "path": "banc/resultats-protection-apprise-001/resume.json",
+      "sha256": "d4b8baf6705aff6ac19c9ce1dfb3eb825ed53fd3f5d8849190f9ffbab36e31d9",
+      "bytes": 1474
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+phase: "Mission 079 CLOSE (01/12) — P1 SOUTENUE : question 080 désignée (dissociation support × règle de cible sur banc 237) après novelty-check sourcé ; quota 0, aucune exécution."
+axes:
+  - nom: "Fil principal — rejeu contingent vs non_contingent à norme L2 égale (hypothèse 195)"
+    statut: clos
+    verdict: "SOUTENUE — exp 228 EXPERIMENT_VALID en 073quater ; hypothèse 195 confirmée au registre (première clôture du fil principal)."
+    sous_axes:
+      - nom: "P1 — contraste en régime non saturé (a=0) avec plancher gele"
+        statut: clos
+        verdict: "SOUTENUE (073quater)."
+      - nom: "P2 — coût d'acquisition mesuré sur le même design"
+        statut: clos
+        verdict: "SOUTENUE (073quater)."
+      - nom: "P3 — validité du contraste (table_zeros déclaré, bras réellement exécutés)"
+        statut: clos
+        verdict: "SOUTENUE (073quater) — exp 228 EXPERIMENT_VALID."
+  - nom: "Protection DANS les poids par la mémoire KV fusionnée (fil ouvert depuis 036/050)"
+    statut: clos
+    verdict: "RÉFUTÉ — hypothèse 195 tranchée et fil clos depuis 073quater : la mémoire protège la sortie, pas les poids (036, 050 ; exp 228)."
+  - nom: "Contraste contenu-nul — bras β>0 à table de zéros (missions 076 et 077)"
+    statut: clos
+    verdict: "VERDICT BIBLIOGRAPHIQUE ENREGISTRÉ (077) — le SENS de l'effet est établi hors du labo depuis 1995 (Robins) et son désavantage de couverture admis (Brenndoerfer) ; confirmé en 079 par deux sources lues (Atkinson arXiv:1812.02464v6 ; Li & Hoiem arXiv:1606.09282) — fil non reproposable pour le seul sens de l'effet. Côté labo : 234 et 235 EXPERIMENT_VALID, 076 close NON_CONCLUANTE (0.004370/0.004424 à a=0, chevauchant no_replay) ; 233 INVALID, 232 UNVALIDATED."
+    sous_axes:
+      - nom: "Banc cinq bras avec bras contenu_nul (β>0, table de zéros)"
+        statut: clos
+        verdict: "EXÉCUTÉ mais INVALIDE — exp 233 (hyp 204) EXPERIMENT_INVALID : aucun chiffre citable."
+      - nom: "Variante secondaire à norme initiale appariée"
+        statut: clos
+        verdict: "DÉGÉNÉRÉE PAR CONSTRUCTION (négatif propre) — init_reseau(seed, a) partagé : ecart_relatif_norme = 0.000000, facteur = 1.0."
+      - nom: "Traçabilité par graine et portée de (f)/(g)"
+        statut: clos
+        verdict: "RÉFUTÉ sur le run 233 — colonne seed à None ; melange_cues ne consomme pas la graine."
+      - nom: "Novelty-check littérature du pseudo-rehearsal (existence, couverture, dose)"
+        statut: clos
+        verdict: "TRANCHE PAR LA LITTÉRATURE — existence (Robins 1995) et désavantage de couverture (Brenndoerfer ; confirmé 079) ; borne de dose NON CONCLUANTE (Robins & McCallum 1999 en HTTP 403)."
+      - nom: "Localisation du motif d'invalidité t/u/s de l'exp 233"
+        statut: clos
+        verdict: "CAUSE ÉTABLIE (30/11) — poids_concernes en PROSE itéré caractère par caractère ; valider_contrat refuse désormais toute valeur non-liste d'identifiants."
+      - nom: "Classification (g) du bras contenu_nul et DECISION P1"
+        statut: clos
+        verdict: "NON_CONCLUANTE (076) — 0.004370/0.004424 à a=0, chevauchant no_replay ; insensible à la norme initiale (+1,2 %)."
+  - nom: "Question 078 — pseudorehearsal (entrées i.i.d.) vs attraction vers une cible nulle"
+    statut: clos
+    verdict: "NON_CONCLUANTE (078, gate HOLD) — exp 237 EXPERIMENT_VALID (hyp 214, 8 graines) réfute la prédiction croisée de l'hyp 214 : cible_nulle meilleur sur les clés stockées 8/8 graines (sens INVERSE) et coût d'acquisition visible sur new_mse ; identité des mécanismes non établie (témoin lr=0 non apparié, couverture non lue) ; exp 236 INVALID (hyp 213). L'axe se ferme ; l'attribution passe à 080."
+    sous_axes:
+      - nom: "Sourçage I6 — lecture de Robins 1995 et de French 1999"
+        statut: clos
+        verdict: "NON CONCLUANT et clos — documents localisés ([URL_OK]) mais HTTP 403 sur les textes ; aucun contenu citable (R75)."
+      - nom: "Écriture du banc à quatre bras et de son contrat"
+        statut: clos
+        verdict: "EXÉCUTÉ — exp 236 (hyp 213, INVALID) puis exp 237 corrigée (hyp 214, EXPERIMENT_VALID)."
+      - nom: "Couverture de mise à jour par bras (masque OU) et bande gele calculée mécaniquement"
+        statut: clos
+        verdict: "NON TESTÉ et clos — exigence posée, prédiction annoncée (couverture de W ≈ 0 pour cible_nulle) mais non lue dans 237 ; reportée dans les invariants de 080."
+      - nom: "Dissociation des deux axes confondus (support d'entrée vs règle de cible)"
+        statut: clos
+        verdict: "LIMITE DE CONCEPTION CONSIGNÉE puis REPRISE — 078 établit que le design ne dissocie pas les deux axes ; 079 désigne la dissociation comme question 080."
+      - nom: "Exécution et lecture des résultats (clés stockées vs non stockées)"
+        statut: clos
+        verdict: "EXÉCUTÉ — 237 VALID relue par graine : réfutation croisée 8/8 clés stockées ; cible_nulle < no_replay sur 8/8 clés non stockées (tendance non appariée)."
+  - nom: "Question 080 — dissociation support d'entrée × règle de cible sur le banc 237 (désignée en 079)"
+    statut: en_cours
+    verdict: "DÉSIGNÉE, NON EXÉCUTÉE — proposition 080 écrite et sourcée ; critère de clôture fixé d'avance (bras croisés dans la bande gele → règle de cible ; dans la bande no_replay → support d'entrée ; sinon interaction non résolue → NON CONCLUANT et fermeture propre)."
+    sous_axes:
+      - nom: "Novelty-check de la dissociation entrée × cible (deux sources citables)"
+        statut: clos
+        verdict: "ÉTABLI (079) — les deux sources tranchent le sens et la règle « cible = sortie courante » mais ne tracent pas le croisement : fil ouvert et falsifiable."
+      - nom: "Couverture littéraire du support d'échantillonnage i.i.d."
+        statut: clos
+        verdict: "NON CONCLUANT et clos pour cette session — quota de recherches épuisé après deux requêtes ; nouveauté INDÉTERMINÉE, déclarée (R75)."
+      - nom: "Exécution de l'expérience croisée 2×2"
+        statut: ouvert
+        verdict: "NON TESTÉ — à exécuter par la mission 080 ; aucun chiffre."
+      - nom: "Lecture de la couverture de mise à jour et de la bande gele avant comparaison"
+        statut: ouvert
+        verdict: "NON TESTÉ — exigence reportée de 078, non vérifiée par code."
+  - nom: "Interface et contrat expérimental (poids_concernes structuré, défauts argparse, phases attestées)"
+    statut: en_cours
+    verdict: "Règles R68, R71, R75, R82 ; 078 durcit valider_contrat (poids_concernes = liste d'identifiants) et exige une prédiction de couverture déclarée AVANT comparaison ; 079 reporte ces exigences dans les invariants de 080. Pas de verdict propre."
+  - nom: "Lecture des données exécutées avant conclusion"
+    statut: en_cours
+    verdict: "Règles R67, R73, R79, R80, R84, R86 ; 079 ajoute R86 (relire le CODE avant comparaison inter-bancs — l'écart de new_mse entre 235 et 237 vient de définitions différentes) et R84 (bande vs appariement par graine) ; R75 appliquée (new_mse de cible_nulle non lu, non extrapolé)."
+  - nom: "Discipline de registre et de novelty-check (non-duplication, sourçage avant désignation)"
+    statut: en_cours
+    verdict: "R66, R72 ; 079 : aucune hypothèse enregistrée (quota 0), novelty-check sourcé conduit AVANT désignation, fil déjà tranché écarté pour le seul sens de l'effet. Pas de verdict scientifique."

@@ -1,0 +1,26 @@
+# Avancement du programme — grille tenue PAR LE LABO depuis le 24/11/2026
+# « clos » = un verdict est ENREGISTRÉ (registre ou rapport archivé), pas « question résolue ».
+phase: "étape 2 — protection DANS les poids (fil principal rejeu-contingent, fils secondaires A2 et sigma-nouveaux) ; mission 064 : diagnostic de la source 221 établi, banc à quatre bras toujours à créer"
+axes:
+  - nom: "Fil principal : transfert de protection dans les poids (rejeu contingent vs non contingent, old_mse_brut)"
+    statut: en_cours
+    verdict: "052 P1 SOUTENUE (programme désigné) ; 053/054/064 : banc en correction — 220 et 221 INVALID, aucun EXPERIMENT_VALID à trois ou quatre bras"
+    sous_axes:
+      - nom: "Diagnostic de la source 221 (deux erreurs de signe, facteur 2.1 par pas, calcul à la main C7)"
+        statut: clos
+        verdict: "064 tour 1 : constat de code VALIDÉ (w_old = w_old + lr*g_new + beta*g_rej, _grad = descente) ; divergence de 221 expliquée arithmétiquement (2.1^20 ≈ 2.8e6 ; old_mse_brut contingent=698868.96 vs gele=0.0975, graine 0), aucun mécanisme cérébral"
+      - nom: "Banc à quatre bras corrigé (gele, no_replay β=0, contingent, non_contingent ; poids W/b, g_rej = −g_cont)"
+        statut: en_cours
+        verdict: "064 : banc absent du manifeste (11 scripts, aucun rejeu à quatre bras) ; corriger_banc non appelé (appel unique préservé), création reportée"
+      - nom: "Contraste EXPERIMENT_VALID contingent vs non_contingent sur old_mse_brut"
+        statut: ouvert
+        verdict: ""
+      - nom: "Verdict de transfert dans les poids (grille à trois issues de 053)"
+        statut: ouvert
+        verdict: ""
+  - nom: "Fil secondaire : A2 — organisation acquise (le câblage aide-t-il un réseau neuf à apprendre)"
+    statut: ouvert
+    verdict: "désigné second fil par 052 P1 ; protocole du catalogue jamais exécuté"
+  - nom: "Fil secondaire : sigma sur les cues nouveaux (métrique pré-fusion)"
+    statut: ouvert
+    verdict: "désigné second fil par 052 P1 ; mesuré mais non re-certifié"

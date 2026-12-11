@@ -1,0 +1,10 @@
+{
+  "mission": "258",
+  "status": "LIVRABLE_HOLD",
+  "verdicts": {
+    "P1": "SOUTENUE"
+  },
+  "cout": 0.9063,
+  "arret": true,
+  "horodatage": "2026-12-11T08:33:11+00:00"
+}

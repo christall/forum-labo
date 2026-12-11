@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 330">
+    <rect x="60" y="80" width="260" height="140" rx="8" fill="#1e252d" stroke="#6b93c7" stroke-width="2"/>
+    <text x="190" y="120" text-anchor="middle" fill="#e8e4da" font-size="17">Bras « importance » (SI)</text>
+    <text x="190" y="148" text-anchor="middle" fill="#8a93a0" font-size="14">poids protégés ∝ importance</text>
+    <text x="190" y="176" text-anchor="middle" fill="#c76b5e" font-size="15">β ∈ {0 ; 0,05} seulement</text>
+    <text x="190" y="200" text-anchor="middle" fill="#c76b5e" font-size="14">canal INERTE — n'itère rien</text>
+    <line x1="330" y1="150" x2="430" y2="150" stroke="#c76b5e" stroke-width="3" stroke-dasharray="8 6"/>
+    <rect x="440" y="80" width="200" height="140" rx="8" fill="#1e252d" stroke="#c76b5e" stroke-width="2"/>
+    <text x="540" y="120" text-anchor="middle" fill="#e8e4da" font-size="17">Métrique rendue</text>
+    <text x="540" y="148" text-anchor="middle" fill="#c76b5e" font-size="14">clé présente…</text>
+    <text x="540" y="176" text-anchor="middle" fill="#c76b5e" font-size="14">…valeur NON dérivée</text>
+    <text x="540" y="200" text-anchor="middle" fill="#8a93a0" font-size="13">(R200, sur 305)</text>
+    <rect x="700" y="80" width="180" height="140" rx="8" fill="#1e252d" stroke="#e0b458" stroke-width="2"/>
+    <text x="790" y="120" text-anchor="middle" fill="#e0b458" font-size="16">Témoin</text>
+    <text x="790" y="148" text-anchor="middle" fill="#8a93a0" font-size="14">déclaré au registre ?</text>
+    <text x="790" y="176" text-anchor="middle" fill="#c76b5e" font-size="14">« — » sur 305/295/296/297</text>
+    <text x="470" y="280" text-anchor="middle" fill="#e8e4da" font-size="19">Trois exigences, jamais satisfaites ensemble : VALID + canal actif + témoin déclaré</text>
+    <text x="470" y="312" text-anchor="middle" fill="#8a93a0" font-size="16">La proposition 168 (réparation de l'instrument) est écrite, SOUTENUE, non encore exécutée</text>
+  </svg>

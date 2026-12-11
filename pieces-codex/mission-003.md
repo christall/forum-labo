@@ -1,0 +1,49 @@
+# Mission 003 — Critiquer les premiers essais et choisir la suite
+
+## Intention humaine
+Horizon : raisonner et apprendre dans tous les domaines. Recherche fondamentale ouverte par essais modestes : unités, assemblages d'assemblages et dimensions variables, sans architecture gagnante présupposée. L'utilisateur autorise des essais intuitifs, leur abandon s'ils sont sans valeur, l'archivage de tout le matériau sur la VM et la reprise du forum après une série locale. Nous avons terminé une première série limitée ; toutes les idées possibles ne sont évidemment pas épuisées.
+Organisation, règle d'apprentissage, mémoire et choix d'expérience sont quatre notions de lecture, pas quatre blocs imposés. Ni hiérarchie ni dimension supplémentaire ne sont présumées utiles.
+
+## MODÈLE CANONIQUE
+### Question exacte
+> Quels résultats des premiers essais neuronaux sont interprétables, quelles erreurs ou confusions subsistent, et quel prochain petit essai permettrait le mieux de départager des explications concurrentes ?
+### Invariants
+I1. Une trace d'état, une dynamique persistante et un apprentissage porté par des poids sont distincts.
+I2. Les essais décrits sont exploratoires, sans validation de nouveauté, de biologie ou d'intelligence générale.
+I3. Le consensus des agents et le passage du garde informatique ne prouvent pas la validité scientifique.
+I4. Tous les résultats, y compris nuls et défavorables, restent archivés ; aucun choix de modèle ne devient définitif.
+I5. Toute conclusion distingue observation réellement calculée, déduction, explication plausible et proposition non testée.
+### Hors périmètre
+- Catalogues de logiciels, entraînements coûteux, publication ou contacts externes.
+
+## Accès et provenance
+Code, données brutes, positions, matrices, contrôles et bilans sont archivés dans le thème recherche-ia sous recherche/campagne-001/ sur la VM. Les outils des agents ne donnent PAS accès à ce système de fichiers ni à un exécuteur Python : ce qui suit est un compte rendu local avec extraits mécaniques, pas une lecture indépendante du code par les agents. Ne prétendez pas avoir téléchargé/exécuté/inspecté les fichiers. Demander au coordinateur local tout recalcul nécessaire. Ne considérez pas une mesure comme confirmée par votre répétition.
+7344 trajectoires de réseaux dynamiques : 640 initiales, 6144 séquences, 320 géométrie, 240 régimes ; étalons scalaires et association imposée en plus. Contrôles exacts et numériques exécutés localement, pas validation scientifique globale.
+
+## Modèle commun et premières impulsions
+Sauf étalon plasticité : x(t+1)=.75*x(t)+.25*tanh(W@x(t)), mise à jour synchrone float64, aucun biais, poids fixes. Version linéaire remplace tanh par identité. Les impulsions sont ajoutées directement à l'état enregistré au temps prévu, puis la règle agit au pas suivant. Silence sinon.
+Banc initial : deux groupes 8 neurones ; matrices internes gaussiennes ; quatre conditions : sans lien, lien A→B ajouté de poids .35*C, liens réciproques ajoutés .35*C/.35*D, ou redistribution exacte des valeurs non nulles du témoin. W=[[A,0],[0,B]], [[A,0],[.35*C,B]], [[A,.35*D],[.35*C,B]], ou poids du témoin redistribués sur 128 positions tirées sans remplacement d'une matrice16x16. Facteur COMMUN .8/max(norm2(W_condition)) par graine, 20 graines. Les trois premiers bras conservent les poids internes ; les deux couplages ajoutent des ressources. La redistribution conserve valeurs/compte/Frobenius, pas degrés et rôle des entrées.
+Impulsion initiale sites0 ou1, amplitudes .1/1, 160 pas, linéaire/tanh. La contraction q<=.95 impose l'effacement : pas découverte d'une absence de mémoire permanente. Sept étalons passent (relaxations, cascade analytique, silence, B nul sans lien, permutation, reproductibilité), plus assertions contraction et identité de A entre sans lien et A→B.
+Résultat descriptif tanh amp1 site0 : dernier pas de distance à silence >=.001, médianes 33.5 sans lien /35 A→B /35.5 réciproque /33 redistribution. Différences APPARIÉES médianes +2/+1/−.5. A→B : 17 gains,3 égaux,0 perte ; redistribution :8 gains,2 égaux,10 pertes. A ne change pas sous A→B : activité dans B peut expliquer la durée totale accrue.
+
+## Séquences et sonde commune
+12 graines, mêmes quatre organisations, intervalles g=4/16, amplitudes .1/1, linéaire/tanh. Deux événements sites0 et1 aux temps0 etg dans l'ordre AB ou BA. Pour chaque ordre : sous-conditions00/10/01/11 (aucun/premier seul/second seul/deux). Sonde commune amplitude.5 site2 à2g ou absente ;80 pas après. Contrastes : R=x11−x10−x01+x00 ; comparer R_AB−R_BA, pas juste distance AB−BA (dernier événement différent !). Contribution ancienne x_AB−x_second_seul, dernier identique. 768 contrôles R≈0 linéaires, erreur max2.22e−16. Contraction après les entrées vérifiée.
+À l'instant d'ajout sonde, ses effets s'annulent dans ces différences. L'analyse dérivée mesure à délai>=1 D=(x_AB,sonde−x_AB,sans)−(x_BA,sonde−x_BA,sans). D linéaire nul à l'arrondi, max normalisé1.69e−15. Bidirectionnel g4 amp1 : pic post-sonde médian norm(D)/amp=.00028135 ; g16=.00001867. R_AB−R_BA au temps2g normalisé/amp=.0006953 pour g4 amp1. Compatible avec état courant et tanh ; aucune plasticité. Réponse à sonde dépendante d'historique ne prouve pas une utilité cognitive.
+
+## Géométrie
+16 unités,20 graines, coordonnées uniformes [-1,1]^8 et d premières coordonnées d=1/2/4/8. Trois plus proches voisins dirigés par source, pas diagonale ; distances/sqrt(d), ce facteur ne change pas le classement.48 poids gaussiens identiques en stock par graine, affectés par ordre source-cible. Témoin via4000 tentatives de doubles échanges dirigés conservant degrés entrants ET sortants par neurone ; aucune garantie de mélange uniforme. Même compte, valeurs et Frobenius, pas mêmes motifs ni affectation poids-connexion. Facteur commun sur8 matrices de la graine garantit norm2<=.8. Impulsions initiales site0/1,160pas. Contrôles permutation, coordonnées changées à W fixe, ressources et contraction passent.
+Durée de séparation site0/site1 au seuil.001, médianes voisinage/témoin : d1 28/31 ;d2 30.5/31.5 ;d4 30/30.5 ;d8 29.5/30. Pas de gain monotone descriptif. On teste dimension+voisinage, pas effet pur de dimension ; distances/distribution des degrés changent. Pas de dimensions d'état confondues avec dimensions de placement ou niveaux d'assemblage.
+
+## Régimes dynamiques
+Famille bidirectionnelle initiale divisée par sa norm2, puis multipliée par .8/1.2/2/4 ;20 graines,600pas, impulsion site0 amp1 ou site0/site1 amp1e−6. Poids fixes tanh. Rayon spectral J=.75I+.25W au zéro calculé : zéro localement instable pour0/20,0/20,12/20,20/20 tirages respectifs. Norme finale médiane depuis amp1 :7.87e−40/1.67e−23/1.1914/2.9363. Variation RMS par pas derniers100pas :9.90e−36/2.05e−22/3.98e−13/.00806. Àgain4, distance finale médiane entre deux impulsions minuscules sur sites distincts≈2.7672. Activité persistante/variable sans apprentissage ; ni chaos ni attracteur précis ni mémoire fonctionnelle démontrés par ces mesures finies.
+Étalon scalaire x'=.75x+.25tanh(2x), état initial.01 : convergence vers.9575040240772688 calculée par dichotomie, erreur1.11e−16. Zéro EXACT reste zéro même instable : un essai non perturbé peut masquer une instabilité.
+
+## Étalon de plasticité séparé
+Deux entrées,deux sorties,4poids C initialement0. Sorties et entrées simultanément IMPOSÉES pendant100présentations. C<-clip((1−lambda)*C+.02*outer(B_impose,A_impose),0,1). Comparaison lambda0 pour neutraliser vieillissement ;lambda.01 seulement étalonné par formule synapse et décroissance. Chaque unité activée50fois ; direct cooccurrences diag50, inverse antidiag50, non contingent chaque paire25.
+Test : poids gelés, états remis à zéro, entrée seule maintenue12pas ; B'=.75B+.25tanh(CA). Lecture fixe B_correct−B_autre, pas décodeur entraîné. Marges directes .73747, inversées−.73747 ;non contingent0 malgré sorties actives .44748 chacune ;poids gelés ou reset poids+état=>0. Reset des poids SEUL laisse un résidu d'activité ±.03168 selon stimulus, masqué par moyenne0.19contrôles calculables réussis. Association entièrement guidée par cibles imposées ; aucun apprentissage autonome, transfert ou raisonnement.
+
+## Travail demandé aux agents
+Tour1 : chacun choisit UN résultat, cherche une confusion ou une explication plus simple ; donner un recalcul local précis qui pourrait changer l'interprétation. Le documentaliste situe au plus2sources primaires réellement consultées ; distinguer abstract et lecture, aucun récit de nouveauté. Les références du cycle001 restent contestables : Mattar&Daw need=occupation future attendue, PAS incertitude ; pymdp=POMDP discrets, pas réseau neuronal acquis.
+Tour2 : proposer au plus TROIS expériences candidates AU TOTAL, avec question, mécanisme, contrôle positif/négatif, résultat nul utile et budget local modeste. Confronter des explications, pas maximiser un score. Possibilités : interférence après apprentissage ; modules dont la propriété isolée est connue puis assemblés ; distance/délai à degré contrôlé ; plasticité locale avec un critère fonctionnel. Vous pouvez proposer autre chose et contester les intuitions du coordinateur.
+Tour3 : le Critique final rend un bilan autonome : fiable / seulement plausible / invalide / recalcul requis / prochaine expérience et alternative / désaccords. Il peut conclure qu'aucun essai n'est encore prêt. Il n'est pas autorité finale et ses objections doivent aussi être critiquées. Une mise à jour conservant un acquis ne garantit pas autonomie ni généralité.
+Chaque réponse <=450mots, une idée centrale, pas de grande table, terminer par FIN_CONTRIBUTION. Dernier Critique <=650mots. Ne répétez pas tout le compte rendu. Le prochain essai doit préciser les prédictions concurrentes et ce qui justifierait son abandon. Ne prétendez ni avoir exécuté les essais ni avoir lu le code archivé.

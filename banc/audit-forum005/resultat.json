@@ -1,0 +1,50 @@
+{
+  "loss": ".5*||C@x-target||²",
+  "gradient_definition": "dL/dC",
+  "eta": 0.05,
+  "steps": 1000,
+  "sum_gradient_delta": [
+    [
+      -0.1282051282051283,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      -0.1282051282051283,
+      0.0,
+      0.0
+    ]
+  ],
+  "positive_part": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "credit_negative_gradient_delta": [
+    [
+      0.1282051282051283,
+      -0.0,
+      -0.0,
+      -0.0
+    ],
+    [
+      -0.0,
+      0.1282051282051283,
+      -0.0,
+      -0.0
+    ]
+  ],
+  "warning": "Si g signifie direction de descente au lieu de gradient de perte, le signe doit être redéfini explicitement. Ce test ne reproduit pas la méthode SI.",
+  "source_sha256": "92343d26b15d58ebe2b418018f302fb142b54f7d50a887b78bb6ec3f293ac5ca"
+}

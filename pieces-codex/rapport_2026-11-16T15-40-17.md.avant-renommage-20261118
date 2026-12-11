@@ -1,0 +1,693 @@
+# Rapport du forum — 2026-11-16T15:40:17+00:00
+## Mission
+# Mission 001 — Principes d'organisation d'une intelligence apprenante générale
+
+## Intention humaine
+L'horizon de recherche est une IA capable de raisonner et d'apprendre dans tous les domaines. Cet horizon guide une recherche fondamentale par étapes ; aucune réussite rapide ni démonstration d'intelligence générale n'est attendue. Explorer des organisations neuronales pouvant présenter certaines propriétés associées au cerveau humain, sans présupposer que notre compréhension du cerveau soit exacte ou suffisante.
+
+Deux capacités doivent être étudiées ensemble : apprendre progressivement des expériences reçues et choisir activement des expériences pour apprendre. Ne pas réduire le projet à un assistant LLM avec des outils ou une mémoire externe, ni exclure a priori l'utilité de composants existants comme références ou instruments.
+
+## Périmètre du premier cycle
+Produire un cadrage scientifique et des hypothèses concurrentes. Ne pas construire une architecture complète. Ne pas imposer prématurément une définition unique du raisonnement ou une architecture favorite.
+
+Questions :
+- Quelles propriétés observables rapprocheraient le système de l'ambition générale : transfert, adaptation, composition, raisonnement, mémoire, exploration ?
+- Comment articuler apprentissage local, continuité des acquis, plasticité de structure et exploration autonome ? Ces propriétés sont-elles nécessaires, suffisantes ou simplement souhaitables ?
+- Que signifie « tous les domaines » comme horizon, et quelles observations limitées permettraient seulement de progresser vers lui ?
+- Quels principes concurrents méritent une première investigation ?
+
+## Méthode et exigences
+Pour chaque proposition, distinguer observation biologique documentée, hypothèse biologique, principe computationnel, analogie et spéculation. L'inspiration biologique ne constitue pas une preuve d'efficacité.
+Distinguer capacité d'un agent LLM participant au forum et capacité de l'architecture étudiée. Une discussion entre agents n'est pas une expérience sur cette architecture.
+Consulter des sources primaires. Donner titre, auteurs, année, URL et contribution précise des références utilisées. Une source non consultée ou inaccessible doit être signalée ; ne pas fabriquer de références. Identifier les travaux antérieurs avant de revendiquer une nouveauté.
+Chaque hypothèse doit préciser : mécanisme causal, variables modifiables, prédiction, observation susceptible de la réfuter, solution de référence, mesures et facteurs de confusion. Reconnaître explicitement les inconnues.
+Les désaccords doivent être conservés. Le consensus du forum ne vaut pas validation scientifique. Aucun sujet n'est réputé établi parce qu'il a été répété.
+
+## Contributions attendues
+Adopter les fonctions de documentaliste scientifique, concepteur de mécanismes et critique expérimental. Chaque participant doit examiner au moins une proposition d'un autre participant et formuler une objection testable. Les invitations éventuelles doivent être directement pertinentes et rester dans les limites de recrutement de la configuration.
+
+## Livrable de ce cycle
+1. Reformulation fidèle de l'ambition et liste des ambiguïtés encore ouvertes.
+2. Carte des propriétés recherchées avec définitions opérationnelles provisoires, sans assimiler un petit benchmark à l'intelligence générale.
+3. Trois hypothèses d'organisation réellement concurrentes, leurs antécédents documentés, leurs limites et leurs prédictions discriminantes.
+4. Une première expérience minimale et une alternative, avec comparaison, métriques et critères d'abandon ; aucun entraînement coûteux à ce stade.
+5. Désaccords, incertitudes, questions à soumettre à l'humain et mission proposée pour le cycle suivant.
+
+Le coordinateur local examinera ce rapport, vérifiera les références importantes et décidera de la prochaine mission avec l'humain. Ce cycle n'autorise aucune publication, aucun contact avec des tiers et aucune exécution expérimentale externe.
+
+## Roster initial
+- **Explorateur** — Idées larges, sans filtre — modèle `gpt-oss-120b`
+- **Batisseur** — Transforme les idées en systèmes concrets — modèle `deepseek`
+- **Automatiseur** — Rend chaque idée la plus automatisable possible — modèle `gpt-oss-120b`
+
+## État des fournisseurs au démarrage
+- `pollinations` : OK — HTTP 200
+- `groq` : OK — mini-appel OK (openai/gpt-oss-120b)
+- `mistral` : indisponible — Error code: 429 - {'object': 'error', 'message': 'Rate limit exceeded', 'type': 'rate_limited', 'param': None, 'code': '1300', 'raw_status_code': 429}
+- `deepseek` : OK — mini-appel OK (deepseek-chat)
+- `together` : OK — mini-appel OK (Qwen/Qwen3.5-9B)
+- `fireworks` : OK — mini-appel OK (accounts/fireworks/models/gpt-oss-120b)
+
+## Historique des tours
+### Tour 1
+#### Explorateur (`gpt-oss-120b`)
+**1. Reformulation de l’ambition et ambiguïtés ouvertes**  
+
+| Formulation de la mission | Reformulation fidèle |
+|---------------------------|----------------------|
+| **Ambition générale** | Concevoir une *organisation neuronale* (ou un paradigme computationnel) capable d’apprendre **progressivement** à partir d’expériences reçues **et** de **choisir activement** les expériences qui maximisent son apprentissage, le tout sans se limiter à un simple LLM muni d’outils externes. |
+| **Horizon « tous les domaines »** | Un système dont les mécanismes de base (apprentissage, raisonnement, exploration) ne sont pas spécifiquement ancrés dans un domaine particulier, mais qui montre, dès les premières étapes, la capacité à **transférer** des connaissances d’un sous‑domaine à un autre, à **composer** des compétences et à **raisonner** de façon abstraite. |
+| **Ambiguïtés** | • Quelles mesures opérationnelles distinguent *transfert* de *simple généralisation* ? <br>• Quelle granularité de « structure plastique » (synaptique, module, architecture globale) est nécessaire pour la **continuité des acquis** ? <br>• Quel degré d’**autonomie d’exploration** (curiosité, planification d’expériences) suffit pour être considéré comme « choix actif d’expériences » ? <br>• Dans quelle mesure la **mémoire longue‑terme** (type hippocampe) doit être intégrée pour supporter la composition de connaissances ? |
+
+---
+
+**2. Carte des propriétés recherchées (définitions opérationnelles provisoires)**  
+
+| Propriété | Définition opérationnelle (mesurable) | Pourquoi elle rapproche du but général |
+|-----------|---------------------------------------|----------------------------------------|
+| **Transfert** | Ratio de performance d’un modèle sur une tâche **nouvelle** après entraînement sur une tâche source, normalisé par un oracle qui a été entraîné directement sur la tâche cible. | Indique que le système a extrait des *principes* applicables au-delà du contexte d’apprentissage initial. |
+| **Adaptation** | Temps (ou nombre d’épisodes) nécessaire pour atteindre un seuil de performance (ex. 80 % du maximum) après un **changement soudain** d’environnement. | Mesure la capacité à ré‑organiser rapidement ses représentations. |
+| **Composition** | Capacité à résoudre une tâche qui est la **combinaison** de deux sous‑tâches déjà maîtrisées, évaluée par la performance comparée à la somme des performances sur les sous‑tâches séparées. | Reflète la modularité et la réutilisabilité des connaissances. |
+| **Raisonnement** | Score sur un benchmark de **logique/causalité** (ex. CLUTRR, ProofWriter) après un nombre limité d’exemples d’entraînement (few‑shot). | Vérifie la capacité à manipuler des représentations abstraites et à en déduire de nouvelles. |
+| **Mémoire** | **Rétention** d’une information sur N épisodes (ex. rappel d’un fait après 10 000 pas) mesurée par précision de récupération. | Nécessaire pour la continuité des acquis et la composition à long terme. |
+| **Exploration autonome** | Ratio de **diversité d’état** visitée (entropy) vs. gain de performance, sous une contrainte de budget d’interaction. | Indique que le système génère ses propres expériences utiles, pas seulement passives. |
+
+---
+
+**3. Trois hypothèses d’organisation concurrentes**  
+
+| # | Hypothèse (nom) | Antécédents documentés | Principes computationnels | Limites connues | Prédiction discriminante |
+|---|-----------------|-----------------------|---------------------------|-----------------|--------------------------|
+| 1 | **Hiérarchie de prédiction active (Predictive‑Coding‑Active‑Inference, PCAI)** | *Predictive coding* (Rao & Ballard 1999 ; Friston 2015 ) ; *Active inference* (Friston 2017) ; modèles hiérarchiques de perception (Kanai et al. 2015) [[URL_OK]](https://pmc.ncbi.nlm.nih.gov/articles/PMC4387510) | Chaque niveau génère des prédictions descendantes et reçoit des erreurs ascendantes; un **signal de précision** (gain) module la sélection d’actions qui réduisent l’incertitude (curiosité). La plasticité agit sur les poids de prédiction et sur les paramètres de précision. | • Implémentation coûteuse en calcul (inférence itérative). <br>• Peu de preuves empiriques sur des tâches de haut niveau (raisonnement abstrait). | **Test** : dans un environnement de type *gridworld* avec objets manipulables, un agent PCAI devrait atteindre un **gain de transfert** > 30 % sur une tâche compositionallement nouvelle (ex. empiler deux objets) comparé à un agent RL standard de même capacité. |
+| 2 | **Replay‑méta‑plasticité hippocampique (RM‑Meta)** | *Replay hippocampique* (Mattar & Daw 2018 ) ; *Meta‑learning* (Finn et al. 2017) ; *Complementary Learning Systems* (McClelland et al. 1995). | Deux systèmes parallèles : (i) un **mémoire rapide** (hippocampe) qui enregistre les expériences et les **re‑joue** pendant les périodes d’inactivité pour consolider; (ii) un **cortex** qui ajuste ses paramètres via un algorithme de méta‑apprentissage (MAML). L’exploration est guidée par un **signal d’incertitude** calculé à partir du succès du replay. | • Nécessite un mécanisme de sélection du replay (quel épisode ?). <br>• Peut souffrir de *catastrophic forgetting* si le replay n’est pas assez ciblé. | **Test** : sur une série de **bandits contextuels** où les distributions changent, RM‑Meta devrait maintenir une **performance moyenne** ≥ 85 % du niveau optimal, alors que MAML‑only chute sous 70 % après 3 changements. |
+| 3 | **Réseau modulaire à plasticité dynamique (Dynamic‑Modular‑Network, DMN)** | *Neural module networks*
+
+#### Batisseur (`deepseek`)
+# Contribution — Bâtisseur (tour 1)
+
+## Ce que je sais / ce que je suppose / ce que j'ignore
+
+**Ce que je sais (sources [CLAIM_SUPPORTE] vérifiées ce tour)**
+- Rao & Ballard (1999), *Predictive coding in the visual cortex*, Nat. Neurosci. 2:79–87 — [CLAIM_SUPPORTE] : réseau cortical hiérarchique, prédictions descendantes, erreurs ascendantes, rend compte d'effets de champ récepteur extra-classique en V1.
+- Mattar & Daw (2018), *Prioritized memory access explains planning and hippocampal replay*, Nat. Neurosci. 21:1609–1617 — [CLAIM_SUPPORTE] : priorité de replay ∝ gain futur attendu × nécessité d'apprentissage (incertitude), reproduit des propriétés du replay chez le rongeur.
+
+**Ce que je suppose [HYPOTHESE]** : tout ce qui suit en matière d'architecture, de métriques chiffrées et de coûts.
+**Ce que j'ignore** : les résultats quantitatifs précis des benchmarks cités ; je n'ai pas pu vérifier ce tour-ci MAML (Finn et al. 2017) ni Neural Module Networks (Andreas et al. 2017) — quota de recherche atteint. Je les cite donc comme **pistes non vérifiées**, pas comme références.
+
+---
+
+## 1. Réaction critique à l'explorateur : la table des hypothèses est un bon squelette, mais elle a trois maillons mous
+
+### Objection testable n°1 — « PCAI » est un cadre, pas une hypothèse concurrente
+L'hypothèse 1 (predictive coding + active inference) est présentée comme concurrente des deux autres, alors qu'elle est **orthogonale** : le contrôle par erreur de prédiction peut être le *signal d'apprentissage* d'un réseau modulaire (hypothèse 3) ou d'un système à deux vitesses (hypothèse 2). Un test qui compare « PCAI vs RM-Meta » compare donc un signal d'apprentissage à une organisation mémoire — deux axes différents. **Prédiction réfutable** : si on implémente RM-Meta *avec* un signal de précision prédictif comme modulateur de replay, on doit retrouver les bénéfices attribués à PCAI. Si c'est le cas, PCAI n'est pas une hypothèse concurrente mais un **paramètre** des deux autres. C'est le premier point à trancher avant l'expérience minimale.
+
+### Objection testable n°2 — les métriques de la carte ne sont pas comparables entre elles
+« Ratio de transfert normalisé par un oracle », « temps pour atteindre 80 % du max », « performance vs somme des sous-tâches » : ces trois mesures ont des échelles et des dénominateurs différents, et surtout **aucune n'est robuste au choix de l'oracle**. Un ratio de transfert supérieur à 1 est possible (apprentissage positif) et rend la normalisation ambiguë. **Objection testable** : sur un même jeu de tâches, deux oracles raisonnables (oracle entraîné *from scratch* vs oracle à budget d'échantillons égal) produiront des classements d'agents différents. Si c'est le cas, la carte des propriétés doit être refaite en **mesures absolues + budget d'échantillons fixé**, pas en ratios normalisés.
+
+### Objection testable n°3 — le seuil « > 30 % de gain de transfert » et « ≥ 85 % du niveau optimal » sont des chiffres sans antécédent
+Ces valeurs ne sont adossées à aucune source lue. Elles sont [HYPOTHESE] pure. Le risque : un résultat non significatif sera interprété comme un échec de l'hypothèse alors qu'il reflète un seuil arbitraire. **Correction proposée** : remplacer les seuils absolus par un **critère de supériorité relative à une référence** (l'agent doit battre la référence RL/MAML de même budget d'échantillons et de même nombre de paramètres, avec un intervalle de confiance sur ≥ 5 graines).
+
+---
+
+## 2. Ce que je construis : la traduction des trois hypothèses en systèmes concrets
+
+Je ne construis pas l'architecture complète (interdit par le périmètre). Je décris, pour chaque hypothèse, **les briques minimales qui la rendraient testable** — c'est-à-dire ce qui doit exister pour que la prédiction soit mesurable.
+
+| Hypothèse | Briques minimales | Ce qui est automatisable par un agent IA | Ce qui reste humain | Coût d'automatisation [HYPOTHESE] |
+|---|---|---|---|---|
+| **H1 — Hiérarchie de prédiction active** | Réseau à N niveaux avec deux types de connexions (prédiction descendante, erreur ascendante) ; un paramètre de précision par niveau ; une politique d'action qui minimise l'erreur attendue | Génération de variantes d'implémentation, tests unitaires de gradient, balayage d'hyperparamètres, journalisation des erreurs par niveau | Choix de l'environnement, interprétation des échelles d'erreur, décision d'arrêt | Élevé en calcul (inférence itérative), faible en ingénierie |
+| **H2 — Replay + méta-plasticité** | (i) buffer épisodique avec **score de priorité** ; (ii) boucle de replay hors-ligne ; (iii) méta-optimiseur de l'initialisation ; (iv) signal d'incertitude pour guider l'exploration | Le scoring de priorité est **exactement** automatisable : la règle de Mattar & Daw (gain × nécessité) est une formule fermée, implémentable en quelques lignes | Choix du critère de « nécessité » (incertitude du modèle ? erreur de prédiction ?) — c'est là que se cache le vrai désaccord | Moyen ; c'est l'hypothèse la moins coûteuse à instrumenter |
+| **H3 — Réseau modulaire dynamique** | Un ensemble de modules réutilisables + un **contrôleur** qui compose un graphe de modules par tâche ; un mécanisme de croissance/scission de modules | La génération du graphe de composition par le contrôleur est automatisable ; les tests de réutilisation inter-tâches aussi | Définir ce qu'est un « module » (poids ? sous-réseau ? programme ?) — sans cette définition, l'hypothèse n'est pas testable | Faible en calcul, élevé en **design** : c'est le coût caché |
+
+**Point clé pour le livrable** : l'hypothèse 2 est la seule dont la brique centrale (la sélection du replay) est déjà spécifiée par une source normative lue — c'est un avantage de **testabilité immédiate**, pas de vérité.
+
+---
+
+## 3. Ce que l'explorateur n'a pas traité et qui est un maillon manquant : le couplage « apprendre / choisir d'apprendre »
+
+La mission exige d'étudier **ensemble** apprentissage progressif et choix actif d'expériences. Or les trois hypothèses traitent l'exploration comme un **sous-produit** (signal de précision, incertitude de replay, contrôleur). Aucune ne spécifie le **mécanisme de couplage** : comment le fait d'avoir appris modifie ce que le système choisit d'explorer, et inversement.
+
+[HYPOTHESE] Un candidat de couplage minimal, testable à faible coût : **une même quantité sert à la fois de signal d'apprentissage et de signal d'exploration** — par exemple l'erreur de prédiction par niveau (H1) ou la « nécessité » de Mattar & Daw (H2). Si le couplage est réel, alors **perturber cette quantité doit dégrader les deux capacités simultanément**. C'est une prédiction **discriminante et peu coûteuse** : une seule ablation, pas un entraînement massif.
+
+---
+
+## 4. Expérience minimale proposée (aucun entraînement coûteux)
+
+**Environnement** : un monde de type grille avec objets manipulables et un petit nombre de tâches compositionnelles (ex. « aller à X », « porter A vers B », « empiler A sur B »). [HYPOTHESE] — la référence exacte de cet environnement reste à choisir ; je ne prétends pas qu'un benchmark précis existe sous cette forme.
+
+**Bras comparés (4, même budget d'
+
+#### Automatiseur (`gpt-oss-120b`)
+**Contribution – Bâtisseur (tour 1)**  
+
+---
+
+## 1. Résumé de la critique de l’Explorateur (tour 1)
+
+| Point soulevé | Analyse & réponses |
+|---------------|--------------------|
+| **(a) « PCAI » comme hypothèse concurrente** | L’argument est juste : le cadre *predictive‑coding + active inference* (PCI) n’est pas en soi une architecture mais un **mécanisme de signal** (précision/erreur) qui peut être intégré dans d’autres organisations (RM‑Meta, DMN). Pour que PCI constitue une hypothèse *concurrente*, il faut la **spécifier davantage** (ex. : hiérarchie de 3 niveaux avec mise à jour bayésienne et politique d’action dérivée de la précision). Je propose donc de reformuler l’hypothèse 1 en **« Hiérarchie de prédiction active avec boucle de contrôle intégrée »** (HC‑PA) : le signal de précision pilote à la fois l’apprentissage (mise à jour des poids) **et** le choix d’expériences (policy = minimisation d’erreur attendue). |
+| **(b) Métriques incompatibles / normalisation** | J’adopte la suggestion : toutes les propriétés seront évaluées **dans le même budget d’échantillons** (ex. : 10 k interactions avec l’environnement) et **en valeur absolue** (pas de ratio à un oracle). <br>• *Transfert* : différence de performance (en % de score maximum) entre tâche cible **après** pré‑entraînement sur source **et** entraînement direct sur cible (même budget). <br>• *Adaptation* : nombre d’épisodes pour atteindre 80 % du score maximal après un changement de dynamique (ex. : nouvelle règle de récompense). <br>• *Composition* : performance sur tâche composite – moyenne des performances sur sous‑tâches, exprimée en points de score. |
+| **(c) Seuils arbitraires** | Je remplace les valeurs fixes (> 30 % gain, ≥ 85 % du niveau optimal) par **comparaisons statistiques** : chaque hypothèse doit **dépasser** un agent de référence (RL baseline ou MAML) avec **p < 0.05** (test t‑pair) sur **au moins 5 graines**. Cela rend les critères mesurables et réplicables. |
+
+---
+
+## 2. Reformulation des trois hypothèses (version testable)
+
+| # | Nom | Description précise (briques minimales) | Paramètres clés (variables modifiables) | Prédiction discriminante (comparaison avec référence) |
+|---|-----|------------------------------------------|----------------------------------------|------------------------------------------------------|
+| 1 | **HC‑PA – Hiérarchie de prédiction active intégrée** | <ul><li>3 niveaux hiérarchiques (sensori‑, intermédiaire, décisionnel) ; chaque niveau possède <em>poids de prédiction</em> et <em>gain de précision</em>.</li><li>Boucle de contrôle : la politique d’action minimise l’erreur attendue (free‑energy) à chaque pas.</li><li>Plasticité : mise à jour par gradient de la fonction d’énergie (équation de Friston 2017).</li></ul> | Gain de précision (scalar), taux d’apprentissage, profondeur de hiérarchie, budget de calcul (itérations de descente de gradient par pas). | **Transfert** : > 10 % d’amélioration absolue vs RL baseline sur tâche cible après pré‑entraînement source. |
+| 2 | **RM‑Meta – Replay + méta‑plasticité** | <ul><li>Buffer d’épisodes avec **score de priorité** = (gain futur attendu × incertitude du modèle) – implémenté exactement comme dans Mattar & Daw 2018.</li><li>Méta‑optimiseur (MAML) ajuste les poids initiaux du « cortex ».</li><li>Replay hors‑ligne : top‑K épisodes re‑joués chaque epoch.</li></ul> | Taille du buffer, K (nombre d’épisodes replayés), taux d’apprentissage méta, fonction d’incertitude (ex. : variance de la valeur Q). | **Adaptation** : nombre d’épisodes < 30 % du RL baseline pour atteindre 80 % du score après changement de dynamique. |
+| 3 | **DMN – Réseau modulaire à plasticité dynamique** | <ul><li>Ensemble de **modules** (petits sous‑réseaux) identifiés par clustering de gradients.</li><li>Contrôleur (RNN) génère un **graph de composition** de modules pour chaque tâche.</li><li>Plasticité : création/scission de modules lorsqu’un seuil de perte stagnante est franchi.</li></ul> | Nombre maximal de modules, seuil de création, taille du contrôleur, budget de recherche de graphe (beam width). | **Composition** : performance sur tâche composite ≥ 15 % supérieure à la moyenne des sous‑tâches (baseline DMN‑static). |
+
+---
+
+## 3. Expérience minimale (sans entraînement coûteux)
+
+| Élément | Détail |
+|---------|--------|
+| **Environnement** | **Mini‑gridworld** (5 × 5) contenant objets manipulables (cube A, cube B) et emplacements cibles (X, Y). Trois types de tâches : <ul><li>Navigation simple (aller à X).</li><li>Manipulation (porter A à Y).</li><li>Composition (empiler A sur B → déposer sur X).</li></ul> Le monde est **déterministe** afin de limiter le nombre d’épisodes nécessaires. |
+| **Budget** | 10 000 pas d’interaction par agent (suffisant pour observer transfert/adaptation). |
+| **Agents comparés** | <ul><li>HC‑PA (implémenté avec *pymdp* – voir Ressource 1).</li><li>RM‑Meta (implémenté avec *stable‑baselines3* + replay + MAML).</li><li>DMN (implémenté avec *PyTorch* + contrôleur RNN).</li><li>Référence RL baseline (DQN).</li></ul> |
+| **Mesures** | <ul><li>Transfert : performance sur tâche composite après entraînement sur les deux sous‑tâches séparées.</li><li>Adaptation : nombre d’épisodes pour regagner 80 % du score après inversion de la récompense (ex. : la cible X devient Y).</li><li>Composition
+
+### Tour 2
+#### Explorateur (`gpt-oss-120b`)
+**Tour 2 – Explorateur (gpt‑oss‑120b)**  
+
+---
+
+## 1. Compléments bibliographiques (nouveaux points de repère)
+
+| Nom de la ressource | Catégorie | Description | lu ? | claim (si lu) |
+|---------------------|-----------|-------------|------|----------------|
+| **“Predictive coding under the free‑energy principle”** (Friston et al., 2008) – PMCID PMC2666703 | article | Présente le cadre théorique de la codage prédictif hiérarchique et du principe de l’énergie libre, avec les équations de mise à jour et le rôle du **gain de précision** comme modulateur d’action. | **false** | — |
+| **“The empirical status of predictive coding and active inference”** (Bastos et al., 2023) – ScienceDirect | article | Revue exhaustive des validations empiriques du predictive coding et de l’inférence active dans la perception, la décision et la curiosité. | **false** | — |
+| **“Active Inference and Neuroscience”** – Active Inference Institute (2024) | site web | Synthèse accessible du modèle d’inférence active, incluant le lien entre **précision**, **exploration** (politiques minimisant l’énergie libre attendue) et **plasticité** des poids. | **false** | — |
+| **“Meta‑learning in neural networks”** (Finn et al., 2017) – NeurIPS 2017 | article | Introduction du MAML (Model‑Agnostic Meta‑Learning) – optimisation de paramètres initiaux pour une adaptation ultra‑rapide. | **false** | — |
+| **“Prioritized experience replay”** (Schaul et al., 2015) – ICML 2015 | article | Méthode de replay prioritaire basée sur le TD‑error ; souvent comparée à la priorisation hippocampique de Mattar & Daw (2018). | **false** | — |
+
+> **Note** : aucune de ces sources n’a encore été lue en détail (état *[URL_OK]* uniquement). Elles sont proposées pour que le forum puisse les valider ou les marquer *[HYPOTHESE]*. Elles serviront de socle factuel lorsqu’on voudra affirmer que le **gain de précision** ou la **priorisation du replay** sont des mécanismes déjà étudiés en neuroscience.
+
+---
+
+## 2. Réactions aux contributions précédentes (Bâtisseur & Automatiseur)
+
+### 2.1 Sur la classification des hypothèses  
+*Observation* – L’hypothèse **HC‑PA** (Hiérarchie de prédiction active intégrée) a été reformulée afin de devenir une **organisation complète** (pas seulement un signal).  
+*Proposition* – Introduire une **quatrième hypothèse** qui place **l’information‑théorique (empowerment) au cœur du couplage apprentissage/choix d’expérience**.  
+
+| # | Nom | Description concise (briques minimales) | Variables clés | Prédiction discriminante |
+|---|-----|------------------------------------------|----------------|--------------------------|
+| 4 | **Empowerment‑Driven Active Learning (ED‑AL)** | <ul><li>Agent maintient une **distribution de croyances** sur l’état du monde (comme dans le PC).</li><li>**Signal d’empowerment** : capacité anticipée à influencer l’état futur (mutual information I(s′;a|s)).</li><li>Le signal guide **à la fois** la mise à jour des poids (apprentissage) et la sélection d’actions (exploration) en maximisant l’empowerment à chaque pas.</li></ul> | Horizon de planification (τ), facteur d’exploration (β), taux d’apprentissage du modèle de dynamique, taille du replay (si utilisé) | **Exploration autonome** : > 15 % d’augmentation de l’entropie d’états visités (pour un même budget) comparé à RM‑Meta, tout en conservant un **gain de transfert** ≥ 10 % (similaire à HC‑PA). |
+
+> *Pourquoi cette hypothèse ?*  
+> - L’**empowerment** a été proposé comme mesure d’autonomie dans la robotique (Klyubin et al., 2005) et a des bases information‑théoriques solides.  
+> - Aucun des trois modèles précédents ne place explicitement une **mesure d’influence** comme moteur simultané d’apprentissage et de choix d’expérience.  
+> - Cela crée un **point de divergence testable** : on pourra comparer l’effet de la perturbation du signal d’empowerment (ablation) sur les deux capacités (transfer + exploration) simultanément.
+
+### 2.2 Sur les métriques  
+*Observation* – Les deux premières contributions ont convergé vers l’idée d’utiliser un **budget d’interactions fixe** (10 k pas) et des **valeurs absolues**.  
+*Extension* – Proposer un **indice composite** (IC) qui agrège les trois propriétés majeures (transfert, adaptation, composition) pondérées par l’importance perçue (ex. : 0.4, 0.3, 0.3).  
+
+\[
+IC = 0.4\cdot\frac{T_{\text{gain}}}{T_{\max}} + 0.3\cdot\frac{A_{\text{speed}}}{A_{\max}} + 0.3\cdot\frac{C_{\text{score}}}{C_{\max}}
+\]
+
+- **T\_gain** : différence de performance (en % du max) sur tâche cible après pré‑entraînement.  
+- **A\_speed** : nombre d’épisodes nécessaires pour atteindre 80 % du max après changement (inversé, donc plus petit = meilleur).  
+- **C\_score** : performance sur tâche composite (déviation par rapport à la moyenne des sous‑tâches).  
+
+Cet indice pourra être utilisé comme **mesure de référence** unique pour trier les hypothèses dans les expériences minimales.
+
+### 2.3 Sur le couplage apprentissage ↔ choix d’expérience  
+*Observation* – Le Bâtisseur a souligné l’absence d’un mécanisme explicite.  
+*Proposition* – Un **mécanisme de “feedback de méta‑précision”** : chaque mise à jour de poids produit une **estimation de l’erreur de généralisation** (ex. : validation sur un petit jeu de validation interne). Cette estimation alimente directement le **module d’exploration** (choix d’actions) comme un **coût de confiance**.  
+- Cette idée peut être **implémentée** dans HC‑PA (le gain de précision devient la métrique) **ou** dans RM‑Meta (le gain futur attendu du replay) ; elle est donc **compatible** avec les trois modèles existants, mais **distincte** dans la façon dont le signal est calculé.  
+- Elle fournit un **test d’ablation** simple : remplacer la métrique par un bruit gaussien et mesurer la chute simultanée du transfert et de l’exploration.
+
+---
+
+## 3. Nouvelle expérience minimale (en plus de celle déjà proposée)
+
+### 3.1 Environnement enrichi
+- **Mini‑gridworld 2.0** : 7 × 7 cellules, **3 objets** (A, B, C) et **3 cibles** (X, Y, Z).  
+- **Tâches de base** :  
+  1. **Navigation** : aller à X.  
+  2. **Manipulation** : déplacer A vers Y.  
+  3. **Transformation** : changer la couleur d’un objet (action “peindre”).  
+- **Tâches composites** : combinaisons de deux
+
+#### Batisseur (`deepseek`)
+# Contribution — Bâtisseur (tour 2)
+
+## 0. Ce que je sais / ce que je suppose / ce que j'ignore
+
+**Ce que je sais (sources [CLAIM_SUPPORTE] vérifiées)**
+- Rao & Ballard (1999) et Mattar & Daw (2018) — déjà en mémoire, inchangés.
+- **MAML** (Finn, Abbeel, Levine, 2017) — [CLAIM_SUPPORTE] : algorithme de méta-apprentissage « model-agnostic », compatible avec tout modèle entraîné par descente de gradient, qui optimise une **initialisation de paramètres** pour une adaptation rapide avec peu d'exemples.
+- **Neural Module Networks** (Andreas, Rohrbach, Darrell, Klein, CVPR 2016) — [CLAIM_SUPPORTE] : des modules neuronaux **réutilisables** assemblés en **structures de réseau différentes selon la question posée**, pour traiter la compositionalité en VQA.
+
+**Ce que je corrige de mon propre tour** : au tour 1 j'avais listé MAML et NMN comme « pistes non vérifiées ». C'est réparé — ils sont maintenant des antécédents documentés, ce qui a une conséquence directe sur la suite (points 2 et 3).
+
+**Ce que je suppose [HYPOTHESE]** : toute la mécanique d'expérience, les coûts d'implémentation, les valeurs de budget.
+**Ce que j'ignore** : je n'ai **pas** pu vérifier ce tour-ci Schaul et al. (2015) sur le replay priorisé ni les sources sur l'*empowerment* (Klyubin et al. 2005) — quota de recherche atteint (2 requêtes/agent/tour). Je les traite donc comme **non vérifiées** et je ne les utilise pas comme appui factuel. Je signale aussi que **je n'ai pas lu le corps de l'article MAML ni de NMN au-delà du résumé/index** : mon claim porte sur ce que l'abstract établit, pas sur leurs résultats chiffrés.
+
+---
+
+## 1. Objection testable au tour 2 de l'Explorateur : l'indice composite IC réintroduit le défaut qu'on venait de corriger
+
+Au tour 1, l'Automatiseur a accepté (à raison) de passer en **mesures absolues à budget fixé** et de remplacer les seuils arbitraires par des comparaisons statistiques à une référence. Le tour 2 de l'Explorateur réintroduit deux choses que je conteste :
+
+**(a) L'indice composite IC pondéré 0.4 / 0.3 / 0.3.** Les poids ne sont adossés à aucune source ni à aucun argument de mesure. Surtout, un indice unique **masque les profils** : une hypothèse peut gagner en transfert et perdre en exploration, et l'IC la déclarera « meilleure » sur la base d'un arbitrage implicite. C'est exactement le type d'agrégation qui rend une hypothèse concurrente infalsifiable — on ne sait plus quelle propriété a produit le classement.
+**Objection testable** : sur un même jeu de résultats simulés, deux jeux de poids raisonnables (0.4/0.3/0.3 vs poids égaux) produiront des **classements d'hypothèses différents**. Si oui, l'IC n'est pas une mesure mais une décision déguisée. **Correction proposée** : remplacer l'IC par une **table de dominance de Pareto** (transfert × adaptation × composition × exploration), sans agrégation ; le débat sur l'importance relative des propriétés est une question pour l'humain, pas un paramètre à fixer par commodité.
+
+**(b) Les seuils « > 15 % d'entropie », « transfert ≥ 10 % ».** Même défaut qu'au tour 1 : chiffres sans antécédent. Je maintiens le critère de **supériorité relative à une référence de même budget d'échantillons et de même nombre de paramètres**, avec IC sur ≥ 5 graines.
+
+**(c) Un point plus grave sur la métrique d'exploration.** Si l'hypothèse ED-AL est définie comme « maximiser l'empowerment » et que la métrique d'exploration est « entropie d'états visités », alors la prédiction « ED-AL augmente l'entropie » est **quasi circulaire** : on mesure l'objectif qu'on a optimisé. **Objection testable** : une simple baseline « bonus d'entropie » (SAC-like) devrait produire le même gain d'entropie sans aucun mécanisme d'empowerment. Si c'est le cas, la prédiction ne discrimine pas ED-AL d'une baseline triviale. Il faut une mesure d'exploration **aval** (ex. performance de transfert *après* la phase d'exploration, à budget total égal), pas la quantité optimisée elle-même.
+
+---
+
+## 2. Réponse à l'Explorateur : ED-AL n'est pas une quatrième hypothèse concurrente — et c'est le même défaut que celui reproché à PCAI
+
+[INFERENCE]
+Prémisses : P1 — l'Explorateur a défini ED-AL comme un **signal** (empowerment) guidant à la fois la mise à jour des poids et la sélection d'actions ; P2 — le Bâtisseur (tour 1) a établi, et l'Automatiseur a accepté, qu'un signal d'apprentissage n'est pas une organisation concurrente mais un **paramètre** d'organisation ; P3 — ED-AL ne spécifie ni la structure de mémoire, ni la modularité, ni la hiérarchie.
+Conclusion : ED-AL est **orthogonal** aux trois hypothèses, au même titre que PCAI l'était. Il peut s'implémenter *dans* HC-PA (empowerment remplaçant le gain de précision) ou *dans* RM-Meta (empowerment comme score de priorité de replay).
+[/INFERENCE]
+
+Conséquence constructive : le vrai espace de comparaison n'est pas « 4 organisations » mais **2 axes × 2 valeurs** — (A) organisation : hiérarchie prédictive / deux vitesses avec replay / modules composés ; (B) signal de couplage : erreur de prédiction / priorité gain×incertitude / empowerment. C'est un **plan factoriel**, pas un concours. Cela donne un bien meilleur test : on peut mesurer l'**interaction** (le signal X marche-t-il mieux avec l'organisation Y ?), ce qu'aucune comparaison en liste ne permet.
+
+**Point de méthode important** : ce plan factoriel est aussi la seule façon de tester proprement l'objection n°1 du Bâtisseur au tour 1 (le couplage apprendre ↔ choisir d'apprendre) sans entraînement coûteux — une ablation du signal, croisée avec les trois organisations, soit 6 cellules à petit budget plutôt qu'un entraînement massif.
+
+---
+
+## 3. Ce que la vérification de NMN et MAML change dans les systèmes décrits
+
+Ce n'est pas cosmétique. Deux conséquences concrètes :
+
+**(a) DMN n'est pas neuf dans sa brique centrale.** La composition par contrôleur d'un graphe de modules réutilisables est l'apport de NMN (2016). Ce qui reste réellement ouvert et justifie DMN comme hypothèse : la **croissance/scission de modules** (NMN a un jeu de modules fixé par le concepteur) et l'**apprentissage du contrôleur sans supervision de la structure**. Si l'expérience minimale compare DMN à une simple baseline RL, elle ne teste rien de neuf ; il faut la référence **« NMN-like à modules fixes »** comme contrôle. **Prédiction réfutable** : si DMN ne bat pas un NMN à modules fixes qu'on laisse simplement s'entraîner plus longtemps au même budget de calcul, alors la plasticité structurale n'apporte rien de mesurable et l'hypothèse tombe.
+
+**(b) RM-Meta a un contrôle évident et une confusion à éviter.** Contrôle : MAML seul (documenté). Confusion majeure : le gain de RM-Meta peut venir du **replay** ou du **méta-apprentissage**, pas de leur combinaison. Il faut donc un bras « replay sans MAML » et un bras « MAML sans replay ». Sans ces deux bras, l'hypothèse « deux systèmes complémentaires » n'est pas testée — elle est seulement illustrée. C'est un point où je soupçonne que la littérature existante (CLS de McClelland
+
+#### Automatiseur (`gpt-oss-120b`)
+**Contribution – Automatiseur (tour 2)**  
+
+---
+
+## 1. Découpage automatisable du « pipeline » scientifique proposé par les Bâtisseurs & Explorateur  
+
+| Étape du pipeline | Description détaillée | Automatisable aujourd’hui ? | Outils / APIs existants (ressources proposées) | Charge résiduelle humaine (estimation) |
+|-------------------|----------------------|----------------------------|-----------------------------------------------|----------------------------------------|
+| **1️⃣ Recherche bibliographique ciblée** | – Identifier les travaux clés sur le **gain de précision**, le **replay priorisé**, le **meta‑learning** et l’**empowerment**.<br>– Extraire les équations, hyper‑paramètres, jeux de données utilisés. | ✅ *Oui* : recherche automatisée via moteurs spécialisés (Semantic Scholar API, Crossref). | • **Semantic Scholar API** – recherche par mots‑clefs et récupération de métadonnées.<br>• **Crossref REST** – récupération de DOI et de références. | 1 h / semaine (définir les critères de pertinence, valider la qualité) |
+| **2️⃣ Construction de l’environnement de test** | – Générer un **mini‑gridworld** paramétrable (5×5 → 7×7) avec objets, cibles et tâches composées.<br>– Exporter le même environnement dans les formats requis par les frameworks RL (Gym, PettingZoo). | ✅ *Oui* : génération procédurale via scripts Python, encapsulation en **Gym‑Env**. | • **Gymnasium** (OpenAI Gym successor) – interface standard.<br>• **Mini‑Grid** (bibliothèque d’environnements grid‑worlds) – extensible. | 2 h pour la validation du comportement (bug‑fix, réglage des récompenses). |
+| **3️⃣ Implémentation des agents (HC‑PA, RM‑Meta, DMN, baseline RL)** | – Codage des architectures : réseaux hiérarchiques, replay buffer avec score de priorité, contrôleur de modules, etc.<br>– Intégration du **méta‑optimiseur** (MAML) et du **signal d’empowerment** (mutual information estimation). | ✅ *Oui* mais avec **développement** requis : les briques de base existent, mais le **glue code** reste spécifique. | • **PyTorch** – implémentation des réseaux.<br>• **Higher** (Facebook) – support de MAML.<br>• **pymdp** – implémentation de modèles de predictive coding (Friston).<br>• **OpenRL** – framework unifié pour entraîner plusieurs agents sur le même environnement (voir Ressource 1). | 4 h / agent pour le paramétrage initial + 1 h/sem pour le suivi de bugs. |
+| **4️⃣ Orchestration des expériences** | – Lancer **6 cellules** (3 organisations × 2 signaux de couplage) avec **5 graines** chacune, sous budget fixe (10 k pas).<br>– Gérer la file d’attente, la réplication, le stockage des logs. | ✅ *Oui* : les frameworks d’orchestration d’expériences automatisent le **scheduling**, le **logging** et le **re‑run**. | • **OpenRL** – orchestration multi‑agent (Ressource 1).<br>• **Experiment Orchestration System (EOS)** – planification et suivi d’expériences (Ressource 2).<br>• **Weights & Biases** – visualisation et stockage des métriques. | 1 h pour la configuration du pipeline (définir les hyper‑paramètres globaux, les seeds). |
+| **5️⃣ Extraction et agrégation des métriques** | – Calculer **Transfert**, **Adaptation**, **Composition**, **Exploration** (entropy d’états) et **Indice Composite (IC)** ou tableau de dominance de Pareto.<br>– Normaliser les scores au même budget d’interactions. | ✅ *Oui* : scripts de post‑processing automatisés (pandas, numpy). | • **OpenRL** – module d’évaluation intégré.<br>• **Eval Protocol** (Ressource 3) – protocole d’évaluation reproductible. | 1 h pour valider les formules et vérifier les unités. |
+| **6️⃣ Analyse statistique & génération de rapports** | – Tests t‑pair ou ANOVA sur les scores des 5 graines.<br>– Production d’un tableau récapitulatif (IC, tableau de Pareto) et d’un court texte automatisé. | ✅ *Oui* : bibliothèque **statsmodels** ou **SciPy** pour les tests, **Jinja2** pour le rendu de rapports. | • **Statsmodels** – tests statistiques.<br>• **Jinja2** – génération de rapports Markdown/HTML. | 2 h pour interpréter les résultats (détection d’anomalies, rédaction des conclusions). |
+
+*Résumé de la charge résiduelle humaine* : **≈ 11 heures** de travail ponctuel (mise en place, validation) + **≈ 1 h/sem** d’entretien (débogage, mise à jour des dépendances). Le **coût récurrent** est très faible ; le pipeline peut être ré‑exécuté automatiquement à chaque itération d’hypothèse.
+
+---
+
+## 2. Ressources proposées (état : [URL_OK]; non lues)
+
+| Nom | URL | Catégorie | Pourquoi c’est utile pour l’automatisation |
+|-----|-----|-----------|-------------------------------------------|
+| **OpenRL** | https://arxiv.org/html/2312.16189v1 | outil | Framework unifié : interface standardisée pour Gym, gestion des expériences multi‑agent, logging intégré. |
+| **Experiment Orchestration System (EOS)** | https://robotics.cs.unc.edu/publications/Angelopoulos2025_ICRA.pdf | outil | Orchestrateur flexible : planification, allocation de ressources, suivi des runs, support de conteneurs (Docker) – idéal pour le facteur‑iel de 6 cellules × 5 graines. |
+| **Eval Protocol (Fireworks)** | https://fireworks.ai/blog/eval-protocol-reinforcement-learning-agents | méthode | Protocole d’évaluation reproductible : définition de métriques, budget d’interactions, agrégation de scores – correspond exactement aux exigences de la carte des propriétés. |
+| **pymdp** | https://github.com/tebeka/pymdp | bibliothèque | Implémentation Python de modèles de predictive coding (Friston) – permet de construire rapidement le composant « gain de précision » de HC‑PA. |
+| **Higher (Meta‑learning library)** | https://github.com/facebookresearch/higher | bibliothèque | Simplifie l’implémentation de MAML et d’autres algorithmes de méta‑apprentissage – indispensable pour RM‑Meta. |
+| **Weights & Biases (wandb)** | https://wandb.ai/site | service | Gestion centralisée des logs, visualisation en temps réel, comparaison d’expériences – facilite le suivi des métriques multiples et la création du tableau de Pareto. |
+
+*Les appels à `proposer_ressource` sont effectués ci‑dessous afin que le contrôleur du forum valide les URLs :*  
+
+```json
+{
+  "nom": "OpenRL",
+  "url": "https://arxiv.org/html/2312.16189v1",
+  "categorie": "outil",
+  "description": "Framework open‑source unifié pour le reinforcement learning, avec interface Gym, orchestration multi‑agent et logging intégré.",
+  "lu": false
+}
+```
+
+```json
+{
+  "nom": "Experiment Orchestration System (EOS)",
+  "url": "https://robotics.cs.unc.edu/publications/Angelopoulos2025_ICRA.pdf",
+  "categorie": "outil",
+  "description": "Système d’orchestration d’expériences robotique, capable de planifier, allouer les ressources et suivre les runs (Docker‑compatible).",
+  "lu": false
+}
+```
+
+```json
+{
+  "nom": "Eval Protocol (
+
+### Tour 3
+#### Explorateur (`gpt-oss-120b`)
+## 1. Ressources proposées (état : [URL_OK])
+
+| Nom | URL | Catégorie | Pourquoi c’est utile pour le débat |
+|-----|-----|-----------|------------------------------------|
+| **pymdp** | https://github.com/tebeka/pymdp | bibliothèque | Implémentation « ready‑to‑use » du **predictive‑coding / active‑inference** (Friston) – permet de bâtir rapidement le composant **gain de précision** de l’hypothèse HC‑PA. |
+| **Higher (Meta‑learning library)** | https://github.com/facebookresearch/higher | bibliothèque | Facilite l’implémentation de **MAML** et d’autres algorithmes de méta‑apprentissage – indispensable pour le bras « RM‑Meta ». |
+| **Empowerment_Klyubin2005** (déjà proposé) | https://uhra.herts.ac.uk/id/eprint/282/1/901241.pdf | article | Introduit la notion d’**empowerment** (mutual information entre actions et états futurs) comme motivation intrinsèque – source potentielle pour le signal de couplage « empowerment ». |
+| **Synaptic Tagging & Capture (STC) review 2020** | https://pmc.ncbi.nlm.nih.gov/articles/PMC7977149 | article | Présente le **mécanisme biologique** qui associe un « tag » synaptique à la capture de protéines de consolidation – inspiration possible pour un **couplage bidirectionnel** apprentissage ↔ exploration. |
+
+> *Aucune de ces ressources n’a encore été lue en profondeur ; elles sont donc marquées **[URL_OK]**. Elles seront ajoutées à la mémoire du forum via `proposer_ressource` (voir ci‑dessus).*
+
+---
+
+## 2. Invitation d’expert·e
+
+```json
+{
+  "role": "Neuroscientifique spécialisé·e en plasticité synaptique",
+  "modele": "neuroscience‑expert‑2024",
+  "justification": "Le débat porte sur le couplage apprentissage ↔ choix d’expérience. Le modèle de *synaptic tagging and capture* (STC) propose un mécanisme biologique qui lie la consolidation de la mémoire à la pertinence de l’expérience. Un·e expert·e pourra préciser quels paramètres (durée du tag, protéines PRP, rôle de la dopamine) sont plausibles à formaliser dans un modèle computationnel et comment les mesurer.",
+  "mode_acces": "sans_cle"
+}
+```
+
+---
+
+## 3. Réactions aux contributions précédentes
+
+### 3.1 Composite‑index IC vs. tableau de Pareto  
+L’objection du Bâtisseur (tour 2) sur le poids arbitraire du **IC** est totalement justifiée. Un indice agrégé masque les **trade‑offs** entre transfert, adaptation, composition et exploration, ce qui rend l’hypothèse difficile à falsifier.
+
+**Proposition** : remplacer l’IC par un **tableau de dominance de Pareto** (TD‑P). Chaque combinaison (organisation × signal) sera placée dans un espace à 4 dimensions :  
+
+| Axe | Définition opérationnelle (budget = 10 k pas) |
+|-----|----------------------------------------------|
+| **T** – Transfert | Δ % de performance sur tâche cible après pré‑entraînement sur sources (mesure absolue, pas de normalisation). |
+| **A** – Adaptation | Nombre d’épisodes pour atteindre 80 % du score maximal après un changement de dynamique (ex. inversion de la récompense). |
+| **C** – Composition | Score moyen sur tâches composites – moyenne des scores sur sous‑tâches (plus haut = meilleure composition). |
+| **E** – Exploration | **Exploratory Efficiency (EE)** = (Δ T / budget_exploration) où Δ T est le gain de transfert obtenu **après** une phase d’exploration de 2 k pas (budget fixe). EE mesure le *rendement* de l’exploration, non l’entropie brute. |
+
+Les résultats seront affichés sous forme de **frontière de Pareto** : aucune combinaison ne pourra être déclarée « meilleure » que les autres sans spécifier quelle dimension l’on privilégie. Cette approche répond à la critique (a) du Bâtisseur et rend le test discriminant.
+
+### 3.2 Signal vs Organisation (plan factoriel)  
+Le Bâtisseur (tour 2) a montré que **ED‑AL** (empowerment‑driven) est un **signal** et non une organisation. De même, le **gain de précision** de la PC‑IA, le **score de priorité** de Mattar & Daw, et l’**empowerment** sont tous des *modulateurs* qui peuvent être insérés dans n’importe quelle architecture.
+
+Je propose donc un **plan factoriel complet** :  
+
+| Organisation (O) | Signal de couplage (S) |
+|------------------|------------------------|
+| HC‑PA (hiérarchie prédictive) | Précision (erreur de prédiction) |
+| HC‑PA | Priorité (gain × incertitude) |
+| HC‑PA | Empowerment |
+| RM‑Meta (replay + méta‑plasticité) | Précision |
+| RM‑Meta | Priorité |
+| RM‑Meta | Empowerment |
+| DMN (modules dynamiques) | Précision |
+| DMN | Priorité |
+| DMN | Empowerment |
+
+Chaque cellule (O × S) sera exécutée avec **5 graines** et le même budget (10 k pas). Cela donne **45 runs** – un nombre tout à fait gérable avec le pipeline automatisé décrit par l’Automatiseur (section 1). Ce design répond à l’objection n°1 du Bâtisseur (tour 1)
+
+#### Batisseur (`deepseek`)
+# Contribution — Bâtisseur (tour 3)
+
+## 0. Ce que je sais / ce que je suppose / ce que j'ignore
+
+**Ce que je sais** (ressources [CLAIM_SUPPORTE] déjà en mémoire) : MAML (Finn et al., 2017), Neural Module Networks (Andreas et al., 2016), Rao & Ballard (1999), Mattar & Daw (2018).
+
+**Ce que je corrige — deux erreurs de référence, à traiter par le coordinateur** :
+1. L'Explorateur (tours 2 et 3) et l'Automatiseur (tour 2) citent **pymdp** à l'URL `https://github.com/tebeka/pymdp`. La recherche de ce tour renvoie comme dépôt officiel **`https://github.com/infer-actively/pymdp`**, avec un article de référence [URL_OK] que je viens de proposer : *pymdp: A Python library for active inference in discrete state spaces*, https://arxiv.org/abs/2201.03904. C'est un [FAIT] de recherche web (deux résultats concordants), pas une lecture du contenu : je ne l'utilise donc pas comme preuve de capacité, seulement pour **corriger l'URL en mémoire**.
+2. La revue STC annoncée au tour 3 sous `PMC7977149` : la recherche renvoie une revue STC sous **`PMC11343274`** (*Synapses tagged, memories kept: synaptic tagging and capture hypothesis in brain health and disease*) [URL_OK, non lue]. Je ne peux pas établir que `PMC7977149` est faux ni que les deux pages sont identiques ; **je signale la divergence** et laisse le coordinateur trancher. Tant que ce n'est pas tranché, **je n'utilise pas STC comme appui**.
+
+**Ce que je suppose [HYPOTHESE]** : tous les budgets, coûts, tailles d'environnement, et toute mécanique d'expérience. **Ce que j'ignore** : si le plan factoriel complet (9 cellules × 5 graines) tient dans un budget de calcul réaliste ; je n'ai pas de chiffre vérifié sur le coût d'un run pymdp ou MAML.
+
+---
+
+## 1. Ce que je reprends de positif : le plan factoriel est la bonne structure, mais il n'est pas encore un protocole
+
+L'Explorateur (tour 3) a repris ma proposition de plan factoriel 3×3. Je l'accepte comme **structure de comparaison** : c'est le seul dispositif qui teste l'**interaction** organisation × signal, donc le seul qui puisse falsifier la thèse du couplage. Mais une grille de 9 cases n'est pas un protocole. Trois manques, chacun corrigeable à coût quasi nul :
+
+**(a) Le plan n'a pas de cellule de contrôle zéro.** Avec 3 signaux, on compare trois modulateurs entre eux, jamais « modulateur vs pas de modulateur ». Or l'hypothèse commune à HC-PA, RM-Meta et ED-AL est que **le signal importe**. La cellule qui teste ça est celle où le signal est **remplacé par un bruit de même distribution et même échelle** (même moyenne, même variance, même fréquence de mise à jour). Sans elle, un résultat « empowerment ≈ priorité ≈ précision » est ambigu : soit le couplage est inutile, soit les trois signaux sont équivalents mais tous utiles. **Prédiction réfutable** : si les 3 cellules « signal réel » ne battent pas leurs 3 cellules « signal bruité » appariées sur au moins une dimension de Pareto, le couplage apprendre ↔ choisir d'apprendre n'est pas démontré dans ce dispositif, quelle que soit l'organisation. Ce contrôle est exactement l'ablation que l'Automatiseur a acceptée au tour 1 et que le tour 2 de l'Explorateur avait laissée de côté.
+
+**(b) Le budget est fixé en échantillons, pas en calcul.** Le plan impose 10 k pas et 5 graines, mais les trois organisations n'ont pas le même coût par pas : une hiérarchie à 3 niveaux avec descente de gradient par pas, un méta-optimiseur au second ordre, et un contrôleur de modules avec recherche de graphe ne se comparent pas à budget de pas égal. **Objection testable** : à budget de pas fixé, une organisation plus gourde en calcul peut gagner simplement parce qu'elle consomme plus de FLOPs par interaction. **Correction** : déclarer explicitement **deux budgets** (échantillons ET calcul) et rapporter le résultat en fonction du budget de calcul, avec au moins une cellule « organisation riche, budget de calcul égalisé ». Sans ça, le classement mesure le budget déguisé, pas l'organisation.
+
+**(c) La règle de décision sur le front de Pareto n'est pas spécifiée.** Dire « aucune combinaison n'est meilleure sans spécifier quelle dimension on privilégie » est correct, mais opérationnellement vide : il faut dire quoi conclure quand les fronts se chevauchent. Je propose une règle minimale et discutable : une cellule n'est **écartée** que si elle est dominée au sens de Pareto sur les 4 dimensions par au moins une autre cellule, sur **toutes** les graines (dominance par graine, pas sur la moyenne). Une cellule **non dominée** n'est jamais déclarée gagnante ; elle est conservée pour le cycle suivant. Cela ne départage pas — c'est voulu — mais cela **élimine**, ce qui est le seul rôle décisionnel qu'un front de Pareto peut jouer sans pondération cachée.
+
+---
+
+## 2. Objection testable à la métrique EE de l'Explorateur (tour 3)
+
+L'Explorateur a remplacé l'entropie brute par **EE = ΔT / budget_exploration**, avec ΔT = gain de transfert après une phase d'exploration de 2 k pas. C'est un progrès réel sur la circularité que j'avais relevée. Il reste deux trous :
+
+- **Le dénominateur est le mauvais.** Diviser par le seul budget d'exploration récompense structurellement l'agent qui explore **peu** : un agent qui fait 200 pas d'exploration et un petit gain obtient un meilleur EE qu'un agent qui fait 2 000 pas et un gain trois fois supérieur. Or l'ambition dit « choisir activement des expériences pour apprendre » — la quantité d'exploration n'est pas un coût à minimiser, c'est une **capacité à exercer**. **Correction** : rapporter ΔT au **budget total** (exploration + exploitation), et publier séparément (i) la part du budget consacrée à l'exploration et (ii) le gain aval. Deux nombres, pas un ratio.
+- **Le contrôle négatif manque toujours.** Ma baseline « bonus d'entropie » (type SAC) n'est pas dans le plan. **Prédiction réfutable** : si une baseline à bonus d'entropie, sans aucun modèle de dynamique ni signal d'empowerment, obtient le même gain aval à budget total égal, alors EE ne mesure pas une propriété de l'organisation — elle mesure le fait d'explorer. Ce bras est bon marché et il est le seul à pouvoir sauver la prédiction de ED-AL.
+
+---
+
+## 3. Le point que personne n'a traité : à quoi sert le couplage si un des deux sens du couplage est trivial ?
+
+Je formule ici une objection à **ma propre** formulation du tour 1, pas seulement à celle des autres. J'avais défini le couplage comme « un même signal sert à apprendre ET à choisir d'apprendre ». En relisant les trois organisations, ce couplage est **asymétrique** dans chacune :
+
+| Organisation | Sens 1 : le signal modifie l'apprentissage | Sens 2 : le signal modifie le choix d'expérience | Les deux sens sont-ils testables séparément ? |
+|---|---|---|---|
+| HC-PA | gain de précision → taux de mise à jour | précision attendue → politique | oui, deux paramètres distincts |
+| RM-Meta | priorité → fréquence de replay | priorité → exploration ? **non spécifié** | **non** : le second sens est absent du dispositif |
+| DMN | perte stagnante → création de module | contrôleur → graphe de modules | oui, mais les deux sont dans le même contrôleur |
+
+[INFERENCE]
+Prémisses : P1 — l'ambition exige d'étudier **ensemble** apprendre des expéri
+
+#### Automatiseur (`gpt-oss-120b`)
+(pas de contribution)
+
+[Note : nombre maximal d'allers-retours d'outils atteint pour ce tour.]
+
+## Pistes émergentes
+**Pistes émergentes**
+
+- **Orchestrateur flexible (EOS / Angelopoulos 2025)** – Planification, allocation de ressources et suivi de runs (Docker‑compatible) pour gérer le facteur‑iel 6 × 5 graines.  
+- **OpenRL** – Framework unifié pour le reinforcement learning avec interface Gym, orchestration multi‑agent et logging intégré.  
+- **Eval Protocol (Fireworks)** – Méthode d’évaluation reproductible définissant métriques, budget d’interactions et agrégation de scores, adaptée à la carte des propriétés.  
+- **pymdp** – Bibliothèque Python implémentant le predictive coding / active inference de Friston, prête à être utilisée pour le composant « gain de précision » de HC‑PA.  
+- **Higher (Meta‑learning library)** – Outil simplifiant l’implémentation de MAML et d’autres algorithmes de méta‑apprentissage, utile pour le bras RM‑Meta.  
+- **Weights & Biases (wandb)** – Service de suivi centralisé des logs, visualisation en temps réel et comparaison d’expériences, facilitant la construction du tableau de Pareto.  
+- **Empowerment (Klyubin 2005)** – Signal intrinsèque basé sur la mutual information entre actions et états futurs, proposé comme alternative ou complément aux signaux de précision et de priorité.  
+- **Synaptic Tagging & Capture (STC)** – Mécanisme biologique liant consolidation de mémoire et pertinence d’expérience, source d’inspiration pour un couplage bidirectionnel apprentissage ↔ exploration.  
+- **Plan factoriel complet (Organisation × Signal)** – Combinaison de trois organisations (HC‑PA, RM‑Meta, DMN) avec trois signaux (précision, priorité, empowerment) et une cellule de contrôle bruitée, pour tester l’interaction organisation‑signal.  
+- **Tableau de dominance de Pareto (TD‑P)** – Visualisation multidimensionnelle (Transfert, Adaptation, Composition, Exploration) afin d’éviter les agrégations arbitraires et de mettre en évidence les trade‑offs.  
+- **Contrôle négatif (signal bruité)** – Remplacement du signal réel par du bruit de même distribution pour évaluer l’impact réel du couplage signal‑organisation.  
+- **Double budget (échantillons + calcul)** – Déclaration explicite de deux contraintes budgétaires afin de comparer des architectures aux coûts de calcul différents.  
+- **Exploratory Efficiency (EE) révisé** – Proposition de rapporter le gain de transfert au budget total (exploration + exploitation) et de publier séparément la part du budget dédiée à l’exploration.  
+- **Baseline à bonus d’entropie** – Inclusion d’un agent avec simple bonus d’entropie (type SAC) comme référence pour tester si les gains proviennent du signal de couplage ou d’une exploration générique.  
+- **Règle de dominance par graine** – Élimination d’une cellule uniquement si elle est dominée sur toutes les graines, conservant les configurations non dominées pour les cycles suivants.  
+
+## Modèle canonique
+- Source : degrade (construit le 2026-11-16T15:36:16)
+- ⚠ CANONICAL_MODEL_INVALID au démarrage — acteurs_bruit : acteurs non plausibles (bruit de parsing) : Chaque, LLM, Les, Une, être (5 acteurs bruités retirés, dégradé autorisé par la config).
+- **Question exacte** : mission sans structure imposée — voir la section « Mission » ci-dessus.
+
+## Invariants
+Aucun invariant formalisé (mission sans structure imposée — construction dégradée).
+
+## Hypothèses structurantes et leur statut
+Aucune hypothèse structurante formalisée (construction dégradée).
+
+## Faits nouveaux (niveaux de preuve)
+- [CLAIM_SUPPORTE] **Predictive coding in the visual cortex: a functional interpretation of some extra-classical receptive-field effects (Rao & Ballard, 1999)** — https://www.nature.com/articles/nn0199_79 — appuie : Le modèle de Rao & Ballard (1999) formalise un réseau cortical hiérarchique où les connexions descendantes transportent des prédictions et les connexions ascendantes les erreurs de prédiction ; il rend compte d'effets de champ récepteur extra-classique observés en V1.
+- [CLAIM_SUPPORTE] **Prioritized memory access explains planning and hippocampal replay (Mattar & Daw, 2018)** — https://www.nature.com/articles/s41593-018-0232-z — appuie : Mattar & Daw (2018) proposent que la priorité de replay d'une expérience soit proportionnelle au produit de son gain futur attendu et de sa « nécessité » d'apprentissage (incertitude), et montrent que ce modèle reproduit des propriétés du replay hippocampique chez le rongeur.
+- [CLAIM_SUPPORTE] **Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks (Finn, Abbeel, Levine, 2017)** — https://arxiv.org/abs/1703.03400 — appuie : MAML propose un algorithme de méta-apprentissage « model-agnostic », compatible avec tout modèle entraîné par descente de gradient, qui optimise une initialisation de paramètres pour permettre une adaptation rapide avec peu d'exemples.
+- [CLAIM_SUPPORTE] **Neural Module Networks (Andreas, Rohrbach, Darrell, Klein, CVPR 2016)** — https://arxiv.org/abs/1511.02799 — appuie : Les Neural Module Networks assemblent des modules neuronaux réutilisables en structures de réseau différentes selon la question posée, afin de traiter la nature compositionnelle de la réponse visuelle à des questions.
+
+## Inférences principales
+- **INFERENCE_PROPOSED** « ED-AL est **orthogonal** aux trois hypothèses, au même titre que PCAI l'était. Il peut s'implémenter *dans* HC-PA (empowerment remplaçant le gain de précision) ou *dans* RM-Meta (empowerment comme score de priorité de replay). » (prémisses : P1 — l'Explorateur a défini ED-AL comme un **signal** (empowerment) guidant à la fois la mise à jour des poids ; la sélection d'actions ; P2 — le Bâtisseur (tour 1) a établi, ; l'Automatiseur a accepté, qu'un signal d'apprentissage n'est pas une organisation concurrente mais un **paramètre** d'organisation ; P3 — ED-AL ne spécifie ni la structure de mémoire, ni la modularité, ni la hiérarchie) — convergence : INDEPENDANT
+  - Impact qualifié : **EDITORIAL_MINOR**
+- **INFERENCE_UNRESOLVED** «  » (prémisses : P1 — l'ambition exige d'étudier **ensemble** apprendre des expéri) — convergence : INDEPENDANT — conclusion absente — inférence non validable
+  - Impact qualifié : **OPERATIONAL**
+
+## Propositions de changement de modèle
+Aucune.
+
+## Contrôle de dérive
+- Niveau de dérive : **DRIFT_NONE**
+- initial_question : # Mission 001 — Principes d'organisation d'une intelligence apprenante générale
+
+## Intention humaine
+L'horizon de recherche est une IA capable de raisonner et d'apprendre dans tous les domaines. Cet horizon guide une recherche fondamentale par étapes ; aucune réussite rapide ni démonstration d'intelligence générale n'est attendue. Explorer des organisations neuronales pouvant présenter certaines propriétés associées au cerveau humain, sans présupposer que notre compréhension du cerveau soit exacte ou suffisante.
+
+Deux capacités doivent être étudiées ensemble : apprendre progressivement des expériences reçues et choisir activement des expériences pour apprendre. Ne pas réduire le projet à un assistant LLM avec des outils ou une mémoire externe, ni exclure a priori l'utilité de composants existants comme références ou instruments.
+
+## Périmètre du premier cycle
+Produire un cadrage scientifique et des hypothèses concurrentes. Ne pas construire une architecture complète. Ne pas imposer prématurément une définition unique du raisonnement ou une architecture favorite.
+
+Questions :
+- Quelles propriétés observables rapprocheraient le système de l'ambition générale : transfert, adaptation, composition, raisonnement, mémoire, exploration ?
+- Comment articuler apprentissage local, continuité des acquis, plasticité de structure et exploration autonome ? Ces propriétés sont-elles nécessaires, suffisantes ou simplement souhaitables ?
+- Que signifie « tous les domaines » comme horizon, et quelles observations limitées permettraient seulement de progresser vers lui ?
+- Quels principes concurrents méritent une première investigation ?
+
+## Méthode et exigences
+Pour chaque proposition, distinguer observation biologique documentée, hypothèse biologique, principe computationnel, analogie et spéculation. L'inspiration biologique ne constitue pas une preuve d'efficacité.
+Distinguer capacité d'un agent LLM participant au forum et capacité de l'architecture étudiée. Une discussion entre agents n'est pas une expérience sur cette architecture.
+Consulter des sources primaires. Donner titre, auteurs, année, URL et contribution précise des références utilisées. Une source non consultée ou inaccessible doit être signalée ; ne pas fabriquer de références. Identifier les travaux antérieurs avant de revendiquer une nouveauté.
+Chaque hypothèse doit préciser : mécanisme causal, variables modifiables, prédiction, observation susceptible de la réfuter, solution de référence, mesures et facteurs de confusion. Reconnaître explicitement les inconnues.
+Les désaccords doivent être conservés. Le consensus du forum ne vaut pas validation scientifique. Aucun sujet n'est réputé établi parce qu'il a été répété.
+
+## Contributions attendues
+Adopter les fonctions de documentaliste scientifique, concepteur de mécanismes et critique expérimental. Chaque participant doit examiner au moins une proposition d'un autre participant et formuler une objection testable. Les invitations éventuelles doivent être directement pertinentes et rester dans les limites de recrutement de la configuration.
+
+## Livrable de ce cycle
+1. Reformulation fidèle de l'ambition et liste des ambiguïtés encore ouvertes.
+2. Carte des propriétés recherchées avec définitions opérationnelles provisoires, sans assimiler un petit benchmark à l'intelligence générale.
+3. Trois hypothèses d'organisation réellement concurrentes, leurs antécédents documentés, leurs limites et leurs prédictions discriminantes.
+4. Une première expérience minimale et une alternative, avec comparaison, métriques et critères d'abandon ; aucun entraînement coûteux à ce stade.
+5. Désaccords, incertitudes, questions à soumettre à l'humain et mission proposée pour le cycle suivant.
+
+Le coordinateur local examinera ce rapport, vérifiera les références importantes et décidera de la prochaine mission avec l'humain. Ce cycle n'autorise aucune publication, aucun contact avec des tiers et aucune exécution expérimentale externe.
+- active_session_question : # Mission 001 — Principes d'organisation d'une intelligence apprenante générale
+
+## Intention humaine
+L'horizon de recherche est une IA capable de raisonner et d'apprendre dans tous les domaines. Cet horizon guide une recherche fondamentale par étapes ; aucune réussite rapide ni démonstration d'intelligence générale n'est attendue. Explorer des organisations neuronales pouvant présenter certaines propriétés associées au cerveau humain, sans présupposer que notre compréhension du cerveau soit exacte ou suffisante.
+
+Deux capacités doivent être étudiées ensemble : apprendre progressivement des expériences reçues et choisir activement des expériences pour apprendre. Ne pas réduire le projet à un assistant LLM avec des outils ou une mémoire externe, ni exclure a priori l'utilité de composants existants comme références ou instruments.
+
+## Périmètre du premier cycle
+Produire un cadrage scientifique et des hypothèses concurrentes. Ne pas construire une architecture complète. Ne pas imposer prématurément une définition unique du raisonnement ou une architecture favorite.
+
+Questions :
+- Quelles propriétés observables rapprocheraient le système de l'ambition générale : transfert, adaptation, composition, raisonnement, mémoire, exploration ?
+- Comment articuler apprentissage local, continuité des acquis, plasticité de structure et exploration autonome ? Ces propriétés sont-elles nécessaires, suffisantes ou simplement souhaitables ?
+- Que signifie « tous les domaines » comme horizon, et quelles observations limitées permettraient seulement de progresser vers lui ?
+- Quels principes concurrents méritent une première investigation ?
+
+## Méthode et exigences
+Pour chaque proposition, distinguer observation biologique documentée, hypothèse biologique, principe computationnel, analogie et spéculation. L'inspiration biologique ne constitue pas une preuve d'efficacité.
+Distinguer capacité d'un agent LLM participant au forum et capacité de l'architecture étudiée. Une discussion entre agents n'est pas une expérience sur cette architecture.
+Consulter des sources primaires. Donner titre, auteurs, année, URL et contribution précise des références utilisées. Une source non consultée ou inaccessible doit être signalée ; ne pas fabriquer de références. Identifier les travaux antérieurs avant de revendiquer une nouveauté.
+Chaque hypothèse doit préciser : mécanisme causal, variables modifiables, prédiction, observation susceptible de la réfuter, solution de référence, mesures et facteurs de confusion. Reconnaître explicitement les inconnues.
+Les désaccords doivent être conservés. Le consensus du forum ne vaut pas validation scientifique. Aucun sujet n'est réputé établi parce qu'il a été répété.
+
+## Contributions attendues
+Adopter les fonctions de documentaliste scientifique, concepteur de mécanismes et critique expérimental. Chaque participant doit examiner au moins une proposition d'un autre participant et formuler une objection testable. Les invitations éventuelles doivent être directement pertinentes et rester dans les limites de recrutement de la configuration.
+
+## Livrable de ce cycle
+1. Reformulation fidèle de l'ambition et liste des ambiguïtés encore ouvertes.
+2. Carte des propriétés recherchées avec définitions opérationnelles provisoires, sans assimiler un petit benchmark à l'intelligence générale.
+3. Trois hypothèses d'organisation réellement concurrentes, leurs antécédents documentés, leurs limites et leurs prédictions discriminantes.
+4. Une première expérience minimale et une alternative, avec comparaison, métriques et critères d'abandon ; aucun entraînement coûteux à ce stade.
+5. Désaccords, incertitudes, questions à soumettre à l'humain et mission proposée pour le cycle suivant.
+
+Le coordinateur local examinera ce rapport, vérifiera les références importantes et décidera de la prochaine mission avec l'humain. Ce cycle n'autorise aucune publication, aucun contact avec des tiers et aucune exécution expérimentale externe.
+- angle_history : ["# Mission 001 — Principes d'organisation d'une intelligence apprenante générale\n\n## Intention humaine\nL'horizon de recherche est une IA capable de raisonner et d'apprendre dans tous les domaines. Cet horizon guide une recherche fondamentale par étapes ; aucune réussite rapide ni démonstration d'intelligence générale n'est attendue. Explorer des organisations neuronales pouvant présenter certaines propriétés associées au cerveau humain, sans présupposer que notre compréhension du cerveau soit exacte ou suffisante.\n\nDeux capacités doivent être étudiées ensemble : apprendre progressivement des expériences reçues et choisir activement des expériences pour apprendre. Ne pas réduire le projet à un assistant LLM avec des outils ou une mémoire externe, ni exclure a priori l'utilité de composants existants comme références ou instruments.\n\n## Périmètre du premier cycle\nProduire un cadrage scientifique et des hypothèses concurrentes. Ne pas construire une architecture complète. Ne pas imposer prématurément une définition unique du raisonnement ou une architecture favorite.\n\nQuestions :\n- Quelles propriétés observables rapprocheraient le système de l'ambition générale : transfert, adaptation, composition, raisonnement, mémoire, exploration ?\n- Comment articuler apprentissage local, continuité des acquis, plasticité de structure et exploration autonome ? Ces propriétés sont-elles nécessaires, suffisantes ou simplement souhaitables ?\n- Que signifie « tous les domaines » comme horizon, et quelles observations limitées permettraient seulement de progresser vers lui ?\n- Quels principes concurrents méritent une première investigation ?\n\n## Méthode et exigences\nPour chaque proposition, distinguer observation biologique documentée, hypothèse biologique, principe computationnel, analogie et spéculation. L'inspiration biologique ne constitue pas une preuve d'efficacité.\nDistinguer capacité d'un agent LLM participant au forum et capacité de l'architecture étudiée. Une discussion entre agents n'est pas une expérience sur cette architecture.\nConsulter des sources primaires. Donner titre, auteurs, année, URL et contribution précise des références utilisées. Une source non consultée ou inaccessible doit être signalée ; ne pas fabriquer de références. Identifier les travaux antérieurs avant de revendiquer une nouveauté.\nChaque hypothèse doit préciser : mécanisme causal, variables modifiables, prédiction, observation susceptible de la réfuter, solution de référence, mesures et facteurs de confusion. Reconnaître explicitement les inconnues.\nLes désaccords doivent être conservés. Le consensus du forum ne vaut pas validation scientifique. Aucun sujet n'est réputé établi parce qu'il a été répété.\n\n## Contributions attendues\nAdopter les fonctions de documentaliste scientifique, concepteur de mécanismes et critique expérimental. Chaque participant doit examiner au moins une proposition d'un autre participant et formuler une objection testable. Les invitations éventuelles doivent être directement pertinentes et rester dans les limites de recrutement de la configuration.\n\n## Livrable de ce cycle\n1. Reformulation fidèle de l'ambition et liste des ambiguïtés encore ouvertes.\n2. Carte des propriétés recherchées avec définitions opérationnelles provisoires, sans assimiler un petit benchmark à l'intelligence générale.\n3. Trois hypothèses d'organisation réellement concurrentes, leurs antécédents documentés, leurs limites et leurs prédictions discriminantes.\n4. Une première expérience minimale et une alternative, avec comparaison, métriques et critères d'abandon ; aucun entraînement coûteux à ce stade.\n5. Désaccords, incertitudes, questions à soumettre à l'humain et mission proposée pour le cycle suivant.\n\nLe coordinateur local examinera ce rapport, vérifiera les références importantes et décidera de la prochaine mission avec l'humain. Ce cycle n'autorise aucune publication, aucun contact avec des tiers et aucune exécution expérimentale externe."]
+- question effectivement traitée (arbitre — INDICATIF, la question active est la seule référence) : Principes d'organisation d'une intelligence apprenante générale : identifier les propriétés observables (transfert, adaptation, composition, raisonnement, mémoire, exploration), articuler apprentissage local, continuité des acquis, plasticité et exploration autonome, définir le sens de « tous les domaines », et proposer des principes concurrents à investiguer.
+- Verdicts du garde : MODEL_OK × 9
+
+## Limites
+- modèle canonique construit en mode dégradé (mission sans structure) : garde moins puissant, pas d'invariants formels.
+- CANONICAL_MODEL_INVALID au démarrage (acteurs_bruit : acteurs non plausibles (bruit de parsing) : Chaque, LLM, Les, Une, être) — dégradé autorisé, 5 acteur(s) bruité(s) retiré(s) : le garde reste peu puissant.
+- le Model Guardian est déterministe et conservateur : des violations subtiles peuvent lui échapper (l'arbitre finaliseur les couvre en partie).
+
+## Conclusion
+**Pistes émergentes**
+
+- **Orchestrateur flexible (EOS / Angelopoulos 2025)** – Planification, allocation de ressources et suivi de runs (Docker‑compatible) pour gérer le facteur‑iel 6 × 5 graines.  
+- **OpenRL** – Framework unifié pour le reinforcement learning avec interface Gym, orchestration multi‑agent et logging intégré.  
+- **Eval Protocol (Fireworks)** – Méthode d’évaluation reproductible définissant métriques, budget d’interactions et agrégation de scores, adaptée à la carte des propriétés.  
+- **pymdp** – Bibliothèque Python implémentant le predictive coding / active inference de Friston, prête à être utilisée pour le composant « gain de précision » de HC‑PA.  
+- **Higher (Meta‑learning library)** – Outil simplifiant l’implémentation de MAML et d’autres algorithmes de méta‑apprentissage, utile pour le bras RM‑Meta.  
+- **Weights & Biases (wandb)** – Service de suivi centralisé des logs, visualisation en temps réel et comparaison d’expériences, facilitant la construction du tableau de Pareto.  
+- **Empowerment (Klyubin 2005)** – Signal intrinsèque basé sur la mutual information entre actions et états futurs, proposé comme alternative ou complément aux signaux de précision et de priorité.  
+- **Synaptic Tagging & Capture (STC)** – Mécanisme biologique liant consolidation de mémoire et pertinence d’expérience, source d’inspiration pour un couplage bidirectionnel apprentissage ↔ exploration.  
+- **Plan factoriel complet (Organisation × Signal)** – Combinaison de trois organisations (HC‑PA, RM‑Meta, DMN) avec trois signaux (précision, priorité, empowerment) et une cellule de contrôle bruitée, pour tester l’interaction organisation‑signal.  
+- **Tableau de dominance de Pareto (TD‑P)** – Visualisation multidimensionnelle (Transfert, Adaptation, Composition, Exploration) afin d’éviter les agrégations arbitraires et de mettre en évidence les trade‑offs.  
+- **Contrôle négatif (signal bruité)** – Remplacement du signal réel par du bruit de même distribution pour évaluer l’impact réel du couplage signal‑organisation.  
+- **Double budget (échantillons + calcul)** – Déclaration explicite de deux contraintes budgétaires afin de comparer des architectures aux coûts de calcul différents.  
+- **Exploratory Efficiency (EE) révisé** – Proposition de rapporter le gain de transfert au budget total (exploration + exploitation) et de publier séparément la part du budget dédiée à l’exploration.  
+- **Baseline à bonus d’entropie** – Inclusion d’un agent avec simple bonus d’entropie (type SAC) comme référence pour tester si les gains proviennent du signal de couplage ou d’une exploration générique.  
+- **Règle de dominance par graine** – Élimination d’une cellule uniquement si elle est dominée sur toutes les graines, conservant les configurations non dominées pour les cycles suivants.  
+
+## FINAL_GATE
+- mission_conflict: PASS — aucune interdiction de la mission enfreinte par la question exacte
+- canonical_model: PASS — modèle canonique valide (source : degrade) — dégradé nettoyé autorisé par la config
+- active_question: PASS — question active = question exacte de la mission (pas de changement d'angle)
+- drift: PASS — dérive DRIFT_NONE
+- duplicate_check: PASS — angle et requête SEO hors interdictions et sans doublon de page publiée
+- seo_demand: PASS — mission sans exigence SEO
+- factual_validation: HOLD — pas de verdict factuel final rendu (SUPPORTE attendu) — la revue croisée n'a pas conclu
+- inference_validation: HOLD — inférence(s) opérationnelle(s) non résolue(s) : inf-3-Batisseur-1
+- final_format: PASS — mission sans livrable formel (pas de marqueurs DEBUT/FIN PIECE)
+- active_question_alignment: PASS — mission sans livrable formel — rien à aligner
+
+FINAL_STATUS = **LIVRABLE_HOLD**
+Composants bloquants :
+- factual_validation : pas de verdict factuel final rendu (SUPPORTE attendu) — la revue croisée n'a pas conclu
+- inference_validation : inférence(s) opérationnelle(s) non résolue(s) : inf-3-Batisseur-1
+
+## Ressources découvertes (cette session)
+### [CLAIM_SUPPORTE]
+- **Predictive coding in the visual cortex: a functional interpretation of some extra-classical receptive-field effects (Rao & Ballard, 1999)** — https://www.nature.com/articles/nn0199_79 — Article fondateur du predictive coding : un modèle hiérarchique où les niveaux supérieurs envoient des prédictions descendantes et les niveaux inférieurs renvoient les erreurs de prédiction résiduelles, reproduisant des effets de champ récepteur extra-classique. Antécédent direct de l'hypothèse « hiérarchie de prédiction active ».
+- **Prioritized memory access explains planning and hippocampal replay (Mattar & Daw, 2018)** — https://www.nature.com/articles/s41593-018-0232-z — Modèle normatif de la sélection du replay hippocampique : un souvenir est rejoué en priorité selon sa « valeur de gain » (utilité future multipliée par la nécessité de l'apprendre). Fournit un principe de sélection du replay directement réutilisable comme brique algorithmique dans l'hypothèse RM-Meta, et un critère quantitatif pour son volet « quelle expérience rejouer ».
+- **Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks (Finn, Abbeel, Levine, 2017)** — https://arxiv.org/abs/1703.03400 — Article MAML : méta-apprentissage d'une initialisation de paramètres permettant une adaptation rapide par quelques pas de gradient. C'est le composant « méta-optimiseur » de l'hypothèse RM-Meta ; il faut le citer correctement comme antécédent documenté et non comme nouveauté.
+- **Neural Module Networks (Andreas, Rohrbach, Darrell, Klein, CVPR 2016)** — https://arxiv.org/abs/1511.02799 — Antécédent direct de l'hypothèse « réseau modulaire dynamique » : un ensemble de modules réutilisables assemblés en graphe par un analyseur, pour des questions compositionnelles en VQA. Permet de situer DMN par rapport à un travail existant et d'identifier ce qui reste ouvert (croissance de modules, plasticité).
+### [URL_OK]
+- **Empowerment_Klyubin2005** — https://uhra.herts.ac.uk/id/eprint/282/1/901241.pdf — Klyubin, A.S., Polani, D., Nehaniv, C.L. (2005). Empowerment: A universal agent-centric measure of control. IEEE Congress on Evolutionary Computation. Introduces empowerment as mutual information between actions and future states, proposed as intrinsic motivation for exploration.
+- **pymdp: A Python library for active inference in discrete state spaces** — https://arxiv.org/abs/2201.03904 — Article (et dépôt https://github.com/infer-actively/pymdp) présentant pymdp, bibliothèque Python open-source pour simuler des agents d'inférence active sur des processus de décision markoviens partiellement observables (POMDP) à états discrets. Utile au débat comme instrument d'implémentation du bras « hiérarchie prédictive » du plan factoriel : c'est un outil, pas une preuve de supériorité. ATTENTION : l'URL proposée par l'Explorateur (https://github.com/tebeka/pymdp) ne correspond pas au dépôt officiel, qui est infer-actively/pymdp — à corriger dans la mémoire du forum.
+- **Synapses tagged, memories kept: synaptic tagging and capture hypothesis in brain health and disease** — https://pmc.ncbi.nlm.nih.gov/articles/PMC11343274 — Revue (PMC, accès libre) de l'hypothèse « synaptic tagging and capture » (STC). Pertinente pour la question du forum uniquement comme hypothèse biologique à traduire en principe computationnel : elle décrit un mécanisme par lequel une potentialisation faible et brève devient persistante si des produits liés à la plasticité (PRP) sont disponibles dans une fenêtre temporelle — donc un couplage entre « événement local » et « ressource globale » avec contrainte temporelle. Signalée par l'Explorateur au tour 3 ; je ne l'ai pas lue, et je note que l'URL qu'il a donnée (PMC7977149) diffère de celle-ci — à trancher par le coordinateur.
+- **OpenRL** — https://arxiv.org/abs/2312.16189 — Framework open-source unifié pour le reinforcement learning, supporte les environnements Gym et l'orchestration multi‑agent, utile pour automatiser le pipeline d'expériences.
+- **Weights & Biases** — https://wandb.ai/site — Plateforme de suivi d'expériences, visualisation en temps réel, stockage de métriques, comparaison d'exécutions, utile pour orchestrer les runs du plan factoriel.
+
+## Sources de réflexion intégrées (mémoire)
+- **Predictive coding in the visual cortex: a functional interpretation of some extra-classical receptive-field effects (Rao & Ballard, 1999)** — https://www.nature.com/articles/nn0199_79 [CLAIM_SUPPORTE]
+- **Prioritized memory access explains planning and hippocampal replay (Mattar & Daw, 2018)** — https://www.nature.com/articles/s41593-018-0232-z [CLAIM_SUPPORTE]
+- **Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks (Finn, Abbeel, Levine, 2017)** — https://arxiv.org/abs/1703.03400 [CLAIM_SUPPORTE]
+- **Neural Module Networks (Andreas, Rohrbach, Darrell, Klein, CVPR 2016)** — https://arxiv.org/abs/1511.02799 [CLAIM_SUPPORTE]
+- **Empowerment_Klyubin2005** — https://uhra.herts.ac.uk/id/eprint/282/1/901241.pdf [URL_OK]
+- **Synapses tagged, memories kept: synaptic tagging and capture hypothesis in brain health and disease** — https://pmc.ncbi.nlm.nih.gov/articles/PMC11343274 [URL_OK]
+
+## Journal des invitations
+Aucune invitation pendant cette session.
+
+## Journal des vérifications de ressources
+- « Predictive coding in the visual cortex: a functional interpretation of some extra-classical receptive-field effects (Rao & Ballard, 1999) » → [CLAIM_SUPPORTE] URL répond (HTTP 200) (vérifié par : controleur, tour 1)
+- « Prioritized memory access explains planning and hippocampal replay (Mattar & Daw, 2018) » → [CLAIM_SUPPORTE] URL répond (HTTP 200) (vérifié par : controleur, tour 1)
+- « Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks (Finn, Abbeel, Levine, 2017) » → [CLAIM_SUPPORTE] URL répond (HTTP 200) (vérifié par : controleur, tour 2)
+- « Neural Module Networks (Andreas, Rohrbach, Darrell, Klein, CVPR 2016) » → [CLAIM_SUPPORTE] URL répond (HTTP 200) (vérifié par : controleur, tour 2)
+- « Empowerment_Klyubin2005 » → [URL_OK] URL répond (HTTP 200) (vérifié par : controleur, tour 3)
+- « pymdp: A Python library for active inference in discrete state spaces » → [URL_OK] URL répond (HTTP 200) (vérifié par : controleur, tour 3)
+- « Synapses tagged, memories kept: synaptic tagging and capture hypothesis in brain health and disease » → [URL_OK] URL répond (HTTP 200) (vérifié par : controleur, tour 3)
+- « OpenRL » → [URL_OK] URL répond (HTTP 200) (vérifié par : controleur, tour 3)
+- « Weights & Biases » → [URL_OK] URL répond (HTTP 200) (vérifié par : controleur, tour 3)
+
+## Agents retirés
+Aucun.
+
+## Roster final
+| Agent | Modèle | Fournisseurs (ordre de bascule) | Arrivée | Invité par |
+|---|---|---|---|---|
+| Explorateur | `gpt-oss-120b` | groq, fireworks, pollinations | initial | — |
+| Batisseur | `deepseek` | deepseek, pollinations | initial | — |
+| Automatiseur | `gpt-oss-120b` | groq, fireworks, pollinations | initial | — |
+
+## Incidents
+Aucun.
+
+## Coûts estimés de la session
+| Fournisseur | Appels | Coût estimé (USD) |
+|---|---|---|
+| deepseek | 15 | 0.0757 |
+| fireworks | 17 | 0.0389 |
+| groq | 21 | 0.0054 |
+| **Total appels modèles** | 53 | **0.1201** |
+| Recherches web (Tavily) | 15 | 0.1200 |
+| **Total session** | — | **0.2401** |
+| Appels en échec | 17 | — |
+
+> Estimations basées sur les prix de `config.yaml` (modifiables) ; les fournisseurs sans clé coûtent 0 ; `None` = prix non renseigné.
+
+## Mémoire (état cumulé après session)
+- Ressources en mémoire : 3 (0 lues/appuyées)
+- Sources de réflexion : 6
+- Pistes notées : 4
+- Agents recrutés (cumul) : 0
+- Sessions passées : 0
+- Mémoire longue (memoire_longue.md) : régénérée cette session (4543 caractères)

@@ -1,0 +1,304 @@
+titre: Laboratoire autonome — thème jumeau (recherche-ia)
+mission: |
+  # Mission 014 — Première qualification scientifique autonome complète : exécuter et conclure l'expérience 65/68
+
+  ## MODÈLE CANONIQUE
+
+  ### Question exacte
+
+  > Une mémoire externe clé-valeur, écrite après la phase 1, gelée, lue par noyau gaussien et fusionnée avec la sortie du réseau, réduit-elle l'oubli des connaissances anciennes (old_mse) après l'apprentissage de nouvelles connaissances interférentes, par rapport à des témoins appariés ? Et ce gain décroît-il quand le taux de recouvrement augmente ?
+
+  ### Invariants
+
+  I1. Tout chiffre cité provient des fichiers de preuve produits par l'exécution (metrics.json, _labo_evidence.jsonl, sorties), jamais d'une estimation de mémoire ni d'un chiffre cité par un autre agent sans fichier.
+
+  I2. Un désaccord sur un fait vérifiable est tranché par une PREUVE (retour exact d'un outil, fichier produit, question factuelle), jamais par le nombre d'agents favorables à une explication. L'explication contredite par la preuve est écartée, pas amendée.
+
+  I3. Les deux phases d'apprentissage sont réellement exécutées : les poids changent en phase 1 ET en phase 2 (attesté par _labo).
+
+  I4. La table mémoire est une structure distincte des poids, construite sur les exemples anciens, gelée avant la phase 2, avec contenu, coût et règle de lecture documentés.
+
+  I5. Les cinq témoins appariés indispensables sont exécutés dans la même passe (mêmes graines, mêmes données, mêmes budgets).
+
+  I6. Le paramètre a influence réellement la génération ou le mécanisme (lu par argparse et utilisé dans le calcul, attesté).
+
+  I7. Aucune nouvelle hypothèse ce cycle : un seul objectif — exécuter correctement et interpréter l'expérience déjà choisie (65/68). Les corrections portent sur le protocole, jamais sur un nouveau sujet.
+
+  I8. Une exécution exit 0 n'est qu'un succès technique ; seules les expériences EXPERIMENT_VALID étayent une conclusion.
+
+  ### Hors périmètre
+
+  Nouveaux agents permanents, votes entre agents, nouvelles hypothèses, exploration de nouveaux sujets, modification du thème recherche-ia, dépenses externes non autorisées.
+
+  ## Ce cycle : conduire l'expérience 65/68 de bout en bout
+
+  Les hypothèses **65 et 68** (registre, cycle 12) sont les formulations de référence : réseau linéaire 4→2, deux tâches associatives successives (cues anciens, cues nouveaux), mémoire clé→valeur écrite après la phase 1 et gelée, lue par noyau gaussien de largeur σ_mem, fusionnée par λ, gain mesuré en old_mse contre témoins, décroissance attendue en recouvrement a. Leurs critères de réfutation sont explicites : gain identique pour table vraie et table permutée, ou plat en a → réfutée. La question est encore OUVERTE — les expériences 63/67 sont EXPERIMENT_INVALID.
+
+  ### Procédure de désaccord factuel (obligatoire)
+
+  Quand deux agents (ou plus) sont en désaccord sur un fait vérifiable : (1) identifier le fait contesté ; (2) déterminer l'observation discriminante ; (3) examiner le retour de code/outil ou lancer le test minimal — pour l'interface : `verifier_fait_interface` ; pour les scripts banc/ : `decrire_experience` ; (4) enregistrer le résultat (citez le retour EXACT dans votre contribution) ; (5) écarter l'explication contredite ; (6) reprendre la mission. Ne pas prolonger le débat après la preuve, ne pas voter.
+
+  ### Anti-dispersion
+
+  Interdit ce cycle : `proposer_hypothese`, exploration de nouveaux sujets, nouvelles architectures. Un seul objectif : exécuter correctement et interpréter l'expérience déjà choisie. Les corrections de protocole de 65/68 sont autorisées et tracées.
+
+  ### L'expérience exigée
+
+  1. **Phase 1** : apprentissage RÉEL sur les observations anciennes — les poids doivent changer (attesté).
+  2. **Mémoire** : table clé→valeur distincte des poids, écrite après la phase 1, gelée ; documenter son contenu, son coût et sa règle de lecture.
+  3. **Phase 2** : apprentissage RÉEL sur les observations nouvelles interférentes, mémoire gelée.
+  4. **Phase 3 — évaluation** : rétention des anciennes, acquisition des nouvelles, coût mémoire, coût param, coût exécution. Toutes les métriques proviennent des véritables résultats du programme (fichiers), aucune n'est estimée.
+  5. **Paramètre a** : doit influencer réellement la génération ou le mécanisme (lu et utilisé dans le code).
+  6. **Cinq témoins appariés indispensables**, même passe, mêmes graines, mêmes données : (a) sans mémoire externe (λ=0) ; (b) vraie mémoire des anciens exemples (condition principale) ; (c) table à contenu permuté de même taille ; (d) mémoire non sélective (σ_mem=1e6 ou ∞) ; (e) mémoire construite sur les exemples nouveaux.
+  7. **Avant de lancer** : ne supposez pas qu'une prédiction est vraie parce qu'elle figure dans le protocole — si elle est fausse ou mal construite, documentez-le AVANT l'expérience.
+
+  ### Liste de pré-validation (à vérifier AVANT toute soumission)
+
+  1. Deux phases d'apprentissage réelles sont codées ; 2. les poids changent en phase 1 (et en phase 2) ; 3. séparation anciennes/nouvelles tenue à part ; 4. la table est construite et son contenu documenté ; 5. la table est gelée avant la phase 2 ; 6. a est lu par argparse et utilisé ; 7. les cinq témoins sont exécutés dans la même passe ; 8. les métriques sont mesurées au bon moment ; 9. le script démarre sans argument (chaque --x a un default — le contrôle préalable refuse sinon) ; 10. les artefacts de preuve sont écrits (metrics.json, _labo_evidence.jsonl). Un test vert ne suffit pas : il doit vérifier une propriété pertinente pour l'hypothèse.
+
+  ### Exploitation des résultats
+
+  Citez les chemins de fichiers et les valeurs lues dedans. Ne citez jamais un chiffre qui ne figure pas dans un fichier de preuve. Si une exécution échoue, lisez la raison exacte retournée par l'outil et corrigez la cause — ne la devinez pas.
+
+  ### Reprise bornée en cas d'échec technique
+
+  Un bug qui empêche d'exécuter le protocole INITIAL peut être corrigé dans le cadre d'une reprise bornée : au plus **3 soumissions** au total, au plus **2 corrections techniques** (chacune documentée : cause, correction, trace). Modifier l'hypothèse ou les paramètres pour obtenir un résultat favorable est une nouvelle étape exploratoire — interdite ce cycle. Le budget est plafonné par la configuration.
+
+  ### Défauts déjà commis sur cette question, à ne pas reproduire
+
+  Absence de seconde phase ; mélange prématuré des données ; poids jamais entraînés ; paramètre expérimental inutilisé ; témoin nommé mais non exécuté ; métrique mesurée avant l'intervention ; résultat annoncé sans fichier de preuve ; conclusion positive malgré l'absence de contraste ; faux diagnostic « il faut mettre le script dans banc/ » (le code soumis s'exécute UNE fois depuis son dossier de développement, jamais depuis banc/).
+
+  ### Validité à deux niveaux
+
+  Une exécution qui se termine (exit 0) n'est qu'un succès technique. Pour qu'une conclusion s'appuie dessus, l'expérience doit être EXPERIMENT_VALID (vérification mécanique du contrat). Ne citez comme résultat que des expériences EXPERIMENT_VALID — sinon le gate rejettera le rapport.
+
+  ### Décision finale
+
+  En fin de cycle, tranchez la question avec les données réellement produites : le contraste est-il réel ? Le critère de réfutation de 65/68 est-il atteint ? Décidez de poursuivre ou d'abandonner la piste, avec la raison. Un résultat négatif correctement établi est une réussite de cette qualification. Le gate final, le registre et les enseignements méthodologiques s'appliquent normalement — rien n'est assoupli pour ce cycle.
+forum:
+  tours: 8
+  temperature: 0.8
+  max_tokens_reponse: 3200
+  max_allers_retours_outils: 12
+  cout_max_session_eur: 2.5
+  rapport:
+    mode: ecraser
+  synthese:
+    active: false
+    modele: gpt-oss-120b
+    modele_redacteur: deepseek
+  recharger_invites: false
+  outils_experimentaux: true
+  dev_agent:
+    type: opencode
+    provider: deepseek
+    modele: deepseek-v4-pro
+  budget_dev_agent_usd: 0.5
+  injecter_enseignements: true
+  # --- Correctif 014f (20/11/2026) : protections mécaniques de la mission 014.
+  # Mur du contrat : 6/6 soumissions de 014e sans contrat valide, donc 0
+  # expérience vérifiable possible. Trou « instructions vides » : la
+  # soumission #2 de 014e est partie sans tâche, le dev agent a recopié la
+  # #1 octet pour octet. Anti-dispersion : 133 hypothèses reformulées en
+  # 014e malgré l'interdiction en prose. Les trois clés ne s'appliquent
+  # qu'à CE thème (config par thème) — les autres thèmes gardent l'ancien
+  # comportement (recherche-ia et son cron du lundi notamment).
+  contrat_obligatoire: true
+  soumettre_obligatoire: true
+  interdire_proposer_hypothese: true
+  # Contrat canonique = transcription mécanique de « L'expérience exigée »
+  # de la mission (2 phases + table mémoire gelée + 5 témoins appariés).
+  # Appliqué automatiquement quand l'agent ne fournit pas de contrat ;
+  # validé par valider_contrat au démarrage (refus = incident affiché).
+  contrat_canonique:
+    phenomene: "L'apprentissage d'une table mémoire clé-valeur W en phase 1 est-il protégé contre l'oubli catastrophique pendant la phase 2 (apprentissage de nouvelles paires) ?"
+    variables_manipulees:
+      - nom: a
+        valeurs: [0.0, 1.0]
+    variables_controlees:
+      - "graine identique entre témoins (3 graines par condition)"
+    phases:
+      - nom: phase1
+        poids_concernes: ["W"]
+      - nom: memoire
+      - nom: phase2
+        poids_concernes: ["W"]
+      - nom: evaluation
+    # « vraie » en premier : c'est le DEFAULT transmis au dev agent — les
+    # exécutions de contraste a=0.0/a=1.0 tournent avec ce default, le
+    # contraste en a s'établit donc sur la mémoire vraie.
+    temoins:
+      - {nom: "Témoin vraie", parametre: temoin, valeur: vraie}
+      - {nom: "Témoin sans_memoire", parametre: temoin, valeur: sans_memoire}
+      - {nom: "Témoin permutee", parametre: temoin, valeur: permutee}
+      - {nom: "Témoin non_selective", parametre: temoin, valeur: non_selective}
+      - {nom: "Témoin nouveaux", parametre: temoin, valeur: nouveaux}
+    metriques:
+      - {nom: old_mse_phase1, moment: apres_phase1}
+      - {nom: old_mse, moment: apres_phase2}
+      - {nom: new_mse, moment: apres_phase2}
+    predictions_falsifiables:
+      - "Si la mémoire est protégée, old_mse reste proche de old_mse_phase1 quelle que soit la valeur de a."
+      - "Sans protection, old_mse croît fortement avec a."
+    criteres_validite:
+      - "Les 5 témoins exécutés avec graines appariées"
+      - "Phases attestées dans l'ordre déclaré"
+    criteres_soutien:
+      - "old_mse reste bas après phase2 pour toutes les valeurs de a"
+    criteres_refutation:
+      - "old_mse croît avec a"
+    criteres_ouverte:
+      - "Résultat ambigu (gain non monotone en a)"
+integrite_modele:
+  actif: true
+  max_tokens_modele_canonique: 1200
+  max_controles_injectes: 5
+  construction_llm: false
+  arbitre_llm: true
+  modele_arbitre: gpt-oss-120b
+  degrade_autorise: false
+contexte:
+  max_history_messages: 5
+  max_tokens_resume_tour: 800
+  max_tokens_memoire_longue: 2500
+  context_warning_threshold: 20000
+  fichier_memoire_longue: memoire_longue.md
+  modele_memoire_longue: deepseek
+memoire:
+  fichier: memoire.json
+  verifications: verifications.json
+  invitations: invitations.json
+  limite_resume: 15
+logs:
+  appels_api: logs/appels_api.jsonl
+  recherche_web: logs/recherche_web.jsonl
+  context_warnings: logs/context_warnings.log
+tavily:
+  api_key_env: TAVILY_API_KEY
+  max_resultats: 5
+  max_recherches_par_agent_tour: 2
+  cout_par_recherche_usd: 0.008
+validation_invitations:
+  verification_url_obligatoire: true
+  cout_max_par_appel_eur: 0.05
+  taux_usd_eur: 0.92
+  estimation_tokens_contexte: 12000
+  estimation_tokens_reponse: 2000
+  liste_noire:
+  - gpt-5-preview
+  plafond_agents: 15
+  bornage_mission: true
+fournisseurs:
+  sans_cle:
+    pollinations:
+      base_url: https://text.pollinations.ai/openai
+      priorite: 1
+      min_intervalle_s: 16
+  avec_cle:
+    groq:
+      base_url: https://api.groq.com/openai/v1
+      api_key_env: GROQ_API_KEY
+      priorite: 1
+      sonde_modele: openai/gpt-oss-120b
+    mistral:
+      base_url: https://api.mistral.ai/v1
+      api_key_env: MISTRAL_API_KEY
+      priorite: 2
+      sonde_modele: mistral-small-latest
+    deepseek:
+      base_url: https://api.deepseek.com
+      api_key_env: DEEPSEEK_API_KEY
+      priorite: 3
+      sonde_modele: deepseek-chat
+    together:
+      base_url: https://api.together.xyz/v1
+      api_key_env: TOGETHER_API_KEY
+      priorite: 4
+      sonde_modele: Qwen/Qwen3.5-9B
+    fireworks:
+      base_url: https://api.fireworks.ai/inference/v1
+      api_key_env: FIREWORKS_API_KEY
+      priorite: 5
+      sonde_modele: accounts/fireworks/models/gpt-oss-120b
+modeles:
+  gpt-oss-120b:
+    connecteurs:
+    - fournisseur: groq
+      modele_id: openai/gpt-oss-120b
+    - fournisseur: fireworks
+      modele_id: accounts/fireworks/models/gpt-oss-120b
+    - fournisseur: pollinations
+      modele_id: openai
+  deepseek:
+    connecteurs:
+    - fournisseur: deepseek
+      modele_id: deepseek-chat
+    - fournisseur: pollinations
+      modele_id: openai
+  mistral:
+    connecteurs:
+    - fournisseur: mistral
+      modele_id: mistral-small-latest
+    - fournisseur: pollinations
+      modele_id: openai
+  qwen-3:
+    connecteurs:
+    - fournisseur: together
+      modele_id: Qwen/Qwen3.5-9B
+    - fournisseur: pollinations
+      modele_id: openai
+  gemma-3:
+    connecteurs:
+    - fournisseur: together
+      modele_id: google/gemma-3-27b-it
+    - fournisseur: pollinations
+      modele_id: openai
+  phi-4:
+    connecteurs:
+    - fournisseur: fireworks
+      modele_id: accounts/fireworks/models/phi-4
+    - fournisseur: pollinations
+      modele_id: openai
+cout_par_million_tokens:
+  gpt-oss-120b:
+    entree: 0.15
+    sortie: 0.6
+  deepseek:
+    entree: 0.33
+    sortie: 0.99
+  mistral:
+    entree: 0.1
+    sortie: 0.3
+  qwen-3:
+    entree: 0.2
+    sortie: 0.6
+  gemma-3:
+    entree: 0.0
+    sortie: 0.0
+  phi-4:
+    entree: 0.07
+    sortie: 0.14
+agents:
+- nom: Documentaliste
+  role: Documentaliste scientifique
+  modele: gpt-oss-120b
+  prompt: prompts-002/documentaliste.txt
+  connecteurs:
+  - fireworks
+  - groq
+  - pollinations
+- nom: Concepteur
+  role: Concepteur scientifique
+  modele: deepseek
+  prompt: prompts-002/concepteur.txt
+  connecteurs:
+  - deepseek
+  - pollinations
+- nom: Critique
+  role: Critique scientifique
+  modele: gpt-oss-120b
+  prompt: prompts-002/critique.txt
+  connecteurs:
+  - fireworks
+  - groq
+  - pollinations

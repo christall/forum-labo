@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 430">
+    <text x="470" y="40" text-anchor="middle" fill="#e8e4da" font-size="18">Un même réseau tanh 6→2, quatre façons d'apprendre la tâche B :</text>
+    <g>
+      <rect x="30" y="70" width="200" height="120" rx="8" fill="#1e252d" stroke="#8a93a0" stroke-width="2"/>
+      <text x="130" y="105" text-anchor="middle" fill="#e8e4da" font-size="17">gelé</text>
+      <text x="130" y="132" text-anchor="middle" fill="#8a93a0" font-size="13">poids figés pendant B</text>
+      <text x="130" y="160" text-anchor="middle" fill="#8a93a0" font-size="13">plancher : old ≈ 0,00227</text>
+    </g>
+    <g>
+      <rect x="255" y="70" width="200" height="120" rx="8" fill="#1e252d" stroke="#c76b5e" stroke-width="2"/>
+      <text x="355" y="105" text-anchor="middle" fill="#e8e4da" font-size="17">no_replay</text>
+      <text x="355" y="132" text-anchor="middle" fill="#8a93a0" font-size="13">apprend B, rien d'autre</text>
+      <text x="355" y="160" text-anchor="middle" fill="#c76b5e" font-size="13">oubli fort : 0,030–0,068</text>
+    </g>
+    <g>
+      <rect x="480" y="70" width="200" height="120" rx="8" fill="#1e252d" stroke="#7fb069" stroke-width="2"/>
+      <text x="580" y="105" text-anchor="middle" fill="#e8e4da" font-size="17">contingent</text>
+      <text x="580" y="132" text-anchor="middle" fill="#8a93a0" font-size="13">rejoue les VRAIS exemples de A</text>
+      <text x="580" y="160" text-anchor="middle" fill="#7fb069" font-size="13">0,0054–0,0064</text>
+    </g>
+    <g>
+      <rect x="705" y="70" width="200" height="120" rx="8" fill="#1e252d" stroke="#c76b5e" stroke-width="2"/>
+      <text x="805" y="105" text-anchor="middle" fill="#e8e4da" font-size="17">non_contingent</text>
+      <text x="805" y="132" text-anchor="middle" fill="#8a93a0" font-size="13">rejoue des exemples PERMUTÉS</text>
+      <text x="805" y="160" text-anchor="middle" fill="#c76b5e" font-size="13">≈ 3,73 (détruit A)</text>
+    </g>
+    <text x="470" y="240" text-anchor="middle" fill="#e8e4da" font-size="19">Rejouer ce qui a vraiment été appris compte :</text>
+    <text x="470" y="272" text-anchor="middle" fill="#7fb069" font-size="17">contingent ≪ no_replay — et le contenu permuté détruit autant que l'oubli total</text>
+    <text x="470" y="330" text-anchor="middle" fill="#8a93a0" font-size="15">⚠ le paramètre --a du banc n'était pas lu par le code (paramètre mort, découvert par le labo)</text>
+    <text x="470" y="370" text-anchor="middle" fill="#c76b5e" font-size="16">Le rejeu réduit l'oubli, mais ne bat pas le plancher gelé en rétention absolue (0,0054 vs 0,00227)</text>
+  </svg>

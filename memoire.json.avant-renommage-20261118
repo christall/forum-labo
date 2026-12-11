@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "ressources": [
+    {
+      "nom": "ganguli-lab/pathint — code officiel de Synaptic Intelligence",
+      "url": "https://github.com/ganguli-lab/pathint",
+      "categorie": "outil",
+      "description": "Dépôt officiel des auteurs (Zenke, Poole, Ganguli) accompagnant l'article ICML 2017 : implémentation de référence de l'importance par intégrale de chemin et de la pénalité SI. Sert de source pour l'implémentation de référence demandée par la mission, avec son propre contrôle de signe (importance ≥ 0) et de pénalité (Ω ≥ 0, gradient de pénalité opposé au déplacement).",
+      "statut": "URL_OK",
+      "date_verification": "2026-11-18T08:19:12+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 1
+    }
+  ],
+  "sources_reflexion": [
+    {
+      "nom": "Continual Learning Through Synaptic Intelligence (Zenke, Poole, Ganguli, ICML 2017)",
+      "url": "https://arxiv.org/abs/1703.04200",
+      "categorie": "etude",
+      "description": "Article de référence de Synaptic Intelligence : importance ω_k^μ accumulée en ligne le long de la trajectoire d'apprentissage (intégrale de chemin de la contribution du paramètre à la baisse de perte), puis pénalité quadratique Ω_k = Σ_μ ω_k^μ (θ_k − θ̃_k^μ)². Nécessaire pour écrire une implémentation de référence avec contrôle de signe et de pénalité, comme exigé par la mission 007-A.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-11-18T08:19:11+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 1,
+      "lu": true,
+      "claim": "L'importance SI d'un paramètre est l'accumulation en ligne de sa contribution à la diminution de la perte le long de la trajectoire (ω_k^μ = −Σ_t g_k(t) δ_k(t) quand la perte décroît), et la protection est une pénalité quadratique de coefficient Ω_k = Σ_μ ω_k^μ, de signe positif, sans stockage de tr"
+    }
+  ],
+  "pistes": [],
+  "agents_recrutes": [],
+  "sessions": [
+    {
+      "date": "2026-11-17T20:14:04+00:00",
+      "tours": 3,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_2026-11-17T20-14-04.md",
+      "cout_estime_usd": 0.1155,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_HOLD"
+      }
+    },
+    {
+      "date": "2026-11-18T08:23:27+00:00",
+      "tours": 3,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_2026-11-18T08-23-27.md",
+      "cout_estime_usd": 0.148,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_HOLD"
+      }
+    },
+    {
+      "date": "2026-11-18T08:28:07+00:00",
+      "tours": 3,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_2026-11-18T08-28-07.md",
+      "cout_estime_usd": 0.1344,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_REJECTED"
+      }
+    }
+  ]
+}

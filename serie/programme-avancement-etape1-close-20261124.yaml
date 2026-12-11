@@ -1,0 +1,44 @@
+# Avancement du programme — grille tenue par l'OPÉRATEUR (23/11/2026).
+# « clos » = un verdict est ENREGISTRÉ (registre ou rapport archivé), pas
+# « question résolue » : la plupart des verdicts sont des résultats négatifs
+# propres ou des indéterminations bornées. Cette grille alimente la section
+# « Avancement du programme » du rapport de mission.
+phase: "structures élémentaires — CLOSE À 8/8, certifiée par le labo le 24/11/2026 (051 P1/P2/P3 SOUTENUE)"
+axes:
+  - nom: "Mémoire KV (hypothèses 65/68)"
+    statut: clos
+    verdict: "clause directionnelle REFUTEE au registre (20/11) ; expérience 65 INVALID (poids jamais modifiés) — formulation précisée le 23/11 après la relecture du labo en 030"
+  - nom: "Pilote B (projecteurs/gels)"
+    statut: clos
+    verdict: "B_o−B_u indéterminé (−0,027, IC chevauchant zéro)"
+  - nom: "Pilote C (loi de mise à jour)"
+    statut: clos
+    verdict: "avantage spécifique abandonné (reddition D4)"
+  - nom: "Axe B : méta-gradient vs réglé (025)"
+    statut: clos
+    verdict: "REFUTEE à budget égal"
+  - nom: "Banc neuro : assemblage vs composants (024bis, 029)"
+    statut: clos
+    verdict: "024bis NON CONCLUANT (métrique confondue) ; 029 REFUTEE sur old_mse_brut : l'assemblage ne dépasse pas ses composants"
+  - nom: "Identité des prédictions sous fusion (026)"
+    statut: clos
+    verdict: "SOUTENUE : l'identité dépend du contenu de la table"
+  - nom: "Décision de programme (027)"
+    statut: clos
+    verdict: "P1/P2/P3 SOUTENUE : phase close, priorité désignée, arrêts désignés"
+  - nom: "Attribution vs accès mémoire (axe A, fil désigné prioritaire par 027)"
+    statut: clos
+    verdict: "4/4 sous-étapes closes — axe certifié par le labo (051)"
+    sous_axes:
+      - nom: "Le contenu agit à présence égale (vraie vs table_zeros)"
+        statut: clos
+        verdict: "028 P1 SOUTENUE"
+      - nom: "Le contraste pré/post-fusion est RECEVABLE (runs EXPERIMENT_VALID sous contrat)"
+        statut: clos
+        verdict: "041 P1 SOUTENUE (runs 212/213)"
+      - nom: "Le témoin informatif sur λ (memoire_seule λ=1) est VALID"
+        statut: clos
+        verdict: "run 217 EXPERIMENT_VALID (validité MÉCANIQUE, 046) — avec la réserve de 050 : l'interprétation « bornage du contenu » repose sur une métrique POST-fusion ; la créditer comme preuve de RÉTENTION exigerait old_mse_brut (0,318045, pré-fusion)"
+      - nom: "L'axe 8 est certifié par un artefact relu"
+        statut: clos
+        verdict: "051 P1 SOUTENUE — certification rendue par le labo sur le dossier relu et croisé (24/11/2026)"

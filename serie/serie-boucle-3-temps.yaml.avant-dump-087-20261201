@@ -1,0 +1,35 @@
+budget_max_usd: 10.0
+arret_si:
+- LIVRABLE_REJECTED
+mode_ouvert: true
+missions_ouvertes_max: 8
+reglages_ouvert:
+  tours: 8
+  max_soumissions_developpement: 6
+  interdire_proposer_hypothese: false
+  contrat_impose: false
+  contrat_obligatoire: false
+  gate_propositions:
+  - P1
+designation:
+  fichier: mission-designation.md
+  role: designation
+  tours: 8
+  max_soumissions_developpement: 0
+  interdire_proposer_hypothese: true
+  contrat_impose: false
+  contrat_obligatoire: false
+  gate_propositions:
+  - P1
+missions:
+- id: 087
+  fichier: mission-087-designation.md
+  role: designation
+  tours: 8
+  max_soumissions_developpement: 0
+  interdire_proposer_hypothese: true
+  contrat_impose: false
+  contrat_obligatoire: false
+  gate_propositions:
+  - P1
+  suivant_si: {}

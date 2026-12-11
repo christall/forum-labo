@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 300">
+    <defs><marker id="fl" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#e0b458"/></marker></defs>
+    <rect x="30" y="90" width="180" height="90" rx="10" fill="#1e252d" stroke="#7fb069" stroke-width="2"/>
+    <text x="120" y="125" text-anchor="middle" fill="#e8e4da" font-size="19">Tâche A</text>
+    <text x="120" y="152" text-anchor="middle" fill="#8a93a0" font-size="14">6 entrées → 2 sorties</text>
+    <line x1="215" y1="135" x2="285" y2="135" stroke="#e0b458" stroke-width="2.5" marker-end="url(#fl)"/>
+    <text x="250" y="122" text-anchor="middle" fill="#e0b458" font-size="14">apprentissage</text>
+    <rect x="290" y="90" width="180" height="90" rx="10" fill="#1e252d" stroke="#6b93c7" stroke-width="2"/>
+    <text x="380" y="125" text-anchor="middle" fill="#e8e4da" font-size="19">Tâche B</text>
+    <text x="380" y="152" text-anchor="middle" fill="#8a93a0" font-size="14">apprise APRÈS A</text>
+    <line x1="475" y1="135" x2="545" y2="135" stroke="#e0b458" stroke-width="2.5" marker-end="url(#fl)"/>
+    <text x="510" y="122" text-anchor="middle" fill="#e0b458" font-size="14">apprentissage</text>
+    <rect x="550" y="55" width="170" height="70" rx="10" fill="#1e252d" stroke="#c76b5e" stroke-width="2"/>
+    <text x="635" y="86" text-anchor="middle" fill="#e8e4da" font-size="18">Test de A</text>
+    <text x="635" y="110" text-anchor="middle" fill="#c76b5e" font-size="14">old_mse_brut</text>
+    <rect x="740" y="55" width="170" height="70" rx="10" fill="#1e252d" stroke="#7fb069" stroke-width="2"/>
+    <text x="825" y="86" text-anchor="middle" fill="#e8e4da" font-size="18">Test de B</text>
+    <text x="825" y="110" text-anchor="middle" fill="#7fb069" font-size="14">new_mse_brut</text>
+    <text x="470" y="240" text-anchor="middle" fill="#e8e4da" font-size="20">L'oubli = la performance sur A après avoir appris B</text>
+    <text x="470" y="272" text-anchor="middle" fill="#8a93a0" font-size="16">Chaque mécanisme de protection est jugé sur old_mse_brut : la rétention RÉELLE dans les poids, avant toute fusion</text>
+  </svg>

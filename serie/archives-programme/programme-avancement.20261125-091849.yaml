@@ -1,0 +1,25 @@
+# Avancement du programme — grille tenue PAR LE LABO depuis le 24/11/2026
+# (outil mettre_a_jour_programme ; graine posée par l'opérateur d'après la
+# désignation du labo en 052 P1). « clos » = un verdict est ENREGISTRÉ
+# (registre ou rapport archivé), pas « question résolue ».
+phase: "étape 2 — protection DANS les poids (programme désigné par le labo en 052 : fil principal rejeu-contingent dans les poids, fils secondaires A2 et sigma-nouveaux)"
+axes:
+  - nom: "Fil principal : transfert de protection dans les poids (rejeu contingent vs non contingent, old_mse_brut)"
+    statut: en_cours
+    verdict: "052 P1 SOUTENUE (programme désigné) ; 053/054 : banc en correction — 220 et 221 INVALID, aucun EXPERIMENT_VALID à trois bras"
+    sous_axes:
+      - nom: "Banc à trois bras corrigé (témoin exécuté, clés attestées, échelle séparée du contenu, tirage isotrope)"
+        statut: en_cours
+        verdict: "corrections en cours (054 → 055 : table_zeros non apparié en amplitude à corriger)"
+      - nom: "Contraste EXPERIMENT_VALID contingent vs non_contingent sur old_mse_brut"
+        statut: ouvert
+        verdict: ""
+      - nom: "Verdict de transfert dans les poids (grille à trois issues de 053)"
+        statut: ouvert
+        verdict: ""
+  - nom: "Fil secondaire : A2 — organisation acquise (le câblage aide-t-il un réseau neuf à apprendre)"
+    statut: ouvert
+    verdict: "désigné second fil par 052 P1 ; protocole du catalogue jamais exécuté"
+  - nom: "Fil secondaire : sigma sur les cues nouveaux (métrique pré-fusion)"
+    statut: ouvert
+    verdict: "désigné second fil par 052 P1 ; mesuré mais non re-certifié"

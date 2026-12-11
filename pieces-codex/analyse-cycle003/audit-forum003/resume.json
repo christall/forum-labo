@@ -1,0 +1,25 @@
+{
+  "max_delta_rho_uni": 1.6209256159527285e-14,
+  "median_delta_duration_uni": 2.0,
+  "max_norm2_J": 0.9280310020558729,
+  "max_linear_reconstruction_error": 3.3306690738754696e-16,
+  "normal_nonsymmetric_example": {
+    "asymetrie": 2.8284271247461903,
+    "commutateur": 0.0
+  },
+  "active_weights": {
+    "deconnecte": [
+      128
+    ],
+    "A_vers_B": [
+      192
+    ],
+    "bidirectionnel": [
+      256
+    ],
+    "repartition": [
+      128
+    ]
+  },
+  "source_sha256": "ee1eacecbb991569d87ee99ff4943aae1fc62ea762e9813226e2e2db1527442a"
+}

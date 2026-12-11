@@ -1,0 +1,41 @@
+{
+  "protocole": "p001",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "reprise": [
+    null,
+    0
+  ],
+  "courbe": [
+    {
+      "etape": 1,
+      "acquisition": 1.0,
+      "retention": null,
+      "generalisation": 1.0,
+      "exemples_vus": 12
+    },
+    {
+      "etape": 2,
+      "acquisition": 1.0,
+      "retention": 1.0,
+      "generalisation": 1.0,
+      "exemples_vus": 24
+    },
+    {
+      "etape": 3,
+      "acquisition": 1.0,
+      "retention": 1.0,
+      "generalisation": 0.75,
+      "exemples_vus": 36
+    }
+  ],
+  "final": {
+    "acquisition": 1.0,
+    "generalisation": 0.9166666666666666,
+    "retention": 1.0,
+    "cout": 36.0
+  }
+}

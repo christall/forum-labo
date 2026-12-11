@@ -1,0 +1,206 @@
+"""banc_quatre_bras.py — banc à quatre bras (gele/no_replay/contingent/non_contingent).
+
+Corrigé par le labo (mission 073) : le défaut de --out passe de None à un
+défaut standard, conformément au motif de refus renvoyé par demander_experience
+(« pas de --out standard »). Le design scientifique est inchangé.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import random
+from pathlib import Path
+
+import _labo  # attestations phases/métriques/graines
+
+BRAS = ("gele", "no_replay", "contingent", "non_contingent")
+
+D_IN = 4
+D_HID = 8
+D_OUT = 2
+LR = 0.05
+EPOQUES_PHASE1 = 200
+EPOQUES_PHASE2 = 200
+
+
+def init_weights(seed: int):
+    rng = random.Random(seed)
+    def mat(n_out, n_in):
+        return [[rng.uniform(-0.5, 0.5) for _ in range(n_in)] for _ in range(n_out)]
+    w1 = mat(D_HID, D_IN)
+    b1 = [0.0] * D_HID
+    w2 = mat(D_OUT, D_HID)
+    b2 = [0.0] * D_OUT
+    return {"w1": w1, "b1": b1, "w2": w2, "b2": b2}
+
+
+def forward(params, x):
+    h = []
+    for i in range(D_HID):
+        s = params["b1"][i]
+        for j in range(D_IN):
+            s += params["w1"][i][j] * x[j]
+        h.append(math.tanh(s))
+    o = []
+    for k in range(D_OUT):
+        s = params["b2"][k]
+        for i in range(D_HID):
+            s += params["w2"][k][i] * h[i]
+        o.append(math.tanh(s))
+    return h, o
+
+
+def backward(params, x, h, o, y):
+    """Renvoie les gradients (w1,b1,w2,b2) pour un exemple (MSE, tanh)."""
+    d_o = [2.0 * (o[k] - y[k]) / D_OUT for k in range(D_OUT)]
+    d_o = [d_o[k] * (1.0 - o[k] * o[k]) for k in range(D_OUT)]
+    gw2 = [[d_o[k] * h[i] for i in range(D_HID)] for k in range(D_OUT)]
+    gb2 = list(d_o)
+    d_h = []
+    for i in range(D_HID):
+        s = 0.0
+        for k in range(D_OUT):
+            s += d_o[k] * params["w2"][k][i]
+        d_h.append(s * (1.0 - h[i] * h[i]))
+    gw1 = [[d_h[i] * x[j] for j in range(D_IN)] for i in range(D_HID)]
+    gb1 = list(d_h)
+    return {"w1": gw1, "b1": gb1, "w2": gw2, "b2": gb2}
+
+
+def mse(params, X, Y):
+    tot = 0.0
+    for x, y in zip(X, Y):
+        _, o = forward(params, x)
+        for k in range(D_OUT):
+            tot += (o[k] - y[k]) ** 2
+    return tot / (len(X) * D_OUT)
+
+
+def make_task(seed: int, n: int):
+    rng = random.Random(seed)
+    X, Y = [], []
+    for _ in range(n):
+        x = [rng.uniform(-1.0, 1.0) for _ in range(D_IN)]
+        # cible signe d'une combinaison linéaire + bruit léger
+        s = x[0] - x[1] + 0.5 * x[2]
+        Y.append([1.0 if s > 0 else -1.0, -1.0 if s > 0 else 1.0])
+        X.append(x)
+    return X, Y
+
+
+def apply_grad(params, grad, lr):
+    for key in ("w1", "w2"):
+        for i in range(len(params[key])):
+            for j in range(len(params[key][i])):
+                params[key][i][j] -= lr * grad[key][i][j]
+    for key in ("b1", "b2"):
+        for i in range(len(params[key])):
+            params[key][i] -= lr * grad[key][i]
+
+
+def add_grad(g1, g2, coef):
+    out = {}
+    for key in g1:
+        if isinstance(g1[key][0], list):
+            out[key] = [[g1[key][i][j] + coef * g2[key][i][j]
+                         for j in range(len(g1[key][i]))]
+                        for i in range(len(g1[key]))]
+        else:
+            out[key] = [g1[key][i] + coef * g2[key][i] for i in range(len(g1[key]))]
+    return out
+
+
+def run_bras(bras: str, graine: int, a: float, out_dir: Path | None):
+    X_old, Y_old = make_task(graine * 2 + 1, 64)
+    X_new, Y_new = make_task(graine * 2 + 2, 64)
+
+    params = init_weights(graine)
+    # --- phase1 : apprentissage de la tâche ancienne
+    _labo.phase("phase1")
+    for _ in range(EPOQUES_PHASE1):
+        for x, y in zip(X_old, Y_old):
+            h, o = forward(params, x)
+            g = backward(params, x, h, o, y)
+            apply_grad(params, g, LR)
+    conv_phase1 = mse(params, X_old, Y_old)
+
+    # --- phase2 : tâche nouvelle + rejeu selon le bras
+    _labo.phase("phase2")
+    beta_effectif = 0.0 if bras in ("gele", "no_replay") else a
+    rng = random.Random(graine * 7 + 13)
+    for _ in range(EPOQUES_PHASE2):
+        for idx, (x, y) in enumerate(zip(X_new, Y_new)):
+            h, o = forward(params, x)
+            g_new = backward(params, x, h, o, y)
+            if bras == "gele":
+                apply_grad(params, g_new, 0.0)
+                continue
+            if beta_effectif > 0.0:
+                if bras == "contingent":
+                    j = idx % len(X_old)
+                    xo, yo = X_old[j], Y_old[j]
+                else:  # non_contingent : contenu neutralisé (cible permutée)
+                    j = (idx + 1) % len(X_old)
+                    xo, yo = X_old[j], Y_old[idx % len(Y_old)]
+                ho, oo = forward(params, xo)
+                g_rej = backward(params, xo, ho, oo, yo)
+                g = add_grad(g_new, g_rej, beta_effectif)
+            else:
+                g = g_new
+            apply_grad(params, g, LR)
+
+    # --- evaluation (pré-fusion, aucune table mémoire dans ce banc)
+    _labo.phase("evaluation")
+    old_mse_brut = mse(params, X_old, Y_old)
+    new_mse_brut = mse(params, X_new, Y_new)
+
+    _labo.metrique("old_mse_brut", old_mse_brut)
+    _labo.metrique("new_mse_brut", new_mse_brut)
+    _labo.metrique("conv_phase1", conv_phase1)
+    _labo.metrique("beta_effectif", beta_effectif)
+    _labo.graine(graine)
+
+    row = {
+        "bras": bras,
+        "graine": graine,
+        "a": a,
+        "old_mse_brut": old_mse_brut,
+        "new_mse_brut": new_mse_brut,
+        "conv_phase1": conv_phase1,
+        "beta_effectif": beta_effectif,
+    }
+    return row
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--a", type=float, default=0.5)
+    ap.add_argument("--graines", type=int, default=5)
+    ap.add_argument("--graine_debut", type=int, default=1000)
+    ap.add_argument("--bras", type=str, default="tous")
+    ap.add_argument("--out", type=str, default="resultats_quatre_bras")
+    args = ap.parse_args()
+
+    out_dir = Path(args.out)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    bras_list = list(BRAS) if args.bras == "tous" else [args.bras]
+    grille_a = [0.0, 0.5]  # grille interne du script (I2 : a n'est pas manipulé)
+
+    rows = []
+    for a in grille_a:
+        for graine in range(args.graine_debut, args.graine_debut + args.graines):
+            for bras in bras_list:
+                rows.append(run_bras(bras, graine, a, out_dir))
+
+    metrics_path = out_dir / "metrics.json"
+    with metrics_path.open("w", encoding="utf-8") as f:
+        json.dump({"rows": rows}, f, indent=2)
+
+    print(json.dumps({"rows": len(rows), "out": str(metrics_path)}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

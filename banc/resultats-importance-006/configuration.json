@@ -1,0 +1,25 @@
+{
+  "eta": 0.05,
+  "acquisition_mse": 0.0001,
+  "strengths": [
+    0.0,
+    0.5,
+    0.9,
+    1.0
+  ],
+  "checkpoints": [
+    0,
+    20,
+    100,
+    500,
+    2000
+  ],
+  "phase1_steps": 1000,
+  "phase2_steps": 2000,
+  "python": "3.11.2",
+  "numpy": "2.4.6",
+  "sha256": {
+    "importance_synaptique.py": "df1b941ef0aee8b8e343579db37dc4ef99324b9a909fd7c4f4865e758afcd662",
+    "interference_partage.py": "26c45198d374bc1e864274d6fa4662f8dc3f987df286b3118b6a80d75ee5ac87"
+  }
+}

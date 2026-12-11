@@ -1,0 +1,25 @@
+# Série 030bis-031 (23/11/2026) — certification de phase + contrôle de design.
+# 030bis : la grille est EMBARQUÉE dans la mission (leçon de 030 : le labo ne
+# lit pas serie/*.yaml). 031 : l'audit désigné par les preuves de 030 P2.
+budget_max_usd: 2.0
+arret_si: ["LIVRABLE_REJECTED"]
+missions:
+  - id: "030bis"
+    fichier: mission-030bis-certification.md
+    tours: 6
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1", "P2", "P3"]
+    suivant_si:
+      defaut: "031"
+  - id: "031"
+    fichier: mission-031-controle-design.md
+    tours: 6
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1", "P2"]
+    suivant_si: {}

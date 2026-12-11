@@ -1,0 +1,382 @@
+"""Enchaineur de missions — niveau 2 (23/11/2026, demande Christophe
+« lancer le forum/labo sur plusieurs missions qu'il enchaînerait »).
+
+Chaque mission de la série est injectée dans config.yaml (mêmes ancres que
+les préparateurs éprouvés, backup horodaté, validation yaml), puis forum.py
+est lancé en headless ; à la fin, la DECISION P1... du rapport choisit la
+mission suivante dans l'arbre `suivant_si` rédigé par l'opérateur — jamais
+par le labo lui-même (leçon mesIA v1 : une mission auto-écrite peut
+rétrécir son propre sujet).
+
+Arrêts (fail-closed) : fin d'arbre ; FINAL_STATUS dans `arret_si` ;
+budget cumulé dépassé ; absence de rapport (crash) ; session déjà en cours.
+
+Usage : cd /home/ubuntu/forum-themes/labo-autonome &&
+  .venv/bin/python3 serie/enchainer_serie.py [--serie serie/serie-025-027.yaml]
+À lancer dans un tmux (la série dure ~30-60 min).
+"""
+import argparse
+import json
+import os
+import pathlib
+import signal
+import re
+import shutil
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+
+import yaml
+
+# model_canonique.py vit à la RACINE du thème ; le script tourne dans serie/
+# (sys.path[0] = serie/). Résilient : sans lui, la validation de parse est
+# sautée (mais le crash CANONICAL_MODEL_INVALID du forum, lui, reste dur).
+import sys as _sys
+_sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+try:
+    import model_canonique as mc
+except Exception:  # noqa: BLE001
+    mc = None
+
+THEME = pathlib.Path("/home/ubuntu/forum-themes/labo-autonome")
+CONFIG = THEME / "config.yaml"
+RE_DECISION = re.compile(r"DECISION (P\d+) : (\w+)")
+ARGS_SERIE = None
+RE_ARRET = re.compile(r"\bDECISION\s+ARRET\s*[:=–—]\s*(.{0,200})", re.I)
+RE_STATUS = re.compile(r"FINAL_STATUS = \*\*(\w+)\*\*")
+RE_COUT = re.compile(
+    r"\|\s*\*{0,2}Total session\*{0,2}\s*\|[^|]*\|"
+    r"\s*\*{0,2}([\d.]+)\*{0,2}\s*\|")
+
+
+def session_en_cours():
+    for p in pathlib.Path("/proc").iterdir():
+        if not p.name.isdigit():
+            continue
+        try:
+            cmd = (p / "cmdline").read_bytes().decode(errors="replace")
+        except OSError:
+            continue
+        if "forum.py" in cmd and "--headless" in cmd:
+            return p.name
+    return None
+
+
+def injecter(brut, mission_texte, reglages, mission_id):
+    def remplacer(texte, ancien, nouveau, nom):
+        n = texte.count(ancien)
+        if n != 1:
+            raise SystemExit(f"ancre {nom} : {n} occurrence(s) (attendu 1)")
+        return texte.replace(ancien, nouveau, 1)
+
+    actuel = yaml.safe_load(brut)
+    f = actuel["forum"]
+    brut = remplacer(brut, f"  tours: {f['tours']}",
+                     f"  tours: {reglages['tours']}", "tours")
+    brut = remplacer(brut, "  max_soumissions_developpement: "
+                     f"{f['max_soumissions_developpement']}",
+                     "  max_soumissions_developpement: "
+                     f"{reglages['max_soumissions_developpement']}", "quota")
+    def fmt(v):
+        return ("true" if v else "false") if isinstance(v, bool) else str(v)
+
+    for cle in ("interdire_proposer_hypothese", "contrat_impose",
+                "contrat_obligatoire"):
+        brut = remplacer(brut, f"  {cle}: {fmt(f[cle])}",
+                         f"  {cle}: {fmt(reglages[cle])}", cle)
+
+    # Gate : retirer l'ancienne liste de propositions puis poser la nouvelle.
+    gate = (actuel.get("integrite_modele") or {}).get("gate") or {}
+    anciennes = gate.get("propositions") or []
+    if anciennes:
+        # Formatage manuel : yaml.safe_dump émet en style bloc (- P1) alors
+        # que la config est en style flux ([P1]).
+        brut = remplacer(brut,
+                         "    propositions: [" + ", ".join(anciennes) + "]\n",
+                         "", "propositions-anciennes")
+    if reglages.get("gate_propositions"):
+        brut = remplacer(
+            brut, "  gate:\n",
+            "  gate:\n    propositions: ["
+            + ", ".join(reglages["gate_propositions"]) + "]\n", "gate")
+
+    # Mission : bloc scalaire remplacé jusqu'à la prochaine clé racine.
+    ancres = [m.start() for m in re.finditer(r"^mission:", brut, re.M)]
+    if len(ancres) != 1:
+        raise SystemExit(f"{len(ancres)} ancre(s) 'mission:'")
+    debut = ancres[0]
+    suite = brut[debut + len("mission:"):]
+    m = re.search(r"^[A-Za-z_][A-Za-z0-9_]*:", suite, re.M)
+    fin = debut + len("mission:") + m.start()
+    bloc = "mission: |\n" + "".join(
+        ("  " + l if l.strip() else "") + "\n" for l in mission_texte.splitlines())
+    brut = brut[:debut] + bloc + brut[fin:]
+
+    d = yaml.safe_load(brut)
+    assert f"Mission {mission_id}" in d["mission"], "mission non injectée"
+    assert d["forum"]["tours"] == reglages["tours"]
+    assert d["forum"]["max_soumissions_developpement"] == \
+        reglages["max_soumissions_developpement"]
+    g = (d.get("integrite_modele") or {}).get("gate") or {}
+    assert (g.get("propositions") or []) == \
+        (reglages.get("gate_propositions") or []), "propositions du gate"
+    return brut
+
+
+def lancer_mission(reglages, mission_id):
+    pid = session_en_cours()
+    if pid:
+        print(f"[SÉRIE] REFUS : une session forum.py tourne déjà (pid {pid}).")
+        return None, None
+    brut = CONFIG.read_text(encoding="utf-8")
+    horo = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    backup = CONFIG.with_name(f"config.yaml.avant-serie-{mission_id}-{horo}")
+    shutil.copy2(CONFIG, backup)
+    chemin_mission = THEME / "serie" / f"mission-{mission_id}-proposition.md"
+    if chemin_mission.is_file():
+        print(f"[SÉRIE] mission {mission_id} : PROPOSITION DU LABO utilisée "
+              f"({chemin_mission.name}).")
+    else:
+        chemin_mission = THEME / "serie" / reglages["fichier"]
+    mission_texte = chemin_mission.read_text(encoding="utf-8").rstrip() + "\n"
+    brut = injecter(brut, mission_texte, reglages, mission_id)
+    CONFIG.write_text(brut, encoding="utf-8")
+    print(f"[SÉRIE] mission {mission_id} injectée (backup {backup.name}).")
+
+    log = THEME / "logs" / f"console-serie-{mission_id}.log"
+    with open(log, "w", encoding="utf-8") as fout:
+        proc = subprocess.Popen(
+            [str(THEME / ".venv" / "bin" / "python3"), "./forum.py",
+             "--headless", "--mission-id", mission_id,
+             "--tours", str(reglages["tours"])],
+            cwd=str(THEME), stdout=fout, stderr=subprocess.STDOUT)
+        ecrire_etat_serie(mission_id, proc.pid)
+        proc.wait()
+    rapports = sorted(THEME.glob(f"rapports/rapport_{mission_id}_*.md"),
+                      key=lambda p: p.stat().st_mtime)
+    if not rapports:
+        print(f"[SÉRIE] mission {mission_id} : AUCUN rapport (crash ?) — "
+              f"console : {log}")
+        return None, None
+    rapport = rapports[-1]
+    texte = rapport.read_text(encoding="utf-8")
+    verdicts = {}
+    for m in RE_DECISION.finditer(texte):
+        ligne = texte[m.start():].splitlines()[0]
+        if "|" in ligne:
+            continue  # menu « SOUTENUE | REFUTEE | ... » d'un format, pas une décision
+        verdicts[m.group(1)] = m.group(2)
+    m_arret = RE_ARRET.search(texte)
+    m_status = RE_STATUS.search(texte)
+    m_cout = RE_COUT.search(texte)
+    cout = float(m_cout.group(1)) if m_cout else None
+    status = m_status.group(1) if m_status else None
+    print(f"[SÉRIE] mission {mission_id} : rapport {rapport.name}")
+    print(f"[SÉRIE]   décisions {verdicts} | gate {status} | coût {cout}")
+    return {"verdicts": verdicts, "status": status, "cout": cout,
+            "arret_motif": (m_arret.group(1).strip(" -:—") if m_arret
+                            else None)}, texte
+
+
+RE_PROPOSITION = re.compile(
+    r"##\s*Proposition de mission suivante\s*\(([A-Za-z0-9-]+)\)")
+RE_QUESTION_PROP = re.compile(r"[«\"]{1,2}(.{10,400})[»\"]{1,2}")
+
+
+def extraire_proposition(texte_rapport, identifiant):
+    """Extrait la « Proposition de mission suivante (<id>) » du rapport
+    (23/11/2026, mandat Christophe : le labo oriente ses enchaînements).
+    Coupe au prochain en-tête d'agent (### / ####) ou de section (##)."""
+    # La PREMIÈRE occurrence est souvent l'instruction de la mission citée
+    # dans le rapport — la vraie proposition est la DERNIÈRE (dans la pièce).
+    m = None
+    for cand in RE_PROPOSITION.finditer(texte_rapport):
+        if cand.group(1) == identifiant:
+            m = cand
+    if not m:
+        return None
+    suite = texte_rapport[m.end():]
+    fin = len(suite)
+    for motif in (r"\n###? ", r"\n## "):
+        mm = re.search(motif, suite)
+        if mm:
+            fin = min(fin, mm.start())
+    return suite[:fin].strip()
+
+
+def valider_proposition_mechanique(texte):
+    """Validation MÉCANIQUE d'une proposition de mission (leçon mesIA v1) :
+    la structure minimale, la question bornée, le format de décision — la
+    revue sémantique reste à l'opérateur (supervision de fond)."""
+    if not texte or not (500 <= len(texte) <= 6000):
+        return False, "longueur hors bornes"
+    if not ("Question exacte" in texte or "Question (" in texte
+            or "Question <" in texte):
+        return False, "question absente"
+    if "I1" not in texte:
+        return False, "invariants absents"
+    if "DECISION P" not in texte:
+        return False, "format de décision absent"
+    m = RE_QUESTION_PROP.search(texte)
+    if not m:
+        return False, "question non bornée (guillemets introuvables)"
+    if len(m.group(1)) > 400:
+        return False, "question > 400 caractères"
+    if "Quota de développement" not in texte and "quota" not in texte.lower():
+        return False, "contrainte de quota absente"
+    # Parse RÉEL : le bloc MODÈLE CANONIQUE doit produire un template sans
+    # défaut (une mission sans bloc fait dégrader le parseur en bruit
+    # d'acteurs — crash CANONICAL_MODEL_INVALID vécu sur 034).
+    if mc is None:
+        return True, "ok (parse indisponible)"
+    try:
+        essai = "## MODÈLE CANONIQUE DE LA MISSION\n" + texte
+        modele = mc.construire_modele(essai)
+        if modele.get("source") != "template":
+            return False, f"parse modele : source={modele.get('source')}"
+        defauts = mc.defauts_modele(modele)
+        if defauts:
+            return False, f"defauts modele : {defauts}"
+    except Exception as e:  # noqa: BLE001
+        return False, f"parse modele impossible : {type(e).__name__}"
+    return True, "ok"
+
+
+def ecrire_etat_serie(mission_id, pid, statut="en_cours"):
+    """État de la série pour le bouton Stop de la page (23/11/2026) :
+    serie/etat-serie.json — lu par admin.py (/stop-serie) pour tuer le
+    process en cours et poser le drapeau serie/STOP."""
+    chemin = THEME / "serie" / "etat-serie.json"
+    donnees = {"statut": statut, "mission": mission_id,
+               "pid_forum": int(pid) if pid else None,
+               "serie": str(ARGS_SERIE)}
+    chemin.write_text(json.dumps(donnees, ensure_ascii=False), encoding="utf-8")
+
+
+def noter_cout(mission_id, cout):
+    """Append au journal serie/couts-cumules.json (23/11/2026, demande
+    Christophe : coût cumulé du laboratoire dans le rapport de mission)."""
+    chemin = THEME / "serie" / "couts-cumules.json"
+    d = {"total_usd": 0.0, "sessions": []}
+    if chemin.is_file():
+        try:
+            d = json.loads(chemin.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            pass
+    d["sessions"] = (d.get("sessions") or []) + [{
+        "mission": mission_id,
+        "date": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "cout_usd": round(float(cout), 4)}]
+    d["total_usd"] = round(sum(s.get("cout_usd", 0.0)
+                               for s in d["sessions"]), 4)
+    chemin.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n",
+                      encoding="utf-8")
+
+
+def choisir_suivant(reglages, resultat):
+    arbre = reglages.get("suivant_si") or {}
+    if resultat is None:
+        return None
+    verdicts = resultat["verdicts"]
+    for prop in ("P1", "P2", "P3"):
+        if prop in verdicts:
+            return arbre.get(f"{prop}_{verdicts[prop]}", arbre.get("defaut"))
+    return arbre.get("defaut")
+
+
+def main():
+    p = argparse.ArgumentParser(description="Enchaîner les missions d'une série")
+    p.add_argument("--serie", default="serie/serie-025-027.yaml")
+    p.add_argument("--premiere", help="id de la première mission (défaut : la "
+                                       "première du fichier)")
+    p.add_argument("--a-sec", action="store_true",
+                   help="n'injecte et ne lance rien : vérifie la série et "
+                        "l'injection (dry-run)")
+    p.add_argument("--une-seule", action="store_true",
+                   help="mode SURVEILLÉ : exécute UNE mission puis s'arrête "
+                        "(l'opérateur supervise et reprend avec --premiere)")
+    args = p.parse_args()
+
+    global ARGS_SERIE
+    ARGS_SERIE = args.serie
+    definition = yaml.safe_load(
+        (THEME / args.serie).read_text(encoding="utf-8"))
+    budget_max = float(definition["budget_max_usd"])
+    arret_si = set(definition["arret_si"] or [])
+    missions = {m["id"]: m for m in definition["missions"]}
+    ids = [m["id"] for m in definition["missions"]]
+
+    courant = args.premiere or ids[0]
+    budget = 0.0
+    tour = 0
+    while courant and courant in missions and tour < 20:
+        tour += 1
+        reglages = missions[courant]
+        if args.a_sec:
+            brut = CONFIG.read_text(encoding="utf-8")
+            texte = (THEME / "serie" / reglages["fichier"]
+                     ).read_text(encoding="utf-8").rstrip() + "\n"
+            injecter(brut, texte, reglages, courant)
+            print(f"[SÉRIE] dry-run : mission {courant} injectable (yaml OK).")
+            suivant = choisir_suivant(reglages, {"verdicts": {}})
+            courant = suivant
+            continue
+        if (THEME / "serie" / "STOP").is_file():
+            print("[SÉRIE] ARRÊT : drapeau serie/STOP posé par l'opérateur "
+                  "(bouton Stop de la page).")
+            return 0
+        print(f"[SÉRIE] === mission {courant} (tour {tour}, budget dépensé "
+              f"{budget:.2f} / {budget_max:.2f}) ===")
+        resultat, texte_rapport = lancer_mission(reglages, courant)
+        if resultat is None:
+            print("[SÉRIE] ARRÊT : pas de rapport exploitable.")
+            return 1
+        if resultat.get("arret_motif"):
+            print(f"[SÉRIE] ARRÊT DÉCIDÉ PAR LE LABORATOIRE : "
+                  f"{resultat['arret_motif']}")
+            return 0
+        if args.une_seule:
+            print("[SÉRIE] mode surveillé : pause après cette mission "
+                  "(--une-seule) — reprendre avec --premiere <id>.")
+            return 0
+        if resultat["cout"]:
+            budget += resultat["cout"]
+            noter_cout(mission_id=courant, cout=resultat["cout"])
+        if resultat["status"] in arret_si:
+            print(f"[SÉRIE] ARRÊT : gate {resultat['status']} (dans arret_si).")
+            return 1
+        if budget > budget_max:
+            print(f"[SÉRIE] ARRÊT : budget {budget:.2f} > {budget_max:.2f}.")
+            return 1
+        courant = choisir_suivant(reglages, resultat)
+        if courant and courant != "stop" and texte_rapport:
+            proposition = extraire_proposition(texte_rapport, courant)
+            if proposition:
+                valide, raison = valider_proposition_mechanique(proposition)
+                if valide:
+                    # Le titre « # Mission <id> — … » est EXIGÉ par l'injecteur
+                    # (assertion) et absent des pièces : le préfixer ici.
+                    (THEME / "serie" / f"mission-{courant}-proposition.md"
+                     ).write_text(
+                        f"# Mission {courant} — PROPOSITION DU LABO "
+                        f"(validée mécaniquement, reprise de la pièce de la "
+                        f"mission précédente)\n\n"
+                        f"## MODÈLE CANONIQUE DE LA MISSION\n\n"
+                        + proposition + "\n",
+                        encoding="utf-8")
+                    print(f"[SÉRIE] proposition du labo pour {courant} : "
+                          f"VALIDÉE mécaniquement — utilisée.")
+                else:
+                    print(f"[SÉRIE] proposition du labo pour {courant} : "
+                          f"REJETÉE ({raison}) — repli opérateur.")
+        if courant == "stop" or courant is None:
+            print("[SÉRIE] fin de l'arbre — série terminée.")
+            return 0
+    ecrire_etat_serie(None, None, statut="terminee")
+    print(f"[SÉRIE] série terminée (budget total {budget:.2f} $).")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

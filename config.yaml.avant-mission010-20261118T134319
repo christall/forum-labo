@@ -1,0 +1,284 @@
+titre: Laboratoire autonome — thème jumeau (recherche-ia)
+mission: '# Mission 009 — Cycle réellement autonome (sans protocole pré-écrit), reprise
+  après 008
+
+
+  ## MODÈLE CANONIQUE
+
+
+  ### Question exacte
+
+
+  > Quels mécanismes de plasticité et d’organisation améliorent la rétention et l’adaptation
+  à des tâches inédites, à ressources comparables ?
+
+
+  ### Invariants
+
+
+  I1. Déclarer l’origine des codes, cibles, frontières de tâche, signaux d’erreur,
+  états et connaissances transmis.
+
+  I2. Mesurer ensemble rétention, acquisition et coût. Apparier les budgets ou publier
+  leur écart.
+
+  I3. Distinguer graines indépendantes, transformations d’un même problème et témoins
+  emboîtés. Fixer les comparaisons et les données tenues à part avant le calcul.
+
+  I4. Rendre toute revendication importante vérifiable par le code, le protocole,
+  les données et une reproduction indépendante.
+
+  I5. Maintenir une question expérimentale active ou en préparation. Un gain dans
+  un banc associatif ne vaut pas preuve de transfert.
+
+
+  ### Hors périmètre
+
+
+  Revendications biologiques ou générales sans preuve directe, optimisation répétée
+  sur les tâches de test, validation par consensus des agents, modification de l’architecture
+  du forum.
+
+
+  ## Contexte — extrait de PROGRAMME.md (pour mémoire, pas une consigne détaillée)
+
+
+  Horizon scientifique du laboratoire : identifier des mécanismes d''apprentissage
+  dont on peut expliquer l''effet, mesurer le coût et vérifier le transfert.
+
+
+  Deux axes déjà ouverts par les cycles précédents (vous n''êtes PAS limités à eux
+  — voir plus bas) :
+
+
+  - A — Crédit synaptique : l''attribution des facteurs à la contribution de chaque
+  connexion, et si cette information reste utile hors du banc initial.
+
+  - B — Organisations neuronales et méta-apprentissage : si une organisation récurrente
+  ou en assemblages produit un signal exploitable, et si une règle d''adaptation apprise
+  transfère mieux qu''un apprentissage depuis zéro à budget comparable.
+
+
+  Autonomie progressive (PROGRAMME.md) : le laboratoire choisit l''implémentation
+  et les contrôles numériques, écrit la spécification puis exécute un cas minimal.
+  Il produit le code et les sorties, y compris les échecs. Avant chaque exécution
+  d''un banc existant, il consulte sa description et sa signature réelles.
+
+
+  ## Ce cycle est différent des cycles 006 et 007 — et reprend 008 avec un budget
+  d''outils corrigé
+
+
+  Les cycles 006 et 007 ont chacun commencé avec un protocole déjà écrit — par l''opérateur
+  (006) ou par un agent externe (007-A/007-B). Le cycle 008 n''avait, lui non plus,
+  aucun protocole pré-écrit : il a produit 12 hypothèses réellement nouvelles et 3
+  expériences exécutées avec succès, mais aucun agent n''a eu assez d''allers-retours
+  d''outils restants pour rédiger une contribution après avoir proposé son hypothèse
+  et, souvent, exécuté une expérience. Le budget d''outils par tour a été augmenté
+  pour cette reprise. **Ce cycle n''a toujours aucun protocole pré-écrit.** C''est
+  aux agents de ce forum, et à eux seuls, de :
+
+
+  1. **Choisir une direction.** Dans l''axe A, dans l''axe B, ou une direction nouvelle
+  sur l''organisation neuronale, l''apprentissage, la mémoire, le raisonnement ou
+  la coopération — tant qu''elle reste dans le périmètre de la question exacte et
+  des invariants ci-dessus. Vous n''êtes pas limités à la protection synaptique ni
+  aux deux axes listés : ils sont des points de départ possibles, pas une liste fermée.
+  Vous pouvez reprendre une hypothèse déjà proposée au cycle 008 ou en formuler une
+  nouvelle — les deux sont légitimes.
+
+  2. **Formuler vous-mêmes une hypothèse testable et falsifiable**, puis l''enregistrer
+  avec l''outil `proposer_hypothese` **avant** tout appel à `demander_experience`
+  ou `soumettre_developpement`. Aucune hypothèse n''est pré-écrite pour vous cette
+  fois — c''est précisément ce que ce cycle doit démontrer.
+
+  3. **Consulter `decrire_experience` avant d''utiliser un script existant de `banc/`**
+  (paramètres réels, métriques réelles — jamais une supposition). Si aucun script
+  existant ne convient, utiliser `soumettre_developpement` pour faire écrire un protocole
+  minimal et vérifiable.
+
+  4. **Exécuter, rapporter les métriques réellement définies par le script, et conclure
+  honnêtement** — un contraste nul, une hypothèse réfutée ou un échec d''interface
+  sont des résultats valides, pas des échecs de mission. Avec le budget d''outils
+  augmenté, essayez d''aller jusqu''à une contribution écrite qui interprète le résultat,
+  pas seulement jusqu''à l''exécution.
+
+
+  Ce cycle teste la capacité du laboratoire à choisir une direction scientifique,
+  pas seulement à l''exécuter. Le gate final (model_canonique) et toutes les protections
+  existantes continuent de s''appliquer normalement — rien n''est assoupli pour ce
+  cycle.
+
+  '
+forum:
+  tours: 3
+  temperature: 0.8
+  max_tokens_reponse: 3200
+  max_allers_retours_outils: 10
+  cout_max_session_eur: 1.0
+  rapport:
+    mode: ecraser
+  synthese:
+    active: false
+    modele: gpt-oss-120b
+    modele_redacteur: deepseek
+  recharger_invites: false
+  outils_experimentaux: true
+  dev_agent:
+    type: opencode
+    provider: pollinations
+    modele: openai
+  budget_dev_agent_usd: 0.5
+integrite_modele:
+  actif: true
+  max_tokens_modele_canonique: 1200
+  max_controles_injectes: 5
+  construction_llm: false
+  arbitre_llm: true
+  modele_arbitre: gpt-oss-120b
+  degrade_autorise: false
+contexte:
+  max_history_messages: 5
+  max_tokens_resume_tour: 800
+  max_tokens_memoire_longue: 2500
+  context_warning_threshold: 20000
+  fichier_memoire_longue: memoire_longue.md
+  modele_memoire_longue: deepseek
+memoire:
+  fichier: memoire.json
+  verifications: verifications.json
+  invitations: invitations.json
+  limite_resume: 15
+logs:
+  appels_api: logs/appels_api.jsonl
+  recherche_web: logs/recherche_web.jsonl
+  context_warnings: logs/context_warnings.log
+tavily:
+  api_key_env: TAVILY_API_KEY
+  max_resultats: 5
+  max_recherches_par_agent_tour: 2
+  cout_par_recherche_usd: 0.008
+validation_invitations:
+  verification_url_obligatoire: true
+  cout_max_par_appel_eur: 0.05
+  taux_usd_eur: 0.92
+  estimation_tokens_contexte: 12000
+  estimation_tokens_reponse: 2000
+  liste_noire:
+  - gpt-5-preview
+  plafond_agents: 15
+  bornage_mission: true
+fournisseurs:
+  sans_cle:
+    pollinations:
+      base_url: https://text.pollinations.ai/openai
+      priorite: 1
+      min_intervalle_s: 16
+  avec_cle:
+    groq:
+      base_url: https://api.groq.com/openai/v1
+      api_key_env: GROQ_API_KEY
+      priorite: 1
+      sonde_modele: openai/gpt-oss-120b
+    mistral:
+      base_url: https://api.mistral.ai/v1
+      api_key_env: MISTRAL_API_KEY
+      priorite: 2
+      sonde_modele: mistral-small-latest
+    deepseek:
+      base_url: https://api.deepseek.com
+      api_key_env: DEEPSEEK_API_KEY
+      priorite: 3
+      sonde_modele: deepseek-chat
+    together:
+      base_url: https://api.together.xyz/v1
+      api_key_env: TOGETHER_API_KEY
+      priorite: 4
+      sonde_modele: Qwen/Qwen3.5-9B
+    fireworks:
+      base_url: https://api.fireworks.ai/inference/v1
+      api_key_env: FIREWORKS_API_KEY
+      priorite: 5
+      sonde_modele: accounts/fireworks/models/gpt-oss-120b
+modeles:
+  gpt-oss-120b:
+    connecteurs:
+    - fournisseur: groq
+      modele_id: openai/gpt-oss-120b
+    - fournisseur: fireworks
+      modele_id: accounts/fireworks/models/gpt-oss-120b
+    - fournisseur: pollinations
+      modele_id: openai
+  deepseek:
+    connecteurs:
+    - fournisseur: deepseek
+      modele_id: deepseek-chat
+    - fournisseur: pollinations
+      modele_id: openai
+  mistral:
+    connecteurs:
+    - fournisseur: mistral
+      modele_id: mistral-small-latest
+    - fournisseur: pollinations
+      modele_id: openai
+  qwen-3:
+    connecteurs:
+    - fournisseur: together
+      modele_id: Qwen/Qwen3.5-9B
+    - fournisseur: pollinations
+      modele_id: openai
+  gemma-3:
+    connecteurs:
+    - fournisseur: together
+      modele_id: google/gemma-3-27b-it
+    - fournisseur: pollinations
+      modele_id: openai
+  phi-4:
+    connecteurs:
+    - fournisseur: fireworks
+      modele_id: accounts/fireworks/models/phi-4
+    - fournisseur: pollinations
+      modele_id: openai
+cout_par_million_tokens:
+  gpt-oss-120b:
+    entree: 0.15
+    sortie: 0.6
+  deepseek:
+    entree: 0.33
+    sortie: 0.99
+  mistral:
+    entree: 0.1
+    sortie: 0.3
+  qwen-3:
+    entree: 0.2
+    sortie: 0.6
+  gemma-3:
+    entree: 0.0
+    sortie: 0.0
+  phi-4:
+    entree: 0.07
+    sortie: 0.14
+agents:
+- nom: Documentaliste
+  role: Documentaliste scientifique
+  modele: gpt-oss-120b
+  prompt: prompts-002/documentaliste.txt
+  connecteurs:
+  - fireworks
+  - groq
+  - pollinations
+- nom: Concepteur
+  role: Concepteur scientifique
+  modele: deepseek
+  prompt: prompts-002/concepteur.txt
+  connecteurs:
+  - deepseek
+  - pollinations
+- nom: Critique
+  role: Critique scientifique
+  modele: gpt-oss-120b
+  prompt: prompts-002/critique.txt
+  connecteurs:
+  - fireworks
+  - groq
+  - pollinations

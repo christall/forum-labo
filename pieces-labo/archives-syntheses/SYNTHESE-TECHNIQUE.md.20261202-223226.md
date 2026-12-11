@@ -1,0 +1,113 @@
+# Synthèse technique — acquis (labo)
+
+## Chapitre 1 — tanh 6→2 avec mémoire KV fusionnée
+
+**Structure et fonctionnement.** Réseau tanh 6→2 apprenant A, table clé→valeur des paires de A ; phase 2 sur B, sortie fusionnée `y = (1−λ)·tanh(Wu) + λ·m`.
+
+**Propriétés testées et résultats.**
+1. La mémoire protège la SORTIE — VALIDÉ (212/213/217) ; protège les POIDS — RÉFUTÉ (036, 050).
+2. Contenu → identité des prédictions — VALIDÉ (026, 037) ; présence égale — VALIDÉ (028) ; contraste pré/post-fusion — VALIDÉ (041) ; λ=1 — VALIDÉ (217).
+3. Gain décroît avec a — RÉFUTÉ (65/68) ; σ inerte — RÉFUTÉ ; exp 65 — INVALIDE_METHODOLOGIQUEMENT ; sans_memoire comme témoin — RÉFUTÉ (042) ; dépendance à l'init — NON TESTÉ.
+4. Identité par graine 212/217/219 — VALIDÉ ; inter-témoins — TAUTOLOGIQUE (053) ; rejeu dans les POIDS — RÉFUTÉ par voir_code.
+5. `metriques_post_fusion` — RÉFUTÉ ; grad_norm_ratio ≈1 — RÉFUTÉ ; decorrelation ≈0 — RÉFUTÉ.
+6. Contraste gele/contingent/non_contingent — VALIDÉ (228, hyp. 195) ; régime non saturé — VALIDÉ (073quater).
+7. λ curseur monotone — RÉFUTÉ (72) ; `mem_access_ops` coût — RÉFUTÉ (12.0 constant).
+
+## Chapitre 2 — Banc à quatre bras en phase 2 : rejeu dans les POIDS
+
+**Structure et fonctionnement.** `banc_quatre_bras.py` : `gele`, `no_replay`, `contingent`, `non_contingent` ; rejeu entrant dans W ; métrique `old_mse_brut`.
+
+**Propriétés testées et résultats.**
+1. Rejeu contingent à norme L2 égale bat le non_contingent — VALIDÉ (228, 073quater).
+2. Contenu nul (β>0) dans `banc/` — RÉFUTÉ (076) ; exp 233 — INVALIDE_METHODOLOGIQUEMENT ; exp 232 — NON CONCLUANT.
+3. Variante à norme appariée — RÉFUTÉ (`ecart_relatif_norme` = 0.000000) ; traçabilité de 233 — RÉFUTÉ (`seed` = None).
+4. Motif d'invalidité `t`/`u`/`s` — CAUSE ÉTABLIE (078) : `poids_concernes` en PROSE.
+
+## Chapitre 3 — Réseaux linéaires avec interventions sur les poids (pilotes B et C)
+
+**Structure et fonctionnement.** Petits réseaux linéaires ; pilote B (projection rang 8, six bras), pilote C (loi `w′ = w − (aI + b·vvᵀ)g`, huit bras).
+
+**Propriétés testées et résultats.**
+1. Avantage des projecteurs — NON CONCLUANT (−0,027, IC ∋ 0) ; révision contrôlée bat le gel — VALIDÉ (−0,144) ; référence R domine — VALIDÉ (0,069).
+2. Loi C, avantage spécifique — RÉFUTÉ (D4) ; gain scalaire — VALIDÉ (1,796 / 1,675 / 1,461).
+
+## Chapitre 4 — Réseau LIF à impulsions (64 neurones)
+
+**Structure et fonctionnement.** 64 neurones LIF (seuil 1, fuite 0,9), éligibilité pré-synaptique bornée, modulation M, mémoire KV optionnelle (λ=0,5), tâches A puis B.
+
+**Propriétés testées et résultats.**
+1. L'assemblage dépasse ses composants — RÉFUTÉ (029) ; méta-appris bat réglé — RÉFUTÉ (025) ; la grille de validation bouge m — VALIDÉ ; budget égal garanti — VALIDÉ.
+2. sans_memoire comme témoin — RÉFUTÉ (031) ; métrique post-fusion = rétention — RÉFUTÉ (024bis) ; --graine_debut — VALIDÉ ; σ_mem croisable — VALIDÉ.
+
+## Chapitre 5 — Structures historiques de recherche-ia (catalogue Codex)
+
+**Structure et fonctionnement.** Familles de mécanismes élémentaires testées par Codex ; détail des 40 propriétés dans CATALOGUE-STRUCTURES-NEURONALES.md.
+
+**Propriétés testées et résultats.**
+1. P01 persistance/transmission — VALIDÉ ; P03 norme >1 prédit l'instabilité — RÉFUTÉ ; P09 gel par importance — NON CONCLUANT ; N10 sonder avant de choisir — RÉFUTÉ.
+2. S05 vérification coûteuse — VALIDÉ pour l'acquisition, NON CONCLUANT pour le transfert ; S06 réviser sa confiance — RÉFUTÉ.
+3. L06/L07 — non auditées, non citables ; protocoles A2/B/C/E/F — NON TESTÉS ; RigL, Kalman/RLS, Synaptic Intelligence — littérature seulement.
+
+## Chapitre 6 — Banc 240 : plan factoriel support × règle de cible (mission 084)
+
+**Structure et fonctionnement.** Banc tanh 6→2 : `--support {iid, nul}` × `--cible {courante, figee, zeros}`, témoins `gele`, `no_replay`, `nul_recalculee` ; métriques `old_mse`, `new_mse`, `lr_eff_count`, `ops_rule`, `atol_nul_recalculee`. Exp 240 = EXPERIMENT_VALID.
+
+**Propriétés testées et résultats.**
+1. Le plan 2×3 sépare support et cible — RÉFUTÉ : deux cellules par support sont des doublons.
+2. `gele` et `no_replay` distincts — RÉFUTÉ (bit-identiques, 8 graines), nuancé 087 : redondance FONCTIONNELLE ; `nul_recalculee` indépendant — RÉFUTÉ.
+3. À support nul seule la voie W2/b2 bouge — VALIDÉ ; « cible courante » = auto-distillation en ligne — RÉFUTÉ (`y_rep` calculé AVANT la boucle) ; érosion `iid|courante` — RÉFUTÉ.
+4. `lr_eff_count` mesure `(iid,courante)` — RÉFUTÉ : mélange 8 actifs + 16 à 0 ; 0.875466 n'est la moyenne d'aucune condition (R90).
+5. `ops_rule` coût — RÉFUTÉ (constant = 8, non rendu) ; quatre blocs instrumentés — RÉFUTÉ.
+6. `atol_nul_recalculee` (≈44.8) falsifiable — RÉFUTÉ (max `old_mse` 8.77 ; R91).
+7. Classement des règles stable entre graines — RÉFUTÉ ; `compute_interaction` — RÉFUTÉ.
+8. `nul|courante ≡ nul|nul_recalculee` sur l'artefact entier — NON CONCLUANT (fenêtre 60/72, R85).
+9. Décision P1 de 084 — NON_CONCLUANTE.
+
+## Chapitre 7 — Novelty-check littérature (077–093, 096–098, 103, 108, 109, 113)
+
+**Structure et fonctionnement.** Travail bibliographique sourcé avant désignation. 089 : 10 recherches, 13 vérifications, deux [URL_OK] élevées en [CLAIM_SUPPORTE] (R98). 093 : 19 recherches, 13 vérifications. 096 et 097 : aucune recherche web. **098** : 9 recherches Tavily, neuf ressources vérifiées HTTP 200. **103** : 10 recherches Tavily, trois ressources élevées en [CLAIM_SUPPORTE] ; deux [URL_OK], trois [URL_NON_CONFIRMEE] (403). **108** : TOST delta/direction à norme appariée, dose hors zone d'indifférence. **109** : 12 recherches Tavily, 9 vérifications HTTP ; [CLAIM_SUPPORTE] : Lakens 2017 (PMC5502906), tutoriel TOST préprint TU/e, arXiv:2611.23245, MetricGate (puissance TOST apparié), TOSTER, arXiv:2608.01624, arXiv:2602.11169, arXiv:2606.18024 ; [URL_OK] non élevées : arXiv:2611.23245 (version HTML), EmergentMind ; [URL_NON_CONFIRMEE] : Lakens, Scheel & Isager 2018 (SAGE et AMPPS, 403). **113** : 22 recherches Tavily, 18 vérifications HTTP, 0 appel en échec ; [CLAIM_SUPPORTE] : arXiv:2505.20970 (shifts représentationnels), Davari et al. CVPR 2022 (sonde linéaire par couche), Hewitt & Liang D19-1275 (tâches de contrôle / sélectivité de sonde), CKA (Kornblith et al. 2019), arXiv:2501.13453 et arXiv:2512.20634 (spurious forgetting) ; [URL_OK] : arXiv:2506.04377 (Replay Can Provably Increase Forgetting), arXiv:2502.06422 (reste INTERDITE, R108/R115, non citée dans la proposition 114).
+
+**Propriétés testées et résultats.**
+1. Le pseudo-rehearsal protège contre l'oubli — ÉTABLI depuis 1995 (Robins) ; plus faible que le replay — ÉTABLI (Brenndoerfer).
+2. Borne de dose du contenu nul — NON CONCLUANT (403, R75) ; Mix-CD couvre la borne minimale — RÉFUTÉ.
+3. Candidats (a)/(b) de 077 — RÉFUTÉS ; candidat (d) recadré — RETENU ; désignation par biais de disponibilité — RÉFUTÉ.
+4. Pseudo-rehearsal et « cible = sortie courante » — ÉTABLI [CLAIM_SUPPORTE] (Atkinson ; Li & Hoiem) ; dissociation support × règle — NON TESTÉ.
+5. (081) Règle de cible comme levier — [CLAIM_SUPPORTE] ; cibles par réseau mémoire — [CLAIM_SUPPORTE] (Shin) ; Li & Hoiem source du sens — RÉFUTÉ.
+6. (083) Cible soft > dure — ÉTABLI (Hinton) ; cibles du replay — ÉTABLI (van de Ven) ; OpenReview — RÉFUTÉ (403).
+7. (084) « Les méthodes documentées gèlent les cibles » — RÉFUTÉ.
+8. (085) Dose/budget de rejeu variable — ÉTABLI (Brignac ; Chaudhry) ; coût découplable — ÉTABLI (Fedus) ; dose élevée ne protège pas — ÉTABLI (GRASP).
+9. (085) « dose → protection » reproposable pour le SENS — RÉFUTÉ ; consolidation offline vierge — RÉFUTÉ ; entrée vraie × cible distillée — ÉTABLI (van de Ven) ; Robins 1995 citable — RÉFUTÉ (403).
+10. (086) TOST comme critère d'équivalence — [URL_OK] (Lakens 2017), lecture complète NON TESTÉE.
+11. (087) Oubli non uniforme — ÉTABLI (Zhao 2023) ; localisé dans la couche de sortie — ÉTABLI (Lesort) ; granularité sur notre banc — ouverte.
+12. (087) TOST à bornes SESOI — [CLAIM_SUPPORTE] (Lakens 2017 ; Lakens, Scheel & Isager 2018) ; SAGE 403.
+13. (089) L'oubli se mesure par la chute de performance ancienne — ÉTABLI (Kirkpatrick 2017 ; Kemker 2018).
+14. (089) « Couches hautes oublient plus » — ÉTABLI (Ramasesh ; LLRD ; Zhao) ; profil par bloc à dose appariée — RÉFUTÉ (aucune source).
+15. (089) Delta de poids seul comme proxy — RÉFUTÉ (UPGD) ; SESOI justifié hors données — ÉTABLI ; [URL_OK] comme état terminal — RÉFUTÉ (R98).
+16. (090) Grand delta ⇒ grand oubli — RÉFUTÉ comme équation (OGD, Farajtabar 2020) ; non-uniformité à établir par notre banc — RÉFUTÉ comme enjeu.
+17. (093) Ancrage temporel de la rétention — ÉTABLI (Lopez-Paz & Ranzato ; NeurIPS 2024) ; permutation d'ordre > variance des graines — ÉTABLI (Bell & Lawrence) ; similarité entre tâches = facteur de confusion — ÉTABLI (Lee et al.).
+18. (093) SENS « couches profondes = source disproportionnée » — ÉTABLI (Ramasesh) ; granularité par bloc — NON TESTÉ ; distinction par pertinence déjà existante — ÉTABLI (Zhao, PMLR v202).
+19. (096) Aucune ressource nouvelle — CONSTAT. 20. (097) Aucune ressource nouvelle — CONSTAT.
+21. (098) SENS « couches hautes = source principale de l'oubli » — ÉTABLI (Ramasesh, arXiv:2007.07400) ; reproposable comme objet de test — RÉFUTÉ (hors périmètre du modèle canonique).
+22. (098) Arithmétique de tâche — ÉTABLI (Ilharco, arXiv:2212.04089) ; sélection des composants par importance — ÉTABLI (arXiv:2411.16139) ; restauration globale non sélective comme unique option — RÉFUTÉ.
+23. (098) Magnitude des mises à jour comme prédicteur de l'oubli — ÉTABLI (arXiv:2602.20796) ⇒ « delta seul » insuffisant.
+24. (098) TOST à deux niveaux (graine × item), nombre de graines justifié — ÉTABLI (arXiv:2610.23700).
+25. (098) Régularisation adaptative par couche pondérée par la valeur propre du Hessien — ÉTABLI (arXiv:2608.15901) : effet « position de bloc » plausible, modulé par une propriété locale.
+26. (098) « Delta seul » prédicteur suffisant — RÉFUTÉ (Gradient Projection Memory, arXiv:2103.09762).
+27. (098) Localisation de l'oubli unique et stable dans la littérature — RÉFUTÉ (arXiv:2610.09835 ; arXiv:2406.09935) ⇒ mesure fonctionnelle exigée.
+28. (103) La localisation de l'oubli par DISTANCE DE POIDS est un état de l'art, pas une mesure fonctionnelle — ÉTABLI [CLAIM_SUPPORTE] (arXiv:2601.18699 : 15–23 % de têtes réorganisées, seuil 2.5 σ, couches basses) ⇒ l'effet fonctionnel à norme appariée reste OUVERT.
+29. (103) Le weight matching couche par couche (Git Re-Basin, arXiv:2209.04836) traite la symétrie de permutation — ÉTABLI [CLAIM_SUPPORTE] ; il n'établit PAS de dissociation fonctionnelle delta/position à norme appariée — OUVERT.
+30. (103) Le TOST exige des bornes fixées a priori à partir du SESOI — ÉTABLI [CLAIM_SUPPORTE] (Lakens, PMC5502906) ⇒ le seuil 1e-3 de la proposition 104 est déclaré, non ajusté après coup.
+31. (103) Preprint TOST TU/e — [URL_OK] seulement ; Kotha et al. arXiv:2309.10105 — [URL_OK] seulement ; Isager & Fitzgerald, Stack Overflow, Lakens SAGE — [URL_NON_CONFIRMEE] (403) : non citables.
+32. (109) TOST : bornes d'équivalence fixées a priori sur une échelle d'effet, comparaison de grandeurs commensurables — ÉTABLI [CLAIM_SUPPORTE] (Lakens 2017, PMC5502906 ; tutoriel préprint TU/e).
+33. (109) La conclusion d'équivalence serait structurellement impossible à n=5–10 — RÉFUTÉ : elle dépend du rapport SESOI/variance/n (tutoriel TOST ; MetricGate) ; la sous-puissance ne fonde pas non plus une conclusion de différence.
+34. (109) arXiv:2611.23245 définit l'équivalence d'état d'entraînement par la RÉPONSE à une perturbation calibrée — ÉTABLI [CLAIM_SUPPORTE] ; c'est la notion que les contrats 255/257/259/261 cherchaient sans la nommer.
+35. (109) Lakens, Scheel & Isager 2018 (SAGE/AMPPS) — [URL_NON_CONFIRMEE] (403) : non citable ; le préprint TU/e porte le claim.
+36. (109) EmergentMind « minimal norm weight perturbations » — [URL_OK] seulement, agrégateur, non élevé (R98/R104).
+37. (113) La mesure du profil de décodabilité par sonde est un instrument EXISTANT de la littérature CL — ÉTABLI [CLAIM_SUPPORTE] (Davari et al., CVPR 2022 : sonde linéaire par couche ; arXiv:2505.20970 : shifts représentationnels à la couche cachée) ⇒ proposer « mesurer le profil fonctionnel par sonde » comme idée neuve est RÉFUTÉ ; seule la granularité (par bloc, à dose appariée, sur banc minuscule) reste ouverte.
+38. (113) Le SENS du profil par profondeur reproposable comme objet de test — RÉFUTÉ (Davari 2022 ; Ramasesh ; Zhao).
+39. (113) Une sonde doit être interprétée CONTRE une tâche de contrôle (cibles permutées) — ÉTABLI [CLAIM_SUPPORTE] (Hewitt & Liang, D19-1275, critère de sélectivité) ⇒ clause de design du successeur : sonde contrôle obligatoire.
+40. (113) « Une représentation peut changer sans perte de connaissance » (sortie ≠ représentation) — ÉTABLI [CLAIM_SUPPORTE] (Davari 2022 ; arXiv:2501.13453) ⇒ non reproposable tel quel ; c'est le cadrage, pas la découverte.
+41. (113) CKA (Kornblith et al. 2019) offre une mesure de similarité représentationnelle sans sonde, greffable sur le même banc — ÉTABLI [CLAIM_SUPPORTE] comme instrument alternatif ; non exécuté au labo.
+42. (113) Le rejeu aléatoire peut AUGMENTER l'oubli (non-monotonie en nombre d'échantillons rejoués) — [URL_OK] seulement (arXiv:2506.04377) : contre-exemple à « plus de rejeu protège toujours », non élevé en preuve.
+43. (113) arXiv:2502.06422 (« Spurious Forgetting », ICLR 2025) — [URL_OK] seulement, reste INTERDITE (R108/R115) et absente de la proposition 114 — CONSTAT.
+44. (113) L'identifiant arXiv:2505.20970 avait été attribué à « Davari et al. 2022 » — RÉFUTÉ : le titre réel est « Measuring Representational Shifts in Continual Learning: A Linear Transformation Perspective » (ré-ancrage R108/R115).

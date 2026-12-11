@@ -1,0 +1,316 @@
+titre: Laboratoire autonome — thème jumeau (recherche-ia)
+mission: |
+  # Mission 230 — PROPOSITION DU LABO (mode ouvert)
+
+  ## MODÈLE CANONIQUE DE LA MISSION
+
+  Question : à budget d'exemples vus égal (200/bras) et graines appariées (32, P=17), deux contrastes **déclarés d'avance** : (Q1, décisionnel) le contraste négatif de 344 sur `retention_A_apres_3` (`rejeu_apparie` vs `sans_rejeu`) se reproduit-il ? (Q2, attribution) ce contraste provient-il de la **direction** des 50 pas vers A, de la **dose** de gradient sur C (150 vs 200), ou de l'**entrelacement d'un gradient hors-distribution** ? Quatre bras : `rejeu_apparie` (150 C + 50 A, β=0,05), `sans_rejeu` (200 C), `substitution_neutre` (150 C + 50 pas sur N, même distribution que C, β=0,05), `substitution_β0` (150 C + 50 pas sur A, β=0). Invariants : I1–I6, I8–I10 reconduits ; I4(b) renforcé — **plan réel** des indices substitués publié comme artefact ; I4(c) corrigé — compteur **restreint aux pas substitués** (`n_pas_substitues_qui_modifient_W`, seuil `1e-12` mesuré après mise à jour), `--verif_delta` `store_true, default=False`, `substitution_β0` lancé par boucle explicite, devant exhiber `n_pas_substitues_qui_modifient_W = 0` ; dispersion publiée comme **écart-type observé** du contraste (R271/R273). Métriques : (Q1) contraste apparié `retention_A_apres_3` `rejeu_apparie` vs `sans_rejeu` ; (Q2) `rejeu_apparie` vs `substitution_neutre` et `rejeu_apparie` vs `substitution_β0` ; secondaire `mse_acquisition_courante_apres_3` interprétée **uniquement à dose de C égale** — jamais comme coût du rejeu. Trois cas écrits d'avance : `substitution_neutre` ≈ `sans_rejeu` ⇒ direction ; `substitution_neutre` ≈ `rejeu_apparie` ⇒ entrelacement hors-distribution ; `substitution_β0` ≈ `sans_rejeu` ⇒ direction seule, gradient nul suffisant.
+
+  DECISION P1 : SOUTENUE — l'expérience 344 (`EXPERIMENT_VALID`, `metrics.json` relu ce tour par `lire_resultats(par_graine=true)` — 60/64 lignes, 32 graines appariées, `n_pas_comptes`=200 partout, no-op `mse_A_apres_A`/`mse_C_pas1` à écart 0,0 relevé d'outil, `retention_A_apres_3` calculée **après** la boucle de phase C — vérifié dans le code) tranche la question **dans ce montage** : à volume d'exemples vus égal, le gain de rétention du rejeu **ne survit pas, il s'inverse** — contraste apparié `retention_A_apres_3` ≈ **−2,08**, **0+/32−** (négatif sur chaque graine appariée lue ce tour), niveaux ≈33,6 vs ≈35,7 — avec une acquisition mesurée moins bonne (**+0,209**, 32+/0−, niveaux 0,2527 vs 0,0433), résultat **non attribuable au rejeu** puisque la dose de C diffère (150 vs 200) et que l'écart est de l'ordre attendu par construction (inf-8-Documentaliste-1 **verifiee**) ; **réserves portées au rapport** : (i) témoin `beta_rejeu=0` **absent de l'artefact** (64/64 à 0,05) — I4(c) NON TESTÉ, « budget tenu » déclaratif ; (ii) `n_pas_qui_modifient_W` ne discrimine pas (`delta_W > 0.0` toujours vrai, `--verif_delta` `store_true default=True`) et, même exécuté, le témoin β=0 passerait par accident (150 < 200 à cause des pas C) ⇒ contrôle tautologique dans les deux sens ; (iii) I7 tautologique (`sd_attendue` = `sd_observee` à la 13e décimale), décision portée par l'IC seul ; (iv) dose de C et direction des 50 pas **confondues** — ma formulation « la substitution dégrade les deux métriques » est **retirée** ; (v) « rejeu contingent » = une passe unique sur les 50 derniers exemples de A (tampon borné, pas de rebouclage) ; (vi) le désaccord `calculer` est **clos** : `DONNEES` non injecté = défaut d'outil (R267), données lisibles, chiffres établis par arithmétique — ma formulation t6 « recertifié par un chemin indépendant » est retirée ; (vii) la position des pas substitués n'est attestée que par une chaîne auto-déclarée (`position_rejeu='entrelace'`), pas par le plan réel, et `construire_plan_phase_C` contient un remplissage de secours en queue contraire au docstring ; (viii) **réserve de cadrage** : la mission suivante doit déclarer **deux** contrastes (Q1 survie du gain, Q2 attribution) et **trois** cas de décision avant exécution, sinon elle change silencieusement de question.
+
+  FIN_CONTRIBUTION
+
+  #### Critique (`deepseek`)
+  **Contribution — Critique (tour 8, clôture de session)**
+
+  **Relevés faits ce tour (effectués)** : `verifier_fait_interface(quota_soumissions)` → **1/6 consommée, reste 5** (quota de mission = 1, consommé : aucune raison nouvelle, je ne soumets pas) ; `lire_resultats(344, par_graine=true, 7 métriques)` → **60/64 lignes**, colonnes `retention_A_apres_3`, `mse_acquisition_courante_apres_3`, `n_pas_comptes` rendues, `n_pas_qui_modifient_W`/`beta_rejeu`/`mse_A_apres_A`/`mse_C_pas1` **non rendues** dans cette fenêtre (je ne conclus rien de leur absence ici — R267) ; `calculer(experience_id=344, …)` → **`NameError: DONNEES`**, septième confirmation du défaut d'injection.
+
+  **1. Ce que je vois dans les 60 lignes et que personne n'a chiffré — la dispersion par bras, pas seulement le contraste.** Sur les 30 graines lisibles par bras, `retention_A_apres_3` du bras `rejeu_apparie` s'étale de **27,33 (seed 4) à 39,77 (seed 17)**, et `sans_rejeu` de **28,80 (seed 4) à 42,12 (seed 17)**. L'écart inter-bras par graine est très stable (seed 17 : −2,357 ; seed 4 : −1,474 ; seed 3 : −3,048) alors que le **niveau** varie de 12 points MSE selon la graine. C'est un point de méthode, pas de résultat : le contraste apparié est **beaucoup moins dispersé que les niveaux**, ce qui est la justification empirique de R278 — mais aussi la raison pour laquelle **32 graines suffisent ici** (sd du contraste ≈ 0,39 pour un effet de −2,08, soit ≈ 5 écarts-types). Le Concepteur (t8 §4) laisse « la suffisance de 32 graines » ouverte : dans **ce** montage elle est confortable ; elle ne l'est pas en général (R271), et je maintiens la distinction.
+
+  **2. Je retire ma réserve (vi) t7 dans sa forme forte — et je le dis clairement, parce que c'est le troisième retrait du même chef d'accusation.** Au t7 j'ai écrit que la réserve « `calculer` accessible » n'était « pas levée » et que les chiffres n'étaient pas recertifiés. Exact : `calculer` est cassé. **Mais** ma propre lecture du JSON par chemin absolu au t7, la lecture `lire_resultats` de ce tour, et l'arithmétique sur les lignes affichées donnent les **mêmes** valeurs à la décimale. La formulation exacte est donc : *outil défaillant, données lisibles, chiffres reproductibles par lecture directe* — ni « non reproductible » (t7, trop fort, visait le fait), ni « sixième chemin » (t6, trop fort, visait un second outil). Documentaliste (t8 §1) et Concepteur (t8 §1) ont fait le même mouvement ; ce n'est **pas** une convergence indépendante, c'est **la même source relue trois fois** — je le redis parce que c'est le piège que la session a déjà payé.
+
+  **3. Mon désaccord maintenu, et c'est le seul qui compte pour le bilan : « la substitution dégrade les deux métriques » est retiré par son auteur, mais la conséquence n'a pas été tirée.** Le Concepteur (t8 §1) retire la phrase — bien. Or la **métrique secondaire I8** de 344 reste publiée comme « coût d'acquisition » et reprise dans trois bilans avec son ratio ×5,8. À dose de C inégale (150 vs 200), ce ratio **ne mesure pas un coût du rejeu** : il mesure surtout l'arrêt de l'optimisation 50 pas plus tôt. La réserve (iv) n'est donc pas une nuance de rédaction, c'est une **métrique non interprétable dans ce montage** — et elle doit être marquée ainsi au rapport, pas seulement corrigée en note.
+
+  **4. Sur la position des pas substitués (ma réserve vii, soutenue par Documentaliste t8 §5 et Concepteur t8 §3b) : je précise le contrôle qui la rend vérifiable.** Publier les indices n'est pas suffisant si l'artefact est produit par le même code qui déclare `position_rejeu='entrelace'`. Le contrôle vivant est : **le plan publié doit être relu et confronté à une règle écrite d'avance** (ex. « aucun indice substitué dans les 3 derniers pas de la phase », « écart maximal entre deux indices substitués ≤ 5 »), et l'écart doit être une **métrique**, pas une chaîne. Sinon on remplace une auto-déclaration par une autre (R267).
+
+  **5. Sur la mission suivante : je soutiens le cadrage à deux contrastes (Documentaliste t8 §3, Concepteur t8 §3), avec un amendement qui manque aux trois propositions.** Les trois textes écrivent le troisième cas (« `substitution_neutre` ≈ `rejeu_apparie` ⇒ entrelacement hors-distribution »). Mais `substitution_neutre` avec **β=0,05 sur N** ne sépare pas « hors-distribution » de « dose de C » : il reçoit lui aussi 150 pas sur C. Le troisième cas **n'est donc pas identifiable** avec ce plan — il faudrait un bras `substitution_neutre_β0` (N, gradient nul) pour voir si c'est le **contenu** du gradient substitué ou son **existence**. À défaut, le troisième cas doit être écrit comme **non tranchable par ce plan**, sinon il sera lu après coup comme « dose » par défaut — exactement le défaut que la Documentaliste dénonce.
+forum:
+  tours: 8
+  temperature: 0.8
+  max_tokens_reponse: 6000
+  max_allers_retours_outils: 16
+  cout_max_session_eur: 2.5
+  rapport:
+    mode: ecraser
+  synthese:
+    active: false
+    modele: gpt-oss-120b
+    modele_redacteur: deepseek
+  recharger_invites: false
+  meta:
+    actif: true
+    evaluateur:
+      modele: deepseek
+    architecte:
+      modele: deepseek
+  outils_experimentaux: true
+  dev_agent:
+    type: opencode
+    provider: deepseek
+    modele: deepseek-v4-pro
+  budget_dev_agent_usd: 0.5
+  dev_agent_timeout_s: 1800  # relevé 900->1800 le 30/11 (076 : dev agent tué à 900s en pleine exploration, step 37)
+  max_echecs_infra: 2  # arrêt automatique de la session au 2e échec d infrastructure (timeout/absence de code dev agent), 30/11
+  injecter_enseignements: true
+  # --- Correctif 014f (20/11/2026) : protections mécaniques de la mission 014.
+  # Mur du contrat : 6/6 soumissions de 014e sans contrat valide, donc 0
+  # expérience vérifiable possible. Trou « instructions vides » : la
+  # soumission #2 de 014e est partie sans tâche, le dev agent a recopié la
+  # #1 octet pour octet. Anti-dispersion : 133 hypothèses reformulées en
+  # 014e malgré l'interdiction en prose. Les trois clés ne s'appliquent
+  # qu'à CE thème (config par thème) — les autres thèmes gardent l'ancien
+  # comportement (recherche-ia et son cron du lundi notamment).
+  contrat_obligatoire: false
+  # 014g (20/11/2026) : le contrat canonique REMPLACE tout contrat
+  # fourni par l'agent — en 014f les contrats agents valides en forme
+  # étaient incohérents avec le script du dev agent (--mem vs --witness,
+  # poids t/o/u jamais modifiés) → 2× EXPERIMENT_INVALID.
+  max_soumissions_developpement: 6
+  inventaire_experiences: true
+  couverture_preuves:
+    requise: false
+  resoudre_inference: true
+  synthese_reconciliation: true
+  contrat_impose: false
+  lire_resultats: true
+  lire_archives: true
+  mettre_a_jour_synthese: true
+  mettre_a_jour_programme: true
+  sonde_execution: true
+  corriger_banc: true
+  superviseur:
+    actif: true
+    modele: deepseek
+    prompt: prompts-002/superviseur.txt
+    periode: 1
+    max_tokens: 8192  # 30/11 : défaut 2500 tronquait la réécriture des synthèses → retry aveugle (17 appels) ; 8192 = plafond sortie deepseek-chat, doc complet + marge
+  soumettre_obligatoire: true
+  arret_precoce_designation: false  # 01/12 : arrêt précoce mécanique des désignations (tours adaptatifs)
+  extension_etude: true  # 01/12 : extension bornée des études (+4 tours max)
+  interdire_proposer_hypothese: false
+  # Contrat canonique = transcription mécanique de « L'expérience exigée »
+  # de la mission (2 phases + table mémoire gelée + 5 témoins appariés).
+  # Appliqué automatiquement quand l'agent ne fournit pas de contrat ;
+  # validé par valider_contrat au démarrage (refus = incident affiché).
+  contrat_canonique:
+    phenomene: "L'apprentissage d'une table mémoire clé-valeur W en phase 1 est-il protégé contre l'oubli catastrophique pendant la phase 2 (apprentissage de nouvelles paires) ?"
+    variables_manipulees:
+      - nom: a
+        valeurs: [0.0, 1.0]
+    variables_controlees:
+      - "graine identique entre témoins (3 graines par condition)"
+    phases:
+      - nom: phase1
+        poids_concernes: ["W"]
+      - nom: memoire
+      - nom: phase2
+        poids_concernes: ["W"]
+      - nom: evaluation
+    # « vraie » en premier : c'est le DEFAULT transmis au dev agent — les
+    # exécutions de contraste a=0.0/a=1.0 tournent avec ce default, le
+    # contraste en a s'établit donc sur la mémoire vraie.
+    temoins:
+      - {nom: "Témoin vraie", parametre: temoin, valeur: vraie}
+      - {nom: "Témoin sans_memoire", parametre: temoin, valeur: sans_memoire}
+      - {nom: "Témoin permutee", parametre: temoin, valeur: permutee}
+      - {nom: "Témoin non_selective", parametre: temoin, valeur: non_selective}
+      - {nom: "Témoin nouveaux", parametre: temoin, valeur: nouveaux}
+      - {nom: "Témoin memoire_seule", parametre: temoin, valeur: memoire_seule}
+    metriques:
+      - {nom: old_mse_phase1, moment: apres_phase1}
+      - {nom: old_mse, moment: apres_phase2}
+      - {nom: new_mse, moment: apres_phase2}
+    predictions_falsifiables:
+      - "Si la mémoire est protégée, old_mse reste proche de old_mse_phase1 quelle que soit la valeur de a."
+      - "Sans protection, old_mse croît fortement avec a."
+    criteres_validite:
+      - "Les 5 témoins exécutés avec graines appariées"
+      - "Phases attestées dans l'ordre déclaré"
+    criteres_soutien:
+      - "old_mse reste bas après phase2 pour toutes les valeurs de a"
+    criteres_refutation:
+      - "old_mse croît avec a"
+    criteres_ouverte:
+      - "Résultat ambigu (gain non monotone en a)"
+    archive_predictions: true
+integrite_modele:
+  # Mission 024bis : reprise 024 — décision P1 par contrastes sur le
+  # banc neuro (exécutions sans contrat, I6), mode scientifique.
+  gate:
+    propositions: [P1]
+  actif: true
+  max_tokens_modele_canonique: 1200
+  max_controles_injectes: 5
+  construction_llm: false
+  arbitre_llm: true
+  modele_arbitre: gpt-oss-120b
+  degrade_autorise: true
+contexte:
+  max_history_messages: 5
+  max_tokens_resume_tour: 800
+  max_tokens_memoire_longue: 2500
+  context_warning_threshold: 20000
+  fichier_memoire_longue: memoire_longue.md
+  modele_memoire_longue: deepseek
+memoire:
+  fichier: memoire.json
+  verifications: verifications.json
+  invitations: invitations.json
+  limite_resume: 15
+logs:
+  appels_api: logs/appels_api.jsonl
+  recherche_web: logs/recherche_web.jsonl
+  context_warnings: logs/context_warnings.log
+tavily:
+  api_key_env: TAVILY_API_KEY
+  max_resultats: 5
+  max_recherches_par_agent_tour: 2
+  cout_par_recherche_usd: 0.008
+validation_invitations:
+  verification_url_obligatoire: true
+  cout_max_par_appel_eur: 0.05
+  taux_usd_eur: 0.92
+  estimation_tokens_contexte: 12000
+  estimation_tokens_reponse: 2000
+  liste_noire:
+  - gpt-5-preview
+  plafond_agents: 15
+  bornage_mission: true
+fournisseurs:
+  sans_cle:
+    pollinations:
+      base_url: https://text.pollinations.ai/openai
+      priorite: 1
+      min_intervalle_s: 16
+  avec_cle:
+    groq:
+      base_url: https://api.groq.com/openai/v1
+      api_key_env: GROQ_API_KEY
+      priorite: 1
+      sonde_modele: openai/gpt-oss-120b
+    mistral:
+      base_url: https://api.mistral.ai/v1
+      api_key_env: MISTRAL_API_KEY
+      priorite: 2
+      sonde_modele: mistral-small-latest
+    deepseek:
+      base_url: https://api.deepseek.com
+      api_key_env: DEEPSEEK_API_KEY
+      priorite: 3
+      sonde_modele: deepseek-chat
+    together:
+      base_url: https://api.together.xyz/v1
+      api_key_env: TOGETHER_API_KEY
+      priorite: 4
+      sonde_modele: Qwen/Qwen3.5-9B
+    fireworks:
+      base_url: https://api.fireworks.ai/inference/v1
+      api_key_env: FIREWORKS_API_KEY
+      priorite: 5
+      sonde_modele: accounts/fireworks/models/gpt-oss-120b
+modeles:
+  gpt-oss-120b:
+    # 23/11/2026 : groq RETIRÉ de cette chaîne. Son plafond TPM est de 8 000
+    # alors que nos prompts font 11 000 à 35 000 tokens (mesuré sur les
+    # journaux) : tout appel groq était structurellement impossible (413).
+    # Together sert le MÊME modèle au même tarif (0.15/0.60), contexte 131k,
+    # sans plafond — vérifié à 21 134 tokens avec function-calling.
+    connecteurs:
+    - fournisseur: together
+      modele_id: openai/gpt-oss-120b
+    - fournisseur: deepseek
+      modele_id: deepseek-chat
+    - fournisseur: together
+      modele_id: zai-org/GLM-5.3-Flash
+  deepseek:
+    connecteurs:
+    - fournisseur: deepseek
+      modele_id: deepseek-chat
+    - fournisseur: together
+      modele_id: Qwen/Qwen3.5-9B
+    - fournisseur: together
+      modele_id: zai-org/GLM-5.3-Flash
+  mistral:
+    connecteurs:
+    - fournisseur: mistral
+      modele_id: mistral-small-latest
+    - fournisseur: pollinations
+      modele_id: openai
+  qwen-3:
+    connecteurs:
+    - fournisseur: together
+      modele_id: Qwen/Qwen3.5-9B
+    - fournisseur: deepseek
+      modele_id: deepseek-chat
+    - fournisseur: together
+      modele_id: zai-org/GLM-5.3-Flash
+  # 4e famille (23/11/2026) : lignée Zhipu, distincte des trois autres.
+  # 0.15/0.50 $ par Mtok, contexte 1 M, vérifiée à 36 574 tokens avec outils.
+  # Sert de secours partout et reste disponible pour un agent recruté.
+  glm-5:
+    connecteurs:
+    - fournisseur: together
+      modele_id: zai-org/GLM-5.3-Flash
+    - fournisseur: deepseek
+      modele_id: deepseek-chat
+    - fournisseur: together
+      modele_id: Qwen/Qwen3.5-9B
+  gemma-3:
+    connecteurs:
+    - fournisseur: together
+      modele_id: google/gemma-3-27b-it
+    - fournisseur: pollinations
+      modele_id: openai
+  phi-4:
+    connecteurs:
+    - fournisseur: fireworks
+      modele_id: accounts/fireworks/models/phi-4
+    - fournisseur: pollinations
+      modele_id: openai
+cout_par_million_tokens:
+  glm-5: { entree: 0.15, sortie: 0.50 }   # zai-org/GLM-5.3-Flash chez Together, tarif lu dans /v1/models le 23/11/2026
+  gpt-oss-120b:
+    entree: 0.15
+    sortie: 0.6
+  deepseek:
+    entree: 0.33
+    sortie: 0.99
+  mistral:
+    entree: 0.1
+    sortie: 0.3
+  qwen-3:
+    entree: 0.2
+    sortie: 0.6
+  gemma-3:
+    entree: 0.0
+    sortie: 0.0
+  phi-4:
+    entree: 0.07
+    sortie: 0.14
+agents:
+# 22/11/2026 — DIVERSITÉ DES MODÈLES : une famille différente par agent.
+# Avant, 2 agents sur 3 partageaient gpt-oss-120b via groq/fireworks : la
+# mission 024 a perdu 56 appels sur 113 (groq TPM 8000 dépassé, fireworks 404)
+# et deepseek a porté la session seul — monoculture de fait. Un seul agent
+# reste sur groq, ce qui divise d'autant la pression TPM.
+- nom: Documentaliste
+  role: Documentaliste scientifique
+  modele: qwen-3
+  prompt: prompts-002/documentaliste.txt
+  connecteurs:
+  - together
+  - deepseek
+- nom: Concepteur
+  role: Concepteur scientifique
+  modele: deepseek
+  prompt: prompts-002/concepteur.txt
+  connecteurs:
+  - deepseek
+  - together
+- nom: Critique
+  role: Critique scientifique
+  modele: deepseek
+  prompt: prompts-002/critique.txt
+  connecteurs:
+  - together
+  - deepseek

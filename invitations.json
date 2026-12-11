@@ -1,0 +1,48 @@
+[
+  {
+    "date": "2026-11-19T12:13:01+00:00",
+    "tour": 5,
+    "invite_par": "Documentaliste",
+    "role_invite": "mainteneur_labo",
+    "slug": "mainteneur-labo",
+    "modele": "deepseek",
+    "editeur": null,
+    "url_doc": null,
+    "justification": "Ajout du script kv_memory_experiment.py (développé et contractuel) dans le répertoire banc/ afin de pouvoir exécuter l'expérience requise pour tester l'hypothèse 77 sur l'effet d'une mémoire KV externe sur la rétention après interférence.",
+    "statut": "acceptee",
+    "connecteurs": [
+      {
+        "fournisseur": "deepseek",
+        "modele_id": "deepseek-chat"
+      },
+      {
+        "fournisseur": "pollinations",
+        "modele_id": "openai"
+      }
+    ],
+    "simulation": false
+  },
+  {
+    "date": "2026-11-21T06:20:11+00:00",
+    "tour": 5,
+    "invite_par": "Documentaliste",
+    "role_invite": "mainteneur",
+    "slug": "mainteneur",
+    "modele": "deepseek",
+    "editeur": null,
+    "url_doc": null,
+    "justification": "Nous avons besoin d'un mainteneur pour ouvrir un nouveau cycle de développement et consommer le quota afin d'exécuter les expériences minimales pour les axes A et B.",
+    "statut": "acceptee",
+    "connecteurs": [
+      {
+        "fournisseur": "deepseek",
+        "modele_id": "deepseek-chat"
+      },
+      {
+        "fournisseur": "pollinations",
+        "modele_id": "openai"
+      }
+    ],
+    "simulation": false
+  }
+]

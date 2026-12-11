@@ -1,0 +1,36 @@
+# Série 025-027 (23/11/2026) — enchaînement conditionnel niveau 2.
+# Chaque mission se termine par une DECISION (P1...) ; l'arbre suivant_si
+# choisit la mission suivante. Rédigé par l'opérateur : aucune mission n'est
+# écrite par le labo lui-même (leçon mesIA v1).
+budget_max_usd: 4.0
+arret_si: ["LIVRABLE_REJECTED"]
+missions:
+  - id: "025"
+    fichier: mission-025-axe-B.md
+    tours: 6
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+    suivant_si:
+      defaut: "026"
+  - id: "026"
+    fichier: mission-026-identite-predictions.md
+    tours: 6
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+    suivant_si:
+      defaut: "027"
+  - id: "027"
+    fichier: mission-027-consolidation.md
+    tours: 6
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1", "P2", "P3"]
+    suivant_si: {}

@@ -1,0 +1,15 @@
+{
+    "mediane_importance": 0.0,
+    "aucune_protection": {
+        "old_mse": 9.093114450970834e-13,
+        "new_mse": 9.093114450970834e-13
+    },
+    "protection_importance": {
+        "old_mse": 9.093114450970834e-13,
+        "new_mse": 9.093114450970834e-13
+    },
+    "reduction_uniforme": {
+        "old_mse": 9.093114450970834e-13,
+        "new_mse": 3.973908491770648e-07
+    }
+}

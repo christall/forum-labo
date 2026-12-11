@@ -1,0 +1,37 @@
+# Mission 232 — STRATÉGIE (étape 3) : première structure neuronale fonctionnelle
+
+## MODÈLE CANONIQUE DE LA MISSION
+
+### Question exacte
+
+> Le laboratoire produit-il la stratégie de l'étape 3 — fonction cognitive initiale choisie et justifiée, design initial du premier prototype, baselines de référence, et objectif chiffré de fin d'étape sur des critères fonctionnels mesurés — fondée sur le bilan réel (dossier méta, registre, capital existant) et la littérature ?
+
+### Invariants
+
+I1. ÉTAT = LES SOURCES VIVANTES ET L'ARBITRAGE. Lire `lire_archives` sur SYNTHESE-TECHNIQUE.md puis SYNTHESE-BANALISEE.md, sur AMBITION.md et sur le DOSSIER-META le plus récent (évaluation contradictoire de l'étape écoulée — ses objections sur la stratégie sont à TRAITER, pas à ignorer), puis `inventaire_experiences` et le registre métascientifique (lire_registre_meta). Les orientations de l'opérateur (consignées dans cette mission) priment ; la feuille se fonde sur les verdicts enregistrés — jamais sur un souvenir.
+
+I2. CANDIDAT PRIVILÉGIÉ — mémoire associative de séquences (examinée EN PRIORITÉ, pas imposée : si le bilan et la littérature justifient une autre fonction, la proposition l'argumente) : les capacités fonctionnelles CANDIDATES sont — apprendre de nouvelles séquences ; retrouver une séquence à partir d'une information partielle ; anticiper la suite d'une séquence ; conserver les séquences précédemment apprises ; distinguer des séquences similaires ; apprendre de nouvelles associations sans détruire systématiquement les anciennes ; fonctionner avec des ressources de mémoire et de calcul maîtrisées. Ce sont des OBJECTIFS candidats, jamais des propriétés supposées acquises. Pour toute fonction retenue : distinguer clairement les performances sur les données DÉJÀ apprises des performances sur des données NOUVELLES.
+
+I3. SÉLECTION DES MÉCANISMES PAR ADÉQUATION, pas par habitude : les mécanismes sont choisis pour leur adéquation à la compétence recherchée et à la littérature — ne PAS imposer une composition KV × rejeu × plasticité simplement parce que ces mécanismes ont déjà été étudiés ; exploiter les architectures publiées, les implémentations existantes et le capital du laboratoire (94 EXPERIMENT_VALID au registre, bancs de l'étape 1/2) ; un prototype utilisant EXCLUSIVEMENT des mécanismes existants est recevable. Le novelty-check sert à sélectionner et exploiter les connaissances existantes, pas à interdire les mécanismes connus.
+
+I4. BASELINES DE RÉFÉRENCE obligatoires, à ressources comparables : table KV seule, réseau neuronal conventionnel, mécanismes de rejeu connus et, si pertinent, architectures récurrentes existantes — le prototype se compare à des références simples et pertinentes, jamais à lui-même. Le design initial DÉCLARE le protocole d'évaluation (tâches, métriques fonctionnelles, graines) et les baselines retenues.
+
+I5. LE LIVRABLE EST LA FEUILLE DE ROUTE, au format EXACT : sections « Fonction retenue » (capacités visées + justification par le bilan et la littérature), « Design initial » (mécanismes, baselines, protocole d'évaluation), « Objectif de fin d'étape » — le laboratoire FIXE LUI-MÊME l'objectif chiffré qui termine l'étape 3, au format exact « L'étape 3 est atteinte quand <compétence fonctionnelle mesurable> progresse de façon cumulative sur <M> versions successives du prototype » avec M choisi et justifié — la progression s'apprécie par les compétences effectivement acquises (acquisition, rétention, généralisation, coût ; courbe d'apprentissage intra-version ET améliorations entre versions), jamais par le nombre d'expériences ni la sophistication des instruments.
+
+I6. DÉCISION P1 sur sa propre ligne, jamais en gras, au format EXACT « DECISION P1 : <un seul de SOUTENUE | REFUTEE | NON_CONCLUANTE | NON_TESTEE | INVALIDE_METHODOLOGIQUEMENT> — justification » — SOUTENUE si la feuille est complète (fonction + design + baselines + objectif chiffré + sources) ; NON_CONCLUANTE sinon, avec ce qui manque. Pièce FERMÉE produite dans tous les cas (marqueurs exacts).
+
+### Hors périmètre
+
+Exécution d'expérience, soumettre_developpement, soumettre_candidature, nouvelle hypothèse (interdiction mécanique), proposition de mission d'exécution, instrumentation du laboratoire, modification du protocole d'évaluation existant sans versionnage, dépenses externes.
+
+### Ce que vous avez à faire
+
+1. Bilan (I1) : synthèses vivantes, dossier méta, inventaire, capital réel — les verdicts enregistrés, pas un souvenir.
+2. Novelty-check (I2, I3) : chercher_web + proposer_ressource pour la fonction candidate et les mécanismes envisagés — ce qui est publié s'EXPLOITE, l'amélioration visée doit ne pas être déjà établie.
+3. Choisir la fonction et le design (I2, I3, I4) : capacités visées, mécanismes par adéquation, baselines, protocole d'évaluation déclaré.
+4. Objectif de fin d'étape (I5) : le M chiffré et justifié, sur critères fonctionnels.
+5. DECISION P1 (I6) puis pièce fermée : la feuille de route complète fait partie de la pièce.
+
+### Contraintes
+
+Quota de développement : 0. Hypothèses : aucune nouvelle. Le rapport final contient la feuille de route complète ET fermée, ET la décision P1.

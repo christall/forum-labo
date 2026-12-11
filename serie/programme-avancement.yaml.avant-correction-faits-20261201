@@ -1,0 +1,68 @@
+phase: "Mission 078 : banc à quatre bras (pseudorehearsal vs cible nulle) conçu et hypothèse 213 enregistrée, mais aucune exécution (cycle 78 vide) ; lectures I6 non faites. Gate : LIVRABLE_HOLD."
+axes:
+  - nom: "Fil principal — rejeu contingent vs non_contingent à norme L2 égale (hypothèse 195)"
+    statut: clos
+    verdict: "SOUTENUE — exp 228 EXPERIMENT_VALID en 073quater ; hypothèse 195 confirmée au registre (première clôture du fil principal)."
+    sous_axes:
+      - nom: "P1 — contraste mené sur le régime non saturé (a=0) avec plancher (gele) en référence"
+        statut: clos
+        verdict: "SOUTENUE (073quater) — conduite du contraste en régime non saturé avec plancher gelé en référence."
+      - nom: "P2 — coût d'acquisition mesuré sur le même design"
+        statut: clos
+        verdict: "SOUTENUE (073quater)."
+      - nom: "P3 — validité du contraste (table_zeros déclaré, bras réellement exécutés)"
+        statut: clos
+        verdict: "SOUTENUE (073quater) — exp 228 EXPERIMENT_VALID."
+  - nom: "Protection DANS les poids par la mémoire KV fusionnée (fil ouvert depuis 036/050)"
+    statut: clos
+    verdict: "RÉFUTÉ — hypothèse 195 tranchée et fil clos depuis 073quater : la mémoire protège la sortie, pas les poids (036, 050 ; exp 228)."
+  - nom: "Contraste contenu-nul — bras β>0 à table de zéros (questions des missions 076 et 077)"
+    statut: clos
+    verdict: "VERDICT BIBLIOGRAPHIQUE ENREGISTRÉ (077) — le SENS de l'effet est établi hors du labo depuis 1995 (pseudo-rehearsal, Robins) et son désavantage de couverture est admis (synthèse Brenndoerfer) ; le fil ne peut plus être proposé pour tester le seul sens de l'effet. Côté labo : exp 233 INVALID, 232 UNVALIDATED, bras contenu_nul NON TESTÉ sur données valides."
+    sous_axes:
+      - nom: "Banc cinq bras avec bras contenu_nul (β>0, table de zéros) ajouté aux quatre bras de 228"
+        statut: clos
+        verdict: "EXÉCUTÉ mais INVALIDE — exp 233 (hyp 204, 8 graines, a ∈ {0 ; 0.5}) est EXPERIMENT_INVALID : aucun chiffre citable comme preuve."
+      - nom: "Variante secondaire à norme initiale appariée (exigée par I3 pour interpréter (g))"
+        statut: clos
+        verdict: "DÉGÉNÉRÉE PAR CONSTRUCTION (négatif propre) — init_reseau(seed, a) partagé entre bras : ecart_relatif_norme = 0.000000, facteur secondaire = 1.0 ; le secondaire ne discrimine rien."
+      - nom: "Traçabilité par graine et portée de (f)/(g)"
+        statut: clos
+        verdict: "RÉFUTÉ sur le run 233 — colonne seed à None partout ; melange_cues ne consomme pas la graine : 8 graines = 8 initialisations, pas 8 scènes de cues."
+      - nom: "Novelty-check littérature du pseudo-rehearsal (existence, couverture, dose)"
+        statut: clos
+        verdict: "TRANCHE PAR LA LITTÉRATURE — existence établie (Robins 1995, [CLAIM_SUPPORTE]) ; protection plus faible par non-couverture de la vraie distribution ([CLAIM_SUPPORTE], Brenndoerfer) ; borne de dose NON CONCLUANTE (sources non lues, Robins & McCallum 1999 en HTTP 403)."
+      - nom: "Localisation du motif d'invalidité t/u/s de l'exp 233"
+        statut: ouvert
+        verdict: "NON CONCLUANT — t, u, s absents de la partie visible du code exécuté de 233 (réseau réduit à W 2×6 et b 2) ; fin du fichier non lue (R75)."
+      - nom: "Classification (g) du bras contenu_nul et DECISION P1"
+        statut: ouvert
+        verdict: "NON TESTÉ — aucune médiane citable du bras contenu_nul ; classification par enveloppes non appliquée."
+  - nom: "Question 078 — pseudorehearsal (entrées i.i.d.) vs attraction vers une cible nulle, volume apparié et couverture contrôlée"
+    statut: en_cours
+    verdict: "AUCUN VERDICT EXPÉRIMENTAL — banc à quatre bras (gele, no_replay, pseudorehearsal, cible_nulle) conçu au tour 1 et hypothèse 213 enregistrée, mais aucune expérience du cycle 78 au registre et aucune soumission de développement aboutie (R75) ; lectures Robins 1995 / French 1999 localisées, non effectuées."
+    sous_axes:
+      - nom: "Sourçage I6 — lecture de Robins 1995 (support d'échantillonnage, règle de cible) et de French 1999"
+        statut: ouvert
+        verdict: "NON CONCLUANT — documents localisés ([URL_OK] seulement : transcription du séminaire CMU 15/11/1995, page de synthèse de tiers pour French 1999) ; draft pré-publication et eScholarship en HTTP 403 ; aucun contenu lu, aucun contenu citable (R75)."
+      - nom: "Écriture du banc à quatre bras et de son contrat (acquisition identique, rejeu apparié, graines appariées)"
+        statut: ouvert
+        verdict: "NON TESTÉ — conception posée (unités, bras, observables, prédictions P1/P2/P3) ; code non écrit ; réutilisation de banc_quatre_bras.py RÉFUTÉE (bras sans contenu nul, --a non lu, 8 exemplaires identiques → rejeu non i.i.d.)."
+      - nom: "Couverture de mise à jour par bras (masque OU) déclarée avant comparaison, et bande gele calculée mécaniquement"
+        statut: ouvert
+        verdict: "NON TESTÉ — exigences de contrat posées ; prédiction structurelle annoncée (couverture de W ≈ 0 pour cible_nulle, dW = delta·xᵀ avec x = 0 hors biais) mais non vérifiée faute de code."
+      - nom: "Dissociation des deux axes confondus (support d'entrée vs règle de cible)"
+        statut: ouvert
+        verdict: "LIMITE DE CONCEPTION CONSIGNÉE — pseudorehearsal (entrées i.i.d., cible = sortie courante) et cible_nulle (entrée zéro, cible zéros) diffèrent sur deux axes ; sans bras de dissociation, un écart hors bande ne s'attribue à aucun des deux. Non un pivot : la question reste inchangée."
+      - nom: "Exécution et lecture des résultats (rétention clés stockées vs non stockées)"
+        statut: ouvert
+        verdict: "NON TESTÉ — aucune exécution, aucun chiffre ; quota lu à l'outil : 0/6 consommées, 0/2 corrections (le « 3 » de la mission est un plancher, non le compteur)."
+  - nom: "Interface et contrat expérimental (poids_concernes structuré, défauts argparse, phases attestées)"
+    statut: en_cours
+    verdict: "Règles R68, R71, R75, R82 enregistrées ; 078 ajoute deux exigences : une prédiction de couverture déclarée AVANT comparaison, et un calcul « avant lecture » rendu vérifiable par le code (bloc n'ayant accès qu'aux runs gele), pas une promesse procédurale."
+  - nom: "Lecture des données exécutées avant conclusion"
+    statut: en_cours
+    verdict: "Règles R67, R73, R79, R80 enregistrées ; R75 appliquée en 077 (source HTTP 403) et en 078 (lectures annoncées puis non faites, déclarées comme telles) ; aucun verdict expérimental propre à cet axe."
+  - nom: "Discipline de registre et de novelty-check (non-duplication d'hypothèses, sourçage avant désignation)"
+    statut: en_cours
+    verdict: "R66, R72 enregistrées ; en 078 l'hypothèse 213 a été enregistrée une seule fois (pas de reformulation) et le compteur de quota a été tranché par l'outil contre le texte de mission ; pas de verdict scientifique."

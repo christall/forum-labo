@@ -1,0 +1,307 @@
+"""Garantie anti-fabrication mécanique (18/11/2026, demande de Christophe
+après la réconciliation du cycle 009) : une contribution ne doit pas pouvoir
+présenter une hypothèse comme confirmée/réfutée/démontrée sans expérience
+réellement réussie dans le registre derrière. Mécanique pure côté
+model_canonique (zéro I/O, zéro LLM) + une requête registre pour la vérité
+factuelle. Ne couvre que le FAIT (l'expérience a-t-elle eu lieu ?), jamais
+l'interprétation scientifique (cf. docstring de verifier_claims_experimentales)."""
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+import model_canonique as mc
+import registre as reg
+
+
+class TestVerifierClaimsExperimentales(unittest.TestCase):
+    def test_hypothese_confirmee_sans_experience_est_une_violation(self):
+        contributions = [{"agent": "Concepteur",
+                          "texte": "L'hypothèse 27 est confirmée par ce résultat."}]
+        violations = mc.verifier_claims_experimentales(contributions, hypotheses_avec_experience_valide=set())
+        self.assertEqual(len(violations), 1)
+        self.assertEqual(violations[0]["hypothese_id"], 27)
+        self.assertEqual(violations[0]["agent"], "Concepteur")
+
+    def test_hypothese_confirmee_avec_experience_reelle_nest_pas_une_violation(self):
+        contributions = [{"agent": "Concepteur",
+                          "texte": "L'hypothèse 27 est confirmée par ce résultat."}]
+        violations = mc.verifier_claims_experimentales(contributions, hypotheses_avec_experience_valide={27})
+        self.assertEqual(violations, [])
+
+    def test_mention_prospective_sans_verbe_de_resultat_nest_pas_une_violation(self):
+        # "je vais tester" / "je propose de vérifier" : pas une affirmation
+        # de résultat obtenu, juste une intention — rien à vérifier
+        contributions = [{"agent": "Documentaliste",
+                          "texte": "Je propose de tester l'hypothèse 27 au tour suivant."}]
+        violations = mc.verifier_claims_experimentales(contributions, hypotheses_avec_experience_valide=set())
+        self.assertEqual(violations, [])
+
+    def test_hypothese_refutee_sans_experience_est_une_violation(self):
+        contributions = [{"agent": "Critique",
+                          "texte": "Résultat : l'hypothèse 42 est réfutée par ces données."}]
+        violations = mc.verifier_claims_experimentales(contributions, hypotheses_avec_experience_valide=set())
+        self.assertEqual(len(violations), 1)
+        self.assertEqual(violations[0]["hypothese_id"], 42)
+
+    def test_verbe_loin_de_lhypothese_nest_pas_une_violation(self):
+        # au-delà de la fenêtre de proximité (120 car.) : le verbe de
+        # résultat ne porte pas sur CETTE hypothèse-là, rien à signaler
+        texte = ("L'hypothèse 27 est une piste intéressante pour la suite, à "
+                "explorer plus tard avec un protocole dédié et des contrôles "
+                "appropriés, sans urgence particulière dans l'immédiat.\n\n"
+                "Par ailleurs, un résultat totalement indépendant et bien "
+                "antérieur est confirmé.")
+        violations = mc.verifier_claims_experimentales(
+            [{"agent": "T", "texte": texte}], hypotheses_avec_experience_valide=set())
+        self.assertEqual(violations, [])
+
+    def test_table_markdown_lignes_sans_rapport_ne_se_contaminent_pas(self):
+        # Trouvé en conditions réelles (run 011-B) : un tableau markdown n'a
+        # pas de ligne vide entre ses lignes — toute la table comptait comme
+        # UN SEUL paragraphe dans la version précédente (par paragraphe), et
+        # une ligne sur l'hypothèse 52 + une AUTRE ligne, loin dans le même
+        # tableau, sur l'hypothèse 50 « réfutée » suffisaient à déclencher
+        # une violation alors qu'elles sont sans rapport. La fenêtre de
+        # proximité (par numéro d'hypothèse, pas par paragraphe) corrige ça.
+        texte = (
+            "| Source | Observation |\n"
+            "|---|---|\n"
+            "| Doc — hypothèse 52 | comparaison old_mse entre deux scripts différents, "
+            "sans appariement des graines ni du budget, ce qui biaise toute conclusion |\n"
+            "| Doc — coût | max_abs_weight jamais exporté, aucune donnée de coût disponible nulle part nulle part |\n"
+            "| Concepteur — hypothèse 50 | la proposition de deux seuils locaux repose sur un "
+            "script qui n'existe pas encore, sans implémentation l'hypothèse ne peut pas être testée |\n"
+            "| Critique — ancien résultat déjà publié ailleurs est réfuté par une étude antérieure | sans rapport |\n")
+        violations = mc.verifier_claims_experimentales(
+            [{"agent": "Critique", "texte": texte}], hypotheses_avec_experience_valide=set())
+        self.assertEqual(violations, [])
+
+    def test_pluriel_detecte_pour_une_hypothese_unique(self):
+        contributions = [{"agent": "T",
+                          "texte": "L'hypothèse 6 est confirmée par ces mesures."}]
+        violations = mc.verifier_claims_experimentales(contributions, hypotheses_avec_experience_valide=set())
+        ids = {v["hypothese_id"] for v in violations}
+        self.assertEqual(ids, {6})
+
+    def test_limite_connue_enumeration_sur_une_seule_mention_du_mot_hypothese(self):
+        # Limite acceptée (pas corrigée : complexité disproportionnée pour un
+        # cas rare dans l'usage réel observé) : « les hypothèses 5 et 6 » ne
+        # répète pas le mot-clé devant « 6 », donc seule 5 est détectée.
+        contributions = [{"agent": "T",
+                          "texte": "Les hypothèses 5 et 6 sont confirmées par ces mesures."}]
+        violations = mc.verifier_claims_experimentales(contributions, hypotheses_avec_experience_valide=set())
+        ids = {v["hypothese_id"] for v in violations}
+        self.assertEqual(ids, {5})
+
+    def test_mot_apparente_sans_rapport_ne_declenche_pas_par_sous_chaine(self):
+        # "confirme" ne doit PAS matcher à l'intérieur d'un autre mot
+        # (même risque que le défaut corrigé le 18/11 dans
+        # qualifier_impact_inference — "confirmement" n'existe pas vraiment
+        # mais le principe de non-régression sur la sous-chaîne tient)
+        contributions = [{"agent": "T",
+                          "texte": "L'hypothèse 9 reste ouverte ; rien n'est confirmé pour l'instant "
+                                   "sur un AUTRE point sans rapport (reconfirmera plus tard)."}]
+        # "confirmé" (mot entier) est bien present ici, donc la detection DOIT
+        # se produire (teste que le mot entier matche normalement) :
+        violations = mc.verifier_claims_experimentales(contributions, hypotheses_avec_experience_valide=set())
+        self.assertEqual(len(violations), 1)
+        self.assertEqual(violations[0]["hypothese_id"], 9)
+
+    def test_aucune_mention_hypothese_aucune_violation(self):
+        contributions = [{"agent": "T", "texte": "Rien de particulier à signaler ce tour."}]
+        violations = mc.verifier_claims_experimentales(contributions, hypotheses_avec_experience_valide=set())
+        self.assertEqual(violations, [])
+
+    def test_contributions_vide_ou_none_ne_leve_pas(self):
+        self.assertEqual(mc.verifier_claims_experimentales([], set()), [])
+        self.assertEqual(mc.verifier_claims_experimentales(None, set()), [])
+
+    def test_negation_non_refutee_nest_pas_une_violation(self):
+        # Trouvé en conditions réelles (run 011-B, Critique) : critiquer
+        # l'absence de test n'est pas affirmer un résultat.
+        texte = ("Sans script, l'hypothèse 50 ne peut être testée, ce qui rend "
+                "la conclusion « non réfutée » vide de sens.")
+        violations = mc.verifier_claims_experimentales(
+            [{"agent": "Critique", "texte": texte}], hypotheses_avec_experience_valide=set())
+        self.assertEqual(violations, [])
+
+    def test_negation_pas_confirmee_nest_pas_une_violation(self):
+        texte = "L'hypothèse 12 n'est pas confirmée par ces données, loin de là."
+        violations = mc.verifier_claims_experimentales(
+            [{"agent": "Critique", "texte": texte}], hypotheses_avec_experience_valide=set())
+        self.assertEqual(violations, [])
+
+    def test_negation_jamais_demontree_nest_pas_une_violation(self):
+        texte = "L'hypothèse 8 n'a jamais démontré d'effet distinct du témoin."
+        violations = mc.verifier_claims_experimentales(
+            [{"agent": "Critique", "texte": texte}], hypotheses_avec_experience_valide=set())
+        self.assertEqual(violations, [])
+
+    def test_critere_de_falsification_conditionnel_nest_pas_une_violation(self):
+        # Trouvé en conditions réelles (mission-012, Documentaliste) : un
+        # critère de falsification FUTUR ("si X est réfutée, l'hypothèse 64
+        # sera invalidée") n'affirme pas que 64 a été testée maintenant.
+        texte = ("Critères de falsification : H1, H2, H3, H4. Si l'une de ces "
+                "hypothèses est réfutée, l'hypothèse 64 sera invalidée.")
+        violations = mc.verifier_claims_experimentales(
+            [{"agent": "Documentaliste", "texte": texte}], hypotheses_avec_experience_valide=set())
+        self.assertEqual(violations, [])
+
+    def test_conditionnel_eloigne_nempeche_pas_une_vraie_affirmation_plus_loin(self):
+        # "si" présent mais trop loin du verbe (> 40 car.) : ne doit pas
+        # masquer une affirmation réelle sur une AUTRE hypothèse plus loin
+        texte = ("Si le budget le permet, nous poursuivrons cette direction plus "
+                "tard avec plus de graines. Par ailleurs l'hypothèse 70 est "
+                "confirmée par ces mesures indépendantes.")
+        violations = mc.verifier_claims_experimentales(
+            [{"agent": "T", "texte": texte}], hypotheses_avec_experience_valide=set())
+        self.assertEqual(len(violations), 1)
+        self.assertEqual(violations[0]["hypothese_id"], 70)
+
+    def test_negation_lointaine_dans_le_paragraphe_nempeche_pas_la_detection(self):
+        # "pas" ailleurs dans le paragraphe (hors fenêtre de proximité) ne
+        # doit pas masquer une vraie affirmation de résultat plus loin
+        texte = ("Ce protocole n'est pas encore finalisé. Par ailleurs, "
+                "l'hypothèse 15 est confirmée par ces mesures indépendantes.")
+        violations = mc.verifier_claims_experimentales(
+            [{"agent": "T", "texte": texte}], hypotheses_avec_experience_valide=set())
+        self.assertEqual(len(violations), 1)
+        self.assertEqual(violations[0]["hypothese_id"], 15)
+
+    def test_extrait_reel_mission009_type_sans_verbe_fort_nest_pas_une_violation(self):
+        # Le style réel observé le 18/11 ("j'ai enregistré l'hypothèse 26...")
+        # ne contient pas de verbe de résultat fort -> pas de faux positif
+        texte = ("J'ai enregistré l'hypothèse 26 (registre du forum, origine=forum, "
+                 "cycle 9) : à budget de présentations et de poids strictement égal...")
+        violations = mc.verifier_claims_experimentales(
+            [{"agent": "Documentaliste", "texte": texte}], hypotheses_avec_experience_valide=set())
+        self.assertEqual(violations, [])
+
+
+class TestRegistreHypothesesAvecExperienceReussie(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.con = reg.connecter(str(Path(self._tmp.name) / "registre.sqlite"))
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def test_hypothese_avec_experience_reussie_est_incluse(self):
+        hid = reg.enregistrer_hypothese(self.con, 1, "h1")
+        reg.enregistrer_experience(self.con, hid, "camp", script="x.py", succes=True)
+        self.assertEqual(reg.hypotheses_avec_experience_reussie(self.con), {hid})
+
+    def test_hypothese_avec_experience_echouee_seulement_est_exclue(self):
+        hid = reg.enregistrer_hypothese(self.con, 1, "h1")
+        reg.enregistrer_experience(self.con, hid, "camp", script="x.py", succes=False)
+        self.assertEqual(reg.hypotheses_avec_experience_reussie(self.con), set())
+
+    def test_hypothese_sans_experience_est_exclue(self):
+        reg.enregistrer_hypothese(self.con, 1, "h1")
+        self.assertEqual(reg.hypotheses_avec_experience_reussie(self.con), set())
+
+    def test_filtre_par_cycle(self):
+        h1 = reg.enregistrer_hypothese(self.con, 1, "h1")
+        h2 = reg.enregistrer_hypothese(self.con, 2, "h2")
+        reg.enregistrer_experience(self.con, h1, "c", script="x.py", succes=True)
+        reg.enregistrer_experience(self.con, h2, "c", script="y.py", succes=True)
+        self.assertEqual(reg.hypotheses_avec_experience_reussie(self.con, cycle=1), {h1})
+        self.assertEqual(reg.hypotheses_avec_experience_reussie(self.con, cycle=2), {h2})
+        self.assertEqual(reg.hypotheses_avec_experience_reussie(self.con), {h1, h2})
+
+
+class TestIntegrationGateClaimsExperimentales(unittest.TestCase):
+    """Le composant participe au FINAL_GATE uniquement quand
+    outils_experimentaux est actif — ailleurs (Relaiflow etc.), pas de risque
+    de REJECTED sur une prose métier qui n'a rien à voir."""
+
+    def _etat_labo(self, **ajouts):
+        etat = {"config": {"forum": {"outils_experimentaux": True}},
+                "modele_canonique": mc.modele_vide(),
+                "mission_conflit": [], "question_active": "Q",
+                "arbitrage_integrite": {}, "controle_livrable": {},
+                "registre_inferences": [], "seo_demand_status": None}
+        etat.update(ajouts)
+        return etat
+
+    def test_composant_absent_si_outils_experimentaux_inactif(self):
+        etat = {"config": {"forum": {}}, "modele_canonique": mc.modele_vide(),
+                "mission_conflit": [], "question_active": "Q",
+                "arbitrage_integrite": {}, "controle_livrable": {},
+                "registre_inferences": [], "seo_demand_status": None}
+        gate = mc.composants_gate(etat, [{"agent": "T", "texte": "hypothèse 1 confirmée"}])
+        self.assertNotIn("claims_experimentales", gate["composants"])
+
+    def test_gate_rejected_si_claim_sans_experience(self):
+        etat = self._etat_labo(hypotheses_avec_experience_valide=set())
+        contributions = [{"agent": "Concepteur", "texte": "L'hypothèse 5 est confirmée."}]
+        gate = mc.composants_gate(etat, contributions)
+        self.assertEqual(gate["composants"]["claims_experimentales"]["statut"], "REJECTED")
+        self.assertEqual(gate["statut"], mc.GATE_REJECTED)
+
+    def test_gate_pass_si_claim_avec_experience_valide(self):
+        etat = self._etat_labo(hypotheses_avec_experience_valide={5})
+        contributions = [{"agent": "Concepteur", "texte": "L'hypothèse 5 est confirmée."}]
+        gate = mc.composants_gate(etat, contributions)
+        self.assertEqual(gate["composants"]["claims_experimentales"]["statut"], "PASS")
+
+    def test_gate_rejected_si_experience_reussie_mais_non_valide(self):
+        # régression 19/11/2026 (défauts 63/67) : succes=1 n'est PLUS un
+        # ancrage acceptable — seule EXPERIMENT_VALID l'est. L'ancien etat
+        # (hypotheses_avec_succes_experience) ne doit plus rien débloquer.
+        etat = self._etat_labo(hypotheses_avec_succes_experience={5},
+                               hypotheses_avec_experience_valide=set())
+        contributions = [{"agent": "Concepteur", "texte": "L'hypothèse 5 est confirmée."}]
+        gate = mc.composants_gate(etat, contributions)
+        self.assertEqual(gate["composants"]["claims_experimentales"]["statut"], "REJECTED")
+        self.assertEqual(gate["statut"], mc.GATE_REJECTED)
+
+    def test_gate_pass_si_aucune_claim(self):
+        etat = self._etat_labo(hypotheses_avec_experience_valide=set())
+        contributions = [{"agent": "Concepteur", "texte": "Proposition pour le tour suivant."}]
+        gate = mc.composants_gate(etat, contributions)
+        self.assertEqual(gate["composants"]["claims_experimentales"]["statut"], "PASS")
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class TestCitationsExperiencesPairesHypotheses(unittest.TestCase):
+    """014i (20/11/2026) : « l'expérience 65/68 » est le raccourci de la MISSION
+    pour la PAIRE D'HYPOTHÈSES 65/68 (titre : « exécuter et conclure
+    l'expérience 65/68 ») — pas une citation de l'expérience id 65. Sans ce
+    garde, le rapport 014h est rejeté (claims_experimentales) pour la phrase
+    « le script requis pour l'expérience 65/68 a été créé, exécuté et validé :
+    EXPÉRIENCE VALID » alors que l'id 65 est une expérience EXPERIMENT_INVALID
+    de la session 014f."""
+
+    def test_paire_hypotheses_nest_pas_une_citation_dexperience(self):
+        contributions = [{"agent": "Documentaliste",
+                          "texte": ("Le script requis pour l'expérience 65/68 a été "
+                                    "créé, exécuté et validé : EXPÉRIENCE VALID "
+                                    "conformément aux invariants I3-I6.")}]
+        violations = mc.verifier_claims_experimentales(
+            contributions, hypotheses_avec_experience_valide=set(),
+            experiences_valides=set())
+        self.assertEqual(violations, [])
+
+    def test_citation_reelle_dune_experience_invalide_reste_une_violation(self):
+        contributions = [{"agent": "Concepteur",
+                          "texte": "L'expérience 63 montre une rétention quasi-parfaite."}]
+        violations = mc.verifier_claims_experimentales(
+            contributions, hypotheses_avec_experience_valide=set(),
+            experiences_valides={67})
+        self.assertEqual(len(violations), 1)
+        self.assertEqual(violations[0]["experience_id"], 63)
+
+    def test_citation_reelle_dune_experience_valide_nest_pas_une_violation(self):
+        contributions = [{"agent": "Concepteur",
+                          "texte": "L'expérience 63 montre une rétention quasi-parfaite."}]
+        violations = mc.verifier_claims_experimentales(
+            contributions, hypotheses_avec_experience_valide=set(),
+            experiences_valides={63})
+        self.assertEqual(violations, [])

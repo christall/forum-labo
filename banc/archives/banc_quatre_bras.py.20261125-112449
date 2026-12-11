@@ -1,0 +1,211 @@
+"""Banc quatre bras : effet propre du terme de rejeu sur old_mse_brut.
+
+Derive du `_candidat.py` de 221 (EXPERIMENT_INVALID). Corrections :
+- une ligne par (graine, bras) : boucle `norme_appariee` supprimee (R41/R42/R49)
+- `no_replay` : coefficient de rejeu LITTERAL 0.0, beta non lu pour ce bras
+- `--bras` filtre la boucle (parametre reellement lu)
+- `gele` : grad_norm_ratio=0.0, cos_rej=0.0, drapeau bras_gele_actif
+- `coef_rejeu = beta * lr_new` (fraction declaree du pas neuf)
+- seuil R43 (1.0) publie brut par graine avec compteurs hors_regime
+- phase1 HORS boucle de bras : conv_phase1 identique entre bras par graine
+"""
+
+import argparse
+import json
+
+import numpy as np
+
+import _labo
+
+D = 2
+N1 = 20
+N2 = 20
+
+X_OLD = np.array([[1.0, 0.0], [0.0, 1.0]])
+Y_OLD = np.array([1.0, -1.0])
+X_NEW = np.array([[1.0, 0.0], [0.0, 1.0]])
+Y_NEW = np.array([-1.0, 1.0])
+
+BRAS_LIST = ["gele", "no_replay", "contingent", "non_contingent"]
+SEUIL_REGIME = 1.0
+
+
+def _mse(x, y, w):
+    return float(np.mean((x @ w - y) ** 2))
+
+
+def _grad(x, y, w):
+    n = x.shape[0]
+    return (2.0 / n) * (x.T @ (x @ w - y))
+
+
+def _cos(a, b):
+    na = float(np.linalg.norm(a))
+    nb = float(np.linalg.norm(b))
+    if na == 0.0 or nb == 0.0:
+        return 0.0
+    return float(np.dot(a, b) / (na * nb))
+
+
+def _coefficient_rejeu(bras, beta, lr_new):
+    if bras in ("gele", "no_replay"):
+        return 0.0
+    return float(beta) * float(lr_new)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Banc quatre bras (rejeu)")
+    parser.add_argument("--beta", default=0.05, type=float)
+    parser.add_argument("--lr_new", default=0.05, type=float)
+    parser.add_argument("--lr_phase1", default=0.05, type=float)
+    parser.add_argument("--graine_debut", default=1000, type=int)
+    parser.add_argument("--graines", default=5, type=int)
+    parser.add_argument("--a", default=0.0, type=float)
+    parser.add_argument("--bras", default="tous", choices=["tous"] + BRAS_LIST)
+    parser.add_argument("--out", default="sortie")
+    args = parser.parse_args()
+
+    beta = float(args.beta)
+    lr_new = float(args.lr_new)
+    lr_phase1 = float(args.lr_phase1)
+    a_val = float(args.a)
+    graines = [args.graine_debut + i for i in range(int(args.graines))]
+    bras_grille = BRAS_LIST if args.bras == "tous" else [args.bras]
+
+    _labo.parametre("a", a_val)
+    _labo.parametre("beta", beta)
+    _labo.parametre("lr_new", lr_new)
+    _labo.parametre("lr_phase1", lr_phase1)
+    _labo.parametre("bras_demande", args.bras)
+    _labo.parametre("graines", graines)
+
+    runs = []
+    conv_phase1_par_graine = {}
+
+    for seed in graines:
+        _labo.graine(seed)
+
+        rng_init = np.random.default_rng(seed)
+        w_init = rng_init.normal(0.0, 1.0, size=D)
+
+        _labo.phase("phase1", poids_concernes=["W", "b"])
+        w = w_init.copy()
+        for _ in range(N1):
+            w = w - lr_phase1 * _grad(X_OLD, Y_OLD, w)
+        conv_phase1 = _mse(X_OLD, Y_OLD, w)
+        _labo.metrique("conv_phase1", conv_phase1)
+        conv_phase1_par_graine[str(seed)] = conv_phase1
+        w_phase1 = w.copy()
+
+        for bras in bras_grille:
+            _labo.parametre("bras", bras)
+            _labo.parametre("graine", seed)
+            _labo.parametre("coefficient_rejeu",
+                            _coefficient_rejeu(bras, beta, lr_new))
+
+            _labo.phase("phase2", poids_concernes=["W", "b"])
+
+            rng_bruit = np.random.default_rng(seed * 1000 + BRAS_LIST.index(bras))
+            w_old = w_phase1.copy()
+            w_old_init = w_phase1.copy()
+
+            ratios = []
+            coss = []
+            rejeu_applique = 0.0
+
+            for _ in range(N2):
+                if bras == "gele":
+                    ratios.append(0.0)
+                    coss.append(0.0)
+                    continue
+
+                g_new = _grad(X_NEW, Y_NEW, w_old)
+                g_cont = _grad(X_OLD, Y_OLD, w_old)
+
+                if bras == "no_replay":
+                    g_rej = np.zeros(D)
+                elif bras == "contingent":
+                    g_rej = g_cont.copy()
+                elif bras == "non_contingent":
+                    z = rng_bruit.normal(0.0, 1.0, size=D)
+                    zn = float(np.linalg.norm(z))
+                    z_hat = z / zn if zn > 0.0 else z
+                    g_rej = z_hat * float(np.linalg.norm(g_cont))
+                else:
+                    raise ValueError("bras inconnu: " + bras)
+
+                coef = _coefficient_rejeu(bras, beta, lr_new)
+                w_old = w_old + lr_new * g_new + coef * g_rej
+                rejeu_applique += float(np.linalg.norm(coef * g_rej))
+
+                num = float(np.linalg.norm(coef * g_rej))
+                den = float(np.linalg.norm(lr_new * g_new))
+                ratios.append(num / den if den > 0.0 else 0.0)
+                coss.append(_cos(g_rej, g_cont))
+
+            _labo.metrique("grad_norm_ratio", float(np.mean(ratios)))
+            _labo.metrique("grad_norm_ratio_std", float(np.std(ratios)))
+            _labo.metrique("cos_rej", float(np.mean(coss)))
+            _labo.metrique("influence_rejeu", rejeu_applique)
+
+            _labo.phase("mesure_pre_fusion", poids_concernes=["W", "b"])
+            old_mse_brut = _mse(X_OLD, Y_OLD, w_old)
+            new_mse_brut = _mse(X_NEW, Y_NEW, w_old)
+            weight_delta = float(np.linalg.norm(w_old - w_old_init))
+
+            _labo.metrique("old_mse_brut", old_mse_brut)
+            _labo.metrique("new_mse_brut", new_mse_brut)
+            _labo.metrique("weight_delta", weight_delta)
+            _labo.metrique("bras_gele_actif", 1.0 if bras == "gele" else 0.0)
+            _labo.metrique("hors_regime_old",
+                           1.0 if (not np.isfinite(old_mse_brut)
+                                   or old_mse_brut > SEUIL_REGIME) else 0.0)
+            _labo.metrique("hors_regime_new",
+                           1.0 if (not np.isfinite(new_mse_brut)
+                                   or new_mse_brut > SEUIL_REGIME) else 0.0)
+
+            runs.append({
+                "graine": seed,
+                "bras": bras,
+                "beta": beta,
+                "lr_new": lr_new,
+                "a": a_val,
+                "coefficient_rejeu": _coefficient_rejeu(bras, beta, lr_new),
+                "old_mse_brut": old_mse_brut,
+                "new_mse_brut": new_mse_brut,
+                "weight_delta": weight_delta,
+                "cos_rej": float(np.mean(coss)),
+                "grad_norm_ratio": float(np.mean(ratios)),
+                "hors_regime_old": (not np.isfinite(old_mse_brut)
+                                    or old_mse_brut > SEUIL_REGIME),
+                "hors_regime_new": (not np.isfinite(new_mse_brut)
+                                    or new_mse_brut > SEUIL_REGIME),
+            })
+
+    cles = [(r["graine"], r["bras"]) for r in runs]
+    doublons = len(cles) - len(set(cles))
+    _labo.metrique("n_lignes", float(len(runs)))
+    _labo.metrique("n_doublons_graine_bras", float(doublons))
+    _labo.metrique("n_hors_regime_old",
+                   float(sum(1 for r in runs if r["hors_regime_old"])))
+    _labo.metrique("n_hors_regime_new",
+                   float(sum(1 for r in runs if r["hors_regime_new"])))
+
+    resume = {
+        "bras": BRAS_LIST,
+        "graines": graines,
+        "beta": beta,
+        "lr_new": lr_new,
+        "a": a_val,
+        "seuil_regime": SEUIL_REGIME,
+        "n_lignes": len(runs),
+        "n_doublons_graine_bras": doublons,
+        "conv_phase1_par_graine": conv_phase1_par_graine,
+        "runs": runs,
+    }
+    with open(str(args.out) + "/quatre_bras.json", "w", encoding="utf-8") as f:
+        json.dump(resume, f, indent=2, ensure_ascii=False)
+
+
+if __name__ == "__main__":
+    main()

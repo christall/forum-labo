@@ -1,0 +1,110 @@
+{
+  "campaign": "002",
+  "files": [
+    {
+      "path": "mission-004.md",
+      "sha256": "1ebc2eb6bf795946b3704e9d236f87afe94734f8879c9dfd9121d8789b07e22f",
+      "bytes": 8297
+    },
+    {
+      "path": "analyse-003.md",
+      "sha256": "3985e929e1614190d47547027de8ded1d464fdf12e5e49f233e1f5989cf1ed50",
+      "bytes": 4880
+    },
+    {
+      "path": "banc/interference.py",
+      "sha256": "2e58a55abd28b6a68bb81a8be611590cf96b3593e52985b339f5de16c12209ca",
+      "bytes": 8431
+    },
+    {
+      "path": "banc/interference_partage.py",
+      "sha256": "26c45198d374bc1e864274d6fa4662f8dc3f987df286b3118b6a80d75ee5ac87",
+      "bytes": 7845
+    },
+    {
+      "path": "banc/graphique_partage.py",
+      "sha256": "9bef01fb4cba25272f48c4b5556b84b0e7bc88dfeff1b092a31e9c7587b40ca1",
+      "bytes": 1439
+    },
+    {
+      "path": "banc/requirements.txt",
+      "sha256": "7f23be70c09a55aa5d8fae7a4ae2a74cd6d50e19e23ace52f2a6437ac078ce5a",
+      "bytes": 32
+    },
+    {
+      "path": "banc/bilan-interference-001.md",
+      "sha256": "a10d1af315c189745a9175a5cbf818490693fcdfe14c068f528f47a6f17369b4",
+      "bytes": 4089
+    },
+    {
+      "path": "banc/bilan-partage-001.md",
+      "sha256": "4e9d97f3aa71cd0b8f69dc00f4330a8d2322ad1562d37b8a8a98002d71c7c1d5",
+      "bytes": 7711
+    },
+    {
+      "path": "banc/campagne-002.md",
+      "sha256": "41cb310a9b8bcb3ff11c5b72cd689c91e57b2e355223c19b72d649eef235db20",
+      "bytes": 3993
+    },
+    {
+      "path": "banc/resultats-interference-001/configuration.json",
+      "sha256": "a02064fec01cf5e517816e05c3498244fa08ce78edc512693b01ec228100e65b",
+      "bytes": 32247
+    },
+    {
+      "path": "banc/resultats-interference-001/diagnostics.csv",
+      "sha256": "fec555e95f608be0dbda40f438ec9c6fa5ed7f9467c18f5869557ddb1972ec51",
+      "bytes": 12207
+    },
+    {
+      "path": "banc/resultats-interference-001/donnees.npz",
+      "sha256": "f2d63dbd7d9f5c1a3567fe1cde7a7b158f8c8208fec3bdea04ef152111762b14",
+      "bytes": 239530
+    },
+    {
+      "path": "banc/resultats-interference-001/mesures.csv",
+      "sha256": "04c08a61d7387ca0205d716954149c3fcc0c4308de5c76853fdc6e7e4db331f2",
+      "bytes": 33289
+    },
+    {
+      "path": "banc/resultats-interference-001/observations.png",
+      "sha256": "bf0467eba62601613f6a2f31f8a60c012bf44ae0697fd480e1d959df2746b53e",
+      "bytes": 176698
+    },
+    {
+      "path": "banc/resultats-interference-001/resume.json",
+      "sha256": "22546c912a62586b704021bc67d9dcfcc315fae25796d6f72cda363d7ffe6a76",
+      "bytes": 13400
+    },
+    {
+      "path": "banc/resultats-partage-001/configuration.json",
+      "sha256": "3cb7eb426ceb04bf409eacf9c1bdcdf0442468da9ebdf43d5748f7dddff531a6",
+      "bytes": 17885
+    },
+    {
+      "path": "banc/resultats-partage-001/donnees.npz",
+      "sha256": "92f50b2662590b0485119b84838d2be06465ae3bc116850208468815068fbfe5",
+      "bytes": 464135
+    },
+    {
+      "path": "banc/resultats-partage-001/expositions.csv",
+      "sha256": "bdd1a48b1f822ab607e6288a0eb8af06c85b3072476549cdbed1871e70557123",
+      "bytes": 1308
+    },
+    {
+      "path": "banc/resultats-partage-001/mesures.csv",
+      "sha256": "ffecbaba32115afb2ddaecc5c0de51a55352128efa6d16ec78fcefae2205a0ca",
+      "bytes": 57149
+    },
+    {
+      "path": "banc/resultats-partage-001/observations.png",
+      "sha256": "f55c8ffd8592d7f320b854d6bf7f596199d13219cf0cf1184b4e2ec252339f92",
+      "bytes": 124883
+    },
+    {
+      "path": "banc/resultats-partage-001/resume.csv",
+      "sha256": "3ea6b77742f30e66a4d64f6ab59f42ad649aa2199adbccc5e7f1749eb7baa8d3",
+      "bytes": 13967
+    }
+  ]
+}

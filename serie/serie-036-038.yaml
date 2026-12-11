@@ -1,0 +1,66 @@
+# Série 036-038 (23/11/2026) — étape 2 : le programme désigné par le labo
+# (035 P2 : réparer la mesure de rétention). 036/037 sont des replis
+# opérateur ; la boucle autonome les remplace par les propositions du labo
+# quand elles passent le parse canonique.
+budget_max_usd: 4.0
+arret_si: ["LIVRABLE_REJECTED"]
+mode_ouvert: true
+missions_ouvertes_max: 8
+missions:
+  - id: "036"
+    fichier: mission-036-retention-prefusion.md
+    tours: 6
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+    suivant_si:
+      defaut: "037"
+  - id: "037"
+    fichier: mission-037-identite-reparee.md
+    tours: 6
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+    suivant_si:
+      defaut: "038"
+  - id: "038"
+    fichier: mission-038-recertification.md
+    tours: 6
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1", "P2", "P3"]
+    suivant_si: {}
+  - id: "049"
+    fichier: mission-049-certification-dossier.md
+    tours: 8
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1", "P2", "P3"]
+    suivant_si: {}
+  - id: "050"
+    fichier: mission-050-recertification.md
+    tours: 8
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1", "P2", "P3"]
+    suivant_si: {}
+  - id: "051"
+    fichier: mission-051-certification-finale.md
+    tours: 8
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1", "P2", "P3"]
+    suivant_si: {}
+

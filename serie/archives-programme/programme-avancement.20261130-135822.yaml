@@ -1,0 +1,24 @@
+phase: "Mission 074 : codification de la méthode — 11 règles nouvelles (ids 67-77) ; fil principal clos par 073quater (P1/P2/P3 SOUTENUE, exp 228 EXPERIMENT_VALID, hypothèse 195 confirmée)."
+axes:
+  - nom: "Fil principal — rejeu contingent vs non_contingent à norme L2 égale (hypothèse 195)"
+    statut: clos
+    verdict: "SOUTENUE — exp 228 EXPERIMENT_VALID en 073quater ; hypothèse 195 confirmée au registre (première clôture du fil principal)."
+    sous_axes:
+      - nom: "P1 — contraste mené sur le régime non saturé (a=0) avec plancher (gele) en référence"
+        statut: clos
+        verdict: "SOUTENUE (073quater) — conduite du contraste en régime non saturé avec plancher gelé en référence."
+      - nom: "P2 — coût d'acquisition mesuré sur le même design"
+        statut: clos
+        verdict: "SOUTENUE (073quater)."
+      - nom: "P3 — validité du contraste (table_zeros déclaré, bras réellement exécutés)"
+        statut: clos
+        verdict: "SOUTENUE (073quater) — exp 228 EXPERIMENT_VALID."
+  - nom: "Interface et contrat expérimental (poids_concernes structuré, défauts argparse, phases attestées)"
+    statut: en_cours
+    verdict: "Règles R68, R71, R75 enregistrées ; aucune expérience nouvelle cette session (quota de développement 0)."
+  - nom: "Lecture des données exécutées avant conclusion"
+    statut: en_cours
+    verdict: "Règles R67 et R73 enregistrées ; obligation de lire par graine avant conclusion codifiée, aucun verdict expérimental propre à cet axe."
+  - nom: "Discipline de registre (non-duplication d'hypothèses, couverture des enseignements)"
+    statut: en_cours
+    verdict: "R66 et R72 enregistrées ; R62/R64 signalées comme couvrant partiellement le défaut 2 de l'inventaire ; pas de verdict scientifique."

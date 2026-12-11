@@ -1,0 +1,22 @@
+# Étape 2 — ASSEMBLAGES (07/12/2026, feuille de route de la mission 173).
+# Axes = les compositions planifiées par le labo ; objectif = le sien (N=1).
+# Quand une composition est TRANCHÉE (verdict enregistré), son statut passe
+# à clos ; quand l'objectif est atteint, poser la clé objectif_atteint ci-
+# dessous : l'enchaîneur arrête la chaîne et l'opérateur refait le point.
+# MAJ 184 : aucun nouvel axe (session de désignation, quota 0, aucune
+# expérience) ; les deux compositions restent ouvertes. La 185 (SOUTENUE,
+# gate LIVRABLE_HOLD sur infi-8-livrable-2) vise la composition 1 avec un
+# banc neuf à boucle interne publiant les quatre cellules + seed, et
+# déclarant/écrivant max_abs_LMB_Omega_dW et I_s.
+phase: "Étape 2 — assemblages de mécanismes certifiés (feuille de route 173, objectif N=1)"
+objectif_experiences: 120
+axes:
+  - nom: "Composition 1 — rejeu contingent × importance (priorité 1, principe fort van de Ven 2020)"
+    type: composition
+    statut: ouvert
+    verdict: "Aucun verdict enregistré. Banc neuf requis (rétention mal placée, R191) ; à budget 552 scalaires égaux, la composition bat-elle le rejeu seul ? Acquis 184 : dans 320, canal SI vivant et confiné (0 sans SI, 0,0249–0,1241 avec), budget annulé dans le contraste (17 vs 34), seed publiée (0–7) ; mais une exécution = une cellule et I_s jamais écrit. La 185 exige un banc à boucle interne publiant les quatre cellules."
+  - nom: "Composition 2 — KV × rejeu (priorité 2, principe faible CLS)"
+    type: composition
+    statut: ouvert
+    verdict: "Banc neuf, métrique post-fusion obligatoire ; ne devient prioritaire qu'après le verdict de la composition 1 (feuille 173). Inchangé en 184."
+# objectif_atteint: "poser cette clé quand 1 composition est TRANCHÉE — l'enchaîneur arrêtera la chaîne (point opérateur, stratégie suivante)."

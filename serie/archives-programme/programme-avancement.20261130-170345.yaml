@@ -1,0 +1,43 @@
+phase: "Mission 076 : le contraste contenu-nul (bras β>0 à table de zéros) est spécifié et soumis mais NON TESTÉ — exp 233 EXPERIMENT_INVALID, exp 232 EXECUTED_UNVALIDATED ; P1 NON_TESTEE."
+axes:
+  - nom: "Fil principal — rejeu contingent vs non_contingent à norme L2 égale (hypothèse 195)"
+    statut: clos
+    verdict: "SOUTENUE — exp 228 EXPERIMENT_VALID en 073quater ; hypothèse 195 confirmée au registre (première clôture du fil principal)."
+    sous_axes:
+      - nom: "P1 — contraste mené sur le régime non saturé (a=0) avec plancher (gele) en référence"
+        statut: clos
+        verdict: "SOUTENUE (073quater) — conduite du contraste en régime non saturé avec plancher gelé en référence."
+      - nom: "P2 — coût d'acquisition mesuré sur le même design"
+        statut: clos
+        verdict: "SOUTENUE (073quater)."
+      - nom: "P3 — validité du contraste (table_zeros déclaré, bras réellement exécutés)"
+        statut: clos
+        verdict: "SOUTENUE (073quater) — exp 228 EXPERIMENT_VALID."
+  - nom: "Contraste contenu-nul — bras β>0 à table de zéros (question de la mission 076)"
+    statut: en_cours
+    verdict: "NON TESTÉ — aucune EXPERIMENT_VALID ne teste le bras à contenu nul : exp 233 INVALID (poids 't','u','s' jamais modifiés), exp 232 EXECUTED_UNVALIDATED sans bras contenu_nul ; DECISION P1 : NON_TESTEE."
+    sous_axes:
+      - nom: "Banc cinq bras avec bras contenu_nul (β>0, table de zéros) ajouté aux quatre bras de 228"
+        statut: clos
+        verdict: "EXÉCUTÉ mais INVALIDE — exp 233 (hyp 204, 8 graines, a ∈ {0 ; 0.5}, deux variantes) est EXPERIMENT_INVALID : aucun chiffre citable comme preuve."
+      - nom: "Variante secondaire à norme initiale appariée (exigée par I3 pour interpréter (g))"
+        statut: clos
+        verdict: "DÉGÉNÉRÉE PAR CONSTRUCTION (négatif propre) — init_reseau(seed, a) partagé entre bras pour garantir conv_phase1 bit-identique : norme_init_L2 identique entre bras, ecart_relatif_norme = 0.000000, facteur secondaire = 1.0 ; le secondaire ne discrimine rien dans ce design."
+      - nom: "Traçabilité par graine et portée de (f)/(g)"
+        statut: clos
+        verdict: "RÉFUTÉ sur le run 233 — colonne seed à None partout (f improuvable) ; melange_cues ne consomme pas la graine : 8 graines = 8 initialisations, pas 8 scènes de cues."
+      - nom: "Localisation du motif d'invalidité t/u/s (faux positif de déclaration vs vrai poids mort)"
+        statut: ouvert
+        verdict: "NON CONCLUANT — t, u, s absents de la partie visible du code exécuté de 233 (réseau réduit à W 2×6 et b 2) ; fin du fichier non lue (R75)."
+      - nom: "Classification (g) du bras contenu_nul et DECISION P1"
+        statut: ouvert
+        verdict: "NON TESTÉ — aucune médiane citable du bras contenu_nul ; classification par enveloppes non appliquée."
+  - nom: "Interface et contrat expérimental (poids_concernes structuré, défauts argparse, phases attestées)"
+    statut: en_cours
+    verdict: "Règles R68, R71, R75, R82 enregistrées ; le motif d'invalidité de 233 confirme que la déclaration des poids appris reste le point faible du contrat."
+  - nom: "Lecture des données exécutées avant conclusion"
+    statut: en_cours
+    verdict: "Règles R67, R73, R79, R80 enregistrées ; R80 appliquée (code exécuté de 228 lu avant de conclure au partage d'init) ; aucun verdict expérimental propre à cet axe."
+  - nom: "Discipline de registre (non-duplication d'hypothèses, couverture des enseignements)"
+    statut: en_cours
+    verdict: "R66, R72 enregistrées ; pas de verdict scientifique."

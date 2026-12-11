@@ -1,0 +1,280 @@
+{
+  "campaign": "001",
+  "files": [
+    {
+      "path": "banc/README.md",
+      "bytes": 4778,
+      "sha256": "adc52a3245a975def35bb581ace772a3ee87a785b1ae520e010b0bf71c452688"
+    },
+    {
+      "path": "banc/analyser_sonde.py",
+      "bytes": 2167,
+      "sha256": "20d74b6ed0b73d0610c5767f7b7d334cd2954681fc4bab020b85add3fd4a7cc2"
+    },
+    {
+      "path": "banc/banc.py",
+      "bytes": 8358,
+      "sha256": "48db82ffa51de782317774e93c6dee4ada2f78f7497290922631971fb3b574f4"
+    },
+    {
+      "path": "banc/bilan-001.md",
+      "bytes": 2904,
+      "sha256": "1750c2fdeecbecc46cbe11959dc8511f47565986be168eb8cdab72f43b13abcc"
+    },
+    {
+      "path": "banc/bilan-geometrie-001.md",
+      "bytes": 1870,
+      "sha256": "b8ed88e520e8d561be9178073972ec514b25b48186ee87d5026023fff762310d"
+    },
+    {
+      "path": "banc/bilan-plasticite-001.md",
+      "bytes": 5783,
+      "sha256": "2c679dea8f1b5470b936fce00d249ced82abd1a3c438615b880bfb2d0cab2c75"
+    },
+    {
+      "path": "banc/bilan-regimes-001.md",
+      "bytes": 2057,
+      "sha256": "dc0ea1e5af218b8d521d74d302a3c81de50e590add6a9264d995403b7a78b50e"
+    },
+    {
+      "path": "banc/bilan-sequences-001.md",
+      "bytes": 2357,
+      "sha256": "770d19824609c6b560200967ae34b36849804dbc6a7c994d29eb33653690ea68"
+    },
+    {
+      "path": "banc/campagne-001.md",
+      "bytes": 3521,
+      "sha256": "fdf0408e54675f47782e62435b4b5616e1b0f42d71170efeb0dbab8883a60560"
+    },
+    {
+      "path": "banc/geometrie.py",
+      "bytes": 11060,
+      "sha256": "88441c8d364f0b00da57e1139eb9e5fd3302c85abbaff6eaaf8f42a839e4f804"
+    },
+    {
+      "path": "banc/plasticite.py",
+      "bytes": 7102,
+      "sha256": "96d32f9dc2791cb27de814800e2ae90941e1b79b51796d0ec3a96d6784635d8a"
+    },
+    {
+      "path": "banc/regimes.py",
+      "bytes": 4501,
+      "sha256": "d40d15857a7433618c61ea8936645bcc783c21fe1f6cbdaeada244d32ddd271f"
+    },
+    {
+      "path": "banc/requirements.txt",
+      "bytes": 32,
+      "sha256": "7f23be70c09a55aa5d8fae7a4ae2a74cd6d50e19e23ace52f2a6437ac078ce5a"
+    },
+    {
+      "path": "banc/resultats-001/configuration.json",
+      "bytes": 1373,
+      "sha256": "1ed7990ea1c21e6a0f50c5c6dba8d9c6e8f10c16ae2eef254a44487ff3353c43"
+    },
+    {
+      "path": "banc/resultats-001/contrastes_stimuli.csv",
+      "bytes": 57430,
+      "sha256": "722c3f3b2f58ec92258f765c6da944843b17dff2a08ab5ea38cfc862d775bcf0"
+    },
+    {
+      "path": "banc/resultats-001/matrices.csv",
+      "bytes": 8976,
+      "sha256": "2b6a187e4d4bbf58e9d351bf7c78facb2d85b4d205ed7884fde6b6335c41f718"
+    },
+    {
+      "path": "banc/resultats-001/mesures.csv",
+      "bytes": 58173,
+      "sha256": "58c5d2fe85963a9ad60b44d9b59ab448b6472c13b35f6c0a60147b6dcc884893"
+    },
+    {
+      "path": "banc/resultats-001/observations.png",
+      "bytes": 137709,
+      "sha256": "c38638b69076d9b2fe510b6f07c39b37c8346ef6293b6b9c4d943b7e452727eb"
+    },
+    {
+      "path": "banc/resultats-001/resume.json",
+      "bytes": 557,
+      "sha256": "df77ccfac211a73b7c1515574833c205c86ea808afab9ca317673d58eab2613e"
+    },
+    {
+      "path": "banc/resultats-001/trajectoires.npz",
+      "bytes": 11513786,
+      "sha256": "a57ba4371c99a4bb2f4bfe03d8fd9f67c62ae243a75779ae6f9a2109b52c79c0"
+    },
+    {
+      "path": "banc/resultats-geometrie-001/configuration.json",
+      "bytes": 1387,
+      "sha256": "69c54ec6db5289f33d043994182213e135447f5c924eef30d2c0e9efae231cbf"
+    },
+    {
+      "path": "banc/resultats-geometrie-001/matrices.csv",
+      "bytes": 21050,
+      "sha256": "8b223acb5d0b97fd4591c03008797048d33230dbb0dd45651455693ddbdbae41"
+    },
+    {
+      "path": "banc/resultats-geometrie-001/mesures.csv",
+      "bytes": 31241,
+      "sha256": "f056e0a074d8e0b4e4c6bd0ac35746d00fb2e0c74dbe68ce4d926c6ff9ba6dbd"
+    },
+    {
+      "path": "banc/resultats-geometrie-001/observations.png",
+      "bytes": 72376,
+      "sha256": "7424255649883cfaea1c73c2f1d6543a57a2c39284651f2ad1b49c4e05b48de3"
+    },
+    {
+      "path": "banc/resultats-geometrie-001/resume.json",
+      "bytes": 880,
+      "sha256": "061dde78cbe4eff7183a2444b28e6ede1c38348baf4c843a34815e11179e340a"
+    },
+    {
+      "path": "banc/resultats-geometrie-001/trajectoires.npz",
+      "bytes": 5668229,
+      "sha256": "01af2db730a38e4bb4789f2c0cac17a61365aee4b3414f3782688e74b27ce032"
+    },
+    {
+      "path": "banc/resultats-plasticite-001/configuration.json",
+      "bytes": 3084,
+      "sha256": "af432e117b37ca753c26f531d7f569c2e059a8bc525e618df39b8d09b951b94c"
+    },
+    {
+      "path": "banc/resultats-plasticite-001/donnees.npz",
+      "bytes": 11683,
+      "sha256": "cda3d479504639a4fdaa34fac91e3224ef53687c366ef1463d56bfa527c7043d"
+    },
+    {
+      "path": "banc/resultats-plasticite-001/mesures.csv",
+      "bytes": 1031,
+      "sha256": "45f79948d40145ca26da1ba74685ac2b9fd27ce05ec16d135de2e61fae86e097"
+    },
+    {
+      "path": "banc/resultats-plasticite-001/resume.json",
+      "bytes": 286,
+      "sha256": "be951fc4efd164befdcf28f00d86ead6cf808124ea4362fce8785a7fd0d61c37"
+    },
+    {
+      "path": "banc/resultats-regimes-001/configuration.json",
+      "bytes": 871,
+      "sha256": "6ffd3860821004c23ba00a301bb6ef4b0899c7c8da1fb4dc64a9cfeef62d1401"
+    },
+    {
+      "path": "banc/resultats-regimes-001/mesures.csv",
+      "bytes": 32232,
+      "sha256": "7e346ba35f4e24e6e7c982e94d7358ab6b223a5ab91594216ae5b760122fb66c"
+    },
+    {
+      "path": "banc/resultats-regimes-001/observations.png",
+      "bytes": 96291,
+      "sha256": "e05fb852e89a0879d6e805a5bc7b727658309ed6a53f040fb95fdb9ab2d66b59"
+    },
+    {
+      "path": "banc/resultats-regimes-001/resume.json",
+      "bytes": 846,
+      "sha256": "f501dc6ed741cb0c2f7cf43471db8a7eda731d9072c1321077d2ede3088267cf"
+    },
+    {
+      "path": "banc/resultats-regimes-001/trajectoires.npz",
+      "bytes": 16284917,
+      "sha256": "1d082647acbbbb6c33da085569be47a806bbe630aaa8154c2fd4f926120abc11"
+    },
+    {
+      "path": "banc/resultats-sequences-001/analyse_sonde.json",
+      "bytes": 933,
+      "sha256": "e5e752027ea6c2a8b57ff8b900dfc3bf693613039544ca325bf0449e827f6146"
+    },
+    {
+      "path": "banc/resultats-sequences-001/configuration.json",
+      "bytes": 5494,
+      "sha256": "b23d25bd3af82e7591553dc16e31a0f2120769542580206fc83557995f3e61b7"
+    },
+    {
+      "path": "banc/resultats-sequences-001/mesures.csv",
+      "bytes": 229796,
+      "sha256": "45b3721fe7f048c4bffa83216242792a70f21767b411216e226edcf326ec5825"
+    },
+    {
+      "path": "banc/resultats-sequences-001/observations.png",
+      "bytes": 109321,
+      "sha256": "e8746d524d77cceda9a176f642530b3fccd4fed0173321b6c2b12e760c6df848"
+    },
+    {
+      "path": "banc/resultats-sequences-001/reponse_sonde.csv",
+      "bytes": 54956,
+      "sha256": "0016a2e77cf461b9719d888fb8db64b4fa4a88abc87d75a7f141ec0134a525f8"
+    },
+    {
+      "path": "banc/resultats-sequences-001/resume.json",
+      "bytes": 1749,
+      "sha256": "304a5af2bcf7b26b03b8c1128a0b39dcaae0adce9a905b48bf1c85839c954b79"
+    },
+    {
+      "path": "banc/resultats-sequences-001/trajectoires-seed-00.npz",
+      "bytes": 4762916,
+      "sha256": "94fa3b0a666ccf2b32dceb43de0e979c0ee9e04d99b06f2d152c8dbfb3a04ec0"
+    },
+    {
+      "path": "banc/resultats-sequences-001/trajectoires-seed-01.npz",
+      "bytes": 4761264,
+      "sha256": "ad5c5b413f9546aad249265f4b3bd2baae73a358ed701b3de8a9588f8604b3d2"
+    },
+    {
+      "path": "banc/resultats-sequences-001/trajectoires-seed-02.npz",
+      "bytes": 4754731,
+      "sha256": "267f8040b43fb9f7a93b5e70c6352a67deed6b2048fe64f600b82506335c0e1b"
+    },
+    {
+      "path": "banc/resultats-sequences-001/trajectoires-seed-03.npz",
+      "bytes": 4754138,
+      "sha256": "2cf61973fc37aa684abef46e272974196038b4582e2a511a0bf9b2d21234df4e"
+    },
+    {
+      "path": "banc/resultats-sequences-001/trajectoires-seed-04.npz",
+      "bytes": 4755232,
+      "sha256": "a3237f4500fbef4f90f45686f6983f701264d9444ef05502d81606fa04f1e39d"
+    },
+    {
+      "path": "banc/resultats-sequences-001/trajectoires-seed-05.npz",
+      "bytes": 4757923,
+      "sha256": "387858bb008bc1d69134bdbfe884e942f2cee90f617d15f191f5c604f68e2284"
+    },
+    {
+      "path": "banc/resultats-sequences-001/trajectoires-seed-06.npz",
+      "bytes": 4758489,
+      "sha256": "f455c97feba047a30e3d4d9eadbb6b4d410a8edc77f148c36da43f21bace61a3"
+    },
+    {
+      "path": "banc/resultats-sequences-001/trajectoires-seed-07.npz",
+      "bytes": 4767134,
+      "sha256": "8b44cac4ec7545521fed31ec74e1f1db4164a96a46832f9aac1cfa4ff7b9ba62"
+    },
+    {
+      "path": "banc/resultats-sequences-001/trajectoires-seed-08.npz",
+      "bytes": 4756740,
+      "sha256": "5b804eb63cda0d86f942ee2abf126b60d5dc95616a463bf97f0c9396579e25f5"
+    },
+    {
+      "path": "banc/resultats-sequences-001/trajectoires-seed-09.npz",
+      "bytes": 4757090,
+      "sha256": "ca5383030b0976bf019672dc042a1f2c8405a1fdcfd2025fbe0863686acc1dcb"
+    },
+    {
+      "path": "banc/resultats-sequences-001/trajectoires-seed-10.npz",
+      "bytes": 4754468,
+      "sha256": "b952d49c9becefa3a913bed604117cda9cbdd713cba69029cb8d73c862679d09"
+    },
+    {
+      "path": "banc/resultats-sequences-001/trajectoires-seed-11.npz",
+      "bytes": 4759755,
+      "sha256": "b4594d34d709edc7c23e4eb9b77dab4cc207fe1cf5fa8ae287b916ae0a990e78"
+    },
+    {
+      "path": "banc/sequences.py",
+      "bytes": 6432,
+      "sha256": "72259c6cfcad81d0e44f155ce72c26a36b6aa1245734b63b1156ffef1c09aa66"
+    },
+    {
+      "path": "mission-003.md",
+      "bytes": 10199,
+      "sha256": "754ddd2d34ded6bfea9197aa9de40887778d4e8613a4d65a9cf8fca20e527eaf"
+    }
+  ]
+}

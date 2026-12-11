@@ -1,0 +1,337 @@
+titre: Laboratoire autonome — thème jumeau (recherche-ia)
+mission: |
+  # Mission 185 — PROPOSITION DU LABO (mode ouvert)
+
+  ## MODÈLE CANONIQUE DE LA MISSION
+
+  ## Proposition de mission suivante (185)
+
+  ### Question exacte
+
+  > Sur un banc NEUF à boucle 2×2 interne (une seule exécution, quatre cellules, `seed` et `cellule_id` publiées ensemble) reproduisant l'architecture de 320 (tanh 6→2→1, P = 17), à n = 16 graines : quelles valeurs et quelles bornes de puissance obtient-on pour `I_s` (rétention) et `I_s_plasticite`, à budget de scalaires compté et publié, et le canal SI y est-il attesté vivant ET relu dans la boucle de poids ?
+
+  ### Invariants
+
+  I1. BANC NEUF — 320 N'EST PAS UN PLAN 2×2. Fait établi par la source vivante (SYNTHESE-TECHNIQUE ch. 2 pt 25 ; ch. 10 pt 11) : chaque exécution du cycle 183 ne couvre qu'UNE cellule ⇒ aucun artefact de 183 ne porte de plan lisible. Réutiliser de 320 : architecture (tanh 6→2→1, P = 17), tâche A/B, placement de `mesure_retention` sans gradient de tâche, définitions de métriques. **Ne réutiliser aucun artefact de 183 comme s'il portait quatre cellules.** Écrire le banc avec `for rejeu in [0,1]: for si in [0,1]:` et un identifiant de phase distinct par cellule (`_labo.phase(f"c{rejeu}{si}_acquisition_A")`, etc.), sans réaffecter `args.*` dans la boucle.
+
+  I2. STATUT ÉPISTÉMIQUE DÉCLARÉ. La mission produit une **borne de puissance** sur le compromis rétention/plasticité de SI à P = 17. Elle ne revendique ni le sens de l'effet (établi à grande échelle en littérature), ni la transférabilité de ce sens à P = 17 (non testée). Tout texte affirmant « le sens n'était pas connu » ou « la réplication est concluante » hors du résultat mesuré est hors contrat.
+
+  I3. DEUX RÉPONSES DÉCLARÉES ET PUBLIÉES. `I_s` = (old_11 − old_10) − (old_01 − old_00) et `I_s_plasticite` = (new_11 − new_10) − (new_01 − new_00), **nommées dans les `metriques` du contrat** et écrites dans `metrics.json` (leçon ch. 10 pt 7 : calculée mais non déclarée ⇒ jamais écrite). Les quatre `old_mse_brut` et les quatre `new_mse_brut` publiés (R204).
+
+  I4. APPARIEMENT PAR GRAINE — EXIGENCE, PAS CONSTAT. `seed` publiée ; les quatre cellules d'une même graine partagent le tirage d'initialisation, propagé explicitement. `I_s` calculée graine par graine, jamais sur des moyennes ; erreur-type = celle des `I_s` appariées. Rien de tel n'existe dans 320 : un run sans `seed` dans les quatre cellules est INVALIDE_METHODOLOGIQUEMENT.
+
+  I5. TÉMOIN DÉCLARÉ AU REGISTRE. La cellule 00 (`rejeu=0, si=0`) est déclarée témoin avec ses valeurs attendues et exécute réellement l'acquisition de la tâche 2 (défauts `temoins : —` de 319/320 ; ch. 7 pt 3).
+
+  I6. RÉTENTION CONFORME R203. `old_mse_brut` mesuré après une phase sans gradient de tâche 2 et sans action d'aucun mécanisme.
+
+  I7. BUDGETS PUBLIÉS, CONFOND ANNULÉ DANS LE CONTRASTE. `budget_etat_rejeu`, `budget_etat_si`, `budget_etat_total` écrits pour les quatre cellules ; total = 17 en 00 et 10, 34 en 01 et 11 ⇒ confond annulé dans la double différence. Interdiction d'affirmer une direction tirée du budget, et d'écrire qu'un bras « a un avantage de budget ». La généralisation à budget total égal est déclarée hors de portée.
+
+  I8. CANAL SI VIVANT **ET** RELU — CONDITION DE VALIDITÉ. (a) `max_abs_LMB_Omega_dW` (boucle B, ch. 2 pt 28) `> 0` dans toutes les graines SI=1, `= 0` en SI=0. **N'utiliser ni `max_LMB_Omega`** (identique par construction, ch. 2 pt 27) **ni une vivacité mesurée au mauvais moment** (ch. 10 pt 8). (b) Relecture de l'importance dans la boucle de mise à jour vérifiée par `lire_resultats(..., voir_code=true)` sur le code exécuté (R199/R200). Échec de (a) ou (b) ⇒ INVALIDE_METHODOLOGIQUEMENT.
+
+  I9. PUISSANCE ÉCRITE D'AVANCE. n = 16 ; moyenne, sd, erreur-type par graine. Référence : à n = 8, sd ≈ 0,6–0,8 pour une moyenne du même ordre, signe instable, une graine portant la moyenne (ch. 2 pt 30) ⇒ à n = 16, ET ≈ 0,15–0,20 : le résultat attendu est une **borne**. Un `I_s` non distinguable de zéro est un résultat publiable.
+
+  I10. AUCUN RÉSULTAT CITABLE SANS `EXPERIMENT_VALID`. Aucun chiffre de 317/318 cité ; aucun chiffre de 319/320 cité comme effet (au plus comme fait de publication).
+
+  I11. CLÔTURE DÉFINITIVE ÉCRITE D'AVANCE. Si les quatre cellules ne sont pas dans **un seul** artefact avec `seed`, ou si `I_s`/`I_s_plasticite` ne sont pas lisibles par graine appariée, ou si I8 échoue, **ou si à n = 16 l'IC de `I_s` contient zéro avec borne supérieure inférieure à l'écart cherché** ⇒ le fil composition rejeu × SI est **clos définitivement** (quatrième échec : 179–181 écarté, 183 clos, 184 constate la même cause), et la mission suivante ouvre un front neuf. Aucune dérogation.
+
+  ### Hors périmètre
+
+  Nouveaux mécanismes (ni OGD, ni cascade multi-états), benchmarks externes, dépenses externes, modification des bancs certifiés, réutilisation d'un artefact du cycle 183 comme plan 2×2, tout recalcul de `I_s` sur des moyennes non appariées.
+
+  ### Ce que vous avez à faire
+
+  1. `proposer_hypothese` avant tout développement.
+  2. `decrire_experience` sur tout script de `banc/` réutilisé ; ne supposer aucun paramètre depuis son nom. Ne pas réutiliser `banc_quatre_bras.py` (pas de bras `si`, `--a` non lu).
+  3. Soumettre avec contrat complet (10 points) : `cellule_id`, `seed`, `old_mse_brut`, `new_mse_brut`, `I_s`, `I_s_plasticite`, `budget_etat_rejeu`, `budget_etat_si`, `budget_etat_total`, `max_abs_LMB_Omega_dW` dans `metriques` ; cellule 00 en témoin.
+  4. Relire `lire_resultats(..., par_graine=true)` : vérifier **64 lignes** (4 cellules × 16 graines) dans **un seul** artefact, la présence de `seed`, `I_s`, `I_s_plasticite` et des huit `*_mse_brut` ; tout recalcul cite ses quatre valeurs d'entrée (R204).
+  5. Vérifier I8(b) par `lire_resultats(..., voir_code=true)`.
+  6. Rapporter dossier et SHA256 du manifeste ; statuer VALID/INVALID avant toute interprétation.
+  7. Écrire `I_s`, `I_s_plasticite`, leurs ET et la borne de puissance, puis la décision P1 au format canonique.
+
+  ### Contraintes
+
+  Quota de développement : 1 soumission principale + au plus 2 corrections techniques. Aucune nouvelle hypothèse hors celle de l'étape 1. Citer chaque résultat avec sa validité (`EXPERIMENT_VALID` seul citable comme fait). Proposition 500–9500 caractères, titres `###`, question en citation `>`.
+forum:
+  tours: 8
+  temperature: 0.8
+  max_tokens_reponse: 6000
+  max_allers_retours_outils: 16
+  cout_max_session_eur: 2.5
+  rapport:
+    mode: ecraser
+  synthese:
+    active: false
+    modele: gpt-oss-120b
+    modele_redacteur: deepseek
+  recharger_invites: false
+  outils_experimentaux: true
+  dev_agent:
+    type: opencode
+    provider: deepseek
+    modele: deepseek-v4-pro
+  budget_dev_agent_usd: 0.5
+  dev_agent_timeout_s: 1800  # relevé 900->1800 le 30/11 (076 : dev agent tué à 900s en pleine exploration, step 37)
+  max_echecs_infra: 2  # arrêt automatique de la session au 2e échec d infrastructure (timeout/absence de code dev agent), 30/11
+  injecter_enseignements: true
+  # --- Correctif 014f (20/11/2026) : protections mécaniques de la mission 014.
+  # Mur du contrat : 6/6 soumissions de 014e sans contrat valide, donc 0
+  # expérience vérifiable possible. Trou « instructions vides » : la
+  # soumission #2 de 014e est partie sans tâche, le dev agent a recopié la
+  # #1 octet pour octet. Anti-dispersion : 133 hypothèses reformulées en
+  # 014e malgré l'interdiction en prose. Les trois clés ne s'appliquent
+  # qu'à CE thème (config par thème) — les autres thèmes gardent l'ancien
+  # comportement (recherche-ia et son cron du lundi notamment).
+  contrat_obligatoire: false
+  # 014g (20/11/2026) : le contrat canonique REMPLACE tout contrat
+  # fourni par l'agent — en 014f les contrats agents valides en forme
+  # étaient incohérents avec le script du dev agent (--mem vs --witness,
+  # poids t/o/u jamais modifiés) → 2× EXPERIMENT_INVALID.
+  max_soumissions_developpement: 6
+  inventaire_experiences: true
+  couverture_preuves:
+    requise: false
+  resoudre_inference: true
+  synthese_reconciliation: true
+  contrat_impose: false
+  lire_resultats: true
+  lire_archives: true
+  mettre_a_jour_synthese: true
+  mettre_a_jour_programme: true
+  sonde_execution: true
+  corriger_banc: true
+  superviseur:
+    actif: true
+    modele: deepseek
+    prompt: prompts-002/superviseur.txt
+    periode: 1
+    max_tokens: 8192  # 30/11 : défaut 2500 tronquait la réécriture des synthèses → retry aveugle (17 appels) ; 8192 = plafond sortie deepseek-chat, doc complet + marge
+  soumettre_obligatoire: true
+  arret_precoce_designation: false  # 01/12 : arrêt précoce mécanique des désignations (tours adaptatifs)
+  extension_etude: true  # 01/12 : extension bornée des études (+4 tours max)
+  interdire_proposer_hypothese: false
+  # Contrat canonique = transcription mécanique de « L'expérience exigée »
+  # de la mission (2 phases + table mémoire gelée + 5 témoins appariés).
+  # Appliqué automatiquement quand l'agent ne fournit pas de contrat ;
+  # validé par valider_contrat au démarrage (refus = incident affiché).
+  contrat_canonique:
+    phenomene: "L'apprentissage d'une table mémoire clé-valeur W en phase 1 est-il protégé contre l'oubli catastrophique pendant la phase 2 (apprentissage de nouvelles paires) ?"
+    variables_manipulees:
+      - nom: a
+        valeurs: [0.0, 1.0]
+    variables_controlees:
+      - "graine identique entre témoins (3 graines par condition)"
+    phases:
+      - nom: phase1
+        poids_concernes: ["W"]
+      - nom: memoire
+      - nom: phase2
+        poids_concernes: ["W"]
+      - nom: evaluation
+    # « vraie » en premier : c'est le DEFAULT transmis au dev agent — les
+    # exécutions de contraste a=0.0/a=1.0 tournent avec ce default, le
+    # contraste en a s'établit donc sur la mémoire vraie.
+    temoins:
+      - {nom: "Témoin vraie", parametre: temoin, valeur: vraie}
+      - {nom: "Témoin sans_memoire", parametre: temoin, valeur: sans_memoire}
+      - {nom: "Témoin permutee", parametre: temoin, valeur: permutee}
+      - {nom: "Témoin non_selective", parametre: temoin, valeur: non_selective}
+      - {nom: "Témoin nouveaux", parametre: temoin, valeur: nouveaux}
+      - {nom: "Témoin memoire_seule", parametre: temoin, valeur: memoire_seule}
+    metriques:
+      - {nom: old_mse_phase1, moment: apres_phase1}
+      - {nom: old_mse, moment: apres_phase2}
+      - {nom: new_mse, moment: apres_phase2}
+    predictions_falsifiables:
+      - "Si la mémoire est protégée, old_mse reste proche de old_mse_phase1 quelle que soit la valeur de a."
+      - "Sans protection, old_mse croît fortement avec a."
+    criteres_validite:
+      - "Les 5 témoins exécutés avec graines appariées"
+      - "Phases attestées dans l'ordre déclaré"
+    criteres_soutien:
+      - "old_mse reste bas après phase2 pour toutes les valeurs de a"
+    criteres_refutation:
+      - "old_mse croît avec a"
+    criteres_ouverte:
+      - "Résultat ambigu (gain non monotone en a)"
+    archive_predictions: true
+integrite_modele:
+  # Mission 024bis : reprise 024 — décision P1 par contrastes sur le
+  # banc neuro (exécutions sans contrat, I6), mode scientifique.
+  gate:
+    propositions: [P1]
+  actif: true
+  max_tokens_modele_canonique: 1200
+  max_controles_injectes: 5
+  construction_llm: false
+  arbitre_llm: true
+  modele_arbitre: gpt-oss-120b
+  degrade_autorise: true
+contexte:
+  max_history_messages: 5
+  max_tokens_resume_tour: 800
+  max_tokens_memoire_longue: 2500
+  context_warning_threshold: 20000
+  fichier_memoire_longue: memoire_longue.md
+  modele_memoire_longue: deepseek
+memoire:
+  fichier: memoire.json
+  verifications: verifications.json
+  invitations: invitations.json
+  limite_resume: 15
+logs:
+  appels_api: logs/appels_api.jsonl
+  recherche_web: logs/recherche_web.jsonl
+  context_warnings: logs/context_warnings.log
+tavily:
+  api_key_env: TAVILY_API_KEY
+  max_resultats: 5
+  max_recherches_par_agent_tour: 2
+  cout_par_recherche_usd: 0.008
+validation_invitations:
+  verification_url_obligatoire: true
+  cout_max_par_appel_eur: 0.05
+  taux_usd_eur: 0.92
+  estimation_tokens_contexte: 12000
+  estimation_tokens_reponse: 2000
+  liste_noire:
+  - gpt-5-preview
+  plafond_agents: 15
+  bornage_mission: true
+fournisseurs:
+  sans_cle:
+    pollinations:
+      base_url: https://text.pollinations.ai/openai
+      priorite: 1
+      min_intervalle_s: 16
+  avec_cle:
+    groq:
+      base_url: https://api.groq.com/openai/v1
+      api_key_env: GROQ_API_KEY
+      priorite: 1
+      sonde_modele: openai/gpt-oss-120b
+    mistral:
+      base_url: https://api.mistral.ai/v1
+      api_key_env: MISTRAL_API_KEY
+      priorite: 2
+      sonde_modele: mistral-small-latest
+    deepseek:
+      base_url: https://api.deepseek.com
+      api_key_env: DEEPSEEK_API_KEY
+      priorite: 3
+      sonde_modele: deepseek-chat
+    together:
+      base_url: https://api.together.xyz/v1
+      api_key_env: TOGETHER_API_KEY
+      priorite: 4
+      sonde_modele: Qwen/Qwen3.5-9B
+    fireworks:
+      base_url: https://api.fireworks.ai/inference/v1
+      api_key_env: FIREWORKS_API_KEY
+      priorite: 5
+      sonde_modele: accounts/fireworks/models/gpt-oss-120b
+modeles:
+  gpt-oss-120b:
+    # 23/11/2026 : groq RETIRÉ de cette chaîne. Son plafond TPM est de 8 000
+    # alors que nos prompts font 11 000 à 35 000 tokens (mesuré sur les
+    # journaux) : tout appel groq était structurellement impossible (413).
+    # Together sert le MÊME modèle au même tarif (0.15/0.60), contexte 131k,
+    # sans plafond — vérifié à 21 134 tokens avec function-calling.
+    connecteurs:
+    - fournisseur: together
+      modele_id: openai/gpt-oss-120b
+    - fournisseur: deepseek
+      modele_id: deepseek-chat
+    - fournisseur: together
+      modele_id: zai-org/GLM-5.3-Flash
+  deepseek:
+    connecteurs:
+    - fournisseur: deepseek
+      modele_id: deepseek-chat
+    - fournisseur: together
+      modele_id: Qwen/Qwen3.5-9B
+    - fournisseur: together
+      modele_id: zai-org/GLM-5.3-Flash
+  mistral:
+    connecteurs:
+    - fournisseur: mistral
+      modele_id: mistral-small-latest
+    - fournisseur: pollinations
+      modele_id: openai
+  qwen-3:
+    connecteurs:
+    - fournisseur: together
+      modele_id: Qwen/Qwen3.5-9B
+    - fournisseur: deepseek
+      modele_id: deepseek-chat
+    - fournisseur: together
+      modele_id: zai-org/GLM-5.3-Flash
+  # 4e famille (23/11/2026) : lignée Zhipu, distincte des trois autres.
+  # 0.15/0.50 $ par Mtok, contexte 1 M, vérifiée à 36 574 tokens avec outils.
+  # Sert de secours partout et reste disponible pour un agent recruté.
+  glm-5:
+    connecteurs:
+    - fournisseur: together
+      modele_id: zai-org/GLM-5.3-Flash
+    - fournisseur: deepseek
+      modele_id: deepseek-chat
+    - fournisseur: together
+      modele_id: Qwen/Qwen3.5-9B
+  gemma-3:
+    connecteurs:
+    - fournisseur: together
+      modele_id: google/gemma-3-27b-it
+    - fournisseur: pollinations
+      modele_id: openai
+  phi-4:
+    connecteurs:
+    - fournisseur: fireworks
+      modele_id: accounts/fireworks/models/phi-4
+    - fournisseur: pollinations
+      modele_id: openai
+cout_par_million_tokens:
+  glm-5: { entree: 0.15, sortie: 0.50 }   # zai-org/GLM-5.3-Flash chez Together, tarif lu dans /v1/models le 23/11/2026
+  gpt-oss-120b:
+    entree: 0.15
+    sortie: 0.6
+  deepseek:
+    entree: 0.33
+    sortie: 0.99
+  mistral:
+    entree: 0.1
+    sortie: 0.3
+  qwen-3:
+    entree: 0.2
+    sortie: 0.6
+  gemma-3:
+    entree: 0.0
+    sortie: 0.0
+  phi-4:
+    entree: 0.07
+    sortie: 0.14
+agents:
+# 22/11/2026 — DIVERSITÉ DES MODÈLES : une famille différente par agent.
+# Avant, 2 agents sur 3 partageaient gpt-oss-120b via groq/fireworks : la
+# mission 024 a perdu 56 appels sur 113 (groq TPM 8000 dépassé, fireworks 404)
+# et deepseek a porté la session seul — monoculture de fait. Un seul agent
+# reste sur groq, ce qui divise d'autant la pression TPM.
+- nom: Documentaliste
+  role: Documentaliste scientifique
+  modele: qwen-3
+  prompt: prompts-002/documentaliste.txt
+  connecteurs:
+  - together
+  - deepseek
+- nom: Concepteur
+  role: Concepteur scientifique
+  modele: deepseek
+  prompt: prompts-002/concepteur.txt
+  connecteurs:
+  - deepseek
+  - together
+- nom: Critique
+  role: Critique scientifique
+  modele: deepseek
+  prompt: prompts-002/critique.txt
+  connecteurs:
+  - together
+  - deepseek

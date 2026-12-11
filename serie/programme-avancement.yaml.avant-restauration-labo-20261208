@@ -1,0 +1,19 @@
+# Étape 2 — ASSEMBLAGES (07/12/2026, feuille de route de la mission 173).
+# Axes = les compositions planifiées par le labo ; objectif = le sien (N=1).
+# 08/12/2026 (bascule programmée, décision Christophe) : si la mission 191 ne
+# tranche pas la composition 1 (verdict enregistré), la composition 2 passe
+# priorité 1 — la composition 1 RESTE OUVERTE dans la matrice (elle pourra
+# redevenir prioritaire si un élément nouveau le justifie : instrument réparé,
+# acquis) ; la bascule change l'ordre, jamais elle ne ferme.
+phase: "Étape 2 — assemblages de mécanismes certifiés (feuille 173, objectif N=1 ; bascule programmée 191 → composition 2)"
+objectif_experiences: 120
+axes:
+  - nom: "Composition 1 — rejeu contingent × importance (priorité 1, principe fort van de Ven 2020)"
+    type: composition
+    statut: ouvert
+    verdict: "Banc neuf requis (309/310 hors banc/, métrique de rétention mal placée — R191) ; question : à budget 552 scalaires égaux, la composition bat-elle le rejeu seul ? Critère bidirectionnel avec sortie de matrice par équivalence (feuille 173). Bascule programmée : si la 191 ne tranche pas, priorité 1 passe à la composition 2 — CET AXE RESTE OUVERT."
+  - nom: "Composition 2 — KV × rejeu (priorité 2, principe faible CLS)"
+    type: composition
+    statut: ouvert
+    verdict: "Banc neuf, métrique post-fusion obligatoire ; bascule programmée (08/12) : devient priorité 1 si la 191 ne tranche pas la composition 1. Banc factoriel réutilisable fourni par l'opérateur : banc_factoriel_composition.py (bras rejeu_kv)."
+# objectif_atteint: "poser cette clé quand 1 composition est TRANCHÉE — l'enchaîneur arrêtera la chaîne (point opérateur, stratégie suivante)."

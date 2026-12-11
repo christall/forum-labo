@@ -1,0 +1,7 @@
+Reproduction de C8 (12 graines) :
+  cd /home/ubuntu/forum-themes/labo-autonome/etudes/c8-20261120
+  python3 c8_evaluation.py --graines 12 --sortie c8_resultats.json
+  python3 -m unittest test_c8_jouets
+Références de l'expérience 67 (originales) :
+  experiences_labo/dev-20261120-082114/sortie/metrics.json
+  experiences_labo/dev-20261120-082114/sortie/_candidat.py

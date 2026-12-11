@@ -1,0 +1,61 @@
+phase: "Composition 1 close (interaction rejeu×SI estimée sur 329, conditionnelle au régime d'acquisition) ; composition 2 priorité 1 ; proposition 199 écrite, novelty-check non sourcé (9e session)"
+objectif_experiences: 120
+axes:
+  - nom: "Composition 1 — rejeu contingent × importance paramétrique ancrée (SI)"
+    type: question
+    statut: clos
+    verdict: "Verdict ENREGISTRÉ en 198 sur la COMPOSITION : relecture par graine de 329 (EXPERIMENT_VALID, témoin principal, 60/64 lignes) — I_s_cellule positive 16/16 graines (0.0437–0.8027, moyenne +0.3876) ; I_s_new_cellule de signe mixte (10+/6−, moyenne +0.0498) ⇒ interaction CONDITIONNELLE au régime d'acquisition ; effet net INDÉTERMINÉ (O4), incertitude inter-graines non calculée."
+    sous_axes:
+      - nom: "191-A — banc neuf à grille bouclée réalisable (4 cellules × 16 graines) ?"
+        statut: clos
+        verdict: "OUI — VALIDÉ en 191 (exp. 324) : I1, I4, I8 satisfaits, I2 formellement ; old_mse_brut ∈ [0.042008 ; 1.565021] sur 60 lignes relues, les quatre cellules produisent des modèles distincts."
+      - nom: "191-B — I_s est-elle calculée sur les quatre cellules de la graine ?"
+        statut: clos
+        verdict: "NON — RÉFUTÉ en 191 : I_s constante sur les quatre cellules d'une graine alors que les entrées varient. 197 : ligne fautive LOCALISÉE — liste_I_s / liste_I_s_corrige accumulées HORS de la boucle cellule (code exécuté, fenêtre 8000–11768)."
+      - nom: "191-C — correction de désappariement (I5) et plancher de bruit (I9) opérants ?"
+        statut: clos
+        verdict: "NON — RÉFUTÉ : decal_term ≡ 0 et I_s_corrige ≡ I_s sur 64 lignes ⇒ ni (a) ni (b) de I5 n'est exécutée ; I9 sans référent. Clos comme non exécuté, non comme non mesurable."
+      - nom: "196-A — les primaires de 324 vivent-elles et SI agit-il ?"
+        statut: clos
+        verdict: "OUI — VALIDÉ en 196 : old_mse_brut et new_mse varient avec les DEUX facteurs à graine fixée (seed 0 : 0.7687/0.2953/0.1723/0.2301 ; seed 8 : 1.1593/0.4126/0.0664/0.2142) ; SI améliore old_mse_brut à rejeu=0, le dégrade à rejeu=1. Budgets vivants (si 17/0, rejeu 56/0)."
+      - nom: "197-A — la dérivation de la double différence est-elle en cause ?"
+        statut: clos
+        verdict: "NON — RÉFUTÉ en 197 par le banc 329 (EXPERIMENT_VALID) : formule standard dans le code exécuté, arithmétique reproduite (seed 0 : 0.531231 ; seed 12 : 0.043654), primaires vivantes ×4 cellules, témoin figee non tautologique (−0.007431)."
+      - nom: "198-A — l'interaction rejeu×SI est-elle estimée, et avec quel statut ?"
+        statut: clos
+        verdict: "OUI — VALIDÉ en 198 par relecture par graine de 329 : I_s_cellule positive 16/16 (0.0437–0.8027) en rétention, I_s_new_cellule de signe mixte (10+/6−) en acquisition ⇒ « interaction conditionnelle au régime d'acquisition ». Statuts « NON MESURÉE » et « inapte » RÉFUTÉS : l'interaction est estimée, seule son incertitude inter-graines n'est pas calculée."
+  - nom: "Composition 2 — KV × rejeu (priorité 1 par bascule du 08/12)"
+    type: question
+    statut: ouvert
+    verdict: "Banc neuf, métrique post-fusion obligatoire ; bascule (Christophe 08/12) : priorité 1 dès que la composition 1 cesse d'être prioritaire — condition désormais remplie (composition 1 close en 198). Acquis 193/194 sur 325/326 (VALID) : facteur KV sans effet mesurable sur les primaires de 325 ; old_mse_fusion de 325 = injection d'oracle de A ; I_s_fusion et I_s_brut constantes. Aucune composition tranchée."
+  - nom: "Chantier — discipline d'instrument des métriques dérivées"
+    type: chantier
+    statut: en_cours
+    verdict: "Règle née en 191 : un contrat vérifié n'empêche pas une métrique dérivée morte. 196 : trois critères mécanisables. 197 : critère AMENDÉ — la constance ×4 cellules à graine fixée n'est PAS une preuve de mort. 198 : le critère de clôture « étendue inter-cellules non nulle » est RÉFUTÉ (une double différence 2×2 n'a qu'une valeur par graine) ; critère correct = identité dérivée↔arithmétique par graine + variance inter-graines. Toujours non acté dans un contrat exécuté."
+    sous_axes:
+      - nom: "191/196 — énoncé des trois critères mécanisables de vie d'une dérivée"
+        statut: clos
+        verdict: "ÉNONCÉ — acquis 196 : (i) interaction calculée dans le code exécuté sur les primaires ; (ii) test de vie en précondition ; (iii) rétention et acquisition rapportées ensemble."
+      - nom: "197 — réfutation du test de vie tel qu'énoncé (constance ×4 cellules ≠ mort)"
+        statut: clos
+        verdict: "RÉFUTÉ en 197 : sur 329, I_s_cellule est identique ×4 cellules à graine fixée ALORS QUE la formule est correcte et l'arithmétique reproduite ⇒ constance ×4 cellules = signature d'une dérivée calculée par graine, pas d'une métrique morte."
+      - nom: "198 — réfutation du critère « étendue inter-cellules non nulle » et critère correct"
+        statut: clos
+        verdict: "RÉFUTÉ en 198 : exiger une étendue inter-cellules non nulle déclarerait MORT un banc correct (double différence 2×2 = une valeur par graine ; seed 0 : 0.531231 reproduit). Critère correct retenu : identité dérivée↔arithmétique par graine (satisfaite par 329) + variance INTER-GRAINES (0.0437–0.8027)."
+      - nom: "Discipline actée dans un contrat EXÉCUTÉ (auto-test de vie en précondition)"
+        statut: ouvert
+        verdict: "Aucun contrat exécuté à ce jour n'implémente l'auto-test de vie en précondition ; le critère amendé (198) n'est pas encore gravé dans un banc."
+  - nom: "Chantier — désignation de la suite et novelty-check sourcé"
+    type: chantier
+    statut: en_cours
+    verdict: "Verdict ENREGISTRÉ en 196, CONFIRMÉ en 197 et 198 : I2 (novelty-check sourcé) NON SATISFAIT — quota web épuisé pour la 9e session consécutive (16 incidents en 198), ressources tracées mais lu=false, non citables ; Kirkpatrick PNAS reste [URL_NON_CONFIRMEE]. I3 désormais SATISFAIT — proposition 199 écrite et complète (première depuis 195). P1 = NON_CONCLUANTE en 198 (LIVRABLE_HOLD, blocage infi-8-livrable-1/-2/-3). Risque SYNERgy 2022 (O1) non levé."
+    sous_axes:
+      - nom: "196/197 — échec répété de la désignation pure (proposition non écrite)"
+        statut: clos
+        verdict: "ÉNONCÉ en 197 : deux désignations pures consécutives (196, 197) sans livrable lançable ; I3 non satisfait, P1 NON_CONCLUANTE à chaque fois."
+      - nom: "198 — proposition 199 écrite et complète (I3 satisfait)"
+        statut: clos
+        verdict: "FAIT en 198 : proposition 199 rédigée (marqueurs d'encadrement, sections au format du parseur, question exacte en citation, invariants numérotés, phrase de finalité I5) ; jugée SOUTENUE trois fois dans le cheminement, décision finale NON_CONCLUANTE pour le seul motif du novelty-check non sourcé."
+      - nom: "Novelty-check sourcé (I2) obtenu par recherche web"
+        statut: ouvert
+        verdict: "NON SATISFAIT à ce jour : 9 sessions consécutives sans une seule recherche web aboutie (quota Tavily) ; aucune ressource [SOURCE_LUE]/[CLAIM_SUPPORTE] obtenue en 198."

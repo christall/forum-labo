@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 460">
+<rect width="100%" height="100%" fill="#1e252d"/>
+<text x="60" y="32" fill="#efefef" font-size="17">Courbes d apprentissage comparées sous p002 — v002 (LRU) vs v003 (éviction par fréquence)</text>
+<text x="60" y="50" fill="#9c9c9c" font-size="12">protocole p002 : capacité 12, 5 tâches, rejeu planifié de la tâche 1 aux étapes 2-3 — mesures bwrap réelles</text>
+<line x1="60" y1="70" x2="78" y2="70" stroke="#338ced" stroke-width="3"/>
+<text x="84" y="74" fill="#efefef" font-size="13">v002 (LRU)</text>
+<line x1="190" y1="70" x2="208" y2="70" stroke="#e76624" stroke-width="3"/>
+<text x="214" y="74" fill="#efefef" font-size="13">v003 (fréquence)</text>
+<rect x="60" y="90" width="270" height="330" rx="6" fill="none" stroke="#3a4350" stroke-width="1.5"/>
+<text x="70" y="110" fill="#efefef" font-size="13">Rétention de la tâche RÉPÉTÉE (tâche 1)</text>
+<line x1="100" y1="420.0" x2="300" y2="420.0" stroke="#2a323d" stroke-width="1"/>
+<text x="90" y="424.0" fill="#9c9c9c" font-size="10" text-anchor="end">0</text>
+<line x1="100" y1="352.5" x2="300" y2="352.5" stroke="#2a323d" stroke-width="1"/>
+<text x="90" y="356.5" fill="#9c9c9c" font-size="10" text-anchor="end">25</text>
+<line x1="100" y1="285.0" x2="300" y2="285.0" stroke="#2a323d" stroke-width="1"/>
+<text x="90" y="289.0" fill="#9c9c9c" font-size="10" text-anchor="end">50</text>
+<line x1="100" y1="217.5" x2="300" y2="217.5" stroke="#2a323d" stroke-width="1"/>
+<text x="90" y="221.5" fill="#9c9c9c" font-size="10" text-anchor="end">75</text>
+<line x1="100" y1="150.0" x2="300" y2="150.0" stroke="#2a323d" stroke-width="1"/>
+<text x="90" y="154.0" fill="#9c9c9c" font-size="10" text-anchor="end">100</text>
+<text x="100.0" y="412.0" fill="#9c9c9c" font-size="10" text-anchor="middle">1</text>
+<text x="150.0" y="412.0" fill="#9c9c9c" font-size="10" text-anchor="middle">2</text>
+<text x="200.0" y="412.0" fill="#9c9c9c" font-size="10" text-anchor="middle">3</text>
+<text x="250.0" y="412.0" fill="#9c9c9c" font-size="10" text-anchor="middle">4</text>
+<text x="300.0" y="412.0" fill="#9c9c9c" font-size="10" text-anchor="middle">5</text>
+<line x1="150.0" y1="150.0" x2="200.0" y2="150.0" stroke="#338ced" stroke-width="2"/>
+<line x1="200.0" y1="150.0" x2="250.0" y2="150.0" stroke="#338ced" stroke-width="2"/>
+<line x1="250.0" y1="150.0" x2="300.0" y2="420.0" stroke="#338ced" stroke-width="2"/>
+<circle cx="150.0" cy="150.0" r="3.5" fill="#338ced"/>
+<circle cx="200.0" cy="150.0" r="3.5" fill="#338ced"/>
+<circle cx="250.0" cy="150.0" r="3.5" fill="#338ced"/>
+<circle cx="300.0" cy="420.0" r="3.5" fill="#338ced"/>
+<text x="306.0" y="414.0" fill="#efefef" font-size="11">0%</text>
+<line x1="150.0" y1="150.0" x2="200.0" y2="150.0" stroke="#e76624" stroke-width="2"/>
+<line x1="200.0" y1="150.0" x2="250.0" y2="150.0" stroke="#e76624" stroke-width="2"/>
+<line x1="250.0" y1="150.0" x2="300.0" y2="150.0" stroke="#e76624" stroke-width="2"/>
+<circle cx="150.0" cy="150.0" r="3.5" fill="#e76624"/>
+<circle cx="200.0" cy="150.0" r="3.5" fill="#e76624"/>
+<circle cx="250.0" cy="150.0" r="3.5" fill="#e76624"/>
+<circle cx="300.0" cy="150.0" r="3.5" fill="#e76624"/>
+<text x="306.0" y="144.0" fill="#efefef" font-size="11">100%</text>
+<rect x="355" y="90" width="270" height="330" rx="6" fill="none" stroke="#3a4350" stroke-width="1.5"/>
+<text x="365" y="110" fill="#efefef" font-size="13">Acquisition de la tâche courante</text>
+<line x1="395" y1="420.0" x2="595" y2="420.0" stroke="#2a323d" stroke-width="1"/>
+<text x="385" y="424.0" fill="#9c9c9c" font-size="10" text-anchor="end">0</text>
+<line x1="395" y1="352.5" x2="595" y2="352.5" stroke="#2a323d" stroke-width="1"/>
+<text x="385" y="356.5" fill="#9c9c9c" font-size="10" text-anchor="end">25</text>
+<line x1="395" y1="285.0" x2="595" y2="285.0" stroke="#2a323d" stroke-width="1"/>
+<text x="385" y="289.0" fill="#9c9c9c" font-size="10" text-anchor="end">50</text>
+<line x1="395" y1="217.5" x2="595" y2="217.5" stroke="#2a323d" stroke-width="1"/>
+<text x="385" y="221.5" fill="#9c9c9c" font-size="10" text-anchor="end">75</text>
+<line x1="395" y1="150.0" x2="595" y2="150.0" stroke="#2a323d" stroke-width="1"/>
+<text x="385" y="154.0" fill="#9c9c9c" font-size="10" text-anchor="end">100</text>
+<text x="395.0" y="412.0" fill="#9c9c9c" font-size="10" text-anchor="middle">1</text>
+<text x="445.0" y="412.0" fill="#9c9c9c" font-size="10" text-anchor="middle">2</text>
+<text x="495.0" y="412.0" fill="#9c9c9c" font-size="10" text-anchor="middle">3</text>
+<text x="545.0" y="412.0" fill="#9c9c9c" font-size="10" text-anchor="middle">4</text>
+<text x="595.0" y="412.0" fill="#9c9c9c" font-size="10" text-anchor="middle">5</text>
+<line x1="395.0" y1="150.0" x2="445.0" y2="150.0" stroke="#338ced" stroke-width="2"/>
+<line x1="445.0" y1="150.0" x2="495.0" y2="150.0" stroke="#338ced" stroke-width="2"/>
+<line x1="495.0" y1="150.0" x2="545.0" y2="150.0" stroke="#338ced" stroke-width="2"/>
+<line x1="545.0" y1="150.0" x2="595.0" y2="150.0" stroke="#338ced" stroke-width="2"/>
+<circle cx="395.0" cy="150.0" r="3.5" fill="#338ced"/>
+<circle cx="445.0" cy="150.0" r="3.5" fill="#338ced"/>
+<circle cx="495.0" cy="150.0" r="3.5" fill="#338ced"/>
+<circle cx="545.0" cy="150.0" r="3.5" fill="#338ced"/>
+<circle cx="595.0" cy="150.0" r="3.5" fill="#338ced"/>
+<text x="601.0" y="144.0" fill="#efefef" font-size="11">100%</text>
+<line x1="395.0" y1="150.0" x2="445.0" y2="150.0" stroke="#e76624" stroke-width="2"/>
+<line x1="445.0" y1="150.0" x2="495.0" y2="150.0" stroke="#e76624" stroke-width="2"/>
+<line x1="495.0" y1="150.0" x2="545.0" y2="420.0" stroke="#e76624" stroke-width="2"/>
+<line x1="545.0" y1="420.0" x2="595.0" y2="420.0" stroke="#e76624" stroke-width="2"/>
+<circle cx="395.0" cy="150.0" r="3.5" fill="#e76624"/>
+<circle cx="445.0" cy="150.0" r="3.5" fill="#e76624"/>
+<circle cx="495.0" cy="150.0" r="3.5" fill="#e76624"/>
+<circle cx="545.0" cy="420.0" r="3.5" fill="#e76624"/>
+<circle cx="595.0" cy="420.0" r="3.5" fill="#e76624"/>
+<text x="601.0" y="414.0" fill="#efefef" font-size="11">0%</text>
+<rect x="650" y="90" width="270" height="330" rx="6" fill="none" stroke="#3a4350" stroke-width="1.5"/>
+<text x="660" y="110" fill="#efefef" font-size="13">Rétention moyenne (tâches antérieures)</text>
+<line x1="690" y1="420.0" x2="890" y2="420.0" stroke="#2a323d" stroke-width="1"/>
+<text x="680" y="424.0" fill="#9c9c9c" font-size="10" text-anchor="end">0</text>
+<line x1="690" y1="352.5" x2="890" y2="352.5" stroke="#2a323d" stroke-width="1"/>
+<text x="680" y="356.5" fill="#9c9c9c" font-size="10" text-anchor="end">25</text>
+<line x1="690" y1="285.0" x2="890" y2="285.0" stroke="#2a323d" stroke-width="1"/>
+<text x="680" y="289.0" fill="#9c9c9c" font-size="10" text-anchor="end">50</text>
+<line x1="690" y1="217.5" x2="890" y2="217.5" stroke="#2a323d" stroke-width="1"/>
+<text x="680" y="221.5" fill="#9c9c9c" font-size="10" text-anchor="end">75</text>
+<line x1="690" y1="150.0" x2="890" y2="150.0" stroke="#2a323d" stroke-width="1"/>
+<text x="680" y="154.0" fill="#9c9c9c" font-size="10" text-anchor="end">100</text>
+<text x="690.0" y="412.0" fill="#9c9c9c" font-size="10" text-anchor="middle">1</text>
+<text x="740.0" y="412.0" fill="#9c9c9c" font-size="10" text-anchor="middle">2</text>
+<text x="790.0" y="412.0" fill="#9c9c9c" font-size="10" text-anchor="middle">3</text>
+<text x="840.0" y="412.0" fill="#9c9c9c" font-size="10" text-anchor="middle">4</text>
+<text x="890.0" y="412.0" fill="#9c9c9c" font-size="10" text-anchor="middle">5</text>
+<line x1="740.0" y1="150.0" x2="790.0" y2="150.0" stroke="#338ced" stroke-width="2"/>
+<line x1="790.0" y1="150.0" x2="840.0" y2="240.0" stroke="#338ced" stroke-width="2"/>
+<line x1="840.0" y1="240.0" x2="890.0" y2="285.0" stroke="#338ced" stroke-width="2"/>
+<circle cx="740.0" cy="150.0" r="3.5" fill="#338ced"/>
+<circle cx="790.0" cy="150.0" r="3.5" fill="#338ced"/>
+<circle cx="840.0" cy="240.0" r="3.5" fill="#338ced"/>
+<circle cx="890.0" cy="285.0" r="3.5" fill="#338ced"/>
+<text x="896.0" y="279.0" fill="#efefef" font-size="11">50%</text>
+<line x1="740.0" y1="150.0" x2="790.0" y2="150.0" stroke="#e76624" stroke-width="2"/>
+<line x1="790.0" y1="150.0" x2="840.0" y2="150.0" stroke="#e76624" stroke-width="2"/>
+<line x1="840.0" y1="150.0" x2="890.0" y2="217.5" stroke="#e76624" stroke-width="2"/>
+<circle cx="740.0" cy="150.0" r="3.5" fill="#e76624"/>
+<circle cx="790.0" cy="150.0" r="3.5" fill="#e76624"/>
+<circle cx="840.0" cy="150.0" r="3.5" fill="#e76624"/>
+<circle cx="890.0" cy="217.5" r="3.5" fill="#e76624"/>
+<text x="896.0" y="211.5" fill="#efefef" font-size="11">75%</text>
+</svg>
