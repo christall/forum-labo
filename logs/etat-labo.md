@@ -1,10 +1,10 @@
 # État du laboratoire autonome (watchdog, toutes les 10 min)
-Dernier passage : 2026-12-11 08:30:01 UTC
+Dernier passage : 2026-12-11 08:40:01 UTC
 
 ## État courant
-- Boucle : **EN COURS**
+- Boucle : **EN PAUSE — pas de rapport exploitable.**
 - Dernière mission : 258
-- Dernier verdict : P1 {'P1': 'SOUTENUE'} | gate LIVRABLE_REJECTED | coût 1.1119 USD
+- Dernier verdict : P1 {'P1': 'SOUTENUE'} | gate LIVRABLE_HOLD | coût 0.9063 USD
 - Budget série : 0.00 / 10.00 USD
 - Dernier gate_final : LIVRABLE_HOLD — inference_validation : inférence(s) opérationnelle(s) non résolue(s) : infi-8-livrable-1
 

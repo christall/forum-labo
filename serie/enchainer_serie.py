@@ -57,7 +57,12 @@ VERDICTS_VALIDES = {"SOUTENUE", "REFUTEE", "NON_CONCLUANTE", "NON_TESTEE",
 SECTIONS_ETAT_PROGRAMME = ("## Avancement du programme",
                            "## Mémoire (état cumulé")
 ARGS_SERIE = None
-RE_ARRET = re.compile(r"\bDECISION\s+ARRET\s*[:=–—]\s*(.{0,200})", re.I)
+# 11/12/2026 (faux positif, arrêt indu de la boucle après la 258) : une
+# proposition citait « DECISION ARRET » dans une consigne (« ne doit pas
+# boucler si le quota est épuisé ») et l'extracteur l'a pris pour une
+# décision de session. Une décision d'arrêt s'écrit SUR SA PROPRE LIGNE
+# (comme les DECISION P1) : match en début de ligne uniquement.
+RE_ARRET = re.compile(r"^DECISION\s+ARRET\s*[:=–—]\s*(.{0,200})", re.I | re.M)
 RE_STATUS = re.compile(r"FINAL_STATUS = \*\*(\w+)\*\*")
 RE_COUT = re.compile(
     r"\|\s*\*{0,2}Total session\*{0,2}\s*\|[^|]*\|"

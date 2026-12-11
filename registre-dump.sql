@@ -1122,6 +1122,7 @@ INSERT INTO "hypotheses" VALUES(445,257,'Sur le prototype memoire-test (référe
 INSERT INTO "hypotheses" VALUES(446,257,'L''échec « tuple index out of range » du banc 351 se produit dans le PREMIER appel de l''interface canonique — code_proto.creer(dim, dim) — et non dans etat_vers/etat_depuis/repondre : un échelon 0 qui tente chaque appel séparément avec traceback complet localisera l''erreur dans creer (ligne de levée dans code_proto, pas dans le banc), et etat_vers/etat_depuis/repondre ne pourront être exercés qu''après un retour de creer.',NULL,'proposee',NULL,'2026-12-10 14:37:52','forum');
 INSERT INTO "hypotheses" VALUES(447,257,'Sous le protocole p002, un témoin de corruption explicite appliqué à l''état sérialisé (modification d''une clé de `valeurs` après `etat_vers`, avant `etat_depuis`) produit un nombre de désaccords clé-par-clé strictement positif (n_desaccords_temoin_corruption > 0), c''est-à-dire que le test d''identité de reprise d''état n''est pas vacant.',NULL,'proposee',NULL,'2026-12-10 14:58:59','forum');
 INSERT INTO "hypotheses" VALUES(448,257,'Sur le prototype memoire-test, la cause du `tuple index out of range` observé dans le premier pas de l''expérience 351 (etat_depuis(etat_vers(creer(16,16))) sans copie, avant tout apprendre) n''est pas l''aliasing de l''objet passé : un échelon 0 borné qui appelle etat_depuis sur l''état rendu DIRECTEMENT par etat_vers ET sur une copie profonde du même état, en dim 16 et dim 32, avec traceback.format_exc() complet, produit le même statut (OK ou EXCEPTION) dans les deux conditions direct et copie, et enregistre le hash du code_proto importé.',NULL,'proposee',NULL,'2026-12-10 15:23:01','forum');
+INSERT INTO "hypotheses" VALUES(449,259,'Sous p002 inchangé (capacité 12, 5 tâches, 4 motifs/tâche, 3 pas/tâche, dim 32, bruit 2 bits, rejeu [[2,1],[3,1]], graines [0,1,2]), une éviction hybride score = récence_normalisée + λ·fréquence_ré_écriture avec λ ∈ {lent, rapide} produit des compteurs d''éviction (compteurs_distincts, re_ecritures_par_motif) et une trajectoire de retention_tache_suivie qui DIFFÈRENT qualitativement entre les deux valeurs de λ ; si elles ne diffèrent pas, cela établit que p002 ne discrimine pas les politiques d''éviction (fait sur le protocole).',NULL,'proposee',NULL,'2026-12-11 08:40:16','forum');
 CREATE TABLE sessions_forum (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     cycle INTEGER NOT NULL,
@@ -1597,9 +1598,10 @@ INSERT INTO "statut_historique" VALUES(450,445,NULL,'proposee','création','2026
 INSERT INTO "statut_historique" VALUES(451,446,NULL,'proposee','création','2026-12-10 14:37:52');
 INSERT INTO "statut_historique" VALUES(452,447,NULL,'proposee','création','2026-12-10 14:58:59');
 INSERT INTO "statut_historique" VALUES(453,448,NULL,'proposee','création','2026-12-10 15:23:01');
+INSERT INTO "statut_historique" VALUES(454,449,NULL,'proposee','création','2026-12-11 08:40:16');
 DELETE FROM "sqlite_sequence";
-INSERT INTO "sqlite_sequence" VALUES('hypotheses',448);
-INSERT INTO "sqlite_sequence" VALUES('statut_historique',453);
+INSERT INTO "sqlite_sequence" VALUES('hypotheses',449);
+INSERT INTO "sqlite_sequence" VALUES('statut_historique',454);
 INSERT INTO "sqlite_sequence" VALUES('sessions_forum',6);
 INSERT INTO "sqlite_sequence" VALUES('experiences',355);
 INSERT INTO "sqlite_sequence" VALUES('enseignements',290);
