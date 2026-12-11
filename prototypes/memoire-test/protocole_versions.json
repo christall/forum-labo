@@ -1,5 +1,16 @@
 {
   "protocoles": [
-    {"version": "p001", "hash_runner": "e4fb211cee5ebe04", "justification": "Protocole initial de qualification du mecanisme (09/12/2026)", "date": "2026-12-09T00:00:00+00:00"}
+    {
+      "version": "p001",
+      "hash_runner": "e4fb211cee5ebe04",
+      "justification": "Protocole initial de qualification du mecanisme (09/12/2026)",
+      "date": "2026-12-09T00:00:00+00:00"
+    },
+    {
+      "version": "p002-r2",
+      "hash_runner": "d9a3dc34c264f576",
+      "justification": "runner v2.1 : reconstruction exacte du coût (rejeux inclus) en mode reprise — démonstration de poursuite après restauration du 11/12/2026",
+      "date": "2026-12-11T00:00:00+00:00"
+    }
   ]
 }

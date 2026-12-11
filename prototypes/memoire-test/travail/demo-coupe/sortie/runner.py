@@ -116,9 +116,17 @@ def main():
 
     courbe = []
     exemples_vus = 0
+    if reprise_etape:
+        # Reconstruction EXACTE du coût des étapes sautées : tâches + rejeux
+        # planifiés (une reprise doit publier le même coût qu'un apprentissage
+        # continu — sinon la métrique cout du protocole diffère après reprise).
+        exemples_vus = reprise_etape * pas_par_tache * motifs_par_tache
+        for (etape_rejeu, tache_source) in rejeu_plan:
+            if int(etape_rejeu) <= reprise_etape \
+                    and 1 <= int(tache_source) < int(etape_rejeu):
+                exemples_vus += pas_par_tache * motifs_par_tache
     for etape in range(1, n_taches + 1):
         if etape <= reprise_etape:
-            exemples_vus = reprise_etape * pas_par_tache * motifs_par_tache
             continue
         if args.jusqua and etape > args.jusqua:
             break

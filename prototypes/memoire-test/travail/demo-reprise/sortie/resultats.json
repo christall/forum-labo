@@ -16,7 +16,7 @@
       "retention": 0.6,
       "retention_tache_suivie": 1.0,
       "generalisation": 0.0,
-      "exemples_vus": 72
+      "exemples_vus": 96
     }
   ],
   "final": {
@@ -24,6 +24,6 @@
     "generalisation": 0.0,
     "retention": 0.6,
     "retention_tache_suivie": 1.0,
-    "cout": 72.0
+    "cout": 96.0
   }
 }
