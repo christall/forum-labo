@@ -1,4 +1,4 @@
-phase: "étape 3 — première structure neuronale fonctionnelle (méta 231, stratégie 232) ; 252 : p001 CLOS comme objet de mesure, suite (253) sous p002 avec encodeur, régime A/B"
+phase: "étape 3 — structure neuronale fonctionnelle ; p001 CLOS comme objet de mesure, suite sous p002, régime A/B ; 278 : v007 passe le pareto (rts +0.1667), non promue"
 objectif_experiences: 120
 axes:
   - nom: "Question 001 — Composition rejeu contingent × importance paramétrique ancrée (SI)"
@@ -18,7 +18,7 @@ axes:
   - nom: "Question 002 — Composition KV × rejeu"
     type: question
     statut: ouvert
-    verdict: "BORNÉE : 333 (209, VALID) publie I_kr = +0.0104 (sd 0.0479), 10/16, IC (−0.0126 ; 0.0327) ⇒ NON CONCLUANTE, borne ≲ 0.05 ; quatre artefacts sans verdict ⇒ I2 interdit un cinquième banc. En 228, le recalcul PAR GRAINE de 330 RÉFUTE « aucune interaction » (I_old +1.1596, I_new −0.1960, 16/16) sans rien certifier : 330 reste INVALIDE."
+    verdict: "BORNÉE : 333 (209, VALID) : I_kr = +0.0104 (sd 0.0479), 10/16, IC (−0.0126 ; 0.0327) ⇒ NON CONCLUANTE, borne ≲ 0.05 ; quatre artefacts sans verdict ⇒ I2 interdit un cinquième banc. En 228, le recalcul PAR GRAINE de 330 RÉFUTE « aucune interaction » (I_old +1.1596, I_new −0.1960, 16/16) sans rien certifier : 330 reste INVALIDE."
     sous_axes:
       - nom: "201-A→E — 330 : témoin, dérivée, kv, primaires"
         statut: clos
@@ -57,7 +57,7 @@ axes:
   - nom: "Question 005 — p001 comme objet de mesure : l'agrégat de rétention est-il fidèle ?"
     type: question
     statut: clos
-    verdict: "CLOSE en 252 (NÉGATIF PROPRE, défaut VÉRIFIÉ) : retention_agregee_p001 = (pos1+pos2)/2 sur 120/120 lignes ⇒ l'agrégat IGNORE pos3 ; p001 ne publie ni structure de phase, ni matrice par graine, ni profondeur de l'agrégat ⇒ rattachement clos (249/251/252) ; la suite se place sous p002 (encodeur) ; amendement « agrégat recalculable + contrôle » laissé en RECOMMANDATION pour 253."
+    verdict: "CLOSE en 252 (NÉGATIF PROPRE, défaut VÉRIFIÉ) : retention_agregee_p001 = (pos1+pos2)/2 sur 120/120 lignes ⇒ l'agrégat IGNORE pos3 ; p001 ne publie ni structure de phase, ni matrice par graine, ni profondeur de l'agrégat ⇒ rattachement clos (249/251/252) ; suite sous p002."
     sous_axes:
       - nom: "249 — le banc 348 est-il informatif ?"
         statut: clos
@@ -71,15 +71,15 @@ axes:
   - nom: "Chantier — discipline d'instrument des métriques dérivées"
     type: chantier
     statut: clos
-    verdict: "Verdict ENREGISTRÉ en 201 (NÉGATIF PROPRE) ; APPLIQUÉE en 201, CONFIRMÉE en 211, ÉTENDUE en 218, 221, 228, 247 et 252 : un EXPERIMENT_VALID atteste contrat↔code, ni l'activation du facteur, ni la lisibilité ; une MOYENNE ne remplace pas le PAR GRAINE ; un défaut de mesure se vérifie sur TOUTES les lignes."
+    verdict: "Verdict ENREGISTRÉ en 201 (NÉGATIF PROPRE) ; APPLIQUÉE en 201, CONFIRMÉE en 211, ÉTENDUE en 218, 221, 228, 247, 252 et 278 : un EXPERIMENT_VALID atteste contrat↔code, ni l'activation du facteur, ni la lisibilité ; une MOYENNE ne remplace pas le PAR GRAINE ; un défaut de mesure se vérifie sur TOUTES les lignes."
   - nom: "Chantier — désignation de la suite et novelty-check sourcé"
     type: chantier
     statut: clos
-    verdict: "CLOS : satisfait en 233, reconduit en 238, 240, 242, 244, 246 et 252 (P1 SOUTENUE ; novelty-checks de 21, 6, 3+5, 22, 27 et 9 recherches ; écartées : AI-AGENT-Skills [404], FeynmanWiki [404], OneNoughtOne [403], Auckland [403], zubairkhalid [403]) ; en 252 : proposition 253 complète, P1 SOUTENUE (11/11), LIVRABLE_OK."
+    verdict: "CLOS : satisfait en 233, reconduit en 238, 240, 242, 244, 246, 252 et 278 (P1 SOUTENUE ; 278 : 11 ressources [CLAIM_SUPPORTE] + 1 [URL_OK], 12 recherches) ; 278 : P1 finale NON_CONCLUANTE (novelty-check non CITÉ en deux sources, pertinence du banc partiellement justifiée) ⇒ désignation accomplie, limite consignée."
   - nom: "Chantier — faisabilité instrumentale : un instrument non exposé n'est pas un objet inexistant"
     type: chantier
     statut: clos
-    verdict: "Verdict ENREGISTRÉ en 247 (NÉGATIF PROPRE) : la clôture d'un fil d'exécution se fait sur le DÉFAUT D'ATTESTATION, avec périmètre nommé, sans conclure à l'inaccessibilité de eval/ ni à l'inexistence des baselines ; un chemin de répertoire n'est pas un point d'entrée."
+    verdict: "Verdict ENREGISTRÉ en 247 (NÉGATIF PROPRE) : la clôture se fait sur le DÉFAUT D'ATTESTATION, périmètre nommé, sans conclure à l'inaccessibilité de eval/ ni à l'inexistence des baselines ; un chemin de répertoire n'est pas un point d'entrée."
     sous_axes:
       - nom: "247-1 — nommer le périmètre de la clôture"
         statut: clos
@@ -88,3 +88,4 @@ axes:
         statut: clos
         verdict: "ÉNONCÉS : moment de retention ; non-mélange des mécanismes ; plausibilité d'ordre de grandeur ; cohérence de grille — NON APPLIQUÉS faute de run."
 indicateur_etape: prototypes
+

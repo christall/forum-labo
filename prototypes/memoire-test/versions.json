@@ -50,6 +50,94 @@
       },
       "motif_echec": null,
       "promotion": null
+    },
+    {
+      "version": "v004",
+      "statut": "evaluee",
+      "mission": "259",
+      "date": "2026-12-11T09:28:23+00:00",
+      "hash_code": "15afa835aedef883",
+      "protocole": "p002",
+      "resultats": "historique/v004/resultats.json",
+      "comparaison": {
+        "vs": "v002",
+        "deltas": {
+          "acquisition": 0.0,
+          "retention": 0.0,
+          "retention_tache_suivie": 0.0,
+          "generalisation": 0.0,
+          "cout": -0.0
+        },
+        "passe_regle": false
+      },
+      "motif_echec": null,
+      "promotion": null
+    },
+    {
+      "version": "v005",
+      "statut": "evaluee",
+      "mission": "273",
+      "date": "2026-12-11T13:54:19+00:00",
+      "hash_code": "d49687ef347f6b4f",
+      "protocole": "p002",
+      "resultats": "historique/v005/resultats.json",
+      "comparaison": {
+        "vs": "v002",
+        "deltas": {
+          "acquisition": -0.30000000000000004,
+          "retention": 0.13815789473684212,
+          "retention_tache_suivie": 0.3333333333333333,
+          "generalisation": -0.30000000000000004,
+          "cout": -0.0
+        },
+        "passe_regle": false
+      },
+      "motif_echec": null,
+      "promotion": null
+    },
+    {
+      "version": "v006",
+      "statut": "evaluee",
+      "mission": "275",
+      "date": "2026-12-11T15:23:12+00:00",
+      "hash_code": "4ca09c8196242e7e",
+      "protocole": "p002",
+      "resultats": "historique/v006/resultats.json",
+      "comparaison": {
+        "vs": "v002",
+        "deltas": {
+          "acquisition": 0.0,
+          "retention": -0.3421052631578948,
+          "retention_tache_suivie": 0.3333333333333333,
+          "generalisation": 0.0,
+          "cout": -0.0
+        },
+        "passe_regle": false
+      },
+      "motif_echec": null,
+      "promotion": null
+    },
+    {
+      "version": "v007",
+      "statut": "evaluee",
+      "mission": "277",
+      "date": "2026-12-11T16:22:26+00:00",
+      "hash_code": "5d59ce82be76b883",
+      "protocole": "p002",
+      "resultats": "historique/v007/resultats.json",
+      "comparaison": {
+        "vs": "v002",
+        "deltas": {
+          "acquisition": 0.0,
+          "retention": 0.0,
+          "retention_tache_suivie": 0.16666666666666666,
+          "generalisation": 0.0,
+          "cout": -0.0
+        },
+        "passe_regle": true
+      },
+      "motif_echec": null,
+      "promotion": null
     }
   ]
 }

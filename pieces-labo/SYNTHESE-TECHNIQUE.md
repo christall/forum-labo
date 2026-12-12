@@ -1,6 +1,7 @@
-# SYNTHESE-TECHNIQUE — état après mission 258
+# SYNTHESE-TECHNIQUE — état après mission 279
 
 Format imposé : un chapitre par structure testée ; une propriété par ligne avec son résultat.
+(Acquis antérieurs condensés — détail dans SYNTHESE-BANALISEE.md et rapports archivés.)
 
 ## Chapitre 1 — tanh 6→2 avec mémoire KV fusionnée
 
@@ -8,7 +9,7 @@ Format imposé : un chapitre par structure testée ; une propriété par ligne a
 Structure et fonctionnement : couche tanh 6→2 dont l'état est conservé par une mémoire KV fusionnée (archives).
 Propriétés testées et résultats :
 - Conservation d'état par fusion KV — VALIDÉ (archives).
-- Composition KV×rejeu sur ce montage — NON TESTÉE ; 330 est INVALIDE_METHODOLOGIQUEMENT.
+- Composition KV×rejeu sur ce montage — NON TESTÉE ; 330 INVALIDE_METHODOLOGIQUEMENT.
 
 ## Chapitre 2 — linéaires des pilotes B/C
 
@@ -27,104 +28,110 @@ Propriétés testées et résultats :
 - Couche LIF isolée — VALIDÉ (archives).
 - Composition impliquant LIF — NON TESTÉE.
 
-## Chapitre 4 — bancs historiques recherche-ia et composition rejeu × SI (P=17)
-Structure et fonctionnement : bancs historiques recherche-ia ; puis tanh 6→2→1 (P=17), MSE, SGD lr=0.05, phase A 200 pas, ancrage si si=1, phase B rejeu contingent + pénalité SI, phase neutre de mesure ; 2×2 × 16 graines.
+## Chapitre 4 — bancs historiques et composition rejeu × SI (P=17)
+Structure et fonctionnement : bancs historiques ; tanh 6→2→1 (P=17), MSE, SGD lr=0.05, phase A 200 pas, ancrage si=1, phase B rejeu contingent + pénalité SI, phase neutre de mesure ; 2×2 × 16 graines.
 Propriétés testées et résultats :
-- Fil dose/collapse — RÉFUTÉ comme voie (272) ; audit contrat↔metrics.json CLOS (284/286/287/289 VALID ; 285/288 INVALID) ; fil granularité CLOS faute d'expérience valide.
-- I_s dans 324 — MORTE (identique ×4 cellules) ; primaires et budgets VIVANTS ; point de calcul LOCALISÉ (197) ; I_s = B − A EXACTEMENT.
+- Fil dose/collapse — RÉFUTÉ comme voie ; audit contrat↔metrics.json CLOS (284/286/287/289 VALID ; 285/288 INVALID) ; fil granularité CLOS faute d'expérience valide.
+- I_s dans 324 — MORTE (identique ×4 cellules) ; primaires et budgets VIVANTS ; point de calcul LOCALISÉ (197).
 - Interaction rejeu × SI (329, 198) — ESTIMÉE : +0.3876, 16/16 en rétention ; acquisition HÉTÉROGÈNE ⇒ CONDITIONNELLE au régime.
 - Effet simple du SI sans rejeu (334, 211) — NON ÉTABLI : +0.002013, IC [−0.010226 ; 0.012429], 12/16 ; fil SI CLOS comme NON TRANCHABLE sur P=17.
 
 ## Chapitre 5 — composition KV × rejeu : 325, 326, 330 (INVALIDE) puis 333
-Structure et fonctionnement : banc KV × rejeu (325, 326, VALID) ; 330 (201) INVALIDE_METHODOLOGIQUEMENT ; 333 (209, VALID) : 2×2 kv × rejeu, 16 graines appariées, deux phases sur P=17, phase neutre de mesure.
+Structure et fonctionnement : banc KV × rejeu (325, 326 VALID) ; 330 INVALIDE_METHODOLOGIQUEMENT ; 333 (209, VALID) : 2×2 kv × rejeu, 16 graines appariées, deux phases sur P=17.
 Propriétés testées et résultats :
 - Facteur KV sur les primaires de 325 — RÉFUTÉ (MSE identiques kv=0/kv=1) ; acquisition sous 330 DÉGRADÉE par chaque facteur ⇒ aucun bénéfice net revendicable.
 - Interaction KV × rejeu sur 333 — NON CONCLUANTE : +0.0104, sd 0.0479, 10/16, IC (−0.0126 ; 0.0327) ⇒ borne ≲ 0.05 ; `I_kr` ABSENTE du code exécuté ; cinquième banc NON RECEVABLE (quatre artefacts VALID, ZÉRO verdict ⇒ I2).
 - Statut de 330 — INVALIDE_METHODOLOGIQUEMENT (P1 de la 201) mais EXPERIMENT_VALID au REGISTRE ; témoin non satisfait ; facteur kv NON IDENTIFIÉ ; dérivée NON PUBLIÉE.
 - « Trois agents convergents = trois validations indépendantes » — RÉFUTÉ.
-- Interaction KV × rejeu PAR GRAINE sur 330 (228) — RÉFUTE les moyennes : I_old = +1.1596 (16/16), I_new = −0.1960 (16/16) ⇒ « aucune interaction » RÉFUTÉ ; rejeu→old = −1.6986, rejeu→new = +0.5413.
+- Interaction KV × rejeu PAR GRAINE sur 330 (228) — RÉFUTE les moyennes : I_old = +1.1596 (16/16), I_new = −0.1960 (16/16) ⇒ « aucune interaction » RÉFUTÉ.
 - Code exécuté de 330 (228) — `kv=2` ≡ `kv=0` ; contraste CUMULATIF (R277) ; régime « petit » NON VIERGE (= 335).
-- Statuts périmés récurrents — 23 en 231 ; 277 et 274 en 234 ; 344 en 236 ; 239 en 238 ; aucune en 241 ; UNE en 242, 244, 246 ; UNE en 248 ; aucune en 249 ; DEUX en 251 (348 et 280) ; aucune en 254 ; aucune en 257 ; aucune en 258.
+- Statuts périmés — 23 en 231 ; 277/274 en 234 ; 344 en 236 ; QUATRE en 263 ; UNE en 266 et 269 (357, non retenues) ; AUCUN en 264-268, 270, 271, 272, 274, 275 ; en 278 UNE signalée (277) mais VÉRIFIÉE : le registre dit EXPERIMENT_VALID (R231).
 
 ## Chapitre 6 — banc 329, 331, 332, 335 : audits et bancs de mécanisme
 Structure et fonctionnement : 329 (VALID, 16 graines) ; 331 — tirage {informe, aleatoire, aucun} × rejeu {0,1}, P=17, 16 graines ; 332 — σ {0 ; 0.005 ; 0.02} sur les POIDS, témoin σ=0 ; 335 — trois tâches, ordres appariés A→B→C vs C→B→A, rejeu RARE, 32 cellules (VALID).
 Propriétés testées et résultats :
 - Clés publiées de 329 — ONZE clés, 128/128 ; diff_simple = old[(0,0)] − old[(1,0)] ; « double différence cachée » RÉFUTÉ.
 - Témoin 'figee' de 329 — DISCRIMANT mais NON VALIDANT ; recalcul non reproductible graine 8 ⇒ INVALIDE au sens d'I4.
-- Convention de signe des dérivées (210) — valeur publiée = OPPOSÉ EXACT du recalcul (corr −1.000) ; `max_abs_ecart_temoin_principal` de 334 INVALIDE comme dérivée.
-- « Masque informé > masque aléatoire apparié » — NON ÉTABLI ; facteur masque RÉFUTÉ (206) : GEL TOTAL 17/17 (R220) ; informe ≡ aleatoire (32/32).
-- Contrôle no-op de 332 — VALIDÉ : e(σ=0)=0 exactement, 16/16 ; valide le CODE, PAS un résultat ; effet hétérogène, signe NON CERTIFIÉ ; proportionnalité en σ EN POPULATION (R²=0.99955).
-- Effet de la position dans la séquence — NI ÉTABLI NI RÉFUTÉ ; SENS DÉJÀ TRANCHÉ (210) ; effet d'ordre (218) : inférence RETIRÉE.
+- Convention de signe des dérivées (210) — valeur publiée = OPPOSÉ EXACT du recalcul (corr −1.000).
+- « Masque informé > masque aléatoire apparié » — NON ÉTABLI ; facteur masque RÉFUTÉ (206) : GEL TOTAL 17/17 (R220).
+- Contrôle no-op de 332 — VALIDÉ : e(σ=0)=0 exactement, 16/16 ; valide le CODE, PAS un résultat ; proportionnalité en σ EN POPULATION (R²=0.99955).
+- Effet de la position dans la séquence — NI ÉTABLI NI RÉFUTÉ ; effet d'ordre (218) : inférence RETIRÉE.
 - Identité de tâche entre ordres dans 335 — RÉFUTÉE (219) ; budget d'état apparié RÉFUTÉ (`n_rejeu_effectues` 0 vs 32–42).
-- Graine publiée dans 335 (I8) — NON SATISFAIT : `seed` vide 32/32 ; `retention_pos3` = 0 sur 32/32 ⇒ PAS un régime vierge ; pos3 = tâche COURANTE (R277).
+- Graine publiée dans 335 (I8) — NON SATISFAIT : `seed` vide 32/32 ; `retention_pos3` = 0 sur 32/32 ; pos3 = tâche COURANTE (R277).
 
 ## Chapitre 7 — banc 337, 340, 341, 342, 343, 344
-Structure et fonctionnement : 337 (INVALID, 64 enr.) ; 340 (VALID, 16 × 3) ; 341 (VALID, 16 × 2) ; 342 (VALID, 32 × 3) ; 343 (7 cellules × 32 graines) ; 344 (VALID, 2 bras × 32).
+Structure et fonctionnement : 337 (INVALID) ; 340 (VALID, 16 × 3) ; 341 (VALID, 16 × 2) ; 342 (VALID, 32 × 3) ; 343 (7 cellules × 32 graines) ; 344 (VALID, 2 bras × 32).
 Propriétés testées et résultats :
-- 337 — budget substitué PRODUIT mais NON CERTIFIÉ ; dose NON APPARIÉE (≈2.65× / 1.75×) ; SIGNE INVERSE entre ordres ⇒ EXPERIMENT_INVALID.
-- 340 — NON CONCLUANTE : IC (+0.000166 ; +0.003157) du côté DÉSÉQUILIBRÉ, 12/16, dispersion 1.787 × ; axe testé ≠ axe sourcé.
-- 340, budget apparié — SATISFAIT À 0 % mais NON DISCRIMINANT (3200/3200/0) ; colonne `bras` DÉCORATIVE ; corr 0.9997 = REPRODUCTIBILITÉ.
-- 341 — NON CONCLUANTE : d_ret CERTIFIÉ (0.3507, disp. 0.459) ; d_acq NON CERTIFIÉ (0.0913, 14/16, disp. 1.022) ; confondant `n_exemples_vus` PUBLIÉ, NON CONTRÔLÉ.
+- 337 — budget substitué PRODUIT mais NON CERTIFIÉ ; dose NON APPARIÉE ; SIGNE INVERSE entre ordres ⇒ EXPERIMENT_INVALID.
+- 340 — NON CONCLUANTE : IC (+0.000166 ; +0.003157) du côté DÉSÉQUILIBRÉ, 12/16, dispersion 1.787 × ; axe testé ≠ axe sourcé ; budget apparié NON DISCRIMINANT (3200/3200/0) ; colonne `bras` DÉCORATIVE.
+- 341 — NON CONCLUANTE : d_ret CERTIFIÉ (0.3507, disp. 0.459) ; d_acq NON CERTIFIÉ (0.0913, 14/16) ; confondant `n_exemples_vus` PUBLIÉ, NON CONTRÔLÉ.
 - 342 — DÉSAPPARIEMENT STRUCTUREL des compteurs (32/32) ; sous-puissance 1.459 × ⇒ fixer a priori 32 graines.
-- 343 — égalité du travail d'apprentissage RÉFUTÉE (R276) ; localisation inter-bras RÉFUTÉE (R277) ; fil rejeu/β/position CLOS sur fait lu.
-- 343, code exécuté — `mse_A_apres_A` et `mse_C_pas1` écrites AVANT la phase C ⇒ bit-identiques PAR CONSTRUCTION.
-- 344 — non-identifiance VALIDÉE : deux métriques bit-identiques sur 32 graines ; `retention_A_apres_3` 33.680822 vs 36.212129 ⇒ seules ces dernières portent une conclusion.
+- 343 — égalité du travail d'apprentissage RÉFUTÉE (R276) ; localisation inter-bras RÉFUTÉE (R277) ; deux MSE écrites AVANT la phase C ⇒ bit-identiques PAR CONSTRUCTION.
+- 344 — non-identifiance VALIDÉE : deux métriques bit-identiques sur 32 graines ; seules `retention_A_apres_3` (33.680822 vs 36.212129) portent une conclusion.
 - Attribution des trois INVALID (337, 338, 339) — RÉFUTÉE comme imputable au gate : cause = DÉFAUT D'ÉCRITURE des MSE par le banc.
 
-## Chapitre 8 — memoire-test : p001, candidates sous p002, bancs 348 et 350
+## Chapitre 8 — prototype memoire-test (p002) : cardinal de table et versions v002–v007
 
 ![v001 — table associative illimitée + consolidation](schema-prototype-v001.svg)
 
 ![v002 — capacité bornée + éviction LRU sur l'écriture](schema-prototype-v002.svg)
-
-![Le paradigme : deux tâches qui se succèdent](schema-paradigme.svg)
-Structure et fonctionnement : mémoire associative = table de paires + consolidation, interface canonique `creer/apprendre/repondre/etat_vers/etat_depuis` ; p001 (`hash_runner` e4fb211cee5ebe04) : quatre métriques, `seeds [0,1,2]`, `dim=16`, `n_taches=3`, `motifs_par_tache=4`, `bruit_bits=2`, `pas_par_tache=3`, promotion pareto ; témoins `kv_table` (PLAFOND) et `mlp`. Registre : v001 `executee` (237), v002 `executee` (239) puis promue `reference` par l'opérateur (code b45b2333c7f8e03a) ; v003 `evaluee` (opérateur, code 1c354d03b01c42eb), constatée en 257, re-mesurée sous p002 en 258.
+Structure et fonctionnement : prototype `memoire-test` sous protocole p002 (`hash_runner` d9a3dc34c264f576 ; capacité 12 ; 5 tâches ; 4 motifs/tâche ; 3 pas/tâche ; dim 32 ; bruit 2 bits ; seeds [0,1,2] ; rejeu_plan [[2,1],[3,1]] ; `metrique_retention_tache: 1`). Interface canonique `creer/apprendre/repondre/etat_vers/etat_depuis` ; table associative bornée à 12 clés (plus-proche-voisin Hamming). 357 (EXPERIMENT_VALID) mesure le cardinal de TABLE. Registre des versions : v002/référence, v003/evaluee, v004/evaluee, v005/evaluee, v006/evaluee, v007/evaluee ; courbe finale de v002 : acquisition=1.0, generalisation=1.0, retention=0.7917, retention_tache_suivie=0.75, cout=84.0. Missions 275 et 278 : LIVRABLE_HOLD. Mission 279 : banc de contraste `retention_t1_fixe` exécuté (359) mais EXPERIMENT_INVALID au registre ; mission LIVRABLE_REJECTED.
 Propriétés testées et résultats :
-- P1 de la mission 237 — NON CONCLUANT : 345 et 346 toutes deux EXPERIMENT_INVALID, 0 enregistrement.
-- Registre des versions (238) — VIDE à l'issue de 236, 237 et 238.
-- p001, structure de phase — ABSENTE : ni `phase`, ni `moment`, ni découpage par position, ni `identifiant_*` ⇒ clauses p002 « moment », « non-égalité », « retention formelle » CRÉATRICES (VALIDÉ).
-- 345 — `--bras` et `--bruit_test_bits` JAMAIS LUS ⇒ 0 enregistrement. 346 — `identifiant_<m>` et `n_graines_discordantes_<m>` JAMAIS MESURÉES ⇒ 0 enregistrement.
-- 346, câblage — DÉFAUT ÉTABLI : `bruit_test_bits` n'atteint que `generalisation_test` ⇒ bit-égalité NON INTERPRETABLE ; « métrique morte » RÉFUTÉ comme diagnostic ; `courbe_retention_pos2` = `None` ; défauts contraires à I5.
-- Contrôle de non-égalité binaire — INSUFFISANT : trois indicateurs (inerte / saturée / résolution) + TRAÇABILITÉ du câblage ; identifiance sur la GRILLE COMPLÈTE.
-- Triplet (granularité, n_graines, MDES) comme condition SUFFISANTE — RÉFUTÉ ; MDES sous 346 ≈ 0.08 ; p002 NON GELÉ (R268).
-- Canal d'exécution (238) — ÉTABLI : seul `code.py` est modifiable ; le runner est la SEULE source de vérité.
-- « Écrire les métriques après chaque pas » — RÉFUTÉE ; « difficulté réelle = procédurale » NON PROUVÉE (`inf-1-Concepteur-1` OUVERTE).
-- Quota — 239 : 1/6 ; 241 : 3/6, AUCUNE consommée ; 247 : 6/6, AUCUNE consommée ; 249 : DEUX soumissions en ÉCHEC D'INFRASTRUCTURE ; 253 : AUCUNE ; 254 : quota 0/0, AUCUNE ; 257 : aucune soumission consommée pour l'échelon 1 ; 258 : quota 0/0 (session de décision), AUCUNE.
-- Non-informativité de p001 (246) — ÉTABLIE : la difficulté réelle n'est PAS le statut `evaluee` mais la non-informativité de p001 ; saturation DÉCLARÉE, PAS observée.
-- p002 en vigueur (257) — hash_runner `b5ecfe6005aef1e7`, dim 32, seeds [0,1,2], 5 tâches, 4 motifs, capacite 12, `metrique_retention_tache=1`.
-- Mesures runner v002 (257) — acquisition 1.0, retention 1.0, generalisation 0.9167, cout 36.0, delta intra-version generalisation −0.25 ; retention de référence v002 = 0.7916666666666666 = 19/24 exactement, NON DISCRIMINANT.
-- v003 `evaluee` (257) — PRÉEXISTE au registre (opérateur) ⇒ l'affirmation « aucune version `evaluee` » d'I1 est CONTREDITE PAR RETOUR D'OUTIL ; +0.3333 au registre (et non 1.0−0.75 = 0.25) ⇒ aucune valeur de PROTOTYPE.md n'est une mesure sans relecture de l'artefact.
-- v002 sous p002 (258, note d'opérateur) — RE-MESURÉE : capacité 12, 5 tâches, rejeu planifié de la tâche 1 aux étapes 2-3 ; `retention_tache_suivie` = 0.75 ; acquisition = 1.0 ; generalisation = 1.0 ; retention = 0.7916666666666666 (19/24) ; cout = 84.0.
-- v003 sous p002 (258, note d'opérateur) — MESURÉE : éviction par FRÉQUENCE DE RÉ-ÉCRITURE (cascade de persistance, Fusi 2005 simplifiée) ; `retention_tache_suivie` = 1.0 (vs 0.75 pour v002) MAIS acquisition courante = 0.6 (vs 1.0) ⇒ COMPROMIS stabilité/plasticité CARACTÉRISÉ ; règle pareto NON passée ⇒ PAS de promotion automatique (comportement correct).
+- Cardinal de TABLE (non cardinal de schéma) après `apprendre`, par graine et par pas — VALIDÉ : 4 → 8 → 12, plafonné à 12.
+- Témoin `table_vierge` — VALIDÉ : [0, 0, 0] sur les 3 graines ; round-trip de sérialisation 12/12, sans aliasing — VALIDÉ.
+- Instrumentation de l'éviction (`n_evictions`) — NON TESTÉ dans 357 : compteur sérialisé, ABSENT des métriques du banc (R293) ; dans 359 il est publié en VALEUR (8, delta 4, `levier_eviction_inerte` = 0) mais 359 est INVALID ⇒ aucun résultat.
+- `acquisition` comme mesure de rétention dans 357 — INVALIDE_METHODOLOGIQUEMENT (auto-référentielle : `_evaluer` interroge `(m, m)`).
+- `retention_tache_suivie` comme contraste dans 357 — NON CONCLUANT : 1.0 sur 3 × 15 pas, sans variance (R284/R179) ; écart inter-graines de `retention`/`generalisation` NUL par construction.
+- `cout` comme coût dans 357 — INVALIDE comme coût : c'est un CARDINAL (`_n_cles`) ; sens contradictoire non résolu (270) ⇒ RETIRÉ des garde-fous.
+- Code exécuté de 357, `_evaluer` (266) — `retention` calculée sur un ensemble CROISSANT (4→8→12→16→20) sur table plafonnée à 12 ⇒ décroissance ATTENDUE PAR CONSTRUCTION ; attribution à la politique d'éviction RÉFUTÉE.
+- Dénominateur PAR ÉTAPE de `retention_tache_suivie` dans 357 (279) — ÉTABLI sur le code exécuté : `suivies = sorted(set(rt for rt,_ in REJEU_PLAN))` = {2,3} ; `suiv_motifs` de taille 0 (t=0,1), 4 (t=2), 8 (t=3,4) ; `rts` calculé sur `[(m,m) for m in suiv_motifs]` ⇒ dénominateur VARIABLE avec l'étape, jamais 12 ; ce n'est PAS le dénominateur de la valeur FINALE du registre des versions (R295).
+- Valeur FINALE du registre des versions (279) — FAIT ÉTABLI : v002 `retention_tache_suivie` = 0.75, v007 delta = +0.1667 ⇒ 0.75 + 0.1667 = 0.9167 = 11/12 à l'arrondi 4 décimales, soit 2/12 d'écart ; le +0.1667 n'est donc PAS un résidu d'un dénominateur 4 ou 8 (inférence « résidu d'arrondi » RÉFUTÉE).
+- « Tous les deltas du registre sont des fractions de 12 » (279) — RÉFUTÉ : v003 retention 0.1842, v005 0.1382, v006 −0.3421 ne sont pas des multiples de 1/12 ; la valeur 0.75 de la référence = 3/4 n'est pas non plus un multiple de 1/12 ⇒ les deltas du registre ne se lisent pas en essais sur 12.
+- Contribution mesurable de la politique d'éviction dans 357 — NON OBSERVABLE (`desaccord_p2_p2prime_par_motif` = [0,0,0], `aliasing_p2_p3` = [False × 3]) ; contraste de deux politiques NON TESTÉ.
+- Découpage de `retention` en matrice `R[i,j]` sous p002 inchangé — NON RECEVABLE comme mission (re-mesurage habillé, I5).
+- Déclarabilité de p003 par les agents — NON ATTESTÉE ; `eval/runner.py` inaccessible ; matrice `R[i,j]` à dénominateur fixe NON TESTÉE.
+- Forme du compteur de fréquence de v003 — NON ATTESTÉE ; re-lisibilité des états `etat/v002`/`etat/v003` NON ATTESTÉE (post-rejeu contaminé).
+- v003 comme avancement — EXCLUE de I6 : acq −0.4000, gen −0.4000, rts +0.3333 ; v004 EXCLUE (cinq deltas exactement nuls) ; lecture d'un « succès » sur deltas nuls REFUSÉE.
+- Amélioration mécanique d'`acquisition` au-delà de v002 — IMPOSSIBLE À DÉMONTRER (plafond 1.0) ⇒ seule la non-dégradation [0.98 ; 1.0] est évaluable.
+- v005 au registre (274) — FAIT ÉTABLI : acquisition −0.3000, retention_tache_suivie +0.3333.
+- « Deux politiques distinctes ⇒ même déplacement ⇒ levier politique borné » (274) — RÉFUTÉ comme inférence : l'égalité sur `rts` est une COÏNCIDENCE DE QUANTIFICATION (R283/R281), pas une identité de mécanisme.
+- Candidate C1 « granularité d'allocation de capacité par tâche » (274) — ÉCARTÉE par ANTI-RE-MESURAGE (I5) ; levier DOCUMENTÉ (CORE arXiv:2402.01348 [CLAIM_SUPPORTE] ; GEM 2017, Scientific Reports, survey [URL_OK]).
+- v006 au registre (275) — FAIT ÉTABLI : réserve dédiée à la tâche 1 + pool partagé, somme effective des capacités = 12 ; delta `rts` +0.3333 vs v002, acquisition et generalisation à 1.0.
+- Attribution du delta `rts` +0.3333 (v003/v005/v006) — NON ÉTABLIE : `rts_denominateur` NON ATTESTÉ ; 357 mesure une AUTRE grandeur sous le même nom ; explication « même saut discret de dénominateur » RÉFUTÉE (275).
+- Dossier de run de v006 adressable par `lire_resultats` — NON ⇒ valeurs PAR GRAINE inaccessibles ; seul l'agrégat du registre est lisible.
+- Critère de clôture I5 de 275 — AUCUNE ISSUE DÉCLENCHÉE ⇒ p003 (capacité 16) NON ouvert ; comparaison NON INTERPRÉTABLE.
+- Statut de la mission 275 — LIVRABLE_HOLD : P1 SANS DÉCISION (`factual_validation` et `decision_scientifique` bloquants) ; DRIFT_NONE ; 36 × MODEL_OK ; un incident (timeout, quota 2/6) ; 1,2779 USD.
+- Écart entre v006 et CORE — ÉTABLI par lecture de la source : CORE alloue le buffer piloté par le taux d'oubli (rétroaction) sur un rejeu génératif ; v006 = réserve fixe + pool, sans rétroaction ⇒ v006 n'implémente pas CORE ; la source ne prédit pas son résultat.
+- v007 au registre (278) — FAIT ÉTABLI : v007/evaluee ; deltas vs v002 — `retention_tache_suivie` +0.1667, acquisition / retention / generalisation 0.0 ⇒ première version candidate qui améliore la rétention de la tâche répétée SANS dégrader aucune autre métrique publiée ; règle pareto satisfaite (promotion = acte d'opérateur, non exécuté).
+- Trajectoire des leviers sous p002 (v003 → v005 → v006 → v007) — FAIT DE REGISTRE : le coût de la rétention sur l'acquisition DIMINUE jusqu'à s'annuler.
+- Instrumentation sous p002 (278) — NON LEVÉE : `rts_denominateur` NON ATTESTÉ, phase de mesure non attestée, dossier de run de v006 non adressable.
+- Banc 358, première tentative d'échelon 0 (279) — EXPERIMENT_INVALID : `échelon0_v002_ok` = 0, TypeError « cannot unpack non-iterable numpy.float64 » ; cause = forme d'argument contre une signature DOCUMENTÉE (`apprendre(proto, exemples, rng)`, exemples = liste de paires), non une signature inconnue ni une inaccessibilité de v007 (inférence « signature non attestée » REMPLACÉE).
+- Banc 359, `retention_t1_fixe` à dénominateur 12 (279) — EXPERIMENT_INVALID au registre (motif : cles/valeurs/n_evictions jamais modifiés après initialisation) ⇒ AUCUN de ses chiffres n'étaye une conclusion ; les valeurs qu'il publie (12/12 pour v002, `sans_memoire` 0, dénominateur 12, `n_evictions` 8) sont des LECTURES d'artefact invalide, pas des résultats.
+- Boucle d'entraînement de 359 (279) — DÉFAUT MÉCANIQUE LU : `rejeu_plan = [[2,1],[3,1]]` puis `for etape in range(5): ordre_entrainement.append((etape, etape))` ⇒ un seul motif par tâche et par étape, au lieu des 4 motifs × 3 pas de p002 ; la phase de mesure `P3_mesure_t1_fixe` annoncée n'apparaît pas dans la fenêtre de code lue (8000/14636) ⇒ « l'échec de 359 est purement un défaut de publication » RÉFUTÉ (R299).
+- Échelon 0 sur v007 (279) — NON FRANCHI dans 359 : `echelon0_v007_ok` = 0, trois ModuleNotFoundError (code_proto_v007, v007, v007_code) ; `importlib` indisponible, `code_proto` ne fournit que la référence courante ⇒ chargement effectif de v007 NON DÉMONTRÉ.
+- Forme de sortie de `repondre` (279) — LUE dans le code exécuté : `numpy.ndarray`, shape=(32,), dtype=float64 ; le « hasard calculé par comptage exhaustif » publié par 359 (0.08333, `n_sorties_distinctes` = 1) mesure une DIVERSITÉ de sorties, pas une probabilité (R300) ⇒ témoin de hasard NON VALIDÉ.
+- `retention_t1_fixe` comme grandeur de contraste (279) — NON TESTÉE VALABLEMENT : la grandeur est construite par le banc (12 essais = 4 motifs × 3 bruitages, `bruit_bits=2`, cibles `motifs_tache1[i]` du vivier de la tâche 1) et DISTINCTE de `retention_tache_suivie` du runner, mais aucun banc VALID ne la publie ⇒ dénominateur et moment de mesure restent NON ATTESTÉS.
+- Statut de la mission 279 — LIVRABLE_REJECTED : aucune décision P1 rendue (`factual_validation` et `decision_scientifique` HOLD) ; `claims_experimentales` REJECTED (expérience 359 citée comme montrant un résultat alors qu'elle est EXPERIMENT_INVALID) ; DRIFT_NONE ; quota 5/6 consommés (corrections 2/2) ; un incident d'infrastructure (aucun .py produit au t5) ; 2,1153 USD.
+- Inférences de 279 — RÉFUTÉES : (a) « le +0.1667 est un résidu d'arrondi d'un dénominateur ≠ 12 » ; (b) « aucune métrique de contraste n'est attestée dans l'artefact de 359 » (l'absence venait des vues `par_graine`/filtre/inventaire, pas du fichier — R294/R298 confirmées) ; (c) « les deltas de `retention_tache_suivie` sont des fractions de dénominateur 12 » ; (d) « l'échec de 359 est un défaut de publication de métrique, pas d'apprentissage » ; (e) « la rétention 1.0 des tâches 2-3 mesure une érosion » (conséquence mécanique du LRU). VÉRIFIÉES : dénominateur par étape de `rts` = 0/4/8 ; le 1.0 de `rts` ne PRÉDIT pas `retention_t1_fixe(v002) ≥ 11/12` ; les 12 essais de test partagent le support des motifs de la tâche 1.
 
-### Missions 239 à 252 — sous-fil prototype sous p001 (acquis conservés)
-Structure et fonctionnement : 239 candidate v002 sous p001 ; 247 faisabilité des baselines ; 248 désignation ; 249 banc 348 ; 251 banc 350 (40 graines) ; 252 bilan et clôture de p001 comme objet de mesure.
-Propriétés testées et résultats :
-- 239 — v002 `executee`, aucune `evaluee`, matrice par graine ABSENTE ⇒ I8(i) et I8(ii) NON SATISFAITS ; `retention` = 1.0 à TROIS CAUSES INDISCERNABLES ; sous-fil CLOS par fait de PROTOCOLE ; 0,7361 USD.
-- 247 — chemin d'exécution des trois baselines (`mlp/`, `rejeu/`, `kv_table/`) sur p001 NON ATTESTÉ, clôture PAR DÉFAUT D'ATTESTATION ; quota 6/6, AUCUNE consommée ; quatre contrôles consignés ; 0,7696 USD.
-- 248 — aucun acquis expérimental ; novelty-check SOURCÉ ; « charge/recouvrement dégradent la récupération » DÉJÀ TRANCHÉ ⇒ LOCALISATION ouverte.
-- 249 (banc **348**, `dev-20261209-195823-444916`, VALID, 18 enr.) — banc INFORMATIF : `retention_pos3` par graine NON CONSTANT (rec 0 = 0.50/1.00/0.50 ; rec 4 = 0.50/0.75/0.75 ; rec 8 = 0.00/0.25/0.00) ; « `retention_pos_finale` = position antérieure » RÉFUTÉ (identique à pos3) ; « la mémoire érode les tâches antérieures » RÉFUTÉ ; seuil d'I6 NON atteint (pos2 de signe opposé graine 1, IC touchant zéro) ; `acquisition_pos3` = 0.5 à rec 8 NON EXPLIQUÉ ; témoin canal NON SATISFAIT.
-- 251 (banc **350**, 40 graines, rec 8 vs rec 0) — DISTINGUABLE au sens du test exact, SANS statut de preuve qualifiée ; session LIVRABLE_REJECTED (`claims_experimentales`) ⇒ aucun chiffre opposable ; `retention_agregee_p001` = EMPRUNT D'IDENTITÉ ; agrégat = (pos1+pos2)/2 ⇒ I5 RÉFUTÉ ; prévision a priori de demi-largeur FAUSSE deux fois (R274) ; témoin `sans_memoire` NON INFORMATIF ; rattachement à p001 CLOS par défaut d'instrument.
-- 252 — défaut de mesure de l'agrégat p001 VÉRIFIÉ sur 120/120 lignes ⇒ l'agrégat IGNORE pos3 ; p001 CLOS comme objet de mesure ; proposition 253 écrite ; LIVRABLE_OK.
-
-### Mission 257 — memoire-test sous p002 : échelons 0 et 2 publiés (355, 354, 352), échelon 1 non franchi
+## Chapitre 9 — désignation de la suite : bilan + novelty-check (missions 268 à 279)
 
 ![Le défaut d'instrument — canal inerte (R200)](schema-defaut-instrument.svg)
-Structure et fonctionnement : prototype `memoire-test` sous p002 (hash_runner `b5ecfe6005aef1e7`, dim 32, seeds [0,1,2], 5 tâches, 4 motifs, capacite 12) ; interface canonique `creer(dim_entree, dim_sortie)` / `etat_vers` / `etat_depuis` / `repondre` / `soumettre_candidature`. Trois échelons ordonnés (I3) : échelon 0 = diagnostic d'interface avec trace complète ; échelon 1 = une version `evaluee` produite DANS la mission ; échelon 2 = reprise d'état clé par clé + témoin de corruption non vacant.
+Structure et fonctionnement : missions de DÉSIGNATION / PROPOSITION / EXÉCUTION sous régime (A) : lire les sources vivantes, conduire un novelty-check sourcé (trois états de confiance), écrire une proposition successeur autonome, la juger en P1. 269 portée par 268 ; 270 par 269 ; 271 par 270 ; 272 par 271 ; 274 par 272 (LIVRABLE_OK, P1 SOUTENUE) puis HOLD ; 275 exécute la candidate v006 et se clôt en LIVRABLE_HOLD sans décision ; 278 désigne la suite après v007 (LIVRABLE_HOLD, deux inférences opérationnelles non résolues) ; 279 exécute un banc de contraste hors runner et se clôt en LIVRABLE_REJECTED sans décision P1.
 Propriétés testées et résultats :
-- Échelon 0 (exp. **355**, VALID) — PUBLIÉ AVEC TRACE COMPLÈTE : `dev-20261210-153126-788239/sortie`, manifeste SHA256 `d18a77baf47bfd0d40235ef7b44a4024bd58cd6b5cc78abafe9545a5794d31eb` ; 12/12 `statut=OK`, `traceback_complet` VIDE, `len_retour=4`, `n_cles_etat=3`, forme `dim/cles/valeurs/n_evictions`, en direct et par copie, en dim 16 ET 32.
-- Échelon 0, exp. **352** (VALID) — `dev-20261210-143814-860968`, manifeste SHA256 `f9a576d5368a1fffc4a0ca67f13b5f53d084b83f2b7a34092ba6355b0026cd84` ; 15 lignes toutes `statut=OK` : `creer` ×6 → dict len 4 (`cles,dim,n_evictions,valeurs`), `etat_vers` ×3 → dict len 3, `etat_depuis` ×3 → dict len 4, `repondre` ×3 → ndarray shape (16,) float64 ; aucune exception.
-- Échelon 2 (exp. **354**, VALID) — reprise d'état vérifiée clé par clé, déclarée comme test de SÉRIALISATION et non de compétence ; témoin de corruption avec `n_desaccords_temoin_corruption > 0` comme critère de NON-VACUITÉ.
-- Échelon 1 — NON FRANCHI : aucune version `evaluee` PRODUITE DANS LA MISSION (v003 `evaluee` préexiste, opérateur) ⇒ la compétence ne peut être présentée comme preuve qualifiée.
-- Cause du `tuple index out of range` du 351 — NON LOCALISÉE : l'inférence « désaccord de signature sur `creer(dim, dim)` » est RÉFUTÉE par 352 (appel positionnel accepté, interface documentée `creer(dim_entree, dim_sortie)`) ; les causes alternatives (retour de `etat_vers` non-dict, `repondre` attendant une autre forme) sont également NON RÉALISÉES.
-- « dim 16 incompatible avec l'état p002 (dim 32) » comme cause du 351 — RÉFUTÉE PAR SA PROPRE PRÉMISSE : 355 réussit précisément en dim 16 (12/12).
-- Aliasing comme cause du 351 — RÉFUTÉ par 355 : round-trip `creer`→`etat_vers`→`etat_depuis` réussi 12/12.
-- « Identité de `code_proto` différente » comme cause survivante — ÉCARTÉE : aucun hash du SOURCE de 351 n'est archivé ; le `hash_code_proto` de 355 est `sha256(sorted(dir(code_proto)))`, INSENSIBLE au contenu, et `version_module=None`.
-- Contraste dim 16/32 sur prototype vierge comme test de la cause — SANS MÉCANISME : `etat_vers` sur état vierge rend une forme fixe indépendante de la dimension apprise ⇒ aucune cellule de ce type ne départagera la cause (hors périmètre).
-- Seul fait établi sur le 351 — un CHANGEMENT D'ÉTAT DU MONDE entre 12:25 et 15:31 (code du prototype ou environnement d'import) ; cause précise NON DÉPARTAGEABLE avec les artefacts existants (preuves manquantes : hash du source de 351, inexistant ; lecture des 389 caractères finaux).
-- Indice NON CONCLUANT — `_ordre_cles` du banc 351 postule des clés `dtype_relu_identique__*` ABSENTES de la forme réelle ⇒ piste de lecture, pas cause affirmée.
-- `eval/runner.py` — NON LU ⇒ nomenclature rétention/acquisition tranchée seulement au niveau DÉCLARATIF de p002 (`sens`), pas au niveau de l'implémentation ; « moyenne vide à l'étape 1 : 0 conventionnel ou étape exclue » SANS RÉPONSE DE CODE.
-- `retention` de v002 = 0.7916666666666666 = 19/24 — NON DISCRIMINANT (compatible avec 0 conventionnel comme avec étape exclue).
-- Numérotation des versions — `v002 reference` (code b45b2333c7f8e03a) et `v003 evaluee` (code 1c354d03b01c42eb) CONSTATÉES ; le statut « aucune `evaluee` » d'I1 est PÉRIMÉ.
-- P1 de la 257 — NON_CONCLUANTE (24 décisions, dernière rendue par la Critique) : échelon 0 publié avec trace ET échelon 2 VALID, mais échelon 1 non tenté, `eval/runner.py` non lu, cause du 351 non localisée ⇒ issue NON_CONCLUANTE d'I7, avec diagnostic publiable.
-- FINAL_GATE — LIVRABLE_HOLD, bloqué par `inference_validation` : `inf-8-Concepteur-1` et `inf-8-Critique-1` OUVERTES ; DRIFT_NONE ; aucun incident ; 1,5506 USD (141 appels).
+- Désignation par novelty-check sourcé sur le bilan réel des acquis (268, 270, 272) — VALIDÉE : P1 = SOUTENUE, propositions complètes ; 272 obtient LIVRABLE_OK sur tous les composants.
+- Proposition en mode ouvert (269) — NON ABOUTIE : LIVRABLE_REJECTED (`mission_conflict`, `active_question`) ; P1 = NON_TESTEE ×24.
+- Proposition portée par 270 (271) — NON ABOUTIE EN EXÉCUTION : livrable absent ; NON_CONCLUANTE ×24 ; LIVRABLE_OK.
+- Couverture des preuves dans une mission de proposition — SANS OBJET (`couverture_preuves` N/A ; 100 VALID non relues en 271, 272, 274, 275, 278 ; 66, 67, 68, 69, 70, 72, 73, 74, 75, 79, 80, 81, 112, 113, 212, 213, 217, 219, 223, 228, 234, 235, 237, 238, 239, 240, 241, 243, 244, 247, 249, 250, 251, 255, 257, 260, 261, 262, 264, 265, 266, 268, 270, 271, 272, 273, 274, 276, 277, 278, 280–355 non relues en 279 : périmètre de session).
+- Marquage des résultats déclarés — AUCUN marqueur `##H…#`/`##E…#`/`##V…#` en 268 à 275 ni 278 ; `claims_experimentales` PASS ; chiffres des versions NON OPPOSABLES (lectures de registre, R286). En 279 : `claims_experimentales` REJECTED — 359 (EXPERIMENT_INVALID) citée comme montrant un résultat.
+- Novelty-check de 272 — SOURCÉ : [CLAIM_SUPPORTE] ARC (FAST 2003), DIP/HPCA 2012, 2608.20280, 2607.00394, IJSRT, LFU2/IJRITCC, 2610.00366 ; [URL_NON_CONFIRMEE] (403) thèse Qureshi ⇒ aucune affirmation au nom de cette source.
+- Deux inférences de 272 — VÉRIFIÉES (INDEPENDANT) : régimes documentés encadrant p002 sans le couvrir ; échec non imputable à la politique seule ⇒ clôture SCINDÉE.
+- Contradiction documentation ↔ protocole (doc « 3 tâches » vs `n_taches: 5`) — NON RÉSOLUE ; réserve NON BLOQUANTE. En 279 : écart doc p002 « tâche 1 » ↔ code `_evaluer` {2,3} CONSTATÉ (doc et code divergent), non tranché et sans nécessité de l'être pour `rts` (grandeur sans support variable).
+- Novelty-check de 274 — SOURCÉ : [CLAIM_SUPPORTE] CORE/arXiv:2402.01348, arXiv:2101.08543, Kanerva 1988/1989, arXiv:2606.30067, Findings NAACL 2025 ; [URL_OK] GEM arXiv:1706.08840, Scientific Reports s41598-025-31685-9, survey arXiv:2407.09061 ; [URL_NON_CONFIRMEE] (403) eScholarship CORE.
+- Verdict de mission 274 — NON CONCLUANTE ; LIVRABLE_HOLD sur `inference_validation` seul ; DRIFT_NONE ; 1,1874 USD.
+- Mission 275 : exécution sous régime (A) — candidate v006 soumise (quota 2/6, un timeout) ; aucun contrat en 10 points ⇒ aucun delta du runner opposable ; P1 ABSENTE ⇒ LIVRABLE_HOLD ; 1,2779 USD.
+- Mission 278 : session de DÉSIGNATION — quota 0 ; P1 rendue NON_CONCLUANTE par l'Assembleur après DIX P1 SOUTENUE ; LIVRABLE_HOLD sur `inference_validation` seul ; 11 ressources [CLAIM_SUPPORTE] + 1 [URL_OK] ; 0,5731 USD ; AUCUN statut périmé effectif (277 vérifiée EXPERIMENT_VALID).
+- Mission 279 : session d'EXÉCUTION sous régime (C) — proposition 279 exécutée : banc de contraste hors runner, 3 soumissions sur un quota de 3 (5/6 consommés, corrections techniques 2/2) ; 358 et 359 EXPERIMENT_INVALID ; P1 SANS DÉCISION ; LIVRABLE_REJECTED sur trois composants (`factual_validation`, `decision_scientifique`, `claims_experimentales`) ; DRIFT_NONE ; 2,1153 USD ; 209 appels modèles.
+- Mission 279 : aucune ressource proposée, aucune invitation — le novelty-check de cette session n'a pas été conduit ; aucun axe clos ni ouvert par un verdict expérimental.
+- Mission 279 : statuts périmés — QUATRE signalements (357 déclarée invalide par trois agents alors que le registre dit EXPERIMENT_VALID) ⇒ AUCUN statut périmé effectif (R231).
+- Mission 279 : question de mission P1 — AUCUNE DÉCISION RENDUE ; les deux issues d'I6 (positif / négatif propre) et l'issue de sortie dure (CLOS NON TESTABLE) restent NON APPLIQUÉES faute de banc VALID ⇒ l'axe « éviction sous p002 » n'est ni rouvert sur base attestée, ni clos.

@@ -1,0 +1,2 @@
+Référence courante et protocole — à respecter.
+Résultats de la référence v002 : final={'acquisition': 1.0, 'generalisation': 1.0, 'retention': 0.7916666666666666, 'retention_tache_suivie': 0.75, 'cout': 84.0}

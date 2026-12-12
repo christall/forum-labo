@@ -547,6 +547,17 @@
       "verifie_par": "controleur",
       "propose_par": "Documentaliste",
       "tour": 7
+    },
+    {
+      "nom": "ARC (Adaptive Replacement Cache) — Megiddo & Modha, FAST 2003",
+      "url": "https://www.usenix.org/legacy/events/fast03/tech/full_papers/megiddo/megiddo.pdf",
+      "categorie": "autre",
+      "description": "Référence canonique pour une politique d'éviction HYBRIDE récence+f réquence : ARC combine deux listes (récence et fréquence) avec une capacité adaptative. Pertinent pour la proposition 269 : l'hybride n'est pas une invention ad hoc, c'est un mécanisme publié, et le point réellement ouvert est son comportement sur ce prototype sous budget apparié.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-11T12:48:13+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 3
     }
   ],
   "sources_reflexion": [
@@ -1398,15 +1409,15 @@
     {
       "nom": "Chaudhry et al., On Tiny Episodic Memories in Continual Learning (arXiv:1902.10486)",
       "url": "https://arxiv.org/abs/1902.10486",
-      "categorie": "etude",
-      "description": "Mémoire épisodique minuscule (1 exemple/classe) suffisante pour battre des méthodes de CL dédiées ; établit que la TAILLE du tampon de rejeu est un facteur de premier ordre déjà étudié.",
+      "categorie": "article",
+      "description": "Mémoire épisodique de taille bornée en apprentissage continuel : étude de l'effet de la capacité mémoire sur la rétention, mesure de rétention par tâche à dénominateur fixe. Porte sur l'instrument et sur l'effet d'une mémoire bornée.",
       "statut": "CLAIM_SUPPORTE",
-      "date_verification": "2026-12-08T17:35:34+00:00",
+      "date_verification": "2026-12-11T15:36:08+00:00",
       "verifie_par": "controleur",
       "propose_par": "Concepteur",
-      "tour": 8,
+      "tour": 6,
       "lu": true,
-      "claim": "Un tampon de rejeu très petit (jusqu'à un exemple par classe), réutilisé à chaque pas, est suffisant pour protéger les tâches anciennes ; la relation taille du tampon → rétention est donc DÉJÀ établie en population, ce qui interdit de proposer le seul axe « taille du tampon » comme question neuve."
+      "claim": "Avec une mémoire épisodique de taille bornée, la taille de la mémoire (capacité) contrôle directement le niveau de rétention mesuré par tâche, la mesure étant faite sur le jeu de test complet de chaque tâche (dénominateur fixé par construction)."
     },
     {
       "nom": "GRASP: A Rehearsal Policy for Efficient Online Continual Learning (arXiv:2308.13646)",
@@ -1623,17 +1634,17 @@
       "claim": "La mesure de l'oubli catastrophique dans la littérature établie passe par des métriques de performance sur la tâche ancienne, pas par des normes de déplacement de poids — l'article introduit précisément de nouveaux benchmarks de métriques de performance pour comparer des mécanismes."
     },
     {
-      "nom": "Continual Learning Evaluation: BWT, FWT, and Benchmarks",
+      "nom": "Continual Learning Evaluation: BWT, FWT and Benchmarks (Brenndoerfer)",
       "url": "https://mbrenndoerfer.com/writing/continual-learning-evaluation-forward-backward-transfer-benchmarks",
       "categorie": "methodologie",
-      "description": "Page de synthèse sur les protocoles d'évaluation en continual learning (séquences ordonnées, métriques BWT/FWT, oubli mesuré à mesure que les tâches s'accumulent). Sert de référence méthodologique pour justifier une séquence à plus de deux tâches et des mesures séparées.",
+      "description": "Expose les métriques standard de l'apprentissage continuel (BWT, FWT) et pourquoi une exactitude globale ne suffit pas : la matrice R[i,j] par tâche est la forme canonique d'évaluation. Soutient la proposition d'un protocole à matrice R[i,j] à dénominateur fixe.",
       "statut": "CLAIM_SUPPORTE",
-      "date_verification": "2026-12-09T09:45:49+00:00",
+      "date_verification": "2026-12-11T16:56:54+00:00",
       "verifie_par": "controleur",
       "propose_par": "Concepteur",
       "tour": 1,
       "lu": true,
-      "claim": "Les protocoles d'évaluation du continual learning sont standardisés autour de séquences ordonnées de tâches et de métriques séparées de plasticité, rétention, transfert et oubli, ce qui rend légitime de mesurer rétention ET acquisition dans une même exécution sur des séquences plus longues que deux "
+      "claim": "La forme canonique d'évaluation en apprentissage continuel est une matrice R[i,j] (performance sur la tâche j après la tâche i), et non une exactitude agrégée : la rétention d'une tâche donnée exige une ligne/colonne nommée avec un ensemble d'évaluation fixe."
     },
     {
       "nom": "Layer Freezing in Deep Learning (Emergent Mind) — early layers converge to stable low-level features",
@@ -1834,17 +1845,17 @@
       "claim": "L'oubli catastrophique dépend de la similarité entre tâches de façon non monotone (relation déjà établie théoriquement et empiriquement) ; un design à deux tâches doit donc fixer/contrôler la similarité plutôt que la laisser varier implicitement."
     },
     {
-      "nom": "Gradient Episodic Memory for Continual Learning (Lopez-Paz & Ranzato, NeurIPS 2017)",
+      "nom": "Gradient Episodic Memory for Continual Learning (Lopez-Paz & Ranzato, 2017)",
       "url": "https://arxiv.org/abs/1706.08840",
-      "categorie": "etude",
-      "description": "Définit formellement l'oubli catastrophique et la métrique de transfert arrière (BWT) : performance sur la tâche ancienne mesurée APRÈS entraînement sur la nouvelle. Établit le protocole de mesure que 094 doit adopter (et que 247 ne respecte pas).",
-      "statut": "CLAIM_SUPPORTE",
-      "date_verification": "2026-12-01T21:36:39+00:00",
+      "categorie": "article",
+      "description": "GEM (Lopez-Paz & Ranzato 2017) : mémoire épisodique par tâche, budget total M, m=M/T par tâche. Implémentation existante du levier « capacité par tâche à somme constante » que C2 propose.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-11T14:06:59+00:00",
       "verifie_par": "controleur",
-      "propose_par": "Concepteur",
-      "tour": 3,
+      "propose_par": "Documentaliste",
+      "tour": 2,
       "lu": true,
-      "claim": "La mesure standard de l'oubli (backward transfer) est la performance sur la tâche A évaluée après l'entraînement sur la tâche B, sur des tâches distinctes."
+      "claim": "GEM alloue une mémoire épisodique PAR TÂCHE avec un budget total M fixé et m = M/T souvenirs par tâche : la répartition par tâche à budget total constant est une implémentation publiée et standard."
     },
     {
       "nom": "Anatomy of Catastrophic Forgetting: Hidden Representations and Task Semantics (Ramasesh, Dyer, Raghu — Google Research)",
@@ -4770,15 +4781,17 @@
       "tour": 4
     },
     {
-      "nom": "Cascade Models of Synaptically Stored Memories (Fusi, Drew & Abbott 2005, Neuron 45:599-611)",
+      "nom": "Cascade models of synaptically stored memories (Fusi, Drew & Abbott, Neuron 2005)",
       "url": "https://pubmed.ncbi.nlm.nih.gov/15721245",
       "categorie": "etude",
-      "description": "Fiche PubMed vérifiée ce tour : titre exact « Cascade models of synaptically stored memories », Neuron 2005-02-17, 45(4):599-611, DOI 10.1016/j.neuron.2005.02.001, PMID 15721245, type « Comparative Study ». STATUT : piste [URL_OK] uniquement — le contenu scientifique (transitions de cascade, loi de puissance) n'a PAS été lu par moi ; le claim « cadre établi » du Concepteur t2 repose sur le titre et le statut de publication, pas sur une lecture. La 155 doit relire l'intégral (PDF Columbia ou NYU) avant tout claim sur son contenu.",
-      "statut": "URL_OK",
-      "date_verification": "2026-12-06T13:49:18+00:00",
+      "description": "Article fondateur des modèles en cascade de mémoire synaptique : protection des souvenirs par hiérarchie de variables à dynamiques multiples. Sert à situer le fil « éviction hybride à compteurs à décroissance » dans la littérature et à vérifier qu'il n'est pas déjà tranché au niveau de son principe.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T13:31:56+00:00",
       "verifie_par": "controleur",
       "propose_par": "Documentaliste",
-      "tour": 3
+      "tour": 1,
+      "lu": true,
+      "claim": "Le compromis stabilité/plasticité sur une mémoire bornée est un problème formulé et étudié : les modèles en cascade (Fusi, Drew & Abbott 2005 ; Benna & Fusi 2016) montrent que la protection contre l'écrasement s'obtient par une hiérarchie de variables synaptiques à dynamiques temporelles multiples, "
     },
     {
       "nom": "Bittner, Milstein et al. 2017 — Behavioral time scale synaptic plasticity underlies CA1 place fields (PMC7289271)",
@@ -5237,15 +5250,15 @@
     {
       "nom": "Benna & Fusi 2016 — Computational principles of synaptic memory consolidation",
       "url": "https://www.gatsby.ucl.ac.uk/~pel/tnlectures/papers/benna_fusi.pdf",
-      "categorie": "article",
-      "description": "Cascade synaptique multi-états (rapide/lent) : le transfert par répétition protège les traces anciennes sans rigidifier. Sert au novelty-check du candidat « deux niveaux » et à la lecture du compromis stabilité/plasticité mesuré entre v002 et v003.",
+      "categorie": "etude",
+      "description": "Article Nature Neuroscience 19(12):1697-1706 : la consolidation synaptique à plusieurs échelles de temps protège les mémoires anciennes au prix d'une plasticité réduite pour les nouvelles. Cadre théorique du compromis stabilité/plasticité que p002 mesure (acquisition vs retention_tache_suivie).",
       "statut": "CLAIM_SUPPORTE",
-      "date_verification": "2026-12-11T08:21:50+00:00",
+      "date_verification": "2026-12-11T09:39:49+00:00",
       "verifie_par": "controleur",
-      "propose_par": "Documentaliste",
-      "tour": 2,
+      "propose_par": "Concepteur",
+      "tour": 4,
       "lu": true,
-      "claim": "Une cascade à plusieurs niveaux de variables (rapides/lentes) avec transfert par répétition réalise un compromis stabilité/plasticité, et protéger trop rigidement les traces anciennes affaiblit les traces nouvelles — c'est le compromis que p002 mesure."
+      "claim": "La consolidation à plusieurs échelles de temps accroît la durée de vie des mémoires anciennes au prix explicite d'une plasticité réduite : le compromis stabilité/plasticité est un principe formalisé, pas un artefact de notre prototype."
     },
     {
       "nom": "Learning From the Past with Cascading Eligibility Traces (ICLR 2026)",
@@ -5721,15 +5734,15 @@
     {
       "nom": "An Equal-Byte Non-Inferiority Protocol for Storage-Aware, Reproducible Evaluation of Replay-Based Continual Learning (MDPI)",
       "url": "https://www.mdpi.com/2504-4990/8/7/212",
-      "categorie": "etude",
-      "description": "Documente une contrainte concrète sur le nombre de graines : à dix graines la plus petite p-value exacte atteignable par permutation de signes est 1/1024 ≈ 0.001, ce qui plafonne la résolution statistique — argument direct contre un seuil de décision fixé sans considérer le nombre de graines.",
-      "statut": "URL_OK",
-      "date_verification": "2026-12-10T10:55:52+00:00",
+      "categorie": "methodologie",
+      "description": "Protocole d'évaluation pré-enregistré pour le CL à base de rejeu : budget de stockage tenu constant entre tous les compétiteurs, marge de non-infériorité enregistrée d'avance, baselines pré-enregistrées. Pertinent pour la 277 : il documente qu'un protocole de mesure doit être pré-enregistré et que le budget doit être apparié pour qu'une comparaison soit interprétable — exactement le défaut reproché à p002 (capacité 12, dénominateur non attesté).",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T15:35:38+00:00",
       "verifie_par": "controleur",
       "propose_par": "Critique",
-      "tour": 2,
+      "tour": 5,
       "lu": true,
-      "claim": "L'évaluation reproductible d'algorithmes de rejeu publie une métrique par graine (per-seed end-of-sequence), et non une moyenne agrégée seule."
+      "claim": "Un protocole d'évaluation de CL à base de rejeu doit être pré-enregistré (marge de non-infériorité, baselines) et tenir le budget de stockage constant entre compétiteurs pour que la comparaison soit interprétable."
     },
     {
       "nom": "van de Ven, Tuytelaars & Tolias 2020 — Three scenarios for continual learning (arXiv:1904.07734)",
@@ -6857,17 +6870,17 @@
       "claim": "En régime sans rejeu, le bruit de consolidation produit un effet de rétention non monotone avec optimum de dose ; la portée est bornée au sans-rejeu (régime avec rejeu non couvert)."
     },
     {
-      "nom": "Loss of plasticity in deep continual learning (Dohare et al., Nature 2024) — version PMC, texte intégral",
+      "nom": "Continual Backpropagation (Dohare et al., Nature 632, 2024)",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11338828",
-      "categorie": "article",
-      "description": "Version intégrale en accès libre de l'article Nature 2024 sur la perte de plasticité. Contient la section « Maintaining plasticity » qui décrit Shrink and Perturb comme « L2 regularization plus small random changes in weights at each step » et discute l'injection d'une variance variable. Utile pour établir ce que la littérature publie (effet conjoint) et ce qu'elle ne publie pas (isolement du seul terme de perturbation à dose contrôlée sur petit réseau).",
+      "categorie": "etude",
+      "description": "Source de référence du mécanisme « reset d'unités matures peu utilisées » (ρ) ; elle établit le PRINCIPE du reset sélectif comme remède à la perte de plasticité dans un réseau à gradient. C'est la seule source que je reprends à mon compte pour la 277.",
       "statut": "CLAIM_SUPPORTE",
-      "date_verification": "2026-12-08T14:54:37+00:00",
+      "date_verification": "2026-12-11T15:33:17+00:00",
       "verifie_par": "controleur",
-      "propose_par": "Documentaliste",
-      "tour": 6,
+      "propose_par": "Concepteur",
+      "tour": 3,
       "lu": true,
-      "claim": "Shrink and Perturb est défini par les auteurs comme L2 regularization PLUS de petits changements aléatoires des poids à chaque pas — le mécanisme publié est conjoint, l'effet du seul terme de perturbation n'est pas établi isolément par cette source."
+      "claim": "Le continual backpropagation établit qu'un reset périodique d'unités MATURES PEU UTILISÉES (ρ) restaure la plasticité d'un réseau entraîné par gradient ; il ne dit rien de l'effet d'un reset sur une table associative bornée à éviction LRU sans gradient."
     },
     {
       "nom": "Plasticity Loss in Deep Reinforcement Learning: A Survey (arXiv:2411.04832v3)",
@@ -7293,17 +7306,17 @@
       "tour": 6
     },
     {
-      "nom": "What Is the Influence of Task Order in Continual Learning? An Empirical Study and Order-Aware Evaluation for Motion Forecasting (arXiv:2611.04309)",
+      "nom": "What Is the Influence of Task Order in Continual Learning? (arXiv:2611.04309)",
       "url": "https://arxiv.org/html/2611.04309v1",
-      "categorie": "article",
-      "description": "Étude empirique sur l'influence de l'ordre des tâches en apprentissage continu ; utile pour cadrer ce qui est déjà établi (l'ordre intervient) vs ouvert (position des pas substitués à budget égal).",
+      "categorie": "etude",
+      "description": "Étude empirique de l'effet de l'ORDRE des tâches en apprentissage continu, avec évaluation « order-aware ». Pertinente pour la proposition 263 : elle appuie le point que le sens du BWT (les tâches antérieures se dégradent) est tranché, et que ce qui reste ouvert est la dépendance à l'ordre/à la pression de sélection — ce qui doit être déclaré dans le novelty-check plutôt que présenté comme un front neuf.",
       "statut": "CLAIM_SUPPORTE",
-      "date_verification": "2026-12-09T08:52:43+00:00",
+      "date_verification": "2026-12-11T10:53:55+00:00",
       "verifie_par": "controleur",
-      "propose_par": "Critique",
-      "tour": 1,
+      "propose_par": "Documentaliste",
+      "tour": 6,
       "lu": true,
-      "claim": "Une étude empirique récente montre que l'ordre des tâches et l'histoire d'apprentissage modifient les résultats de rejeu/régularisation, et que le classement des algorithmes n'est pas invariant : elle documente que la séquence d'insertion du rejeu est un facteur réel, mais ne fournit pas de comparai"
+      "claim": "Le BWT est une moyenne des changements de performance sur les étapes ultérieures (signe conventionnel : positif = dégradation dans certaines conventions, négatif = amélioration dans d'autres) — la convention de signe doit être déclarée explicitement dans le protocole, sinon le signe du delta est ini"
     },
     {
       "nom": "Fine-Tuning Regimes Define Distinct Continual Learning Problems (arXiv:2604.21927)",
@@ -7738,15 +7751,15 @@
       "claim": "La composition du tampon de rejeu (équilibré vs déséquilibré par tâche) est un choix de conception documenté et discuté dans la littérature, avec des politiques de pondération proposées ; ce n'est donc pas un mécanisme dont le SENS de l'effet est inconnu."
     },
     {
-      "nom": "Stability–Plasticity Trade-off in Adaptive Systems (EmergentMind)",
+      "nom": "Stability–Plasticity Trade-off in Adaptive Systems (synthèse, emergentmind)",
       "url": "https://www.emergentmind.com/topics/stability-plasticity-trade-off",
-      "categorie": "article",
-      "description": "Définitions formelles et modes de mesure du compromis stabilité/plasticité : la stabilité y est opérationnalisée comme rétention de performance sur les distributions antérieures. Sert à établir quel sens du compromis est déjà tranché et ce qui reste ouvert.",
-      "statut": "CLAIM_SUPPORTE",
-      "date_verification": "2026-12-08T22:09:42+00:00",
+      "categorie": "etude",
+      "description": "Synthèse (agrégateur, non article primaire) sur le compromis stabilité/plasticité : tendance inverse entre métriques de stabilité et de plasticité, avec frontières de Pareto. Utile pour situer le compromis acquisition × rétention observé sur le prototype. Statut honnête : [URL_OK] seulement — non lue, agrégateur, aucune affirmation de fait n'en sera tirée.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-11T13:14:07+00:00",
       "verifie_par": "controleur",
-      "propose_par": "Documentaliste",
-      "tour": 3,
+      "propose_par": "Critique",
+      "tour": 4,
       "lu": true,
       "claim": "La stabilité est opérationnalisée dans la littérature comme la rétention de performance sur les distributions antérieures après apprentissage de nouvelles tâches, distincte de la capacité d'acquisition, et le compromis est formalisé comme un arbitrage entre deux objectifs mesurables séparément."
     },
@@ -8209,17 +8222,17 @@
       "claim": "La précision globale (niveau absolu) est insuffisante pour mesurer l'apprentissage continu ; il faut des mesures de transfert (BWT/FWT) qui comparent la performance après apprentissage à une référence sans apprentissage sur les mêmes tâches."
     },
     {
-      "nom": "Continual evaluation for lifelong learning: Identifying the stability gap (De Lange et al., arXiv:2205.13452)",
+      "nom": "De Lange, van de Ven, Tuytelaars — Continual evaluation for lifelong learning: Identifying the stability gap (arXiv:2205.13452)",
       "url": "https://arxiv.org/html/2205.13452v2",
       "categorie": "etude",
-      "description": "Montre que l'évaluation seulement APRÈS chaque tâche masque une chute de performance transitoire (stability gap) ; propose une évaluation par itération et des métriques de pire-cas. Utile à la 234 : le MOMENT de mesure est un choix de protocole qui change le résultat, pas un détail d'implémentation.",
+      "description": "Le papier établit que l'évaluation standard « seulement après chaque tâche » masque la dynamique ; propose une évaluation CONTINUE avec un ensemble de test fixe et des points de mesure explicites. Utile ici : il appuie l'exigence d'écrire le moment de mesure et l'ensemble d'évaluation d'une métrique de rétention.",
       "statut": "CLAIM_SUPPORTE",
-      "date_verification": "2026-12-09T12:21:23+00:00",
+      "date_verification": "2026-12-11T16:59:32+00:00",
       "verifie_par": "controleur",
-      "propose_par": "Critique",
-      "tour": 3,
+      "propose_par": "Documentaliste",
+      "tour": 4,
       "lu": true,
-      "claim": "La pratique standard (mesure uniquement après chaque tâche) peut masquer une dégradation transitoire de la performance sur les tâches antérieures ; le moment de mesure relativement aux phases est donc une variable de protocole qui doit être déclarée, et une évaluation par itération révèle des effets"
+      "claim": "L'évaluation d'un modèle d'apprentissage continu doit se faire sur un ensemble de test fixe et à des points de mesure explicites ; une mesure uniquement finale masque la dynamique de rétention."
     },
     {
       "nom": "Continual Learning: Definition, Applications, and Evaluation (Emergent Mind, maj 21/10/2026)",
@@ -8318,17 +8331,17 @@
       "tour": 1
     },
     {
-      "nom": "Towards Robust Evaluations of Continual Learning (Farquhar & Gal, 2018)",
+      "nom": "Farquhar & Gal, Towards Robust Evaluations of Continual Learning (arXiv:1805.09733)",
       "url": "https://sebastianfarquhar.com/assets/papers/farquharRobust2018.pdf",
       "categorie": "etude",
-      "description": "Examine les protocoles d'évaluation en apprentissage continuel et montre que des protocoles mal construits (ordre des tâches, métriques mal placées dans le temps) rendent les approches meilleures qu'elles ne le sont ; propose des desiderata d'évaluation. Utile pour justifier que la 245 fixe les MOMENTS de mesure et publie par position de tâche, plutôt qu'un scalaire agrégé.",
+      "description": "Article méthodologique : les protocoles d'apprentissage continuel doivent utiliser des ensembles d'évaluation représentatifs et fixes, sinon ils ne mesurent pas la rétention visée. Sert de justification sourcée pour un p003 à dénominateur fixe.",
       "statut": "CLAIM_SUPPORTE",
-      "date_verification": "2026-12-09T17:10:49+00:00",
+      "date_verification": "2026-12-11T16:57:16+00:00",
       "verifie_par": "controleur",
-      "propose_par": "Documentaliste",
-      "tour": 7,
+      "propose_par": "Critique",
+      "tour": 1,
       "lu": true,
-      "claim": "Un protocole d'évaluation en apprentissage continuel doit déclarer l'ordre temporel des mesures (acquisition après la tâche courante, rétention après les tâches suivantes) : un scalaire agrégé sans moment déclaré ne distingue pas acquisition et rétention et peut faire paraître une approche meilleure"
+      "claim": "Un protocole d'évaluation d'apprentissage continuel dont l'ensemble de test n'est pas fixe et représentatif ne mesure pas fidèlement la rétention visée."
     },
     {
       "nom": "Amit, Gutfreund & Sompolinsky (1987) — capacité critique α_c ≈ 0.138 (reformulation via SciSim, Hopfield Network)",
@@ -8464,17 +8477,17 @@
       "claim": "Les métriques d'apprentissage continu se calculent à partir d'une matrice d'exactitude R(i,j) où la diagonale est la performance sur la tâche i juste après l'avoir apprise et le triangle inférieur la performance sur les tâches antérieures j après apprentissage de tâches ultérieures ; une « rétention"
     },
     {
-      "nom": "Which Eviction Policy Should an LLM Cache Use? A Systematic Study Across Workloads, Capacities, and Encoders (arXiv:2608.20280)",
+      "nom": "Which Eviction Policy Should an LLM Cache Use? A Systematic Study Across Workloads, Capacities, and Encoders (arXiv:2608.20280v2)",
       "url": "https://arxiv.org/html/2608.20280v2",
       "categorie": "etude",
-      "description": "Étude systématique de politiques d'éviction (LRU/LFU/sémantique) en fonction de la capacité : sert de source au novelty-check du candidat « table à capacité bornée + éviction LRU ». Le fait saillant pour nous : à 20–30 % de capacité, les politiques convergent (valeurs identiques à quatre décimales) — donc un contraste de capacité qui ne descend pas assez bas peut rendre la politique d'éviction inerte. Éclaire le critère de clôture « facteur inerte » de la proposition 239.",
+      "description": "Comparaison systématique FIFO/LRU/LFU/ARC/GDSF/SISO/semantic sur trois corpus, trois capacités, deux encodeurs : aucun policy n'améliore LFU de plus de 0.041 point. Sert au novelty-check de la désignation d'une politique d'éviction sous capacité contrainte.",
       "statut": "CLAIM_SUPPORTE",
-      "date_verification": "2026-12-09T13:47:29+00:00",
+      "date_verification": "2026-12-11T16:57:15+00:00",
       "verifie_par": "controleur",
-      "propose_par": "Documentaliste",
-      "tour": 4,
+      "propose_par": "Critique",
+      "tour": 1,
       "lu": true,
-      "claim": "Sur des buffers à capacité bornée, l'écart entre politiques d'éviction (LRU, LFU, sémantique) est nul à capacité élevée (20–30 %) et ne devient mesurable qu'à faible capacité (10 %), où l'écart reste petit (0,26–0,33 pp)."
+      "claim": "Sur des caches bornés en capacité, l'écart entre politiques d'éviction est documenté comme très petit (aucune politique n'améliore LFU de plus de 0.041 point de pourcentage), ce qui encadre l'ampleur attendue d'un changement de politique à capacité constante."
     },
     {
       "nom": "What Eviction Destroys: A Restore-Counterfactual Audit of Forgetting in Agent Memory",
@@ -8540,15 +8553,15 @@
     {
       "nom": "Gradient Episodic Memory for Continual Learning (Lopez-Paz & Ranzato, NeurIPS 2017)",
       "url": "https://papers.neurips.cc/paper/7225-gradient-episodic-memory-for-continual-learning.pdf",
-      "categorie": "etude",
-      "description": "Source primaire du protocole d'évaluation R[i,j] : après avoir appris la tâche t_i, le modèle est évalué sur le jeu de test de chaque tâche déjà vue. Établit que la mesure « après la phase i » (position ordinale) fait partie de la définition, pas d'un détail d'implémentation.",
+      "categorie": "methodologie",
+      "description": "Protocole d'évaluation du CL : matrice R[i,j] = précision sur la tâche i après apprentissage de la tâche j, chaque cellule évaluée sur un jeu de test de la tâche i (dénominateur fixé par construction), mesures par étape. Sert de référence canonique pour l'instrument de la mission 277.",
       "statut": "CLAIM_SUPPORTE",
-      "date_verification": "2026-12-09T14:12:13+00:00",
+      "date_verification": "2026-12-11T15:34:54+00:00",
       "verifie_par": "controleur",
       "propose_par": "Documentaliste",
-      "tour": 3,
+      "tour": 5,
       "lu": true,
-      "claim": "Le protocole d'évaluation définit R[i,j] comme la performance sur la tâche j mesurée APRÈS l'apprentissage de la tâche i — le moment de mesure est constitutif de la métrique."
+      "claim": "La rétention en CL se mesure canoniquement par une matrice R[i,j] dont chaque cellule est évaluée sur un jeu de test figé de la tâche i, après apprentissage de la tâche j — le dénominateur de chaque cellule est fixé par construction, et la mesure est répétée à chaque étape."
     },
     {
       "nom": "Beyond Endpoint Scores: Time- and Capacity-Conditioned Evaluation of Continual Knowledge Updating (arXiv:2609.03900)",
@@ -8564,12 +8577,12 @@
       "claim": "Les classements de méthodes d'apprentissage continu établis sur un score final unique sont renversés lorsqu'on conditionne l'évaluation par le rang de rejeu (capacité) et par le temps : « Rankings form a time–replay-rank surface » et « rank-conditioned reversal »."
     },
     {
-      "nom": "Don't forget, there is more than forgetting: new metrics for Continual Learning (arXiv:1810.13166)",
+      "nom": "Díaz-Rodríguez et al. — Don't forget, there is more than forgetting: new metrics for Continual Learning",
       "url": "https://arxiv.org/abs/1810.13166",
       "categorie": "article",
-      "description": "Métriques holistiques de continual learning : précision sur toute la trajectoire d'apprentissage (courbe, AUC), pas seulement le score final. Appuie l'exigence que le protocole du prototype publie une courbe par position de tâche plutôt qu'un scalaire final.",
-      "statut": "SOURCE_LUE",
-      "date_verification": "2026-12-09T15:28:19+00:00",
+      "description": "Métriques standard de continual learning (BWT, matrice R_ij par tâche et par étape). Source déjà citée en 262 pour le cadrage BWT ; à re-vérifier pour 265.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-11T11:16:08+00:00",
       "verifie_par": "controleur",
       "propose_par": "Documentaliste",
       "tour": 1,
@@ -8650,15 +8663,15 @@
       "claim": "La dégradation du rappel en mémoire associative linéaire s'organise autour d'une charge critique α_c = n/d² avec une transition abrupte : le sens « il existe un seuil de charge » est donc déjà tranché par la littérature, et un fil 245 qui le revendiquerait serait un doublon."
     },
     {
-      "nom": "Memory eviction and forgetting in AI agents (mem0 library)",
+      "nom": "Memory eviction and forgetting in AI agents (mem0.ai library)",
       "url": "https://mem0.ai/library/agent-memory/memory-eviction-and-forgetting-in-ai-agents",
-      "categorie": "methodologie",
-      "description": "Synthèse des stratégies d'éviction en mémoire d'agent : TTL/âge, LRU/récence, importance. Décrit le déclencheur d'éviction (temps depuis le dernier accès > N) et les cas où LRU est le pire choix (faits durables à haute importance). Utile pour justifier que la comparaison « capacité bornée + LRU vs table illimitée » est un mécanisme documenté et pour anticiper que LRU peut être structurellement défavorable aux motifs anciens peu réaccédés — c'est-à-dire que le contraste peut être négatif par construction, à déclarer avant mesure.",
-      "statut": "CLAIM_SUPPORTE",
-      "date_verification": "2026-12-09T17:07:33+00:00",
+      "categorie": "etude",
+      "description": "Article de synthèse sur les politiques d'éviction en mémoire d'agents : la dégradation du rappel avec la croissance du magasin est attribuée à l'INTERFÉRENCE (candidats concurrents au top-k), même quand le stockage est illimité et la récupération rapide. Appuie la lecture « éviction guidée par l'interférence » comme mécanisme distinct de la récence/fréquence, et le fait qu'une politique se juge sur le rappel effectif à budget fixé.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-11T12:22:37+00:00",
       "verifie_par": "controleur",
       "propose_par": "Documentaliste",
-      "tour": 3,
+      "tour": 1,
       "lu": true,
       "claim": "L'éviction LRU est déclenchée par le temps depuis le dernier accès au-delà d'un seuil N et est documentée comme défavorable à la rétention des éléments durables peu réaccédés — ce qui prédit qu'un contraste capacité bornée vs illimitée sur la rétention des motifs anciens peut être négatif sans surpr"
     },
@@ -8993,17 +9006,17 @@
       "claim": "Un score se lit contre un plancher et un plafond fixés indépendamment des observations ; seul l'écart (headroom) est interprétable."
     },
     {
-      "nom": "Benchmark Saturation: AI Evaluation Metrics, Ceiling Effects (M. Brenndoerfer) — Ceiling Effects and Statistical Power",
+      "nom": "Benchmark Saturation — Ceiling Effects and Statistical Power (M. Brenndoerfer, Language AI Handbook)",
       "url": "https://mbrenndoerfer.com/writing/benchmark-saturation-ai-evaluation-metrics/ceiling-effects-and-statistical-power",
-      "categorie": "article",
-      "description": "Définition mécanique de l'effet plafond (scores à la valeur maximale possible, variance comprimée, puissance perdue). Fonde la définition mécanique de la saturation et la lecture par graine dans la 247.",
+      "categorie": "methodologie",
+      "description": "Chapitre méthodologique sur les effets de plafond : quand les scores s'accumulent à la valeur maximale, l'instrument cesse de discriminer et la variance observable se comprime. Pertinent pour qualifier la métrique retention_tache_suivie qui publie +0.3333 sous trois leviers distincts et 0.0000 sous un quatrième.",
       "statut": "CLAIM_SUPPORTE",
-      "date_verification": "2026-12-09T18:53:23+00:00",
+      "date_verification": "2026-12-11T15:38:06+00:00",
       "verifie_par": "controleur",
-      "propose_par": "Concepteur",
-      "tour": 7,
+      "propose_par": "Critique",
+      "tour": 8,
       "lu": true,
-      "claim": "L'effet plafond se caractérise par des scores accumulés à la valeur maximale possible, ce qui comprime la variance et prive le banc de puissance statistique pour distinguer les systèmes."
+      "claim": "Un effet de plafond (scores accumulés à la valeur maximale) comprime la variance observable et retire à la métrique son pouvoir de discrimination entre systèmes, indépendamment de la qualité réelle des systèmes comparés."
     },
     {
       "nom": "When AI Benchmarks Plateau: A Systematic Study of Benchmark Saturation",
@@ -9032,12 +9045,12 @@
       "claim": "Un seuil ou un plafond fixé après observation des données ne fournit aucune protection contre le biais d'analyse : seule une valeur écrite dans le plan avant collecte contraint l'interprétation."
     },
     {
-      "nom": "Toward Understanding Catastrophic Forgetting in Continual Learning (Nguyen et al., arXiv:1908.01091)",
+      "nom": "Toward Understanding Catastrophic Forgetting in Continual Learning (arXiv:1908.01091)",
       "url": "https://arxiv.org/pdf/1908.01091",
-      "categorie": "etude",
-      "description": "Étude qui relie le taux d'erreur (donc le niveau d'oubli mesurable) à la complexité totale et à l'hétérogénéité séquentielle d'une séquence de tâches. Pertinent pour la question de la mission : un protocole dont la rétention sature à 1.0 ne mesure rien ; cette source documente que le niveau de difficulté/hétérogénéité de la séquence est le levier qui rend l'oubli observable.",
-      "statut": "CLAIM_SUPPORTE",
-      "date_verification": "2026-12-09T19:10:35+00:00",
+      "categorie": "article",
+      "description": "Article analysant l'oubli catastrophique sur des tâches synthétiques contrôlées, au-delà des benchmarks MNIST permuté/couplé. Utile pour trancher si le prototype actuel (plus-proche-voisin Hamming sur motifs bien séparés) est un objet d'étude pertinent ou un objet trivial.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-11T13:10:40+00:00",
       "verifie_par": "controleur",
       "propose_par": "Documentaliste",
       "tour": 1,
@@ -9121,12 +9134,12 @@
       "tour": 5
     },
     {
-      "nom": "When Memories Collide: Associative Interference Dynamics in Lifelong Agent Memory (ICLR 2026 NFAM workshop)",
+      "nom": "When Memories Collide: Associative Interference Dynamics in Lifelong Agent Memory (ICLR 2026 Workshop NFAM)",
       "url": "https://openreview.net/forum?id=Y7r5ZODl7l",
-      "categorie": "etude",
-      "description": "Article sur la dynamique d'interférence associative dans une mémoire d'agent à long terme : traite explicitement le compromis charge/recouvrement et la dégradation du rappel. Sert de point de comparaison bibliographique pour situer le fil rétention vs recouvrement de memoire-test : le SENS général est déjà documenté, ce qui resterait ouvert est la mesure par position/graine sur notre prototype. Non lu en détail (quota de recherche atteint).",
+      "categorie": "article",
+      "description": "Poster de workshop sur la dynamique d'interférence associative dans la mémoire d'agents. Pertinent pour situer le fil « éviction / interférence sous capacité bornée » du prototype memoire-test : la question de savoir si l'éviction doit être guidée par l'interférence (et non seulement par récence/fréquence) y est traitée. Statut [URL_OK] seulement : non lue.",
       "statut": "URL_OK",
-      "date_verification": "2026-12-10T10:52:45+00:00",
+      "date_verification": "2026-12-11T09:36:34+00:00",
       "verifie_par": "controleur",
       "propose_par": "Documentaliste",
       "tour": 1
@@ -9762,6 +9775,1017 @@
       "verifie_par": "controleur",
       "propose_par": "Documentaliste",
       "tour": 7
+    },
+    {
+      "nom": "Controlled Memory Interference in Continual LLM Agents (arXiv:2608.07622)",
+      "url": "https://papers.cool/arxiv/2608.07622",
+      "categorie": "article",
+      "description": "Travail sur l'interférence mémoire contrôlée et l'apprentissage de mémoire « interference-aware ». Permet de vérifier si « éviction guidée par l'interférence » est déjà établi (alors on ne teste que conditions/granularité) ou ouvert. Statut [URL_OK] : abstract vu via moteur, PDF non lu.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-11T09:36:35+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 1
+    },
+    {
+      "nom": "Theories of synaptic memory consolidation and intelligent plasticity for continual learning",
+      "url": "https://arxiv.org/html/2405.16922",
+      "categorie": "article",
+      "description": "Revue sur les théories de consolidation synaptique et de plasticité régulée par l'état interne — utile pour situer le mécanisme d'éviction/compteurs dans la littérature existante (le mécanisme est documenté, donc véhicule recevable, non nouveauté).",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-11T09:37:06+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 1
+    },
+    {
+      "nom": "What is Experiment Tracking and Reproducibility in ML Systems? (System Overflow)",
+      "url": "https://www.systemoverflow.com/learn/ml-training-infrastructure/experiment-tracking/what-is-experiment-tracking-and-reproducibility-in-ml-systems",
+      "categorie": "methodologie",
+      "description": "Documente que la provenance complète d'un run (snapshot de code, configuration, métriques, sorties) est une condition de reproductibilité — appuie l'idée que l'attestation des décisions internes est une condition de mesure, pas un raffinement.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-11T09:37:07+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 1
+    },
+    {
+      "nom": "Fusi, Drew & Abbott 2005 — Cascade Models of Synaptically Stored Memories (Neuron 45(4):599-611)",
+      "url": "https://www.cns.nyu.edu/~dmarti/software/fusi_etal2005.pdf",
+      "categorie": "article",
+      "description": "Modèle de synapse à cascade d'états de plasticité décroissante : l'état interne n'est pas directement la force synaptique, ce qui rend la mémoire à long terme robuste au bruit d'écriture. Source primaire du mécanisme que v003 implémente sous forme simplifiée (éviction par fréquence de ré-écriture).",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T09:39:31+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 4,
+      "lu": true,
+      "claim": "Un état synaptique à plusieurs niveaux de plasticité, où un stimulus récent n'écrase pas l'état profond, permet de stocker des mémoires à long terme sans les protéger par un rejeu explicite — la sélection par fréquence de ré-écriture est une simplification de ce principe, pas une règle LRU."
+    },
+    {
+      "nom": "Benna & Fusi 2016 — Computational principles of synaptic memory consolidation (Nature Neuroscience)",
+      "url": "https://www.nature.com/articles/nn.4401",
+      "categorie": "article",
+      "description": "Théorie de la consolidation synaptique par cascade d'états internes (mémoire multi-états, synapse complexe) : mécanisme documenté qui fonde l'éviction/consolidation reprise par v003. Déjà citée [CLAIM_SUPPORTE] en 260.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-11T10:50:31+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 1
+    },
+    {
+      "nom": "Associative Memory for Non-Stationary Environments: A Self-Sizing Generalization of Hopfield Networks (arXiv:2507.10443)",
+      "url": "https://arxiv.org/pdf/2507.10443",
+      "categorie": "etude",
+      "description": "Source lue : un store à synapses bornées est un palimpseste qui oublie par construction ; une capacité fixée à l'avance ne peut pas croître avec la demande. Cadre le régime de la table à 12 cases et prédit qu'un reset ajoute de l'oubli.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T15:33:02+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 3,
+      "lu": true,
+      "claim": "Les remèdes à synapses bornées transforment le store en palimpseste qui oublie par construction, et une capacité fixée à l'avance ne peut pas croître pour répondre à une demande supérieure."
+    },
+    {
+      "nom": "Neural Subspace Reallocation: Continual Learning as Retrieval-Based Subspace Memory Management (arXiv:2606.30067)",
+      "url": "https://arxiv.org/abs/2606.30067",
+      "categorie": "etude",
+      "description": "Étude qui conclut que sous capacité FIXE, c'est le mécanisme de mémoire (compression + récupération par similarité) et non la politique d'allocation apprise qui porte la performance en apprentissage continu. Pertinent pour le fil éviction : si le mécanisme domine la politique, un contraste de politique d'éviction à capacité fixe peut être structurellement peu informatif — argument sourcé pour changer de protocole (capacité réduite, pression réelle) plutôt que d'affiner la statistique.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T10:50:49+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 1,
+      "lu": true,
+      "claim": "Sous capacité fixe, la performance en apprentissage continu est portée par le mécanisme de mémoire (compression et récupération par similarité) plutôt que par une politique d'allocation apprise."
+    },
+    {
+      "nom": "Evaluating Confidence-Gated Retrieval with Matched Trajectory Replay (arXiv:2608.26846)",
+      "url": "https://arxiv.org/abs/2608.26846",
+      "categorie": "methodologie",
+      "description": "Protocole contrôlé « matched trajectory replay » : compare des politiques en tenant FIXES les états de réponse candidats, les points de preuve, les budgets et les coûts d'action. Utile comme référence méthodologique pour un contraste de politique où le budget doit être apparié des deux côtés — exactement le défaut reproché aux bancs antérieurs (budget substitué non certifié, 337).",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-11T10:50:51+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 1
+    },
+    {
+      "nom": "Beyond Endpoint Scores: Time- and Capacity-Conditioned Evaluation of Continual Knowledge Updating (arXiv:2609.03900)",
+      "url": "https://ar5iv.labs.arxiv.org/html/2609.03900",
+      "categorie": "etude",
+      "description": "Évaluation de l'apprentissage continu conditionnée par le temps (position dans la séquence) et par la capacité mémoire, au lieu du seul score final. Pertinent pour la 263 : le protocole p002 mesure des scores finaux alors que la dégradation de v002 est un phénomène INTRA-version (retention −0.5 entre 1re et dernière étape). Cette source appuie l'idée qu'un score final masque la trajectoire et qu'il faut lire les métriques par étape. Statut : [URL_OK] trouvée par recherche ce tour, contenu non lu en détail — piste de cadrage, pas une preuve.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-11T10:51:45+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 3
+    },
+    {
+      "nom": "MemoryAgentBench (ICLR 2026) — quatre compétences de mémoire évaluées séparément (retrieval, test-time learning, long-range understanding, selective forgetting)",
+      "url": "https://zylos.ai/research/2026-04-09-continual-learning-catastrophic-forgetting-ai-agents",
+      "categorie": "article",
+      "description": "Note de veille décrivant MemoryAgentBench : la mémoire d'un agent s'évalue par compétences distinctes, dont l'OUBLI SÉLECTIF, et non par un score unique. Pertinent pour la 263 : le prototype mesure retention/retention_tache_suivie mais aucune métrique d'éviction lisible comme compétence ; l'éviction y est un levier interne, pas une compétence. Statut : [URL_OK], contenu non lu — piste de cadrage seulement.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-11T10:51:45+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 3
+    },
+    {
+      "nom": "Don't forget, there is more than forgetting: new metrics for Continual Learning (Díaz-Rodríguez et al., arXiv:1810.13166)",
+      "url": "https://arxiv.org/html/1810.13166v1",
+      "categorie": "article",
+      "description": "Définit formellement le Backward Transfer (BWT) comme l'influence de l'apprentissage d'une tâche sur la performance des tâches antérieures — cadre qui donne un statut publié à la métrique 'delta retention 1re→dernière étape' du runner p002 et interdit de la traiter comme un artefact local.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T10:52:18+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Critique",
+      "tour": 3,
+      "lu": true,
+      "claim": "Le BWT mesure l'effet de l'apprentissage d'une tâche sur la performance des tâches antérieures ; un BWT négatif est l'oubli, et cette métrique est standard et définie dans la littérature (Lopez-Paz & Ranzato 2017)."
+    },
+    {
+      "nom": "When Prediction Doesn't Pay: Recency Is Near-Optimal for LLM Prefix Caches (arXiv, alphaxiv)",
+      "url": "https://www.alphaxiv.org/abs/2608.llm-prefix-cache-recency-optimal.pdf",
+      "categorie": "article",
+      "description": "Résultat publié sur des caches à capacité bornée : la famille récence est proche de l'optimum et l'éviction par fréquence s'effondre sous pression de capacité. Pertinent comme avertissement direct contre une éviction hybride fréquence+récence naïve — à lire avant d'en faire le mécanisme de la 263.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-11T10:52:19+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Critique",
+      "tour": 3
+    },
+    {
+      "nom": "When Prediction Doesn't Pay: Recency Is Near-Optimal for LLM Prefix Caches (alphaXiv)",
+      "url": "https://www.alphaxiv.org/en/abs/2608.llm-prefix-cache-recency-optimal",
+      "categorie": "etude",
+      "description": "Étude d'éviction sous pression de capacité bornée : la famille récence (LRU) atteint 99.4-100% de l'optimum, l'éviction par fréquence s'effondre. Pertinent pour la 263 : il affaiblit la piste hybride fréquence+récence proposée par la doc v003, et impose de ne pas la présenter comme soutenue par la littérature.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T10:52:32+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 4,
+      "lu": true,
+      "claim": "Sous pression de capacité réaliste, la politique de récence (LRU) est à 0.9 point ou moins de l'optimum (99.4-100% du taux de succès optimal), tandis que l'éviction par fréquence s'effondre sur les charges testées."
+    },
+    {
+      "nom": "When Prediction Doesn't Pay: Recency Is Near-Optimal for LLM Prefix Caches",
+      "url": "https://www.alphaxiv.org/abs/2608.llm-prefix-cache-recency-optimal",
+      "categorie": "etude",
+      "description": "Sur caches bornés sous pression de capacité réaliste, la famille récence (LRU) atteint 99.4–100 % de l'optimum, tandis que l'éviction par fréquence s'effondre. Contre-indication à attendre un gain d'une politique fréquence en moyenne — donc ce qui reste ouvert et local n'est pas le sens de l'effet mais sa granularité par tâche d'origine et son coût en acquisition.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T13:11:05+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 1,
+      "lu": true,
+      "claim": "Sous pression de capacité, LRU atteint 99.4–100 % du hit ratio optimal alors que l'éviction par fréquence s'effondre — le sens « fréquence > récence » n'est pas soutenu en moyenne sur caches bornés."
+    },
+    {
+      "nom": "Don't forget, there is more than forgetting: new metrics for Continual Learning (arXiv:1810.13166)",
+      "url": "https://ar5iv.labs.arxiv.org/html/1810.13166",
+      "categorie": "article",
+      "description": "Article de référence sur les métriques du continual learning : définit le transfert arrière (BWT) comme la variation de performance sur les tâches antérieures entre le moment où elles ont été apprises et la fin de l'apprentissage de toutes les tâches ; BWT négatif = oubli. Permet d'identifier le delta retention 1re→dernière étape de p002 comme un BWT intra-run, donc comme une métrique standard dont le sens est déjà tranché.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T10:53:00+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 4,
+      "lu": true,
+      "claim": "Le transfert arrière (BWT) mesure la variation de précision sur une tâche antérieure entre la fin de son apprentissage et la fin de l'apprentissage de toutes les tâches ; une valeur négative indique de l'oubli. Le delta retention 1re→dernière étape de p002 est donc un BWT intra-run, métrique standar"
+    },
+    {
+      "nom": "An Appraisal of Incremental Learning Methods (§4.5 Evaluation Metric, matrice R et BWT)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7712976",
+      "categorie": "article",
+      "description": "Définit BWT sur une matrice train-test R (N×N) : R_i,j = précision sur la tâche t_j après avoir vu le dernier échantillon de t_i. Utile pour trancher une ambiguïté réelle du livrable : le BWT est défini sur une matrice de performances par tâche évaluée à chaque étape, donc il exige l'évaluation des tâches ANTÉRIEURES après chaque étape, pas un simple delta de la métrique agrégée retention entre première et dernière étape.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T10:53:55+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 6,
+      "lu": true,
+      "claim": "Le BWT se calcule à partir de la matrice R des performances par tâche mesurées à chaque étape (R_i,j = performance sur t_j après apprentissage de t_i) : il est donc défini par tâche antérieure et par étape, et non par un delta d'un agrégat global de rétention entre la première et la dernière étape."
+    },
+    {
+      "nom": "Recency Is Near-Optimal for LLM Prefix Caches",
+      "url": "https://arxiv.org/abs/2407.00079",
+      "categorie": "article",
+      "description": "Référence citée par la mission (I2c) sur l'optimalité de la récence sous pression de capacité — citée ici comme piste de cadrage, pas comme preuve d'un fait sur memoire-test.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-11T11:04:35+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 1
+    },
+    {
+      "nom": "An Appraisal of Incremental Learning Methods (BWT via R_i,j)",
+      "url": "https://arxiv.org/abs/1912.00618",
+      "categorie": "article",
+      "description": "Source citée en I2a pour la définition du BWT sur la matrice R_i,j (par tâche et par étape) — piste de cadrage à confirmer par lecture.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-11T11:04:35+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 1
+    },
+    {
+      "nom": "WM-Bench: A Diagnostic Benchmark for Working Memory in Egocentric Visual Assistants",
+      "url": "https://arxiv.org/html/2611.38397v1",
+      "categorie": "etude",
+      "description": "Benchmark diagnostique de mémoire de travail : mesure l'admission et l'éviction sous capacité bornée via des comparaisons de capacité enregistrées (7 vs 192 entrées), c.-à-d. un effet d'occupation observé par le comportement, pas par l'état interne. Utile au débat : il documente la méthode « manipuler la capacité et lire l'effet » plutôt que « compter les clés de la table ».",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T11:16:37+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 1,
+      "lu": true,
+      "claim": "L'occupation effective d'une mémoire bornée se diagnostique par comparaison de capacités enregistrées (admission/éviction lues sur les performances), et non par l'inspection des états internes d'implémentation."
+    },
+    {
+      "nom": "MEMPROBE — Probing Stability–Plasticity Tradeoffs in Agent Memory through Cognitive Experimental Paradigms",
+      "url": "https://arxiv.org/html/2609.30558v1",
+      "categorie": "etude",
+      "description": "Cadre d'évaluation comportementale du compromis stabilité/plasticité des mémoires d'agents : contrôle de la séquence d'entrée et observation du comportement résultant, explicitement SANS supposer l'accès à la mémoire interne. Pertinent pour le débat : il fournit une alternative publiée à l'instrumentation interne de la table (le comptage de clés), et il documente le paradigme d'échangeabilité des entrées.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T11:16:40+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 1,
+      "lu": true,
+      "claim": "Le compromis stabilité/plasticité d'une mémoire d'agent peut être évalué en contrôlant la séquence d'entrée et en observant le comportement résultant, sans accès supposé aux états internes de la mémoire."
+    },
+    {
+      "nom": "SPACE: Sparse Predictive Attractor via Counterfactual Eviction for Streaming Video Memory",
+      "url": "https://arxiv.org/html/2609.32592",
+      "categorie": "article",
+      "description": "Article qui formalise le régime « une fois la capacité atteinte, chaque nouvelle observation exige une décision d'éviction, et ces décisions locales s'accumulent » — c'est exactement la condition d'opérance que la 263 n'a pas pu observer sur memoire-test. Utile pour établir QUE la condition d'occupation est un objet d'étude documenté, et que le compteur d'évictions doit être rapporté à l'objet évincé.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T11:16:40+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 1,
+      "lu": true,
+      "claim": "Sous capacité bornée, la saturation transforme chaque nouvelle écriture en décision d'éviction dont les effets s'accumulent : la condition d'occupation (capacité franchie) est le préalable à toute étude de politique d'éviction."
+    },
+    {
+      "nom": "MEMPROBE (EMNLP 2026)",
+      "url": "https://aclanthology.org/2026.emnlp-main.2473.pdf",
+      "categorie": "etude",
+      "description": "Évaluation du compromis stabilité/plasticité en contrôlant la séquence d'entrée et en observant le comportement, sans supposer l'accès aux états internes — soutient la mesure par effet comportemental.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T11:18:25+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 3,
+      "lu": true,
+      "claim": "Le compromis stabilité–plasticité s'évalue en contrôlant la séquence d'entrée et en observant le comportement, sans supposer l'accès aux états internes."
+    },
+    {
+      "nom": "Segmented attractor network — capacity saturation (Frontiers in AI, 2022)",
+      "url": "https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2022.910407/full",
+      "categorie": "etude",
+      "description": "Article Frontiers (Segmented Attractor Network, apprentissage continu) qui nomme explicitement « capacity saturation » comme régime où la mémoire se remplit et n'accepte plus de stockage réel — appuie le cadrage « occupation d'abord, politique ensuite ».",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T11:18:27+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 3,
+      "lu": true,
+      "claim": "Sous capacité bornée, la saturation (« la mémoire se remplit ») est un régime distinct où le système continue d'écrire sans pouvoir stocker davantage : la condition d'occupation doit être établie avant toute étude de politique d'écriture."
+    },
+    {
+      "nom": "What Should an Agent Remember? Disentangling Retention from Retrieval in Bounded-Memory Evaluation (arXiv:2610.00366)",
+      "url": "https://arxiv.org/html/2610.00366",
+      "categorie": "etude",
+      "description": "Banc factoriel de rappel en flux sous capacité K bornée : la règle de rétention (recency, random, ...) est appliquée en ligne sans voir la requête, et la rétention est séparée de la récupération. Pertinent pour décider si le contraste LRU vs fréquence est déjà tranché et sous quelles conditions.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T11:18:52+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 3,
+      "lu": true,
+      "claim": "La rétention sous capacité bornée se mesure en séparant explicitement la règle de rétention (appliquée en ligne) de la récupération, avec des facteurs contrastés et des graines multiples — ce qui implique qu'un contraste de politique d'éviction n'est interprétable que si l'occupation de la mémoire e"
+    },
+    {
+      "nom": "HTM-EAR: Importance-Preserving Tiered Memory with Hybrid Routing under Saturation (arXiv:2603.10032)",
+      "url": "https://arxiv.org/html/2603.10032v1",
+      "categorie": "etude",
+      "description": "Évalue des politiques d'éviction sous saturation explicite (capacités L1/L2 fixées, données synthétiques, cinq graines), avec ablations. Pertinent pour savoir si le contraste LRU vs importance/fréquence est déjà établi en général et ce qui reste ouvert à l'échelle du prototype.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T11:18:53+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 3,
+      "lu": true,
+      "claim": "Les politiques d'éviction (LRU vs importance/fréquence) sont comparées dans la littérature SOUS SATURATION DÉCLARÉE et avec des capacités fixées — un contraste de politique n'a donc de sens que si l'on a d'abord montré que la mémoire est effectivement saturée."
+    },
+    {
+      "nom": "HTM-EAR: Importance-Preserving Tiered Memory with Hybrid Routing under Saturation",
+      "url": "https://arxiv.org/pdf/2603.10032",
+      "categorie": "article",
+      "description": "Décrit l'éviction par score pondéré importance+usage et lie l'éviction d'items à l'atteinte effective de la capacité (L1 pleine). Sert de référence pour la condition de sens : un compteur d'évictions ne doit devenir non nul qu'au moment où la capacité est atteinte et rester monotone par incréments.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-11T11:19:17+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Critique",
+      "tour": 3
+    },
+    {
+      "nom": "Which Eviction Policy Should an LLM Cache Use? A Systematic Study Across Workloads, Capacities, and Encoders (arXiv:2608.20280)",
+      "url": "https://arxiv.org/pdf/2608.20280v2",
+      "categorie": "etude",
+      "description": "Étude systématique comparant FIFO, LRU, LFU, ARC, GDSF sous UN protocole commun et à capacités fixées — précédent méthodologique direct pour un contraste interne de politique d'éviction (LRU vs fréquence) à capacité appariée. Non lue ce tour : statut [URL_OK] seulement, piste de cadrage, pas preuve.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-11T11:19:59+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 4
+    },
+    {
+      "nom": "Sharp Capacity Thresholds in Linear Associative Memory (arXiv:2605.05189)",
+      "url": "https://ar5iv.labs.arxiv.org/html/2605.05189",
+      "categorie": "article",
+      "description": "Capacité d'une mémoire associative linéaire key-value et seuils de récupération sous sonde bruitée — cadre pour distinguer « capacité théorique » et « occupation effective ». Non lue ce tour : [URL_OK], piste.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-11T11:19:59+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 4
+    },
+    {
+      "nom": "Towards Evaluation Engineering: An Empirical Study of ML Evaluation Harnesses in the Wild",
+      "url": "https://arxiv.org/html/2605.24213v1",
+      "categorie": "etude",
+      "description": "Étude empirique des harnais d'évaluation ML : distingue la validité de construit d'une métrique (mesure-t-elle ce qu'elle prétend ?) de la fiabilité opérationnelle du harnais. Directement pertinent pour le défaut de 355/356 (métriques qui comptent des champs d'interface sous un nom suggérant l'occupation).",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T11:20:22+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Critique",
+      "tour": 4,
+      "lu": true,
+      "claim": "La validité d'un harnais se décompose en validité de construit (la métrique capture-t-elle la propriété visée) et fiabilité opérationnelle ; une métrique peut être stable et reproductible tout en mesurant autre chose que ce que son nom annonce."
+    },
+    {
+      "nom": "Beyond benchmarks: The 5 pillars of AI evaluation systems (Red Hat)",
+      "url": "https://www.redhat.com/en/blog/beyond-benchmarks-5-pillars-ai-evaluation-systems",
+      "categorie": "methodologie",
+      "description": "Le premier pilier explicite « what are you actually measuring? » : on croit mesurer le modèle, on mesure la pile (données, modèle, harnais). Utile pour exiger que toute métrique d'occupation nomme la grandeur comptée et la couche où elle est lue.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T11:20:22+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Critique",
+      "tour": 4,
+      "lu": true,
+      "claim": "Une évaluation mesure la pile entière (données, modèle, harnais) et non le seul modèle ; sans décomposition explicite de la couche mesurée, le chiffre obtenu n'est pas attribuable à la propriété visée."
+    },
+    {
+      "nom": "What Should an Agent Remember? Disentangling Retention from Retrieval in Bounded-Memory Evaluation (arXiv:2610.00366)",
+      "url": "https://arxiv.org/abs/2610.00366",
+      "categorie": "etude",
+      "description": "Cadre factoriel d'évaluation de la mémoire bornée : la règle de rétention (récence, aléatoire, fréquence…) est un facteur manipulé sous budget K fixe, et la rétention doit être séparée de la récupération. Pertinent pour l'appariement de budget et la séparation politique/mesure.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T12:46:46+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 2,
+      "lu": true,
+      "claim": "Dans l'évaluation d'une mémoire bornée à capacité K, la règle de rétention (récence, fréquence, aléatoire) doit être manipulée comme un facteur à budget K strictement fixé, et la performance de rétention doit être mesurée séparément de la récupération."
+    },
+    {
+      "nom": "Long sequence Hopfield memory (Chaudhry et al., J. Stat. Mech. 2024, Pehlevan Group)",
+      "url": "https://pehlevan.seas.harvard.edu/sites/g/files/omnuum6471/files/chaudhry_etal_jstatmech_2024.pdf",
+      "categorie": "etude",
+      "description": "Piste pour la seconde source de novelty-check : la capacité d'une mémoire associative est bornée par l'interférence entre motifs, ce qui rend la question « éviction vs saturation » dépendante du régime de charge. Non lue à ce tour — piste à confirmer avant tout usage probant.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-11T12:25:18+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 3
+    },
+    {
+      "nom": "Gradient Episodic Memory for Continual Learning (Lopez-Paz & Ranzato, NeurIPS 2017)",
+      "url": "https://arxiv.org/pdf/1706.08840v5",
+      "categorie": "etude",
+      "description": "Référence du dénominateur fixe par tâche (R[i,j]) : c'est elle qui fonde la demande de matrice R[i,j] sous protocole versionné, et qui interdit de lire une rétention agrégée sur ensemble croissant comme mesure de rétention.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T13:11:27+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Critique",
+      "tour": 1,
+      "lu": true,
+      "claim": "Le protocole d'évaluation standard du continual learning consiste, après apprentissage de la tâche i, à évaluer la performance sur le test set de CHAQUE tâche j, produisant une matrice R[i,j] à dénominateur fixe par tâche, dont dérivent ACC (accuracy moyenne) et BWT (backward transfer) — la matrice "
+    },
+    {
+      "nom": "Cover & Hart 1967 — Nearest Neighbor Pattern Classification (PDF, Classics)",
+      "url": "https://garfield.library.upenn.edu/classics1982/A1982NF37700001.pdf",
+      "categorie": "article",
+      "description": "Source classique du 1NN : la borne d'erreur ≤ 2×Bayes est asymptotique, elle ne tranche pas la marge d'un jeu fini de motifs binaires à séparation contrôlée — appuie le caractère non tranché de la question « marge inter-motifs vs bruit ».",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T13:12:22+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Critique",
+      "tour": 2,
+      "lu": true,
+      "claim": "La borne d'erreur du plus-proche-voisin (≤ 2× erreur de Bayes) est un résultat asymptotique ; elle ne détermine pas la précision d'un 1NN sur un jeu fini de motifs binaires à séparation et bruit contrôlés."
+    },
+    {
+      "nom": "Beyer, Goldstein, Ramakrishnan, Shaft (1999) When Is \"Nearest Neighbor\" Meaningful?",
+      "url": "https://arxiv.org/pdf/1110.4347",
+      "categorie": "etude",
+      "description": "Discussion du phénomène de concentration des distances / curse of dimensionality pour le k-NN en haute dimension ; contexte pour interpréter une mesure de marge inter-motifs sur dim=32 motifs binaires.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T13:12:05+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 2,
+      "lu": true,
+      "claim": "En dimension croissante les distances entre points tendent à se concentrer, ce qui peut rendre la notion de plus proche voisin non informative ; le cas particulier d'un petit jeu fini de motifs binaires à séparation contrôlée n'est pas tranché par cette théorie générale et doit être mesuré."
+    },
+    {
+      "nom": "Klautau, On Nearest-Neighbor Error-Correcting Output Codes, JMLR 4 (2003)",
+      "url": "https://jmlr.org/papers/volume4/klautau03a/klautau03a.pdf",
+      "categorie": "etude",
+      "description": "Borne le taux d'erreur d'un plus-proche-voisin sur codebook binaire en fonction de la distance binaire entre codes ; établit la DIRECTION (les distances inter-motifs prédisent la précision NN) mais pas la valeur de la marge κ sur un jeu fini donné.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T13:12:54+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 3,
+      "lu": true,
+      "claim": "La précision d'un classifieur plus-proche-voisin sur codes binaires est bornée par des fonctions de la distance binaire entre codes : la direction « distances inter-motifs → précision NN » est établie, la valeur de κ sur un jeu fini particulier ne l'est pas et doit être mesurée localement."
+    },
+    {
+      "nom": "KV-Cache Eviction as Online Caching — TMLS.NYC",
+      "url": "https://www.tmls.nyc/research/kv-eviction-competitive-analysis",
+      "categorie": "etude",
+      "description": "Analyse compétitive de l'éviction de cache KV comme problème de caching en ligne ; pertinent pour la méthode, pas pour la valeur locale du prototype.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-11T13:12:58+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 3
+    },
+    {
+      "nom": "Adaptive Replacement Cache (Megiddo & Modha, USENIX FAST 2003)",
+      "url": "https://www.submillisecond.com/glossary/systems/adaptive-replacement-cache",
+      "categorie": "article",
+      "description": "Description technique d'ARC : deux listes LRU (vues une fois / vues plusieurs fois) et deux listes fantômes, réglage en ligne du partage entre récence et fréquence. Sert de mécanisme de référence pour une politique d'éviction hybride sur une mémoire bornée.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T13:32:22+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 1,
+      "lu": true,
+      "claim": "ARC répartit en ligne une capacité fixe entre les éléments vus une seule fois (récence) et ceux vus plusieurs fois (fréquence), au lieu de choisir un des deux régimes a priori."
+    },
+    {
+      "nom": "Recency/Frequency Adaptive KV Caching for LLM Serving (arXiv:2606.21238)",
+      "url": "https://arxiv.org/pdf/2606.21238",
+      "categorie": "article",
+      "description": "Intègre ARC dans vLLM : cache à deux niveaux séparant requêtes récentes et fréquentes, politique adaptative au workload. Piste de transfert du mécanisme ARC vers une mémoire bornée ; non lue, donc piste seulement.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-11T13:13:33+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 4
+    },
+    {
+      "nom": "ARC: A Self-Tuning, Low Overhead Replacement Cache (Megiddo & Modha, FAST 2003)",
+      "url": "https://www.cs.cmu.edu/~natassa/courses/15-721/papers/arcfast.pdf",
+      "categorie": "article",
+      "description": "Article fondateur d'ARC : équilibre en ligne et auto-ajusté entre composante récence et composante fréquence pour l'éviction sur mémoire bornée. Pertinent pour le fil « éviction hybride fréquence+récence » du prototype memoire-test.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T13:31:52+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 1,
+      "lu": true,
+      "claim": "ARC équilibre dynamiquement, en ligne et de façon auto-ajustée, les composantes récence et fréquence de la politique de remplacement sur une mémoire bornée — l'hybride fréquence+récence est un mécanisme documenté et éprouvé, pas une conjecture."
+    },
+    {
+      "nom": "Theories of synaptic memory consolidation and intelligent plasticity for continual learning (arXiv:2405.16922)",
+      "url": "https://arxiv.org/html/2405.16922v2",
+      "categorie": "etude",
+      "description": "Revue des théories de consolidation synaptique et de plasticité intelligente pour l'apprentissage continu ; section 2.2 formule le dilemme stabilité-plasticité. Sert à situer le compromis mesuré sur memoire-test (v003 : rétention gagnée, acquisition sacrifiée) dans un cadre théorique documenté, et à distinguer théorie, mécanisme et métaphore.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T13:32:01+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 1,
+      "lu": true,
+      "claim": "Le dilemme stabilité-plasticité est un cadre établi pour l'apprentissage continu sur une mémoire partagée et bornée : il faut inscrire de nouvelles mémoires dans le même support que les anciennes, ce qui impose un arbitrage explicite entre plasticité et protection."
+    },
+    {
+      "nom": "What Should an Agent Remember? Disentangling Retention from Retrieval in Bounded-Memory Evaluation (arXiv:2610.00366)",
+      "url": "https://ar5iv.labs.arxiv.org/html/2610.00366",
+      "categorie": "etude",
+      "description": "Évaluation de mémoire bornée qui sépare la rétention (ce qui est gardé) du rappel (ce qui est retrouvé). Utile pour cadrer notre métrique retention_tache_suivie : elle mélange rétention et récupération, ce que la source distingue explicitement.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T13:32:22+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 1,
+      "lu": true,
+      "claim": "Dans une mémoire bornée, le taux de rappel mesuré confond la rétention de l'information et la qualité de sa récupération ; les deux doivent être mesurées séparément sous peine d'attribuer à la politique de rétention un effet de récupération."
+    },
+    {
+      "nom": "Learned-Cache-Replacement (simulateur LRU/LFU/OPT/perceptron en ligne)",
+      "url": "https://github.com/Djninja926/Learned-Cache-Replacement",
+      "categorie": "etude",
+      "description": "Simulateur de cache set-associatif comparant LRU, LFU, Bélády OPT et une politique perceptron en ligne scorant récence + fréquence + poids par PC. Utile comme précédent d'implémentation pour une politique d'éviction scorée et pour la traçabilité des poids.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T13:32:26+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 1,
+      "lu": true,
+      "claim": "Un score d'éviction combinant récence, fréquence et poids appris en ligne par retour d'expérience est une implémentation réalisable et documentée ; le choix des caractéristiques et du signal de retour est explicite, ce qui rend la politique auditables."
+    },
+    {
+      "nom": "What Should an Agent Remember? Disentangling Retention from Retrieval in Bounded-Memory Evaluation",
+      "url": "https://arxiv.org/html/2610.00366v1",
+      "categorie": "etude",
+      "description": "Cadre d'évaluation en mémoire bornée : montre que le taux de rappel mesuré confond ce qui est RETENU et ce qui est RÉCUPÉRABLE. Utile pour qualifier retention_tache_suivie (plus-proche-voisin Hamming) et pour déclarer la limite de lecture du runner p002.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T13:32:47+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Critique",
+      "tour": 1,
+      "lu": true,
+      "claim": "Dans une mémoire bornée, une métrique de rappel agrégée ne sépare pas la rétention (information encore stockée) de la récupération (capacité à la retrouver) ; une politique d'éviction qui garde la bonne clé peut donc apparaître moins rétentive si la récupération se trompe."
+    },
+    {
+      "nom": "LFU2 / hybrid LRU-LFU weighted replacement (IJRITCC 8706)",
+      "url": "https://ijritcc.org/index.php/ijritcc/article/download/8706/6789",
+      "categorie": "article",
+      "description": "Décrit une politique de remplacement pondérant récence et fréquence (LFU2), avec le défaut connu de LFU pur (stagnation des compteurs) que la décroissance corrige. Précédent d'implémentation pour le score hybride de la candidate v005 — pas une preuve pour notre banc.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T13:32:50+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Critique",
+      "tour": 1,
+      "lu": true,
+      "claim": "La combinaison pondérée récence+fréquence est une politique de remplacement documentée, et LFU pur souffre d'une stagnation des compteurs que la décroissance (vieillissement) atténue."
+    },
+    {
+      "nom": "Which Eviction Policy Should an LLM Cache Use? A Systematic Study Across Workloads, Capacities, and Encoders (arXiv:2608.20280)",
+      "url": "https://ar5iv.labs.arxiv.org/html/2608.20280",
+      "categorie": "etude",
+      "description": "Étude systématique comparant des politiques d'éviction (LFU, FIFO, LRU, streaming SISO) sur 18 réglages de charge et de capacité. Utile pour savoir si l'hybride récence×fréquence a une marge attendue au-delà de LFU — et pour mesurer l'effet de la CAPACITÉ séparément de celui de la politique.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T13:33:07+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 2,
+      "lu": true,
+      "claim": "Sur 18 réglages (charges × capacités × encodeurs), aucune politique évaluée ne dépasse LFU de plus de 0.041 point de pourcentage ; FIFO et streaming SISO sont jusqu'à 8.67 points derrière — l'écart entre politiques est donc PETIT quand la capacité est fixée, alors que l'effet de la capacité est le f"
+    },
+    {
+      "nom": "When Classic Cache Policies Fail: Learning-Augmented Replacement for Semantic Retrieval Buffers (arXiv:2607.00394)",
+      "url": "https://arxiv.org/pdf/2607.00394",
+      "categorie": "etude",
+      "description": "Étude contrôlée d'un buffer de récupération borné : le gain d'une politique apprise sur FIFO culmine à K=15 (+0.10 absolu) et s'annule à K≈30, exactement la taille de l'ensemble de travail effectif. C'est la démonstration du renversement : sous la taille de l'ensemble de travail la politique compte, au-dessus elle ne compte plus (et réciproquement, à capacité << ensemble de travail, le disque est saturé).",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T13:33:13+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 2,
+      "lu": true,
+      "claim": "Le gain d'une politique de remplacement sur FIFO présente une transition de phase : il culmine à K=15 (+0.10 absolu) et s'annule à K≈30, la taille de l'ensemble de travail effectif — donc l'effet d'une politique dépend du rapport capacité/ensemble de travail, et peut être nul par construction hors d"
+    },
+    {
+      "nom": "Comparative Evaluation of Cache Replacement Algorithms for Time-Bounded Stale-Tolerant Data Workloads (IJSRT)",
+      "url": "https://www.ijsrtjournal.com/assetsbackoffice/uploads/article/Comparative-Evaluation-of-Cache-Replacement-Algorithms-for-Time-Bounded-Stale-Tolerant-Data-Workloads.pdf",
+      "categorie": "etude",
+      "description": "Comparaison de politiques de remplacement sur charges bornées : ARC en tête, MRU en bas, et surtout « l'écart entre les politiques de tête se resserre quand la taille de cache croît » — argument direct que la capacité et la politique interagissent, donc qu'un run à capacité fixée ne peut pas attribuer un échec à la politique seule.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T13:33:14+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 2,
+      "lu": true,
+      "claim": "L'écart de performance entre les meilleures politiques de remplacement se resserre quand la taille du cache croît — la capacité et la politique ne sont pas des facteurs additifs, leur interaction décide de l'attribution d'un échec."
+    },
+    {
+      "nom": "DIP / politiques de remplacement résistantes au thrashing (HPCA 2012, distribution)",
+      "url": "https://people.engr.tamu.edu/djimenez/taco/pdfs/hpca2012_dist.pdf",
+      "categorie": "etude",
+      "description": "Article HPCA 2012 (Jimenez, UT A&M) sur les politiques de remplacement résistantes au scan et au thrashing : établit que les charges dont l'ensemble de travail dépasse la taille du cache évincen des blocs utiles et que la politique de remplacement est alors le levier. Pertinent pour la 273 : le régime p002 (12 emplacements, 20 motifs demandés) est ce régime, ce qui soutient l'amendement de la Critique (clôture scindée politique/capacité) et justifie d'instrumenter les évictions frappant la tâche 1 après l'étape 3.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T13:33:32+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 2,
+      "lu": true,
+      "claim": "Quand l'ensemble de travail dépasse la taille du cache, LRU produit du thrashing et les politiques résistantes au thrashing (insertion contrôlée, remplacement non-LRU) améliorent significativement ces charges."
+    },
+    {
+      "nom": "ARC: A Self-Tuning, Low Overhead Replacement Cache (Megiddo & Modha, FAST 2003) — IBM Research",
+      "url": "https://research.ibm.com/publications/arc-a-self-tuning-low-overhead-replacement-cache",
+      "categorie": "article",
+      "description": "Page officielle IBM Research de l'article FAST 2003 d'ARC. Sert au novelty-check de la 273 : ARC sépare explicitement une liste « vus une fois » (récence) d'une liste « vus plusieurs fois » (fréquence) et arbitre par listes fantômes — c'est le fondement du levier (b) « insertion froide » demandé à la candidate v005, et la raison pour laquelle une candidate qui ne change que l'éviction ne teste pas le mécanisme publié.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T13:35:05+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 4,
+      "lu": true,
+      "claim": "ARC (Megiddo & Modha, FAST 2003) maintient deux listes LRU — une pour les pages vues une seule fois, une pour celles vues plusieurs fois — et arbitre entre elles par des listes fantômes ; la politique d'insertion/position d'un élément vu une seule fois est donc un levier explicite et distinct de la "
+    },
+    {
+      "nom": "Scan resistance / comparaison des politiques de cache (2Q, LRU-K, ARC) vs articles originaux",
+      "url": "https://dev.to/h0tb0x/cache-policy-implementations-vs-the-original-papers-21mb",
+      "categorie": "article",
+      "description": "Synthèse technique (non revue par les pairs) sur la résistance au balayage : 2Q promeut les pages chaudes dans une file séparée et évince d'abord la file récente ; LRU-K simple ; les pages vues une seule fois ont une distance rétrograde infinie et sont évincées en premier. Utile pour situer le levier insertion, à citer comme source secondaire seulement — pas comme preuve primaire.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T13:35:06+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 4,
+      "lu": true,
+      "claim": "Les politiques de type 2Q/LRU-K/ARC distinguent les éléments vus une seule fois des éléments vus plusieurs fois, et évitent qu'un élément vu une seule fois chasse un élément répété — cela appuie que la candidate v005 doit modifier la position d'insertion et pas seulement le score d'éviction."
+    },
+    {
+      "nom": "Neural Subspace Reallocation: Continual Learning as Retrieval-Based Subspace Memory Management",
+      "url": "https://arxiv.org/pdf/2606.30067v1",
+      "categorie": "article",
+      "description": "Source de cadrage pour la proposition 277 : sous capacité fixe, la performance de CL est portée par le MÉCANISME de mémoire (compresser et récupérer par similarité) plutôt que par une politique d'allocation sophistiquée — argument direct contre l'idée qu'une politique d'éviction (LRU vs fréquence vs reset) soit le levier dominant à capacité fixe.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T15:34:07+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 4,
+      "lu": true,
+      "claim": "Sous capacité fixée, la performance en apprentissage continu est déterminée par le mécanisme de mémoire (récupération par similarité sur un store borné) et non par une politique d'allocation apprise sophistiquée — ce qui prédit qu'une ablation de politique d'éviction à capacité constante p002 a une "
+    },
+    {
+      "nom": "Mitigating catastrophic forgetting in lifelong learning (Scientific Reports)",
+      "url": "https://www.nature.com/articles/s41598-025-31685-9_reference.pdf",
+      "categorie": "etude",
+      "description": "Propose une allocation dynamique de la mémoire à capacité fixe entre tâches selon complexité et susceptibilité à l'oubli. Pertinent comme précédent documenté pour le levier « capacité par tâche » laissé ouvert par la doc du prototype (v003) et par la synthèse.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-11T14:06:08+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 1
+    },
+    {
+      "nom": "CORE: Mitigating catastrophic forgetting with adaptive buffer allocation (budget fixe par tâche)",
+      "url": "https://arxiv.org/abs/2101.08543",
+      "categorie": "article",
+      "description": "Mécanisme d'allocation du buffer par tâche à budget total fixe — sélectionne C2 (levier capacité par tâche) comme mécanisme documenté, non comme preuve.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T14:06:53+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 2,
+      "lu": true,
+      "claim": "Répartir un budget mémoire FIXE entre tâches (réserve dédiée) est un mécanisme documenté qui améliore la rétention des tâches ré-entraînées sans augmenter le budget total."
+    },
+    {
+      "nom": "Continual Learning and Catastrophic Forgetting — Emberverse",
+      "url": "https://emberverse.ai/piece/continual_learning_and_catastrophic_forgetting",
+      "categorie": "article",
+      "description": "Synthèse qui distingue l'allocation de capacité (répartition de ressource par tâche) des dynamiques de mise à jour/politique sous contrainte de ressource ; appuie la séparation conceptuelle entre levier « répartition » et levier « éviction » pour le novelty-check du candidat C2.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T14:07:42+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 3,
+      "lu": true,
+      "claim": "L'allocation de capacité (répartition de la ressource entre tâches) et les politiques d'éviction/mise à jour sont deux leviers distincts sous contrainte de ressource bornée."
+    },
+    {
+      "nom": "CORE — Adaptive Quantity Allocation for Efficient Continual Learning (replay buffer allocation per task)",
+      "url": "https://arxiv.org/abs/2402.01348",
+      "categorie": "article",
+      "description": "Article qui module l'allocation du buffer de rejeu PAR TÂCHE sous budget total borné — levier distinct de la politique d'éviction, pertinent pour la répartition de capacité par tâche sur memoire-test.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T14:09:27+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 5,
+      "lu": true,
+      "claim": "L'allocation de la ressource mémoire par tâche (et non la seule politique d'éviction) est un levier documenté d'apprentissage continu, réalisable sans accroître le budget total."
+    },
+    {
+      "nom": "CORE: Mitigating Catastrophic Forgetting in Continual Learning through Cognitive Replay (arXiv:2402.01348)",
+      "url": "https://arxiv.org/pdf/2402.01348",
+      "categorie": "etude",
+      "description": "Mécanisme d'allocation adaptative du buffer de rejeu PAR TÂCHE sous budget total borné (AQA) + sélection de données. Sert le novelty-check : la répartition de capacité sous budget constant est un mécanisme documenté, non une propriété établie sur notre objet (table de paires exacte sur motifs binaires).",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T14:10:55+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 6,
+      "lu": true,
+      "claim": "CORE alloue le budget du buffer de rejeu entre tâches de façon adaptative (AQA) sans accroître le budget total ; c'est un mécanisme d'allocation, pas une théorie de la rétention, et rien n'y est établi pour une table de paires exacte sur motifs binaires sous capacité 12."
+    },
+    {
+      "nom": "Experience Replay as an Effective Strategy for Catastrophic Forgetting Mitigation (survey)",
+      "url": "https://arxiv.org/abs/2407.09061",
+      "categorie": "article",
+      "description": "Enquête sur le rejeu d'expériences en apprentissage continu (taille de buffer, sélection, ordre) — sert à situer la répartition de capacité par tâche parmi les leviers déjà établis.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-11T14:09:27+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 5
+    },
+    {
+      "nom": "Neural Subspace Reallocation: Continual Learning as Retrieval-Based Subspace Memory Management",
+      "url": "https://arxiv.org/html/2606.30067v1",
+      "categorie": "article",
+      "description": "Article arXiv (2606.30067v1) sur l'allocation de mémoire sous capacité fixe en apprentissage continu ; pertinent pour départager « politique d'allocation apprise » et « mécanisme de mémoire » — exactement le contraste que la mission 275 cherche à isoler.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T15:24:45+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 11,
+      "lu": true,
+      "claim": "Sous capacité fixe, c'est le mécanisme de mémoire (compression et récupération par similarité), et non une politique d'allocation apprise, qui porte la performance en apprentissage continu — l'allocation apprise n'apporte pas de gain démontré."
+    },
+    {
+      "nom": "Statistical Prediction with Kanerva's Sparse Distributed Memory (NeurIPS 1988)",
+      "url": "https://proceedings.neurips.cc/paper/1988/file/9b8619251a19057cff70779273e95aa6-Paper.pdf",
+      "categorie": "etude",
+      "description": "Analyse de capacité de la mémoire associative à adresses aléatoires (Kanerva) : dégradation près de et au-delà de la capacité, selon la corrélation des adresses. Pertinent pour notre question : projeter une clé sur une adresse de table à capacité fixe est un mécanisme DOCUMENTÉ dont le régime de dégradation dépend de la séparation des adresses — donc le « sens de l'effet » n'est pas ouvert, seul le régime sur notre objet l'est.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T14:11:44+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 7,
+      "lu": true,
+      "claim": "Une mémoire associative à adresses aléatoires (capacité fixe, collisions tolérées) présente un comportement non-mémoriel près de et au-delà de la capacité, et sa capacité se dégrade si les adresses sont corrélées — la projection de clé sur adresse est donc un mécanisme établi, avec un régime de dégr"
+    },
+    {
+      "nom": "Kanerva's Sparse Distributed Memory — NASA Technical Report (1989)",
+      "url": "https://ntrs.nasa.gov/api/citations/19890017031/downloads/19890017031.pdf",
+      "categorie": "etude",
+      "description": "Description canonique de la SDM : une mémoire associative n'exige pas l'adresse exacte, seulement une adresse suffisamment proche. C'est la définition même du remplacement clé exacte → clé projetée/similarité envisagé par la candidate ; confirme que le mécanisme est ancien et documenté, non une nouveauté à démontrer.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T14:11:47+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 7,
+      "lu": true,
+      "claim": "Une mémoire associative n'exige pas l'adresse exacte : une adresse suffisamment proche suffit pour retrouver un motif stocké — la récupération par similarité sur adresses projetées est un mécanisme documenté de longue date."
+    },
+    {
+      "nom": "An Efficient Rehearsal Scheme for Catastrophic Forgetting: Pareto frontier du mix ratio sous budget computationnel fixe (Findings NAACL 2025)",
+      "url": "https://aclanthology.org/2025.findings-naacl.138.pdf",
+      "categorie": "etude",
+      "description": "Établit que, à budget computationnel c FIXÉ, la proportion de calcul allouée au rejeu (mix ratio β) et à l'ajustement sur la tâche courante décrit une FRONTIÈRE DE PARETO : déplacer β améliore la rétention en payant l'acquisition, sans point dominant. C'est exactement le compromis reproduit trois fois par les candidates v003/v005 du prototype memoire-test — donc un compromis déjà caractérisé par la littérature, ce qui interdit de le proposer comme amélioration à démontrer et impose de tester ce qui n'est PAS établi (granularité de l'allocation, budget lui-même).",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T14:12:57+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 8,
+      "lu": true,
+      "claim": "À budget computationnel fixé, la répartition du calcul entre rejeu des tâches antérieures et ajustement sur la tâche courante décrit une courbe de Pareto : augmenter la part de rejeu améliore la rétention des tâches antérieures au prix de la performance sur la tâche courante, sans configuration domi"
+    },
+    {
+      "nom": "CORE: Mitigating Catastrophic Forgetting in Continual Learning through Cognitive Replay (arXiv:2402.01348)",
+      "url": "https://arxiv.org/html/2402.01348v2",
+      "categorie": "etude",
+      "description": "Propose une allocation ADAPTATIVE (par tâche, selon le taux d'oubli mesuré) de la quantité de rejeu, plutôt qu'une quantité uniforme — donc la variable « quantité allouée par tâche » est un levier documenté et non trivial. Utile pour cadrer la 275 : ce qui n'est pas établi n'est pas « allouer par tâche » (déjà fait) mais l'effet de cette allocation sur un budget d'exemples TOTAL fixe et minuscule (cout 84 sur 5 tâches × 4 motifs × 3 pas), avec une table bornée à 12 entrées.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T14:12:57+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 8,
+      "lu": true,
+      "claim": "La quantité de rejeu allouée par tâche peut être modulée de façon adaptative (selon le taux d'oubli de chaque tâche) et cette modulation est un levier efficace contre l'oubli catastrophique, distinct d'une quantité uniforme."
+    },
+    {
+      "nom": "Szabó — Interference and memory capacity limitations (PDF)",
+      "url": "https://artefacts-discovery.researcher.life/full_text/DA-2/4d/4d99e19d7ea03b66841d3522d32ab693/full_text/a486e1c4ffa13d5d5b6e19cd2cce94cc.pdf",
+      "categorie": "etude",
+      "description": "Article de psychologie mathématique sur la capacité de mémoire de travail : oppose le modèle à « slots discrets » et le modèle à interférence continue. Pertinent ici pour une raison précise : la métrique décisionnelle de p002 (retention_tache_suivie) est une précision sur un nombre fini de motifs, donc son support est discret en pas de 1/dénominateur ; le débat slots vs interférence est exactement l'avertissement contre la lecture d'un cran entier (0.75 → 1.0) comme une différence de « capacité ».",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-11T15:24:02+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 10
+    },
+    {
+      "nom": "Forget Forgetting: Continual Learning in a World of Abundant Memory (arXiv:2502.07274v5)",
+      "url": "https://arxiv.org/html/2502.07274v5",
+      "categorie": "etude",
+      "description": "Étude d'ablation explicite des deux choix de conception de l'opération de reset (règle de reset et fréquence de reset), avec comparaison à Continual Backprop. Sert de seconde source pour la 277 : le reset comme levier documenté, et la fréquence comme variable d'ablation (donc à publier, non à imposer).",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T15:32:24+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 2,
+      "lu": true,
+      "claim": "La littérature soumet explicitement la règle et la fréquence de reset à des ablations, en comparant le reset aléatoire, la réversion, Shrink&Perturb et Continual Backpropagation — ce qui établit que la fréquence de reset est une variable de conception à mesurer, non un paramètre à imposer."
+    },
+    {
+      "nom": "Memory Bounds for Continual Learning (NSF PAR 10429687)",
+      "url": "https://par.nsf.gov/servlets/purl/10429687",
+      "categorie": "etude",
+      "description": "Étude théorique des bornes de mémoire pour un apprenant continu : la contrainte de capacité mémoire est un facteur structurel du compromis rétention/plasticité, indépendamment de la règle d'éviction. Utile pour cadrer le cas où la capacité 12 est le facteur dominant.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T15:33:02+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 3,
+      "lu": true,
+      "claim": "Dans un apprenant continu, la borne de mémoire disponible contraint structurellement la rétention des tâches antérieures : la règle d'éviction seule ne peut pas lever une contrainte de capacité."
+    },
+    {
+      "nom": "Forget Forgetting: Continual Learning in a World of Abundant Memory (arXiv:2502.07274)",
+      "url": "https://arxiv.org/abs/2502.07274",
+      "categorie": "article",
+      "description": "Source invoquée au tour 1-2 comme appui du novelty-check (ablation de la règle/fréquence de reset en continual backpropagation). Vérification du titre et du résumé : le papier porte sur la consolidation en espace de poids sous mémoire ABONDANTE — régime inverse de notre table bornée à 12 cases. Je vérifie pour trancher si le claim qui lui est attribué tient.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T15:33:16+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 3,
+      "lu": true,
+      "claim": "Le papier arXiv:2502.07274 s'intitule « Forget Forgetting: Continual Learning in a World of Abundant Memory » (alias « Memory Is Not the Bottleneck: Cost-Efficient Continual Learning via Weight Space Consolidation ») : il traite de consolidation en espace de poids dans un régime de mémoire abondante"
+    },
+    {
+      "nom": "Cache replacement policies — Wikipedia (thrashing, working set > cache)",
+      "url": "https://en.wikipedia.org/wiki/Cache_replacement_policies",
+      "categorie": "article",
+      "description": "Référence de cadrage sur les politiques de remplacement en cache borné : définit le thrashing (working set plus grand que le cache) et documente que l'écart entre politiques se réduit quand la capacité approche le working set. Sert à situer p002 (20 motifs pour 12 cases) dans un régime documenté, et à écarter l'idée qu'un réglage de politique y produise un gain franc.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T15:33:51+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 4,
+      "lu": true,
+      "claim": "En cache borné, quand le working set dépasse la capacité, le régime est le thrashing : les politiques de remplacement y ont un écart de performance réduit, la capacité étant le facteur dominant."
+    },
+    {
+      "nom": "Comparative Evaluation of Cache Replacement Algorithms (IJSRT) — écart entre politiques vs taille de cache",
+      "url": "https://www.ijsrtjournal.com/article/comparative-evaluation-of-cache-replacement-algorithms-for-time-bounded-stale-tolerant-data-workloads",
+      "categorie": "etude",
+      "description": "Étude comparative de politiques de remplacement (dont ARC, MRU) : le hit ratio et l'écart entre politiques sont tracés en fonction de la taille de cache ; l'écart se resserre quand la capacité approche la demande. Utile pour justifier qu'une mesure de politique sous capacité limitante a une sensibilité faible, et donc qu'un résultat nul n'est pas interprétable comme « politique sans effet ».",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T15:33:51+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 4,
+      "lu": true,
+      "claim": "L'écart de performance entre politiques de remplacement se resserre quand la capacité du cache approche ou dépasse la demande du workload."
+    },
+    {
+      "nom": "Cache replacement policies explained — Aerospike",
+      "url": "https://aerospike.com/blog/cache-replacement-policies",
+      "categorie": "article",
+      "description": "Source de cadrage sur le régime « working set > capacité » : le thrashing (évictions et manques constants, peu de réutilisation) y est décrit comme le régime où un cache est trop petit pour le jeu de données, et où une politique trop simple ne suffit pas. Utile à la 277 pour déclarer le régime de p002 (20 motifs / 12 cases).",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T15:34:13+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 4,
+      "lu": true,
+      "claim": "Quand le jeu de travail dépasse la capacité du cache, on entre en thrashing : évictions et manques constants avec peu de réutilisation, régime dans lequel la capacité domine la politique de remplacement."
+    },
+    {
+      "nom": "CLEVA-COMPASS: A Continual Learning Evaluation Assessment Compass (arXiv:2110.03331)",
+      "url": "https://arxiv.org/pdf/2110.03331",
+      "categorie": "methodologie",
+      "description": "Cadre d'évaluation de la qualité des protocoles d'évaluation en apprentissage continu : la comparabilité des scores dépend de la spécification explicite du protocole (définition des métriques, ordre des tâches, conditions de mesure). Utile pour justifier qu'une métrique dont le dénominateur n'est pas spécifié dans le protocole n'est pas comparable.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T15:34:32+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Critique",
+      "tour": 4,
+      "lu": true,
+      "claim": "L'évaluation en apprentissage continu n'a pas de définition formelle unique consensuelle ; la comparabilité des scores exige que le protocole spécifie explicitement la définition des métriques et les conditions de mesure — un score dont le dénominateur n'est pas spécifié n'est pas comparable ni inte"
+    },
+    {
+      "nom": "Don't forget, there is more than forgetting: new metrics for Continual Learning (arXiv:1810.13166)",
+      "url": "https://alphaxiv.org/abs/1810.13166",
+      "categorie": "etude",
+      "description": "Définit formellement les métriques de rétention en apprentissage continu comme des matrices R[i,j] indexées par tâche d'évaluation et tâche d'entraînement, normalisées [0,1]. Fournit le format exact que la proposition 277 peut imposer comme dénominateur contractuel (chaque cellule R[i,j] a un dénominateur fixé par construction : les items de la tâche j).",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T15:34:33+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Critique",
+      "tour": 4,
+      "lu": true,
+      "claim": "Les métriques de rétention en apprentissage continu se définissent canoniquement comme une matrice R[i,j] (performance sur la tâche j après entraînement jusqu'à la tâche i), chaque cellule ayant un dénominateur fixé par construction (le jeu d'items de la tâche j) — ce qui rend le dénominateur vérifi"
+    },
+    {
+      "nom": "Lopez-Paz & Ranzato, Gradient Episodic Memory for Continual Learning (NeurIPS 2017)",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2017/file/f87522788a2be2d171666752f97ddebb-Paper.pdf",
+      "categorie": "article",
+      "description": "Source de référence pour l'instrument de rétention : matrice R[i,j] où R_{i,j} est la précision sur le jeu de test de la tâche t_i après apprentissage de t_j, dénominateur fixé par construction.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T15:36:37+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 7,
+      "lu": true,
+      "claim": "La rétention en apprentissage continu se mesure par une matrice R[i,j] dont chaque cellule est évaluée sur le jeu de test figé de la tâche i, donc à dénominateur fixé par construction et non croissant."
+    },
+    {
+      "nom": "Smith et al., Adaptive Memory Replay for Continual Learning (CVPRW 2024)",
+      "url": "https://openaccess.thecvf.com/content/CVPR2024W/ELVM/papers/Smith_Adaptive_Memory_Replay_for_Continual_Learning_CVPRW_2024_paper.pdf",
+      "categorie": "etude",
+      "description": "Étudie comment la politique de sélection/rejeu des données en mémoire bornée change la rétention mesurée ; sert de repère sur l'effet d'une politique d'éviction/sélection, distinct de l'instrument de mesure.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-11T15:36:58+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 7
+    },
+    {
+      "nom": "Mahdaviyeh et al., Replay can provably increase forgetting (AISTATS/MLR v330, 2026)",
+      "url": "https://proceedings.mlr.press/v330/mahdaviyeh26a.html",
+      "categorie": "article",
+      "description": "Analyse théorique montrant que le rejeu d'exemples de tâches antérieures peut augmenter l'oubli. Pertinent pour le rejeu planifié de la tâche 1 aux étapes 2-3 de p002 : le signe de l'effet du rejeu sur la rétention n'est pas acquis.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T15:38:07+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Critique",
+      "tour": 8,
+      "lu": true,
+      "claim": "Le rejeu d'exemples de tâches antérieures n'améliore pas nécessairement la rétention : il peut provablement augmenter l'oubli, donc le signe de l'effet est une question empirique dépendant du régime, pas une garantie du mécanisme."
+    },
+    {
+      "nom": "Continual Reinforcement Learning with Complex Synapses (Kaplanis, Shanahan, Clopath, ICML 2018, PMLR v80)",
+      "url": "http://proceedings.mlr.press/v80/kaplanis18a/kaplanis18a.pdf",
+      "categorie": "etude",
+      "description": "Implémentation « application » du modèle en cascade de Benna & Fusi 2016 : un poids est un réseau de variables internes à constantes de temps croissantes, chaque écriture ne modifie que les plus rapides. Pertinent : c'est le mécanisme de v003 (éviction par fréquence de ré-écriture), ici formalisé comme consolidation multi-échelle, pas comme politique de cache.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T16:56:23+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 1,
+      "lu": true,
+      "claim": "Un poids modélisé comme plusieurs variables internes à constantes de temps croissantes (cascade) protège la rétention sans effacer la plasticité rapide, et ce modèle a été implémenté tel quel sur des réseaux tabulaires et profonds en apprentissage continu."
+    },
+    {
+      "nom": "Memorizing Transformers (Wu et al., ICLR 2022, arXiv:2203.08913)",
+      "url": "https://arxiv.org/abs/2203.08913",
+      "categorie": "article",
+      "description": "Mémoire associative externe non paramétrique : clés-valeurs indexées par plus-proche-voisin approximatif, éviction FIFO quand la capacité est dépassée. C'est la baseline structurelle exacte du prototype memoire-test (table bornée + plus-proche-voisin Hamming), et elle documente la politique d'éviction de référence.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-11T16:56:23+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 1
+    },
+    {
+      "nom": "Towards Robust Evaluations of Continual Learning (Farquhar & Gal, 2018)",
+      "url": "https://arxiv.org/pdf/1805.09733.pdf",
+      "categorie": "etude",
+      "description": "Critique méthodologique des protocoles d'évaluation en apprentissage continuel : les expériences courantes ne mesurent pas la rétention de façon fidèle (évaluation sur données non représentatives, métriques agrégées masquant l'oubli). Soutient la désignation d'une mission qui rend d'abord la mesure de rétention discriminante avant de comparer des politiques.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T16:56:52+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 1,
+      "lu": true,
+      "claim": "Les protocoles d'évaluation de l'apprentissage continuel doivent être conçus pour que la métrique de rétention soit réellement informative (ensemble d'évaluation fixe et représentatif) ; un protocole dont la métrique ne peut pas varier ne teste pas le mécanisme visé."
+    },
+    {
+      "nom": "Don't forget, there is more than forgetting: new metrics for Continual Learning (Diaz-Rodriguez et al., arXiv:1810.13166)",
+      "url": "https://www.alphaxiv.org/overview/1810.13166v1",
+      "categorie": "etude",
+      "description": "Cadre de métriques de rétention normalisées [0,1] en apprentissage continuel : la rétention d'une tâche nommée exige un ensemble de test fixe par tâche, pas une exactitude agrégée. Appuie la désignation d'un instrument attesté (dénominateur écrit, ensemble fixe, valeurs par graine) avant toute comparaison de politiques d'éviction.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T16:57:54+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 2,
+      "lu": true,
+      "claim": "Les métriques de rétention canoniques en apprentissage continuel exigent un ensemble de test fixe par tâche nommée et sont normalisées sur [0,1] ; une exactitude agrégée sur un ensemble croissant ne mesure pas la rétention d'une tâche nommée."
+    },
+    {
+      "nom": "Fusi, Drew & Abbott — Cascade Models of Synaptically Stored Memories (Neuron 45, 599, 2005)",
+      "url": "https://doi.org/10.1016/j.neuron.2005.02.001",
+      "categorie": "article",
+      "description": "Modèle de cascade synaptique : la persistance d'une trace dépend de la fréquence de ré-écriture, pas de la récence. C'est exactement la politique implémentée en v003 du prototype memoire-test — la source du mécanisme, donc le point d'entrée du novelty-check sur la piste « éviction par fréquence ».",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T16:58:28+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 3,
+      "lu": true,
+      "claim": "Dans un modèle de cascade à états multiples, la rétention d'une trace est déterminée par la fréquence de ré-écriture (les traces souvent ré-écrites migrent vers des états plastiques lents), ce qui fournit la justification mécanistique d'une politique d'éviction par fréquence plutôt que par récence."
+    },
+    {
+      "nom": "Benna & Fusi — Computational principles of synaptic memory consolidation (Nature Neuroscience 19, 1697, 2016)",
+      "url": "https://doi.org/10.1038/nn.4401",
+      "categorie": "article",
+      "description": "Formalise le compromis stabilité/plasticité des cascades synaptiques : une trace écrite dans un état lent résiste à l'écrasement mais coûte en plasticité. C'est la lecture théorique du compromis OBSERVÉ sur le prototype (v003 : rts +0.333, acquisition −0.400) — utile pour distinguer un effet de mécanisme d'un artefact de protocole.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-11T16:58:30+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 3,
+      "lu": true,
+      "claim": "Le compromis stabilité/plasticité est une propriété structurelle des cascades synaptiques (écrire dans des états lents protège de l'écrasement au prix de la plasticité), et non un défaut d'implémentation : un gain de rétention obtenu par une politique de persistance s'accompagne attendu d'une perte "
     }
   ],
   "pistes": [
@@ -10260,6 +11284,22 @@
       "date": "2026-12-09T14:02:36+00:00",
       "agent": "Documentaliste",
       "tour": 7
+    },
+    {
+      "titre": "Matrice R[i,j] à dénominateur fixe sous deux politiques d'éviction (fréquence vs récence) — successeur 269",
+      "statut": "a_creuser",
+      "notes": "Manque nommé par 266, non comblé par 267 (rejet de mission, rien exécuté). La mesure doit être l'exactitude sur les SEULS motifs de la tâche d'origine j (dénominateur fixe), publiée par colonne, sous deux politiques, à capacité et exemples vus appariés. Novelty-check du jour : Lopez-Paz & Ranzato 2017 (protocole R[i,j], [URL_OK] à lire) et protocole equal-byte MDPI 2026 ([URL_OK] à lire) établissent que l'appariement du budget de stockage est une exigence standard. Risque dominant : la non-déclarabilité de p003 (bloc JSON du runner) — la proposition doit prévoir une voie de repli déclarée, ou demander la déclaration du protocole à l'opérateur AVANT de lancer l'exécution. Contre-indication documentée (260) : « recency near-optimal » sur caches bornés ⇒ une éviction hybride naïve n'est pas le candidat ; le candidat est la DISCRIMINATION des deux politiques sur R[i,j], pas l'amélioration d'une politique.",
+      "date": "2026-12-11T12:45:35+00:00",
+      "agent": "Documentaliste",
+      "tour": 1
+    },
+    {
+      "titre": "Instrumentation auto-portée par la candidate (dénominateur rts, capacité effective, phase de mesure)",
+      "statut": "active",
+      "notes": "Les trois verrous non résolus de 275 (rts_denominateur non attesté, acquisition de 357 auto-référentielle, dossier de run de v006 non adressable) ne doivent PAS devenir un fil d'instrumentation séparé (I5 : un fil d'instrumentation sans lien au fond est une impasse). La solution retenue : chaque candidate publie elle-même le dénominateur et le support qu'elle emploie, et la mission 277 exige que ces valeurs figurent dans les métriques de la candidate. À vérifier à la prochaine session : si v007 ne publie pas rts_denominateur_effectif et capacite_effective, la mission est INCOMPLETE même si le runner la déclare évaluée.",
+      "date": "2026-12-11T15:31:24+00:00",
+      "agent": "Documentaliste",
+      "tour": 1
     }
   ],
   "agents_recrutes": [
@@ -14568,6 +15608,321 @@
         "avertissements": 0,
         "livrable": "LIVRABLE_OK",
         "gate": "LIVRABLE_HOLD"
+      }
+    },
+    {
+      "date": "2026-12-11T09:36:16+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_259_2026-12-11T09-36-16.md",
+      "cout_estime_usd": 1.595,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_HOLD"
+      }
+    },
+    {
+      "date": "2026-12-11T09:45:51+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_260_2026-12-11T09-45-51.md",
+      "cout_estime_usd": 1.4199,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": "LIVRABLE_OK",
+        "gate": "LIVRABLE_OK"
+      }
+    },
+    {
+      "date": "2026-12-11T10:50:10+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_261_2026-12-11T10-50-10.md",
+      "cout_estime_usd": 2.3719,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_OK"
+      }
+    },
+    {
+      "date": "2026-12-11T11:04:12+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_262_2026-12-11T11-04-12.md",
+      "cout_estime_usd": 2.0616,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": "LIVRABLE_OK",
+        "gate": "LIVRABLE_OK"
+      }
+    },
+    {
+      "date": "2026-12-11T11:15:51+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_263_2026-12-11T11-15-51.md",
+      "cout_estime_usd": 1.9535,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_OK"
+      }
+    },
+    {
+      "date": "2026-12-11T11:27:45+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_264_2026-12-11T11-27-45.md",
+      "cout_estime_usd": 1.9181,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": "LIVRABLE_OK",
+        "gate": "LIVRABLE_OK"
+      }
+    },
+    {
+      "date": "2026-12-11T12:22:20+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_265_2026-12-11T12-22-20.md",
+      "cout_estime_usd": 2.287,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_OK"
+      }
+    },
+    {
+      "date": "2026-12-11T12:32:05+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_266_2026-12-11T12-32-05.md",
+      "cout_estime_usd": 1.6956,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": "LIVRABLE_OK",
+        "gate": "LIVRABLE_HOLD"
+      }
+    },
+    {
+      "date": "2026-12-11T12:44:23+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_267_2026-12-11T12-44-23.md",
+      "cout_estime_usd": 1.691,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_REJECTED"
+      }
+    },
+    {
+      "date": "2026-12-11T12:53:12+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_268_2026-12-11T12-53-12.md",
+      "cout_estime_usd": 1.2946,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": "LIVRABLE_OK",
+        "gate": "LIVRABLE_OK"
+      }
+    },
+    {
+      "date": "2026-12-11T13:05:33+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_269_2026-12-11T13-05-33.md",
+      "cout_estime_usd": 1.6872,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_REJECTED"
+      }
+    },
+    {
+      "date": "2026-12-11T13:21:36+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_270_2026-12-11T13-21-36.md",
+      "cout_estime_usd": 1.7586,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": "LIVRABLE_OK",
+        "gate": "LIVRABLE_HOLD"
+      }
+    },
+    {
+      "date": "2026-12-11T13:31:37+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_271_2026-12-11T13-31-37.md",
+      "cout_estime_usd": 1.5014,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_OK"
+      }
+    },
+    {
+      "date": "2026-12-11T13:40:35+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_272_2026-12-11T13-40-35.md",
+      "cout_estime_usd": 1.4489,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": "LIVRABLE_OK",
+        "gate": "LIVRABLE_OK"
+      }
+    },
+    {
+      "date": "2026-12-11T14:05:49+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_273_2026-12-11T14-05-49.md",
+      "cout_estime_usd": 2.2832,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_OK"
+      }
+    },
+    {
+      "date": "2026-12-11T14:18:10+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_274_2026-12-11T14-18-10.md",
+      "cout_estime_usd": 2.04,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": "LIVRABLE_OK",
+        "gate": "LIVRABLE_HOLD"
+      }
+    },
+    {
+      "date": "2026-12-11T15:30:52+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_275_2026-12-11T15-30-52.md",
+      "cout_estime_usd": 2.0604,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_HOLD"
+      }
+    },
+    {
+      "date": "2026-12-11T15:45:58+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_276_2026-12-11T15-45-58.md",
+      "cout_estime_usd": 2.2451,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": "LIVRABLE_OK",
+        "gate": "LIVRABLE_HOLD"
+      }
+    },
+    {
+      "date": "2026-12-11T16:34:29+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_277_2026-12-11T16-34-29.md",
+      "cout_estime_usd": 2.147,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_REJECTED"
+      }
+    },
+    {
+      "date": "2026-12-11T17:04:14+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_278_2026-12-11T17-04-14.md",
+      "cout_estime_usd": 1.0579,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": "LIVRABLE_OK",
+        "gate": "LIVRABLE_HOLD"
+      }
+    },
+    {
+      "date": "2026-12-11T18:31:14+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_279_2026-12-11T18-31-14.md",
+      "cout_estime_usd": 2.8713,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_REJECTED"
       }
     }
   ]

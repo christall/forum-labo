@@ -109,6 +109,50 @@ missions:
     contrat_impose: false
     contrat_obligatoire: false
     gate_propositions: ["P1"]
+  # 11/12/2026 : DÉSIGNATION 268 — bilan après v004 (hybride, deltas nuls) et l arrêt 267
+  - id: "268"
+    fichier: mission-268-designation.md
+    role: designation
+    tours: 8
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+  # 11/12/2026 : DÉSIGNATION 270 — bilan après la 269 (mission née morte : question contradictoire)
+  - id: "270"
+    fichier: mission-270-designation.md
+    role: designation
+    tours: 8
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+  # 11/12/2026 : DÉSIGNATION 278 — v007 pareto, promotion attendue
+  - id: "278"
+    fichier: mission-278-designation.md
+    role: designation
+    tours: 8
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+  # 11/12/2026 : DÉSIGNATION 280 — RÉORIENTATION vers l'intégration d'architectures apprenantes modernes
+  - id: "280"
+    fichier: mission-280-designation.md
+    role: designation
+    tours: 8
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+    arret_precoce_designation: true
+    arret_precoce_designation: true
+    arret_precoce_designation: true
+    arret_precoce_designation: true
     arret_precoce_designation: true
     arret_precoce_designation: true
     arret_precoce_designation: true

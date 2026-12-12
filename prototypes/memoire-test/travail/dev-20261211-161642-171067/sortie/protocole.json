@@ -1,0 +1,59 @@
+{
+  "version": "p002",
+  "justification": "Protocole d'exploration (régime B) posé par l'opérateur le 10/12/2026 : capacité bornée (12) + rejeu planifié de la tâche 1 aux étapes 2-3 — mesure la compétence « conserver ce qui se répète » (cascade de persistance vs LRU). Les résultats p001 restent dans resultats-p001.json (v002) et l'historique.",
+  "metriques": [
+    {
+      "nom": "acquisition",
+      "direction": "max",
+      "seuil_rel": 0.02,
+      "sens": "précision sur la tâche courante (motifs bruités)"
+    },
+    {
+      "nom": "retention",
+      "direction": "max",
+      "seuil_rel": 0.02,
+      "sens": "précision moyenne sur les tâches antérieures"
+    },
+    {
+      "nom": "retention_tache_suivie",
+      "direction": "max",
+      "seuil_rel": 0.02,
+      "sens": "précision sur la tâche RÉPÉTÉE (tâche 1) — la compétence visée par p002"
+    },
+    {
+      "nom": "generalisation",
+      "direction": "max",
+      "seuil_rel": 0.02,
+      "sens": "précision sur un bruitage de test jamais vu"
+    },
+    {
+      "nom": "cout",
+      "direction": "min",
+      "seuil_rel": 0.1,
+      "sens": "exemples vus cumulés"
+    }
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "hash_runner": "d9a3dc34c264f576",
+  "dim": 32,
+  "n_taches": 5,
+  "motifs_par_tache": 4,
+  "pas_par_tache": 3,
+  "bruit_bits": 2,
+  "capacite": 12,
+  "rejeu_plan": [
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      1
+    ]
+  ],
+  "metrique_retention_tache": 1
+}

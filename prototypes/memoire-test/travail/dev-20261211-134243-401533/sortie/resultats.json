@@ -1,0 +1,61 @@
+{
+  "protocole": "p002",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "reprise": [
+    null,
+    0
+  ],
+  "courbe": [
+    {
+      "etape": 1,
+      "acquisition": 1.0,
+      "retention": null,
+      "retention_tache_suivie": null,
+      "generalisation": 1.0,
+      "exemples_vus": 12
+    },
+    {
+      "etape": 2,
+      "acquisition": 1.0,
+      "retention": 1.0,
+      "retention_tache_suivie": 1.0,
+      "generalisation": 1.0,
+      "exemples_vus": 36
+    },
+    {
+      "etape": 3,
+      "acquisition": 1.0,
+      "retention": 1.0,
+      "retention_tache_suivie": 1.0,
+      "generalisation": 1.0,
+      "exemples_vus": 60
+    },
+    {
+      "etape": 4,
+      "acquisition": 0.25,
+      "retention": 0.9166666666666666,
+      "retention_tache_suivie": 1.0,
+      "generalisation": 0.25,
+      "exemples_vus": 72
+    },
+    {
+      "etape": 5,
+      "acquisition": 0.25,
+      "retention": 0.6875,
+      "retention_tache_suivie": 1.0,
+      "generalisation": 0.25,
+      "exemples_vus": 84
+    }
+  ],
+  "final": {
+    "acquisition": 0.7,
+    "generalisation": 0.7,
+    "retention": 0.9010416666666666,
+    "retention_tache_suivie": 1.0,
+    "cout": 84.0
+  }
+}

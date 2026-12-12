@@ -1,0 +1,32 @@
+{
+  "acquisition": 1.0,
+  "generalisation": 0.5,
+  "retention": 0.375,
+  "retention_tache_suivie": 1.0,
+  "cout": 84,
+  "capacite_totale_effective": 12,
+  "ecritures_reserve_rejeu": 24,
+  "rts_denominateur": 4,
+  "rts_valeurs_distinctes": [
+    1.0
+  ],
+  "reserve_alimentee": true,
+  "par_graine": [
+    {
+      "graine": 0,
+      "acquisition": 1.0,
+      "retention_tache_suivie": 1.0
+    },
+    {
+      "graine": 1,
+      "acquisition": 1.0,
+      "retention_tache_suivie": 1.0
+    },
+    {
+      "graine": 2,
+      "acquisition": 1.0,
+      "retention_tache_suivie": 1.0
+    }
+  ],
+  "anomalies": []
+}
