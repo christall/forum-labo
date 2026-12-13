@@ -1,0 +1,342 @@
+titre: Laboratoire autonome — thème jumeau (recherche-ia)
+mission: |
+  # Mission 289 — PROPOSITION DU LABO (mode ouvert)
+
+  ## MODÈLE CANONIQUE DE LA MISSION
+
+  ## Proposition de mission suivante (289)
+
+  ### Question exacte
+
+  > Attribuer statiquement chaque signature de v009, v011 et v012 (dont `acquisition` exactement inchangée) à une ligne de code nommée, après verdict explicite sur la position de mesure de `rts` et l'identité du runner v007↔v012 — et dire si la couche modifie la sortie de `repondre` quand la table répond déjà.
+
+  ### Invariants
+
+  I1. ÉTAT = SOURCES VIVANTES. Lire d'abord `lire_prototype('memoire-test')` (registre `versions.json`, référence v007, protocole p002 en entier) et `lire_archives` sur SYNTHESE-TECHNIQUE.md et SYNTHESE-BANALISEE.md. Ne pas ré-établir l'état depuis zéro ; ne contredire ces sources qu'avec un retour d'outil du jour. Faits opposables à reprendre : v009 (acq +0.0000, retention +0.0000, rts −0.1429, gen +0.0000), v011 (−1.0000 ×4), v012 (acq +0.0000, retention −1.0000, rts −1.0000, gen +0.0000) ; p002 = `n_taches:5`, `motifs_par_tache:4`, `capacite:12`, `bruit_bits:2`, `rejeu_plan:[[2,1],[3,1]]`, seeds [0,1,2], `hash_runner:"d9a3dc34c264f576"`.
+
+  I2. VERDICT DE CONSTRUCTIVITÉ DU SEGMENT ÉCOULÉ : **DÉRIVE** (instrumentale et de non-conclusion répétée) — preuves : v009–v012 `evaluee` sans aucun delta au-delà du seuil 0.02 dans le bon sens sur `retention`/`retention_tache_suivie`, aucune expérience du registre créée, `historique/v012/code.py` non lu, hash non recalculé, mission 287 close en P1 NON_CONCLUANTE après 17 NON_CONCLUANTE cumulées. La présente mission **corrige le cap par la lecture attributive** : elle ne produit **aucune** version candidate.
+
+  I3. ÉTUDE PRÉALABLE ET ANTÉRIORITÉ, OBLIGATOIRES AVANT TOUTE CONCLUSION : (1) lire au moins une source à `lu=true` et en résumer le contenu en une phrase ; (2) `chercher_web` + `proposer_ressource` sur la question testée (« ajouter un composant paramétrique à une mémoire associative saturée change-t-il l'acquisition ? ») ; pistes à examiner en priorité, [URL_OK] seulement à ce jour : https://arxiv.org/html/2303.11934v1 (SDM continual learner) et https://ojs.aaai.org/index.php/AAAI/article/view/39960/43921 (SDMLP). (3) Écrire le verdict d'antériorité au statut exact : « famille publiée, signe établi (DualNet, Semi-parametric Memory Consolidation, PAMT — [CLAIM_SUPPORTE] mission 286) ; régime saturation+ajout de couche : NON TROUVÉ, recherche déclarée suffisante/insuffisante ». Interdiction d'écrire « non couvert » comme fait.
+
+  I4. CONTRÔLES NOMMÉS, chacun rendu avec sa ligne de code citée : (a) `etat_vers` contient `W`/`b` sous clés distinctes et `etat_depuis` les relit ; (b) forme de sortie de `repondre` vs cible au point de décision (le `vstack` de v010 prouve que ce point a cassé) ; (c) ratio qualitatif — nombre d'appels de mise à jour de `W`/`b` par appel de `apprendre`, comparé à la taille de la liste `exemples` reçue (égal / inférieur / nul). **Aucun nombre magique, aucun dénominateur non attesté (R295)** ; (d) intégrité : fonction de hachage et troncage déclarés, `hash_runner` du protocole comme étalon de la convention du labo ; (e) position de mesure de `retention_tache_suivie` dans le cycle étape/rejeu, et identité du `hash_runner` entre v007 et v012 — **verdict explicite rendu AVANT toute attribution ; si le runner a changé, aucun delta inter-versions n'est comparable et la mission s'arrête là** ; (f) la couche modifie-t-elle la sortie de `repondre` sur un exemple où la table répond déjà (chemin de décision où la sortie couche remplace la sortie table) — piste privilégiée pour expliquer `acquisition` à +0.0000 exactement.
+
+  I5. ATTRIBUTION PAR SIGNATURE. Chaque signature reçoit une ligne nommée, **y compris une cause hors de la liste (a)-(f)**. v011 (−1.0000 ×4) n'est **pas** attribuée à la même ligne que v009/v012 sans preuve de code explicite. Une signature non attribuée est déclarée telle — jamais forcée sur un candidat.
+
+  I6. ISSUE DURE ET VOIE DE REPLI. Si `historique/<v>/code.py` n'est pas atteignable par un **chemin nommé**, écrire « NON TESTABLE — accès au code absent », ne consommer aucune soumission, et écrire la voie de repli (demande de publication des trois fichiers, ou version de contrôle instrumentée publiant ses invariants) **pour une mission ultérieure**. Ne pas improviser d'accès.
+
+  I7. PÉRIMÈTRE : régime **B** (exploration), **quota de développement 0**, **aucune** soumission de candidate, **aucune** expérience au registre, **aucune** nouvelle hypothèse. Aucune conclusion scientifique qualifiée n'est tirée ; un résultat exploratoire n'est jamais présenté comme preuve.
+
+  I8. FORMAT DES RÉSULTATS : toute affirmation sur une hypothèse ou une expérience s'écrit sous forme marquée (`##H<id>#CONFIRMEE#`, `##E<id>#VALID#`, `##V<id>#EVALUEE#`) — et seulement si le fait est au registre ; v009/v011/v012 relèvent de `versions.json`, pas d'une expérience. Dans les exemples, `<id>` reste littéral.
+
+  ### Hors périmètre
+
+  Soumission de version candidate ; exécution d'expérience ; modification de `code.py` ; re-mesure du dénominateur de `rts` ou de la formule de rétention (fil instrumentation clos) ; ré-ouverture du débat sur la borne `≤`/`<` de la distance de Hamming (retiré, table saturée) ; toute intégration d'implémentation externe sans licence/dépendances vérifiées ; dépense externe.
+
+  ### Ce que vous avez à faire
+
+  1. Lire les sources vivantes (I1) et rendre le verdict de constructivité (I2) tel quel.
+  2. Faire l'étude préalable et le novelty-check avec verdict écrit (I3).
+  3. Déterminer, par chemin nommé, l'accès à `historique/<v>/code.py` pour v009, v011, v012 ; sinon issue dure (I6).
+  4. Rendre (e) **avant** toute attribution : position de la mesure de `rts` et identité du runner.
+  5. Rendre (a)-(d) et (f), chacun avec la ligne de code citée.
+  6. Attribuer chaque signature à une ligne nommée, hors liste autorisée (I5).
+  7. Écrire la proposition 290 : soit la correction à appliquer (si une ligne fautive est identifiée), soit la version de contrôle instrumentée (si le défaut est dans la mesure), soit la clôture du fil avec son motif.
+
+  ### Contraintes
+
+  - Quota de développement : **0** pour cette session de décision ; aucune candidate, aucune expérience, aucune nouvelle hypothèse.
+  - Rapport final contenant le livrable complet et fermé, avec la décision P1 au format exact.
+  - Le pilote ne peut pas modifier les bancs certifiés ; il lit, il cite, il attribue.
+  - Toute affirmation de résultat suit le format marqué (I8) ; une affirmation non marquée n'est pas opposable.
+forum:
+  tours: 8
+  temperature: 0.8
+  max_tokens_reponse: 6000
+  max_allers_retours_outils: 16
+  cout_max_session_eur: 2.5
+  rapport:
+    mode: ecraser
+  synthese:
+    active: false
+    modele: gpt-oss-120b
+    modele_redacteur: deepseek
+  recharger_invites: false
+  meta:
+    actif: true
+    evaluateur:
+      modele: deepseek
+    architecte:
+      modele: deepseek
+  outils_experimentaux: true
+  prototypes: true  # 09/12/2026 — réorientation A/B (outils prototype)
+  angles_autorises: false  # 09/12/2026 (dérive 236) : l'angle est éditorial, interdit sur le labo
+  dev_agent:
+    type: opencode
+    provider: deepseek
+    modele: deepseek-v4-pro
+  budget_dev_agent_usd: 0.5
+  dev_agent_timeout_s: 1800  # relevé 900->1800 le 30/11 (076 : dev agent tué à 900s en pleine exploration, step 37)
+  max_echecs_infra: 2  # arrêt automatique de la session au 2e échec d infrastructure (timeout/absence de code dev agent), 30/11
+  injecter_enseignements: true
+  # --- Correctif 014f (20/11/2026) : protections mécaniques de la mission 014.
+  # Mur du contrat : 6/6 soumissions de 014e sans contrat valide, donc 0
+  # expérience vérifiable possible. Trou « instructions vides » : la
+  # soumission #2 de 014e est partie sans tâche, le dev agent a recopié la
+  # #1 octet pour octet. Anti-dispersion : 133 hypothèses reformulées en
+  # 014e malgré l'interdiction en prose. Les trois clés ne s'appliquent
+  # qu'à CE thème (config par thème) — les autres thèmes gardent l'ancien
+  # comportement (recherche-ia et son cron du lundi notamment).
+  contrat_obligatoire: false
+  # 014g (20/11/2026) : le contrat canonique REMPLACE tout contrat
+  # fourni par l'agent — en 014f les contrats agents valides en forme
+  # étaient incohérents avec le script du dev agent (--mem vs --witness,
+  # poids t/o/u jamais modifiés) → 2× EXPERIMENT_INVALID.
+  max_soumissions_developpement: 6
+  inventaire_experiences: true
+  couverture_preuves:
+    requise: false
+  resoudre_inference: true
+  synthese_reconciliation: true
+  contrat_impose: false
+  lire_resultats: true
+  lire_archives: true
+  mettre_a_jour_synthese: true
+  mettre_a_jour_programme: true
+  sonde_execution: true
+  corriger_banc: true
+  superviseur:
+    actif: true
+    modele: deepseek
+    prompt: prompts-002/superviseur.txt
+    periode: 1
+    max_tokens: 8192  # 30/11 : défaut 2500 tronquait la réécriture des synthèses → retry aveugle (17 appels) ; 8192 = plafond sortie deepseek-chat, doc complet + marge
+  soumettre_obligatoire: true
+  arret_precoce_designation: false  # 01/12 : arrêt précoce mécanique des désignations (tours adaptatifs)
+  extension_etude: true  # 01/12 : extension bornée des études (+4 tours max)
+  interdire_proposer_hypothese: false
+  # Contrat canonique = transcription mécanique de « L'expérience exigée »
+  # de la mission (2 phases + table mémoire gelée + 5 témoins appariés).
+  # Appliqué automatiquement quand l'agent ne fournit pas de contrat ;
+  # validé par valider_contrat au démarrage (refus = incident affiché).
+  contrat_canonique:
+    phenomene: "L'apprentissage d'une table mémoire clé-valeur W en phase 1 est-il protégé contre l'oubli catastrophique pendant la phase 2 (apprentissage de nouvelles paires) ?"
+    variables_manipulees:
+      - nom: a
+        valeurs: [0.0, 1.0]
+    variables_controlees:
+      - "graine identique entre témoins (3 graines par condition)"
+    phases:
+      - nom: phase1
+        poids_concernes: ["W"]
+      - nom: memoire
+      - nom: phase2
+        poids_concernes: ["W"]
+      - nom: evaluation
+    # « vraie » en premier : c'est le DEFAULT transmis au dev agent — les
+    # exécutions de contraste a=0.0/a=1.0 tournent avec ce default, le
+    # contraste en a s'établit donc sur la mémoire vraie.
+    temoins:
+      - {nom: "Témoin vraie", parametre: temoin, valeur: vraie}
+      - {nom: "Témoin sans_memoire", parametre: temoin, valeur: sans_memoire}
+      - {nom: "Témoin permutee", parametre: temoin, valeur: permutee}
+      - {nom: "Témoin non_selective", parametre: temoin, valeur: non_selective}
+      - {nom: "Témoin nouveaux", parametre: temoin, valeur: nouveaux}
+      - {nom: "Témoin memoire_seule", parametre: temoin, valeur: memoire_seule}
+    metriques:
+      - {nom: old_mse_phase1, moment: apres_phase1}
+      - {nom: old_mse, moment: apres_phase2}
+      - {nom: new_mse, moment: apres_phase2}
+    predictions_falsifiables:
+      - "Si la mémoire est protégée, old_mse reste proche de old_mse_phase1 quelle que soit la valeur de a."
+      - "Sans protection, old_mse croît fortement avec a."
+    criteres_validite:
+      - "Les 5 témoins exécutés avec graines appariées"
+      - "Phases attestées dans l'ordre déclaré"
+    criteres_soutien:
+      - "old_mse reste bas après phase2 pour toutes les valeurs de a"
+    criteres_refutation:
+      - "old_mse croît avec a"
+    criteres_ouverte:
+      - "Résultat ambigu (gain non monotone en a)"
+    archive_predictions: true
+integrite_modele:
+  # Mission 024bis : reprise 024 — décision P1 par contrastes sur le
+  # banc neuro (exécutions sans contrat, I6), mode scientifique.
+  gate:
+    propositions: [P1]
+  actif: true
+  max_tokens_modele_canonique: 1200
+  max_controles_injectes: 5
+  construction_llm: false
+  arbitre_llm: true
+  modele_arbitre: gpt-oss-120b
+  degrade_autorise: true
+contexte:
+  max_history_messages: 5
+  max_tokens_resume_tour: 800
+  max_tokens_memoire_longue: 2500
+  context_warning_threshold: 20000
+  fichier_memoire_longue: memoire_longue.md
+  modele_memoire_longue: deepseek
+memoire:
+  fichier: memoire.json
+  verifications: verifications.json
+  invitations: invitations.json
+  limite_resume: 15
+logs:
+  appels_api: logs/appels_api.jsonl
+  recherche_web: logs/recherche_web.jsonl
+  context_warnings: logs/context_warnings.log
+tavily:
+  api_key_env: TAVILY_API_KEY
+  max_resultats: 5
+  max_recherches_par_agent_tour: 2
+  cout_par_recherche_usd: 0.008
+validation_invitations:
+  verification_url_obligatoire: true
+  cout_max_par_appel_eur: 0.05
+  taux_usd_eur: 0.92
+  estimation_tokens_contexte: 12000
+  estimation_tokens_reponse: 2000
+  liste_noire:
+  - gpt-5-preview
+  plafond_agents: 15
+  bornage_mission: true
+fournisseurs:
+  sans_cle:
+    pollinations:
+      base_url: https://text.pollinations.ai/openai
+      priorite: 1
+      min_intervalle_s: 16
+  avec_cle:
+    groq:
+      base_url: https://api.groq.com/openai/v1
+      api_key_env: GROQ_API_KEY
+      priorite: 1
+      sonde_modele: openai/gpt-oss-120b
+    mistral:
+      base_url: https://api.mistral.ai/v1
+      api_key_env: MISTRAL_API_KEY
+      priorite: 2
+      sonde_modele: mistral-small-latest
+    deepseek:
+      base_url: https://api.deepseek.com
+      api_key_env: DEEPSEEK_API_KEY
+      priorite: 3
+      sonde_modele: deepseek-chat
+    together:
+      base_url: https://api.together.xyz/v1
+      api_key_env: TOGETHER_API_KEY
+      priorite: 4
+      sonde_modele: Qwen/Qwen3.5-9B
+    fireworks:
+      base_url: https://api.fireworks.ai/inference/v1
+      api_key_env: FIREWORKS_API_KEY
+      priorite: 5
+      sonde_modele: accounts/fireworks/models/gpt-oss-120b
+modeles:
+  gpt-oss-120b:
+    # 23/11/2026 : groq RETIRÉ de cette chaîne. Son plafond TPM est de 8 000
+    # alors que nos prompts font 11 000 à 35 000 tokens (mesuré sur les
+    # journaux) : tout appel groq était structurellement impossible (413).
+    # Together sert le MÊME modèle au même tarif (0.15/0.60), contexte 131k,
+    # sans plafond — vérifié à 21 134 tokens avec function-calling.
+    connecteurs:
+    - fournisseur: together
+      modele_id: openai/gpt-oss-120b
+    - fournisseur: deepseek
+      modele_id: deepseek-chat
+    - fournisseur: together
+      modele_id: zai-org/GLM-5.3-Flash
+  deepseek:
+    connecteurs:
+    - fournisseur: deepseek
+      modele_id: deepseek-chat
+    - fournisseur: together
+      modele_id: Qwen/Qwen3.5-9B
+    - fournisseur: together
+      modele_id: zai-org/GLM-5.3-Flash
+  mistral:
+    connecteurs:
+    - fournisseur: mistral
+      modele_id: mistral-small-latest
+    - fournisseur: pollinations
+      modele_id: openai
+  qwen-3:
+    connecteurs:
+    - fournisseur: together
+      modele_id: Qwen/Qwen3.5-9B
+    - fournisseur: deepseek
+      modele_id: deepseek-chat
+    - fournisseur: together
+      modele_id: zai-org/GLM-5.3-Flash
+  # 4e famille (23/11/2026) : lignée Zhipu, distincte des trois autres.
+  # 0.15/0.50 $ par Mtok, contexte 1 M, vérifiée à 36 574 tokens avec outils.
+  # Sert de secours partout et reste disponible pour un agent recruté.
+  glm-5:
+    connecteurs:
+    - fournisseur: together
+      modele_id: zai-org/GLM-5.3-Flash
+    - fournisseur: deepseek
+      modele_id: deepseek-chat
+    - fournisseur: together
+      modele_id: Qwen/Qwen3.5-9B
+  gemma-3:
+    connecteurs:
+    - fournisseur: together
+      modele_id: google/gemma-3-27b-it
+    - fournisseur: pollinations
+      modele_id: openai
+  phi-4:
+    connecteurs:
+    - fournisseur: fireworks
+      modele_id: accounts/fireworks/models/phi-4
+    - fournisseur: pollinations
+      modele_id: openai
+cout_par_million_tokens:
+  glm-5: { entree: 0.15, sortie: 0.50 }   # zai-org/GLM-5.3-Flash chez Together, tarif lu dans /v1/models le 23/11/2026
+  gpt-oss-120b:
+    entree: 0.15
+    sortie: 0.6
+  deepseek:
+    entree: 0.33
+    sortie: 0.99
+  mistral:
+    entree: 0.1
+    sortie: 0.3
+  qwen-3:
+    entree: 0.2
+    sortie: 0.6
+  gemma-3:
+    entree: 0.0
+    sortie: 0.0
+  phi-4:
+    entree: 0.07
+    sortie: 0.14
+agents:
+# 22/11/2026 — DIVERSITÉ DES MODÈLES : une famille différente par agent.
+# Avant, 2 agents sur 3 partageaient gpt-oss-120b via groq/fireworks : la
+# mission 024 a perdu 56 appels sur 113 (groq TPM 8000 dépassé, fireworks 404)
+# et deepseek a porté la session seul — monoculture de fait. Un seul agent
+# reste sur groq, ce qui divise d'autant la pression TPM.
+- nom: Documentaliste
+  role: Documentaliste scientifique
+  modele: qwen-3
+  prompt: prompts-002/documentaliste.txt
+  connecteurs:
+  - together
+  - deepseek
+- nom: Concepteur
+  role: Concepteur scientifique
+  modele: deepseek
+  prompt: prompts-002/concepteur.txt
+  connecteurs:
+  - deepseek
+  - together
+- nom: Critique
+  role: Critique scientifique
+  modele: deepseek
+  prompt: prompts-002/critique.txt
+  connecteurs:
+  - together
+  - deepseek

@@ -1,0 +1,266 @@
+{
+  "final": {
+    "acquisition": 1.0,
+    "generalisation": 1.0,
+    "retention": 1.0,
+    "retention_tache_suivie": 1.0,
+    "cout": 240.0
+  },
+  "retention_par_etape": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "acquisition_par_etape": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "generalisation_par_etape": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "retention_tache_suivie_par_etape": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "norme_W_par_etape": [
+    1.048069286587057,
+    1.318640543511401,
+    1.6369254853707744,
+    1.8163463607571186
+  ],
+  "norme_dW_par_etape": [
+    5.392374173752379,
+    7.165936891598465,
+    7.381925244659538,
+    8.427628466377353
+  ],
+  "compteurs": {
+    "n_requetes": 126,
+    "n_table_trouve": 126,
+    "n_table_absent": 0,
+    "n_appels_couche": 0,
+    "n_reponses_couche": 0
+  },
+  "retention_table_tranchee": {
+    "correct": 24,
+    "denominateur": 24,
+    "valeur": 1.0
+  },
+  "retention_couche_tranchee": {
+    "correct": 0,
+    "denominateur": 0,
+    "valeur": null
+  },
+  "retention_table_tranchee_par_etape": [
+    {
+      "correct": 6,
+      "denominateur": 6,
+      "valeur": 1.0
+    },
+    {
+      "correct": 12,
+      "denominateur": 12,
+      "valeur": 1.0
+    },
+    {
+      "correct": 18,
+      "denominateur": 18,
+      "valeur": 1.0
+    },
+    {
+      "correct": 24,
+      "denominateur": 24,
+      "valeur": 1.0
+    }
+  ],
+  "retention_couche_tranchee_par_etape": [
+    {
+      "correct": 0,
+      "denominateur": 0,
+      "valeur": null
+    },
+    {
+      "correct": 0,
+      "denominateur": 0,
+      "valeur": null
+    },
+    {
+      "correct": 0,
+      "denominateur": 0,
+      "valeur": null
+    },
+    {
+      "correct": 0,
+      "denominateur": 0,
+      "valeur": null
+    }
+  ],
+  "cadrage_I4": {
+    "p002": 2,
+    "n_table_trouve": 126,
+    "n_table_absent": 0,
+    "invalidation_I4": false,
+    "note": "Cadrage I4 valide : la table a tranche 126 requetes sous p002=2; la couche n'a repondu que sur les absences."
+  },
+  "etat_vers_cles": [
+    "W",
+    "b",
+    "bruit_bits",
+    "capacite",
+    "dim_entree",
+    "dim_sortie",
+    "horloge",
+    "lr",
+    "n_appels_couche",
+    "n_motifs",
+    "n_reponses_couche",
+    "n_requetes",
+    "n_table_absent",
+    "n_table_trouve",
+    "n_updates_W",
+    "norme_dW_cumul",
+    "norme_dW_etape",
+    "table_entrees",
+    "table_recence",
+    "table_sorties"
+  ],
+  "W_et_b_dans_etat_vers": true,
+  "etat_vers_roundtrip_ok": true,
+  "attestations": [
+    {
+      "phase": "demarrage",
+      "dim_entree": 16,
+      "dim_sortie": 4,
+      "bruit_bits": 2,
+      "n_taches": 4,
+      "capacite_table": 12,
+      "lr": 0.2,
+      "seed": 0
+    },
+    {
+      "phase": "apprentissage",
+      "tache": 0
+    },
+    {
+      "phase": "acquisition",
+      "tache": 0,
+      "valeur": 1.0
+    },
+    {
+      "phase": "generalisation",
+      "tache": 0,
+      "valeur": 1.0
+    },
+    {
+      "phase": "retention_etape",
+      "tache": 0,
+      "valeur": 1.0,
+      "table_correct": 6,
+      "table_denominateur": 6,
+      "couche_correct": 0,
+      "couche_denominateur": 0
+    },
+    {
+      "phase": "apprentissage",
+      "tache": 1
+    },
+    {
+      "phase": "acquisition",
+      "tache": 1,
+      "valeur": 1.0
+    },
+    {
+      "phase": "generalisation",
+      "tache": 1,
+      "valeur": 1.0
+    },
+    {
+      "phase": "retention_etape",
+      "tache": 1,
+      "valeur": 1.0,
+      "table_correct": 12,
+      "table_denominateur": 12,
+      "couche_correct": 0,
+      "couche_denominateur": 0
+    },
+    {
+      "phase": "retention_tache_suivie",
+      "tache": 1,
+      "cible": 0,
+      "valeur": 1.0
+    },
+    {
+      "phase": "apprentissage",
+      "tache": 2
+    },
+    {
+      "phase": "acquisition",
+      "tache": 2,
+      "valeur": 1.0
+    },
+    {
+      "phase": "generalisation",
+      "tache": 2,
+      "valeur": 1.0
+    },
+    {
+      "phase": "retention_etape",
+      "tache": 2,
+      "valeur": 1.0,
+      "table_correct": 18,
+      "table_denominateur": 18,
+      "couche_correct": 0,
+      "couche_denominateur": 0
+    },
+    {
+      "phase": "retention_tache_suivie",
+      "tache": 2,
+      "cible": 1,
+      "valeur": 1.0
+    },
+    {
+      "phase": "apprentissage",
+      "tache": 3
+    },
+    {
+      "phase": "acquisition",
+      "tache": 3,
+      "valeur": 1.0
+    },
+    {
+      "phase": "generalisation",
+      "tache": 3,
+      "valeur": 1.0
+    },
+    {
+      "phase": "retention_etape",
+      "tache": 3,
+      "valeur": 1.0,
+      "table_correct": 24,
+      "table_denominateur": 24,
+      "couche_correct": 0,
+      "couche_denominateur": 0
+    },
+    {
+      "phase": "retention_tache_suivie",
+      "tache": 3,
+      "cible": 2,
+      "valeur": 1.0
+    },
+    {
+      "phase": "fin",
+      "acquisition": 1.0,
+      "generalisation": 1.0,
+      "retention": 1.0,
+      "retention_tache_suivie": 1.0,
+      "cout": 240.0
+    }
+  ]
+}

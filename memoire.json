@@ -558,6 +558,65 @@
       "verifie_par": "controleur",
       "propose_par": "Concepteur",
       "tour": 3
+    },
+    {
+      "nom": "Hopfield Networks is All You Need — code officiel (ml-jku/hopfield-layers)",
+      "url": "https://github.com/ml-jku/hopfield-layers/blob/master/README.md",
+      "categorie": "outil",
+      "description": "Implémentation publiée des couches de Hopfield modernes (Ramsauer et al., ICLR 2021) : mémoire associative à contenu, capacité de stockage exponentielle, lien formel avec l'attention. Candidat d'intégration pour remplacer la table associative à plus-proche-voisin par une mémoire associative différentiable (niveau 2 d'AMBITION).",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T08:21:11+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 1,
+      "lu": true,
+      "claim": "Le réseau de Hopfield moderne (Ramsauer et al. 2021) est une mémoire associative à états continus dont la capacité de stockage croît exponentiellement avec la dimension, et dont la règle de mise à jour est formellement une couche d'attention ; une implémentation de référence est publiée (ml-jku/hopf"
+    },
+    {
+      "nom": "Avalanche — bibliothèque de continual learning (ContinualAI)",
+      "url": "https://github.com/ContinualAI/avalanche",
+      "categorie": "outil",
+      "description": "Frameworks de référence pour le continual learning avec implémentations publiées : Avalanche (ContinualAI/avalanche), mammoth (aimagelab/mammoth), continual-learning-baselines (EWC, SI, GEM, AGEM, LwF, iCaRL, GDumb). Sert de base d'intégration/comparaison pour une version candidate neuronale sous p002+.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-12T08:21:14+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 1
+    },
+    {
+      "nom": "ml-jku/hopfield-layers — Hopfield Networks is All You Need (implémentation de référence)",
+      "url": "https://github.com/ml-jku/hopfield-layers",
+      "categorie": "outil",
+      "description": "Implémentation publiée des couches Hopfield modernes (Hopfield, HopfieldPooling, HopfieldLayer) de Ramsauer et al., ICLR 2021 ; états continus, différentiables, retrieval en une mise à jour. Candidat d'intégration pour remplacer la table 1-NN de v007. La licence du dépôt reste à établir (recherches du jour : seuls les dépôts frères hopular « MIT-style » et hopfield-boosting « MIT » sont documentés) — d'où la voie par défaut : ré-implémentation de la règle softmax(β·Ξ·q).",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T08:22:33+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 2,
+      "lu": true,
+      "claim": "Les couches Hopfield modernes à états continus sont différentiables, se ramènent à une mise à jour équivalente à une attention (softmax sur les motifs stockés) et sont fournies comme implémentation publiée réutilisable dans les architectures profondes."
+    },
+    {
+      "nom": "Accuracy and capacity of Modern Hopfield networks with synaptic noise (arXiv:2503.00241)",
+      "url": "https://arxiv.org/html/2503.00241v1",
+      "categorie": "autre",
+      "description": "Analyse de la capacité et de la précision de rappel des réseaux de Hopfield modernes sous bruit (additif et multiplicatif), avec expression du taux d'erreur de rappel et de la capacité en fonction du nombre de motifs stockés. Utile pour cadrer ce que le protocole p002 (capacité 12, motifs binaires bruités 2 bits) peut et ne peut pas discriminer : la source traite la capacité du MODÈLE, pas la borne de la table d'éviction.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-12T08:48:22+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 1
+    },
+    {
+      "nom": "Continual Learning Evaluation: BWT, FWT, and Benchmarks (M. Brenndoerfer)",
+      "url": "https://mbrenndoerfer.com/writing/continual-learning-evaluation-forward-backward-transfer-benchmarks",
+      "categorie": "autre",
+      "description": "Expose la différence entre évaluation mono-tâche et évaluation séquentielle (rétention, transfert avant/arrière, ordre des tâches), et pourquoi une mesure agrégée sur une suite de tâches n'est pas réductible à une précision finale. Pertinent pour justifier qu'une capacité fonctionnelle NON couverte par p002 (p. ex. transfert entre tâches, ou dépendance à l'ordre) serait une mesure recevable au sens de l'anti-re-mesurage, contrairement à un raffinement de la statistique de `rts`.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-12T08:48:24+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 1
     }
   ],
   "sources_reflexion": [
@@ -1634,17 +1693,17 @@
       "claim": "La mesure de l'oubli catastrophique dans la littérature établie passe par des métriques de performance sur la tâche ancienne, pas par des normes de déplacement de poids — l'article introduit précisément de nouveaux benchmarks de métriques de performance pour comparer des mécanismes."
     },
     {
-      "nom": "Continual Learning Evaluation: BWT, FWT and Benchmarks (Brenndoerfer)",
+      "nom": "Continual Learning Evaluation: BWT, FWT, and Benchmarks (Brenndoerfer)",
       "url": "https://mbrenndoerfer.com/writing/continual-learning-evaluation-forward-backward-transfer-benchmarks",
       "categorie": "methodologie",
-      "description": "Expose les métriques standard de l'apprentissage continuel (BWT, FWT) et pourquoi une exactitude globale ne suffit pas : la matrice R[i,j] par tâche est la forme canonique d'évaluation. Soutient la proposition d'un protocole à matrice R[i,j] à dénominateur fixe.",
+      "description": "Formalise l'évaluation en apprentissage continu par une matrice R[i,j] : chaque tâche est évaluée après chaque étape sur un jeu d'évaluation fixe, ce qui rend explicite le dénominateur (nombre de tâches déjà vues) de toute mesure de rétention.",
       "statut": "CLAIM_SUPPORTE",
-      "date_verification": "2026-12-11T16:56:54+00:00",
+      "date_verification": "2026-12-12T12:26:49+00:00",
       "verifie_par": "controleur",
-      "propose_par": "Concepteur",
-      "tour": 1,
+      "propose_par": "Documentaliste",
+      "tour": 3,
       "lu": true,
-      "claim": "La forme canonique d'évaluation en apprentissage continuel est une matrice R[i,j] (performance sur la tâche j après la tâche i), et non une exactitude agrégée : la rétention d'une tâche donnée exige une ligne/colonne nommée avec un ensemble d'évaluation fixe."
+      "claim": "La rétention en apprentissage continu se mesure sur une matrice tâche×étape avec un jeu d'évaluation fixe par tâche, et la valeur de rétention dépend mécaniquement du nombre de tâches déjà vues (le dénominateur) — comparer des rétentions calculées sur des ensembles de tâches différents n'est pas com"
     },
     {
       "nom": "Layer Freezing in Deep Learning (Emergent Mind) — early layers converge to stable low-level features",
@@ -4362,13 +4421,15 @@
     {
       "nom": "Continual-learning rules shape representational drift (arXiv:2608.16141)",
       "url": "https://arxiv.org/pdf/2608.16141v1",
-      "categorie": "article",
-      "description": "Article 2026 (arXiv) sur l'effet des règles d'apprentissage continu sur la dérive représentationnelle : renforce l'ancre de tâche 1 → dérive finale réduite, précision tâche 1 préservée, mais précision d'apprentissage avant (forward) réduite. C'est la mesure littéraire directe de la « confusion n°2 » (protection vs plasticité) du Critique : le sens de l'effet est déjà documenté, la 149 ne peut revendiquer que coût/conditions/granularité à budget apparié.",
-      "statut": "URL_OK",
-      "date_verification": "2026-12-04T22:00:26+00:00",
+      "categorie": "etude",
+      "description": "Étudie conjointement rétention des tâches antérieures ET dérive représentationnelle selon la règle d'apprentissage continuel — pertinent pour distinguer une dérive de mémoire d'un artefact de population d'évaluation.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T08:49:40+00:00",
       "verifie_par": "controleur",
-      "propose_par": "Documentaliste",
-      "tour": 3
+      "propose_par": "Concepteur",
+      "tour": 2,
+      "lu": true,
+      "claim": "La rétention des tâches antérieures et la dérive représentationnelle sont deux mesures distinctes qui doivent être évaluées séparément selon la règle d'apprentissage continuel : une chute de rétention n'implique pas à elle seule une dérive représentationnelle."
     },
     {
       "nom": "Continual-learning rules shape representational drift (arXiv:2608.16141)",
@@ -5732,15 +5793,15 @@
       "claim": "Dans les systèmes à mémoire externe clé-valeur, le rejeu est typiquement déterministe et non contingent, et ces systèmes ne réalisent pas la consolidation paramétrique que la théorie CLS attribue au rejeu — la composition mémoire externe × rejeu dans les poids n'est donc pas établie par ces architec"
     },
     {
-      "nom": "An Equal-Byte Non-Inferiority Protocol for Storage-Aware, Reproducible Evaluation of Replay-Based Continual Learning (MDPI)",
+      "nom": "An Equal-Byte Non-Inferiority Protocol for Storage-Aware, Reproducible Evaluation of Replay-Based Continual Learning",
       "url": "https://www.mdpi.com/2504-4990/8/7/212",
       "categorie": "methodologie",
-      "description": "Protocole d'évaluation pré-enregistré pour le CL à base de rejeu : budget de stockage tenu constant entre tous les compétiteurs, marge de non-infériorité enregistrée d'avance, baselines pré-enregistrées. Pertinent pour la 277 : il documente qu'un protocole de mesure doit être pré-enregistré et que le budget doit être apparié pour qu'une comparaison soit interprétable — exactement le défaut reproché à p002 (capacité 12, dénominateur non attesté).",
-      "statut": "CLAIM_SUPPORTE",
-      "date_verification": "2026-12-11T15:35:38+00:00",
+      "description": "Protocole d'évaluation de l'apprentissage continu avec rejeu à budget mémoire fixé en OCTETS (et non en items) : pertinent comme méthode d'appariement de budget, non lu.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-12T15:16:36+00:00",
       "verifie_par": "controleur",
-      "propose_par": "Critique",
-      "tour": 5,
+      "propose_par": "Concepteur",
+      "tour": 4,
       "lu": true,
       "claim": "Un protocole d'évaluation de CL à base de rejeu doit être pré-enregistré (marge de non-infériorité, baselines) et tenir le budget de stockage constant entre compétiteurs pour que la comparaison soit interprétable."
     },
@@ -6907,17 +6968,17 @@
       "claim": "UPGD modifie la règle shrink-and-perturb en modulant la perturbation par une utilité par unité, mais ne mesure pas la perturbation seule à dose contrôlée avec témoin dose nulle : le terme isolé reste non mesuré dans cette source."
     },
     {
-      "nom": "A continual learning survey: Defying forgetting in classification tasks (van de Ven, Tuytelaars, Tolias) — §6.6 Effects of Task Order",
+      "nom": "A continual learning survey: Defying forgetting in classification tasks (De Lange et al., 2019/2022)",
       "url": "https://ar5iv.labs.arxiv.org/html/1909.08383",
       "categorie": "etude",
-      "description": "Étude de référence sur l'ordre des tâches : les auteurs rapportent que, sur leurs benchmarks, l'impact de l'ordre des tâches apparaît globalement insignifiant, ce qui nuance fortement le « déjà tranché » du novelty-check de la session (l'ordre agirait, toujours). Utile pour recadrer la 213 : ce qui reste ouvert n'est pas « l'ordre agit-il ? » en général mais à quelle échelle/granularité et sous quel budget apparié.",
+      "description": "Enquête de référence sur l'apprentissage continuel : elle établit que l'évaluation par tâche utilise un ensemble de test par tâche (oracle à l'instant de test), ce qui fixe la convention de dénominateur de la rétention. Utile pour trancher si le dénominateur croissant de p002 est non standard.",
       "statut": "CLAIM_SUPPORTE",
-      "date_verification": "2026-12-08T17:31:34+00:00",
+      "date_verification": "2026-12-12T16:47:22+00:00",
       "verifie_par": "controleur",
-      "propose_par": "Concepteur",
-      "tour": 3,
+      "propose_par": "Documentaliste",
+      "tour": 4,
       "lu": true,
-      "claim": "Sur les benchmarks étudiés par cette étude comparative, l'impact de l'ordre des tâches sur la performance finale apparaît globalement insignifiant (« the impact of the task order seems insignificant »), résultat qui coexiste avec des travaux rapportant un effet de l'ordre : le sens de l'effet n'est "
+      "claim": "L'évaluation en apprentissage continuel se fait par tâche, sur l'ensemble de test de chaque tâche (task-incremental avec oracle au test), ce qui rend la précision par tâche comparable et interprétable ; un ensemble croissant n'est pas la convention de mesure de la rétention."
     },
     {
       "nom": "TEAL: New Selection Strategy for Small Buffers in Experience Replay (arXiv:2407.00673)",
@@ -8222,17 +8283,17 @@
       "claim": "La précision globale (niveau absolu) est insuffisante pour mesurer l'apprentissage continu ; il faut des mesures de transfert (BWT/FWT) qui comparent la performance après apprentissage à une référence sans apprentissage sur les mêmes tâches."
     },
     {
-      "nom": "De Lange, van de Ven, Tuytelaars — Continual evaluation for lifelong learning: Identifying the stability gap (arXiv:2205.13452)",
+      "nom": "Continual evaluation for lifelong learning: Identifying the stability gap (De Lange et al., arXiv:2205.13452)",
       "url": "https://arxiv.org/html/2205.13452v2",
       "categorie": "etude",
-      "description": "Le papier établit que l'évaluation standard « seulement après chaque tâche » masque la dynamique ; propose une évaluation CONTINUE avec un ensemble de test fixe et des points de mesure explicites. Utile ici : il appuie l'exigence d'écrire le moment de mesure et l'ensemble d'évaluation d'une métrique de rétention.",
+      "description": "Établit que l'évaluation continue (par point de contrôle, pas seulement après chaque tâche) change la lecture de la rétention ; documente le stability gap y compris avec rejeu. Sert à cadrer la question « base fixe vs croissante » comme question d'instrument déjà documentée dans son principe.",
       "statut": "CLAIM_SUPPORTE",
-      "date_verification": "2026-12-11T16:59:32+00:00",
+      "date_verification": "2026-12-12T13:42:17+00:00",
       "verifie_par": "controleur",
-      "propose_par": "Documentaliste",
-      "tour": 4,
+      "propose_par": "Concepteur",
+      "tour": 1,
       "lu": true,
-      "claim": "L'évaluation d'un modèle d'apprentissage continu doit se faire sur un ensemble de test fixe et à des points de mesure explicites ; une mesure uniquement finale masque la dynamique de rétention."
+      "claim": "L'évaluation de la rétention dépend du protocole d'évaluation (moment et ensemble de mesure), et un stability gap est observé même avec rejeu : la décroissance de rétention n'est donc pas attribuable sans contrôle du protocole de mesure."
     },
     {
       "nom": "Continual Learning: Definition, Applications, and Evaluation (Emergent Mind, maj 21/10/2026)",
@@ -8298,15 +8359,17 @@
       "claim": "Sous budget faible (peu de runs), une comparaison doit être faite sur des runs multi-graines appariés avec IC bootstrap et test de permutation sur les deltas par graine ; une moyenne sur peu de graines non appariées ne conclut pas."
     },
     {
-      "nom": "Lopez-Paz & Ranzato, Gradient Episodic Memory for Continual Learning (NeurIPS 2017) — protocole et métriques ACC/BWT/FWT",
+      "nom": "Lopez-Paz & Ranzato, Gradient Episodic Memory for Continual Learning (NeurIPS 2017) — matrice R_{i,j} sur l'ensemble de test de chaque tâche",
       "url": "https://papers.neurips.cc/papers/7225-gradient-episodic-memory-for-continual-learning.pdf",
-      "categorie": "etude",
-      "description": "Banc de référence du CL : définit la matrice d'évaluation R[i,j], ACC, BWT et FWT, et surtout le moment exact où chaque entrée est mesurée (après entraînement de la tâche i, sur toutes les tâches j ≤ i). C'est ce que p001 ne représente pas : il n'a ni phase ni champ de moment. Sert à situer la clause de moment de p002 comme une reprise d'un standard publié, non une invention.",
-      "statut": "URL_OK",
-      "date_verification": "2026-12-09T12:43:32+00:00",
+      "categorie": "article",
+      "description": "Article fondateur de la convention d'évaluation en apprentissage continu : chaque tâche dispose d'un ensemble de test, et l'on évalue le modèle sur l'ensemble de test de la tâche j après l'apprentissage de la tâche i, noté R_{i,j}. C'est la convention de mesure (dénominateur fixe par tâche) que la mission 294 veut transposer dans memoire-test ; l'effet de ce changement d'instrument sur un prototype plafonné n'y est évidemment pas traité.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T16:54:56+00:00",
       "verifie_par": "controleur",
       "propose_par": "Documentaliste",
-      "tour": 1
+      "tour": 1,
+      "lu": true,
+      "claim": "La rétention par tâche se mesure sur l'ensemble de test de la tâche cible, avec un dénominateur fixe indépendant du nombre d'exemples vus ultérieurement (matrice R_{i,j})."
     },
     {
       "nom": "Avalanche continual learning evaluation module (Avalanche, ContinualAI)",
@@ -8566,15 +8629,15 @@
     {
       "nom": "Beyond Endpoint Scores: Time- and Capacity-Conditioned Evaluation of Continual Knowledge Updating (arXiv:2609.03900)",
       "url": "https://arxiv.org/abs/2609.03900",
-      "categorie": "etude",
-      "description": "Article arXiv (soumis 3 sept. 2026). Établit que les classements de méthodes d'apprentissage continu obtenus sur UN score final sont renversés quand on conditionne par le rang de rejeu (capacité) et le temps : « rankings form a time–replay-rank surface », « rank-conditioned reversal ». Utile à la désignation 240 : (a) confirme qu'un protocole à score final unique (p001) ne peut pas classer des méthodes, ce qui justifie p002-v0 ; (b) fournit un précédent publié pour CONDITIONNER par la capacité — mais sur un autre objet (LLM, rang de rejeu), donc ne tranche pas notre cas (table exacte, dim 16).",
+      "categorie": "article",
+      "description": "Protocole d'évaluation constructif pour apprentissage continuel : évaluer tout au long du flux (pas seulement au point final), balayer la capacité des baselines sur une plage prédéclarée. Utile pour la 283 : justifie un protocole qui mesure à chaque étape ET fait varier la capacité, au lieu de conclure sur un checkpoint final.",
       "statut": "CLAIM_SUPPORTE",
-      "date_verification": "2026-12-09T14:11:35+00:00",
+      "date_verification": "2026-12-12T08:50:19+00:00",
       "verifie_par": "controleur",
-      "propose_par": "Concepteur",
-      "tour": 2,
+      "propose_par": "Documentaliste",
+      "tour": 3,
       "lu": true,
-      "claim": "Les classements de méthodes d'apprentissage continu établis sur un score final unique sont renversés lorsqu'on conditionne l'évaluation par le rang de rejeu (capacité) et par le temps : « Rankings form a time–replay-rank surface » et « rank-conditioned reversal »."
+      "claim": "Un classement entre méthodes d'apprentissage continuel peut s'inverser selon le point de mesure (final vs moyenné dans le temps) et selon la capacité allouée à la baseline : conclure sur un seul checkpoint final à capacité fixe est insuffisant pour identifier la meilleure méthode."
     },
     {
       "nom": "Díaz-Rodríguez et al. — Don't forget, there is more than forgetting: new metrics for Continual Learning",
@@ -8624,17 +8687,17 @@
       "claim": "Un système apprenant peut être évalué au niveau de son « harness » (interface de tâche + mémoire d'expérience + routeur) plutôt qu'au niveau des paramètres du modèle, avec des métriques de performance finale sur le flux et de déclin moyen des tâches antérieures."
     },
     {
-      "nom": "Sharp Capacity Thresholds in Linear Associative Memory (arXiv:2605.05189)",
+      "nom": "Sharp Capacity Thresholds in Linear Associative Memory: From Winner-Take-All to Listwise Retrieval",
       "url": "https://arxiv.org/html/2605.05189v1",
-      "categorie": "article",
-      "description": "Seuils de capacité \"sharp\" (transition abrupte) pour la mémoire associative linéaire, avec le paramètre de charge α = p log p / d² et précision empirique en fonction de α. Sert de cadre pour situer un seuil de charge mesuré sur une table de paires + LRU — mécanisme différent d'un réseau attracteur récurrent, donc périmètre distinct.",
+      "categorie": "etude",
+      "description": "Étude théorique sur les seuils de capacité d'une mémoire associative linéaire : transition de phase à la charge critique α_c = n/d², d'un régime « presque toutes les requêtes réussissent » à « presque toutes échouent » dans une fenêtre étroite. Pertinente pour encadrer la question de la mission (une couche linéaire ajoutée à une table saturée) et pour distinguer théorie, mécanisme et métaphore.",
       "statut": "CLAIM_SUPPORTE",
-      "date_verification": "2026-12-09T17:07:01+00:00",
+      "date_verification": "2026-12-12T14:34:17+00:00",
       "verifie_par": "controleur",
-      "propose_par": "Concepteur",
-      "tour": 2,
+      "propose_par": "Documentaliste",
+      "tour": 6,
       "lu": true,
-      "claim": "La dégradation du rappel en mémoire associative linéaire s'organise autour d'un paramètre de charge α = p·log p / d² (p motifs, d dimension) où la précision empirique chute abruptement : le sens \"existe un seuil de charge\" est établi pour ce modèle, ce qui interdit de le revendiquer — seul le seuil "
+      "claim": "Dans une mémoire associative linéaire, le rappel exact présente une transition de phase nette à un seuil de charge critique (α_c = n/d²) : au-delà, presque toutes les requêtes échouent, dans une fenêtre étroite — prédiction qui ne se transpose pas directement à une table 1-PPV Hamming discrète à cap"
     },
     {
       "nom": "CALM: Continual Associative Learning Model via Sparse Distributed Memory",
@@ -8828,17 +8891,17 @@
       "claim": "Les bibliothèques d'apprentissage continu évaluent une séquence d'expériences par une matrice de performance dont la diagonale mesure l'acquisition courante et le hors-diagonale la rétention des expériences antérieures ; la taille du tampon de rejeu est un paramètre de scénario explicite."
     },
     {
-      "nom": "CLEVA-Compass: A Continual Learning EValuation Assessment Compass (arXiv:2110.03331)",
+      "nom": "CLEVA-Compass: A Continual Learning EValuation Assessment Compass",
       "url": "https://arxiv.org/html/2110.03331v1",
-      "categorie": "methodologie",
-      "description": "Cadre d'évaluation de la transparence et comparabilité des évaluations en apprentissage continu : liste ce qui doit être spécifié (données, métriques, ordre, budget) pour qu'une mesure soit interprétable. Utile pour justifier qu'un banc qui mesure sur une réimplémentation locale n'évalue pas le prototype.",
+      "categorie": "article",
+      "description": "Cadre de comparabilité des évaluations en apprentissage continuel : identifie les dimensions de l'évaluation (protocole, métriques, jeu d'évaluation) qui doivent être fixées pour qu'un chiffre soit comparable — appuie directement la thèse que le dénominateur croissant de `retention` sous p002 rend la décroissance non attribuable.",
       "statut": "CLAIM_SUPPORTE",
-      "date_verification": "2026-12-09T18:48:01+00:00",
+      "date_verification": "2026-12-12T12:24:56+00:00",
       "verifie_par": "controleur",
-      "propose_par": "Concepteur",
+      "propose_par": "Documentaliste",
       "tour": 1,
       "lu": true,
-      "claim": "Une évaluation en apprentissage continu n'est interprétable que si le protocole (données, métriques, ordre des tâches, budget mémoire/exemples) est spécifié et que la mesure porte sur le modèle réellement évalué, pas sur une réimplémentation du contrat."
+      "claim": "La comparabilité d'une mesure de rétention en apprentissage continuel exige que le jeu d'évaluation soit spécifié et tenu constant ; un jeu d'évaluation croissant au fil des tâches n'est pas comparable à un jeu fixe."
     },
     {
       "nom": "Why Eval Harnesses Lie: Label Leakage, Tautological Tests, and Non-Gating Metrics in LLM/Agent Evaluation (Zylos Research, 2026-06-15)",
@@ -8980,17 +9043,17 @@
       "claim": "Un effet plafond est un avertissement, pas une conclusion : la saturation doit être constatée sur la distribution des scores (plusieurs graines, plusieurs systèmes), jamais présumée depuis un score unique ni depuis une limite déclarée dans la documentation."
     },
     {
-      "nom": "Benchmark Saturation: AI Evaluation Metrics, Ceiling Effects (B. Renndoerfer)",
+      "nom": "Benchmark Saturation: AI Evaluation Metrics, Ceiling Effects (Brenn Doerfer)",
       "url": "https://mbrenndoerfer.com/writing/benchmark-saturation-ai-evaluation-metrics",
       "categorie": "methodologie",
-      "description": "Expose l'effet plafond comme manifestation statistique de la saturation : quand le test est trop facile pour la population mesurée, les scores s'accumulent à la valeur maximale possible, ce qui comprime la variance et empêche de distinguer les systèmes. Appuie la définition MÉCANIQUE de la saturation (valeur maximale possible, écrite d'avance) et la lecture par graine.",
+      "description": "Analyse méthodologique de l'effet plafond : quand la métrique atteint sa valeur maximale dans la condition de contrôle, la puissance statistique du contraste s'effondre et un delta nul ne peut pas être interprété comme absence d'effet. Appuie directement l'objection du Critique sur acquisition = 1.0 dans les deux bras.",
       "statut": "CLAIM_SUPPORTE",
-      "date_verification": "2026-12-09T18:53:08+00:00",
+      "date_verification": "2026-12-12T16:45:09+00:00",
       "verifie_par": "controleur",
       "propose_par": "Documentaliste",
-      "tour": 7,
+      "tour": 2,
       "lu": true,
-      "claim": "Un effet plafond survient quand le test est trop facile pour la population mesurée : les scores s'accumulent à la valeur maximale possible, la variance se comprime et les systèmes ne sont plus distinguables."
+      "claim": "Quand une métrique est à son maximum (plafond) dans la condition de contrôle, un delta nul entre conditions est non interprétable : il reflète l'absence de variance disponible, pas l'absence d'effet ; la calibration de difficulté (écarter les tâches que tout modèle réussit) est un prérequis de toute"
     },
     {
       "nom": "How High Is 0.6? Floors, Ceilings, and Headroom in Interpretability Probing",
@@ -9006,17 +9069,17 @@
       "claim": "Un score se lit contre un plancher et un plafond fixés indépendamment des observations ; seul l'écart (headroom) est interprétable."
     },
     {
-      "nom": "Benchmark Saturation — Ceiling Effects and Statistical Power (M. Brenndoerfer, Language AI Handbook)",
+      "nom": "Ceiling Effects and Statistical Power — Benchmark Saturation (Brenndoerfer)",
       "url": "https://mbrenndoerfer.com/writing/benchmark-saturation-ai-evaluation-metrics/ceiling-effects-and-statistical-power",
       "categorie": "methodologie",
-      "description": "Chapitre méthodologique sur les effets de plafond : quand les scores s'accumulent à la valeur maximale, l'instrument cesse de discriminer et la variance observable se comprime. Pertinent pour qualifier la métrique retention_tache_suivie qui publie +0.3333 sous trois leviers distincts et 0.0000 sous un quatrième.",
+      "description": "Analyse méthodologique de l'effet plafond : une métrique saturée à 1.0 sur une population trop facile n'a plus de pouvoir discriminant, et le protocole doit rendre la tâche plus dure ou mesurer une compétence hors plafond.",
       "statut": "CLAIM_SUPPORTE",
-      "date_verification": "2026-12-11T15:38:06+00:00",
+      "date_verification": "2026-12-12T12:26:48+00:00",
       "verifie_par": "controleur",
-      "propose_par": "Critique",
-      "tour": 8,
+      "propose_par": "Documentaliste",
+      "tour": 3,
       "lu": true,
-      "claim": "Un effet de plafond (scores accumulés à la valeur maximale) comprime la variance observable et retire à la métrique son pouvoir de discrimination entre systèmes, indépendamment de la qualité réelle des systèmes comparés."
+      "claim": "Un jeu d'évaluation où les scores sont saturés (proches de 1.0) n'a plus de pouvoir statistique : les différences entre variantes deviennent invisibles et toute comparaison de versions sur ces métriques est non informative."
     },
     {
       "nom": "When AI Benchmarks Plateau: A Systematic Study of Benchmark Saturation",
@@ -9871,15 +9934,15 @@
       "tour": 1
     },
     {
-      "nom": "Beyond Endpoint Scores: Time- and Capacity-Conditioned Evaluation of Continual Knowledge Updating (arXiv:2609.03900)",
+      "nom": "Beyond Endpoint Scores: Time- and Capacity-Conditioned Evaluation of Continual Knowledge Updating (arXiv 2609.03900)",
       "url": "https://ar5iv.labs.arxiv.org/html/2609.03900",
-      "categorie": "etude",
-      "description": "Évaluation de l'apprentissage continu conditionnée par le temps (position dans la séquence) et par la capacité mémoire, au lieu du seul score final. Pertinent pour la 263 : le protocole p002 mesure des scores finaux alors que la dégradation de v002 est un phénomène INTRA-version (retention −0.5 entre 1re et dernière étape). Cette source appuie l'idée qu'un score final masque la trajectoire et qu'il faut lire les métriques par étape. Statut : [URL_OK] trouvée par recherche ce tour, contenu non lu en détail — piste de cadrage, pas une preuve.",
+      "categorie": "article",
+      "description": "Piste directement pertinente pour le contrôle (e)/(g) : soutient que les scores de rétention pris à un point unique (endpoint) peuvent inverser le classement des méthodes, et qu'il faut conditionner l'évaluation au temps et à la capacité. Non lue — piste, pas preuve.",
       "statut": "URL_OK",
-      "date_verification": "2026-12-11T10:51:45+00:00",
+      "date_verification": "2026-12-12T14:24:52+00:00",
       "verifie_par": "controleur",
-      "propose_par": "Documentaliste",
-      "tour": 3
+      "propose_par": "Concepteur",
+      "tour": 6
     },
     {
       "nom": "MemoryAgentBench (ICLR 2026) — quatre compétences de mémoire évaluées séparément (retrieval, test-time learning, long-range understanding, selective forgetting)",
@@ -10410,15 +10473,15 @@
     {
       "nom": "Neural Subspace Reallocation: Continual Learning as Retrieval-Based Subspace Memory Management",
       "url": "https://arxiv.org/pdf/2606.30067v1",
-      "categorie": "article",
-      "description": "Source de cadrage pour la proposition 277 : sous capacité fixe, la performance de CL est portée par le MÉCANISME de mémoire (compresser et récupérer par similarité) plutôt que par une politique d'allocation sophistiquée — argument direct contre l'idée qu'une politique d'éviction (LRU vs fréquence vs reset) soit le levier dominant à capacité fixe.",
+      "categorie": "etude",
+      "description": "Étude soutenant que, sous capacité fixe, c'est le mécanisme de mémoire (compression et rappel par similarité) plutôt qu'une politique d'allocation apprise qui porte la performance en apprentissage continuel. Directement pertinent pour justifier la clôture du fil « politique d'éviction » et le pivot vers la mesure.",
       "statut": "CLAIM_SUPPORTE",
-      "date_verification": "2026-12-11T15:34:07+00:00",
+      "date_verification": "2026-12-12T12:25:19+00:00",
       "verifie_par": "controleur",
       "propose_par": "Concepteur",
-      "tour": 4,
+      "tour": 1,
       "lu": true,
-      "claim": "Sous capacité fixée, la performance en apprentissage continu est déterminée par le mécanisme de mémoire (récupération par similarité sur un store borné) et non par une politique d'allocation apprise sophistiquée — ce qui prédit qu'une ablation de politique d'éviction à capacité constante p002 a une "
+      "claim": "Sous capacité fixe, le mécanisme de mémoire (compression/rappel par similarité) domine la politique d'allocation apprise comme source de performance en apprentissage continuel ; raffiner la seule politique d'allocation a un rendement borné."
     },
     {
       "nom": "Mitigating catastrophic forgetting in lifelong learning (Scientific Reports)",
@@ -10649,17 +10712,17 @@
       "claim": "Quand le jeu de travail dépasse la capacité du cache, on entre en thrashing : évictions et manques constants avec peu de réutilisation, régime dans lequel la capacité domine la politique de remplacement."
     },
     {
-      "nom": "CLEVA-COMPASS: A Continual Learning Evaluation Assessment Compass (arXiv:2110.03331)",
+      "nom": "CLEVA-Compass: A Continual Learning EValuation Assessment Compass to Promote Research Transparency and Comparability (arXiv:2110.03331)",
       "url": "https://arxiv.org/pdf/2110.03331",
-      "categorie": "methodologie",
-      "description": "Cadre d'évaluation de la qualité des protocoles d'évaluation en apprentissage continu : la comparabilité des scores dépend de la spécification explicite du protocole (définition des métriques, ordre des tâches, conditions de mesure). Utile pour justifier qu'une métrique dont le dénominateur n'est pas spécifié dans le protocole n'est pas comparable.",
+      "categorie": "etude",
+      "description": "Cadre d'évaluation de l'apprentissage continu : la comparabilité des résultats exige que le protocole d'évaluation (jeu d'évaluation, métriques, ordre) soit déclaré ; un protocole implicite ou variable rend les chiffres non comparables entre méthodes et entre versions.",
       "statut": "CLAIM_SUPPORTE",
-      "date_verification": "2026-12-11T15:34:32+00:00",
+      "date_verification": "2026-12-12T12:25:57+00:00",
       "verifie_par": "controleur",
-      "propose_par": "Critique",
-      "tour": 4,
+      "propose_par": "Documentaliste",
+      "tour": 2,
       "lu": true,
-      "claim": "L'évaluation en apprentissage continu n'a pas de définition formelle unique consensuelle ; la comparabilité des scores exige que le protocole spécifie explicitement la définition des métriques et les conditions de mesure — un score dont le dénominateur n'est pas spécifié n'est pas comparable ni inte"
+      "claim": "Un protocole d'évaluation non déclaré (dont la composition du jeu d'évaluation) rend les scores de rétention non comparables entre versions ; la convention est donc établie, seule la valeur du biais pour un système donné reste à mesurer."
     },
     {
       "nom": "Don't forget, there is more than forgetting: new metrics for Continual Learning (arXiv:1810.13166)",
@@ -10786,6 +10849,791 @@
       "tour": 3,
       "lu": true,
       "claim": "Le compromis stabilité/plasticité est une propriété structurelle des cascades synaptiques (écrire dans des états lents protège de l'écrasement au prix de la plasticité), et non un défaut d'implémentation : un gain de rétention obtenu par une politique de persistance s'accompagne attendu d'une perte "
+    },
+    {
+      "nom": "Continual Learning in Modern Hopfield Networks with an Application to Diffusion Models (arXiv:2605.27975)",
+      "url": "https://arxiv.org/html/2605.27975v1",
+      "categorie": "article",
+      "description": "Étudie l'oubli intrinsèque dans les réseaux de Hopfield modernes en apprentissage continu (augmentation d'énergie post-changement de tâche, échantillons hors-distribution plus affectés). Pertinent pour cadrer le risque d'érosion de rétention sous écriture hebbienne additive — la source ne prédit PAS le résultat sous notre protocole p002, ce qui laisse l'écart sur les conditions ouvert.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-12T08:21:51+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Critique",
+      "tour": 1
+    },
+    {
+      "nom": "Hopfield Networks is All You Need — texte intégral (support de cours CMU, section A.1.3 « New update rule »)",
+      "url": "https://deeplearning.cs.cmu.edu/S24/document/readings/hopfieldnets_is_all_you_need.pdf",
+      "categorie": "article",
+      "description": "Texte de l'article de Ramsauer et al. (ICLR 2021) hébergé par le cours de deep learning CMU : fournit la règle de mise à jour EXACTE d'un réseau de Hopfield moderne à états continus, équation (28) ξ_new = X·softmax(β·Xᵀ·ξ), et énonce que le nouvel état reste dans le simplexe des motifs stockés quelle que soit la valeur initiale. C'est la référence précise du mécanisme que la candidate 281 doit ré-implémenter (écriture hebbienne additive des motifs + rappel doux à température β).",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T08:23:00+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 3,
+      "lu": true,
+      "claim": "La règle de mise à jour d'un réseau de Hopfield moderne à états continus est ξ_new = X·softmax(β·Xᵀ·ξ) (équation 28 de l'article) : le nouvel état est une superposition douce des motifs stockés X pondérée par une attention softmax, et reste dans le simplexe des motifs quelle que soit la valeur initi"
+    },
+    {
+      "nom": "Hopfield Networks is All You Need (Ramsauer et al., ICLR 2021) — arXiv:2008.02217",
+      "url": "https://arxiv.org/abs/2008.02217",
+      "categorie": "article",
+      "description": "Article de référence du mécanisme de Hopfield moderne : règle de mise à jour x_new = X·softmax(β·Xᵀ·x), équivalence formelle avec l'attention, et analyse de capacité (nombre de motifs stockables exponentiel en dimension). Sert à situer la proposition 281 : le mécanisme est publié, la capacité 12 de p002 n'est pas la capacité du modèle mais la borne de la table ; ce que la source ne prédit pas est la domination sous p002.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-12T08:23:54+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 4
+    },
+    {
+      "nom": "Slides van de Ven — Continual Learning (replay et stability gap « consistently observed »)",
+      "url": "https://gmvandeven.github.io/files/slides/InvictaSpringSchool_Mar2024.pdf",
+      "categorie": "etude",
+      "description": "Confirme que le stability gap est un phénomène GÉNÉRIQUE de l'apprentissage continuel : il est « consistently observed » y compris avec rejeu, en class-incremental. Conséquence pour nous : une pente intra-version négative n'est pas, à elle seule, une propriété du prototype — elle peut être le comportement attendu de tout apprenant continuel. Utilisé pour recadrer le fil proposé par le Documentaliste.",
+      "statut": "SOURCE_LUE",
+      "date_verification": "2026-12-12T08:48:49+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 1,
+      "lu": true
+    },
+    {
+      "nom": "De Lange, van de Ven & Tuytelaars — Continual evaluation for lifelong learning: Identifying the stability gap (ICLR 2023)",
+      "url": "https://www.esat.kuleuven.be/psi/keeponlearning/Papers/DeLange23",
+      "categorie": "article",
+      "description": "Montre que l'évaluation aux frontières de tâches masque une chute de performance intra-apprentissage (stability gap), et que l'évaluation continue la révèle. Utile pour statuer sur le statut d'une « pente intra-version » : le phénomène est générique, pas propre au prototype.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T08:49:17+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 2,
+      "lu": true,
+      "claim": "La chute de performance sur les tâches antérieures pendant l'apprentissage d'une tâche nouvelle est un phénomène documenté, et une évaluation aux frontières de tâches le manque ; l'évaluation continue est nécessaire pour le voir."
+    },
+    {
+      "nom": "The Stability Gap in Continual Reinforcement Learning (arXiv:2611.26252)",
+      "url": "https://arxiv.org/html/2611.26252v1",
+      "categorie": "article",
+      "description": "Étend le constat du stability gap au CL par renforcement et confirme que les mesures aux frontières de tâches (performance finale, forgetting, BWT) masquent les défaillances transitoires pendant l'adaptation. Renforce le caractère générique (non propre à un prototype) du phénomène de dérive intra-suite.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T08:49:17+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 2,
+      "lu": true,
+      "claim": "Les mesures aux frontières de tâches (performance finale, forgetting, backward transfer) peuvent manquer les défaillances transitoires pendant l'adaptation ; le stability gap est un phénomène général de l'apprentissage continuel, pas un artefact d'une architecture particulière."
+    },
+    {
+      "nom": "Continual Learning for Sequential Personalization of Small Language Models: A Stability Monitoring Analysis (arXiv:2606.27634)",
+      "url": "https://arxiv.org/pdf/2606.27634",
+      "categorie": "article",
+      "description": "Protocole d'évaluation par points de contrôle qui évalue chaque modèle sur les tâches courantes, les tâches déjà vues ET un ensemble de référence FIXE — appui direct pour un dénominateur de rétention constant.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T08:49:57+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Critique",
+      "tour": 2,
+      "lu": true,
+      "claim": "Un protocole d'évaluation continuelle par points de contrôle sauvegardés après chaque étape et évalués sur (a) les tâches courantes, (b) les tâches vues, et (c) un ensemble de référence FIXE, permet de distinguer la dérive due à l'apprentissage de celle due à une population d'évaluation croissante."
+    },
+    {
+      "nom": "Capacity of the Hebbian-Hopfield network associative memory (arXiv:2403.01907)",
+      "url": "https://arxiv.org/html/2403.01907v1",
+      "categorie": "etude",
+      "description": "Étude de la capacité de rappel d'une mémoire associative de Hopfield : le nombre de motifs mémorisables croît linéairement avec la dimension, et le rappel se dégrade (erreurs, motifs parasites) au-delà de la capacité. Pertinent : le plafond d'acquisition à 1.0 de memoire-test avec table VIDE suggère un régime où la capacité n'est pas contraignante (4 motifs par tâche, capacité 12, dim 32) — donc la difficulté de la tâche est le paramètre qui manque, pas la mémoire.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T16:45:25+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 2,
+      "lu": true,
+      "claim": "La capacité d'une mémoire associative croît avec la dimension et le rappel reste quasi parfait tant que le nombre de motifs stockés reste bien en dessous de cette capacité ; la difficulté de rappel dépend donc du rapport motifs/dimension, pas seulement du nombre d'exemples vus."
+    },
+    {
+      "nom": "Continual Learning for Sequential Personalization of Small Language Models: A Stability Monitoring Analysis (arXiv:2606.27634)",
+      "url": "https://arxiv.org/html/2606.27634v2",
+      "categorie": "etude",
+      "description": "Protocole de points de contrôle évaluant chaque modèle sur les tâches courantes, les tâches vues ET un ensemble de référence FIXE tenu constant — permet de distinguer la dérive due à l'apprentissage de celle due à une population d'évaluation croissante (patron R295). Sert de justification à la métrique de rétention à dénominateur constant de la 283.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T08:50:37+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 3,
+      "lu": true,
+      "claim": "Un protocole de rétention continue doit inclure un ensemble de référence fixe évalué à chaque point de contrôle, distinct des tâches vues, pour que la rétention ne dépende pas d'une population d'évaluation croissante."
+    },
+    {
+      "nom": "Continual Learning via Self-Probe Gradients (arXiv:2609.32771)",
+      "url": "https://arxiv.org/pdf/2609.32771",
+      "categorie": "etude",
+      "description": "Évaluation de rétention par points de contrôle avec courbes de rétention par étape (et non un score final unique) sur une séquence de tâches ; appuie l'exigence que la rétention soit mesurée à chaque étape sur une base stable, et non conclue sur un checkpoint final.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T08:50:37+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 3,
+      "lu": true,
+      "claim": "La rétention en apprentissage continuel se mesure par courbes à chaque étape de la séquence, un score au checkpoint final ne classant pas les modèles."
+    },
+    {
+      "nom": "A Continual Learning Benchmark for Evaluating Forgetting and Retention with a Fixed Reference Set",
+      "url": "https://arxiv.org/abs/2606.27634",
+      "categorie": "article",
+      "description": "Référence méthodologique sur la nécessité d'un ensemble de référence fixe pour une évaluation de rétention à dénominateur constant — appui du fil 283.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-12T08:51:04+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 4
+    },
+    {
+      "nom": "Towards Robust Evaluations of Continual Learning (Farquhar & Gal, 2018)",
+      "url": "https://arxiv.org/html/1805.09733v3",
+      "categorie": "methodologie",
+      "description": "Critique méthodologique des évaluations en apprentissage continu : montre que des évaluations mal construites (mesures uniques, échantillons partagés, absence de points de contrôle) font paraître de mauvaises méthodes meilleures qu'elles ne sont, et pose des desiderata. Pertinent pour juger le banc 361 : absence de point de contrôle entre apprentissage du jeu gelé et insertion concurrente, échantillon de test non rebruité par graine.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T12:16:16+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 11,
+      "lu": true,
+      "claim": "Une évaluation d'apprentissage continu dont les points de mesure sont placés uniquement après les phases qui érodent l'objet mesuré ne permet pas de distinguer l'oubli d'une incapacité initiale à encoder ; le protocole doit prévoir des points de contrôle intermédiaires et des échantillons d'évaluati"
+    },
+    {
+      "nom": "ORACLE: Order Robust Adaptive Continual Learning",
+      "url": "https://arxiv.org/html/1902.09432v1",
+      "categorie": "article",
+      "description": "Établit que l'ordre des tâches a un impact majeur sur la performance par tâche et sur la moyenne, et que la sensibilité à l'ordre doit être mesurée explicitement (ordres appariés) — appuie le fait qu'une mesure agrégée sous un seul ordre ne caractérise pas la compétence de rétention.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T12:24:57+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 1,
+      "lu": true,
+      "claim": "La sensibilité à l'ordre des tâches est un effet documenté de grande amplitude en apprentissage continuel ; une évaluation sous un ordre unique ne permet pas de conclure sur la rétention en général."
+    },
+    {
+      "nom": "Continual Prototype Evolution: Learning Online from Non-Stationary Data Streams (De Lange & Tuytelaars, ICCV 2021)",
+      "url": "https://openaccess.thecvf.com/content/ICCV2021/papers/De_Lange_Continual_Prototype_Evolution_Learning_Online_From_Non-Stationary_Data_Streams_ICCV_2021_paper.pdf",
+      "categorie": "etude",
+      "description": "Formalise le cadre « learner-evaluator » : précision de rétention mesurée en ajoutant un jeu d'évaluation FIXE à chaque nouvelle tâche — établit la convention méthodologique de la base fixe d'évaluation en apprentissage continuel.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T12:25:41+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Critique",
+      "tour": 1,
+      "lu": true,
+      "claim": "La mesure de rétention en apprentissage continuel suppose conventionnellement qu'un jeu d'évaluation FIXE est ajouté à chaque nouvelle tâche, de sorte que la rétention est évaluée sur une base appariée et non sur une population qui croît avec les données vues."
+    },
+    {
+      "nom": "When AI Benchmarks Plateau: A Systematic Study of Benchmark Saturation (arXiv:2602.16763)",
+      "url": "https://arxiv.org/pdf/2602.16763v1",
+      "categorie": "etude",
+      "description": "Étude systématique de la saturation des benchmarks : quand les performances convergent dans une plage étroite, les benchmarks perdent leur pouvoir discriminant. Sert d'appui à l'invariant « un instrument saturé ne peut départager aucune version candidate ».",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T12:27:36+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Critique",
+      "tour": 3,
+      "lu": true,
+      "claim": "Quand les performances convergent dans une plage étroite, un benchmark perd son pouvoir discriminant et ne guide plus la comparaison ou la sélection de modèles."
+    },
+    {
+      "nom": "Redundancy maximization as a principle of associative memory learning in Hopfield networks (Nature Communications)",
+      "url": "https://www.nature.com/articles/s41467-026-78777-2",
+      "categorie": "etude",
+      "description": "Définit la charge mémoire alpha = m/N (motifs / neurones ou emplacements) et la capacité critique alpha_c : au-delà, la récupération se dégrade. Fournit la variable d'échelle (alpha) que la proposition 285 doit publier, plutôt que le seul nombre de motifs.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T12:27:55+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 4,
+      "lu": true,
+      "claim": "La difficulté de récupération d'une mémoire associative est contrôlée par la charge alpha = nombre de motifs / nombre d'emplacements, avec une capacité critique alpha_c au-delà de laquelle la récupération se dégrade (alpha_c ~ 0.14 pour l'apprentissage hebbien classique)."
+    },
+    {
+      "nom": "When AI Benchmarks Plateau: A Systematic Study of Benchmark Saturation (ICML 2026)",
+      "url": "https://shubhams.github.io/assets/pdf/benchmarksplateau_icml_2026.pdf",
+      "categorie": "etude",
+      "description": "Formalise la saturation d'un banc comme propriété mesurable dérivée de l'incertitude du classement, et distingue saturation et stagnation — outil conceptuel pour justifier qu'une métrique au plafond sur quatre candidates successives ne discrimine plus, et pour définir un critère de sortie de saturation.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T12:28:56+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 5,
+      "lu": true,
+      "claim": "La saturation d'un banc est une propriété mesurable (scores regroupés près du plafond, incapacité à distinguer les modèles), distincte de la stagnation ; elle se constate sur la distribution des scores, pas sur un seul point."
+    },
+    {
+      "nom": "CLEVA-Compass: A Continual Learning EValuation Assessment Compass to Promote Research Transparency and Comparability",
+      "url": "https://arxiv.org/abs/2110.03331",
+      "categorie": "methodologie",
+      "description": "Article méthodologique (ICLR 2022) sur les conditions de comparabilité des évaluations en apprentissage continu : conventions de jeu d'évaluation et de dénominateur des métriques de rétention. Utile pour trancher, dans la mission 285, ce qui relève d'une convention établie (base d'évaluation fixe) et ce qui reste ouvert (valeur du biais de dénominateur pour une table de capacité 12 sous p002).",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T13:06:33+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 5,
+      "lu": true,
+      "claim": "En apprentissage continu, la comparabilité des scores de rétention exige que le jeu d'évaluation (les tâches/exemples utilisés comme dénominateur) soit déclaré explicitement et tenu identique entre les systèmes comparés ; une métrique de rétention dont le dénominateur varie avec l'étape n'est interp"
+    },
+    {
+      "nom": "Don't forget, there is more than forgetting: new metrics for Continual Learning (Diaz-Rodriguez et al., NIPS18 CL Workshop)",
+      "url": "https://hal.science/hal-01951488/file/Don_t_forget__there_is_more_than_forgetting%20NIPS18CL_WS.pdf",
+      "categorie": "etude",
+      "description": "Définit formellement les métriques de rétention en apprentissage continu, avec la matrice R_{i,j} (précision sur la tâche j après apprentissage de la tâche i) et la moyenne sur les tâches antérieures — c'est la définition de référence du dénominateur « tâches antérieures » que la mission doit départager entre base fixe et base croissante.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T12:37:18+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 2,
+      "lu": true,
+      "claim": "La précision sur une tâche antérieure j est définie comme calculée sur le MÊME jeu de test Te_j à deux moments (juste après apprentissage de Tr_j et à la fin de la dernière tâche) ; la moyenne de rétention est la moyenne sur les tâches antérieures j < i pour un moment i donné, ce qui fixe le dénomin"
+    },
+    {
+      "nom": "Assessing Generalization and Open-Set Classification in Continual Learning Experiments (HackerNoon)",
+      "url": "https://hackernoon.com/assessing-generalization-and-open-set-classification-in-continual-learning-experiments",
+      "categorie": "methodologie",
+      "description": "Article qui décrit explicitement l'accumulation de l'ensemble de test au fil des tâches (test accuracy sur l'ensemble accumulé) : appui au fait que le choix « base fixe vs base croissante » est un choix de protocole documenté, donc que re-mesurer son principe est une dépense pour rien.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-12T13:42:56+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 2
+    },
+    {
+      "nom": "DualNet: Continual Learning, Fast and Slow (NeurIPS 2021)",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2021/hash/86a1fa88adb5c33bd7a68ac2f9f3f96b-Abstract.html",
+      "categorie": "etude",
+      "description": "Architecture à deux systèmes complémentaires (système rapide non paramétrique type proche-voisin / système lent paramétrique) pour l'apprentissage continu. Pertinent pour la 287 : la combinaison table de motifs (rapide, 1-NN) + couche paramétrique à apprentissage en ligne (lent) est une architecture publiée, donc on reprend un mécanisme documenté, pas une invention.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T13:44:01+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 3,
+      "lu": true,
+      "claim": "La théorie CLS (systèmes rapide et lent complémentaires) est une architecture publiée et évaluée pour l'apprentissage continu ; combiner un système non paramétrique rapide et un système paramétrique lent est un mécanisme documenté, et non une invention du laboratoire."
+    },
+    {
+      "nom": "Semi-parametric Memory Consolidation: Towards Brain-like Deep Continual Learning (arXiv 2504.14727)",
+      "url": "https://arxiv.org/html/2504.14727",
+      "categorie": "etude",
+      "description": "Approche semi-paramétrique de consolidation en apprentissage continu : mémoire épisodique + composant paramétrique. Utile pour situer la question de la 287 (une couche paramétrique ajoutée à une table épisodique améliore-t-elle la rétention ?) dans un régime déjà étudié, et pour délimiter ce qui reste ouvert à notre échelle minuscule.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T13:44:02+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 3,
+      "lu": true,
+      "claim": "Les architectures semi-paramétriques (mémoire épisodique + composant paramétrique consolidé) sont une famille documentée en apprentissage continu ; la question du gain de rétention apporté par la partie paramétrique est donc partiellement établie en général, ce qui restreint ce qu'une mission à notr"
+    },
+    {
+      "nom": "DualNet: Continual Learning, Fast and Slow (Pham, Liu, Hoi — NeurIPS 2021)",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/86a1fa88adb5c33bd7a68ac2f9f3f96b-Paper.pdf",
+      "categorie": "article",
+      "description": "Architecture duale : système rapide non paramétrique (motifs mémorisés par pattern separation) + système lent paramétrique (réseau appris). C'est exactement la famille « table de motifs ⊕ couche en ligne » que la 287 veut construire : elle borne le novelty-check (le mécanisme est publié, donc la mission ne doit pas en re-tester le sens général).",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T13:44:26+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Critique",
+      "tour": 3,
+      "lu": true,
+      "claim": "La combinaison d'un système rapide non paramétrique à séparation de motifs et d'un système lent paramétrique est une architecture d'apprentissage continu publiée et évaluée (CORE50, miniImageNet), ce qui établit l'existence et la validité générale du mécanisme dual — mais pas son gain à notre protoc"
+    },
+    {
+      "nom": "Semi-parametric Memory Consolidation: Towards Brain-like Deep Continual Learning (arXiv:2504.14727)",
+      "url": "https://arxiv.org/abs/2504.14727",
+      "categorie": "article",
+      "description": "Article qui propose une architecture semi-paramétrique (mémoire épisodique + composant paramétrique) pour l'apprentissage continu, avec consolidation explicite. Sert de borne d'antériorité pour la 287 : la combinaison table ⊕ couche paramétrique est publiée ; ce qui reste ouvert à notre échelle est le plafond de gain et le coût d'une mise à jour en ligne SANS consolidation.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T13:44:48+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 4,
+      "lu": true,
+      "claim": "Les architectures semi-paramétriques (mémoire épisodique + composant paramétrique) sont une famille documentée pour l'apprentissage continu, et leur bénéfice de rétention repose sur une consolidation explicite entre les deux systèmes, pas sur une mise à jour en ligne à chaque exemple."
+    },
+    {
+      "nom": "DualNet: Continual Learning, Fast and Slow (arXiv:2110.00175)",
+      "url": "https://arxiv.org/abs/2110.00175",
+      "categorie": "article",
+      "description": "Architecture publiée combinant un système rapide (apprentissage supervisé d'une représentation à motifs séparés) et un système lent (apprentissage autosupervisé par rejeu) — c'est exactement la famille « table/mémoire rapide + composant paramétrique lent » que la 287 propose d'intégrer sur memoire-test.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T13:45:30+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Critique",
+      "tour": 4,
+      "lu": true,
+      "claim": "La combinaison d'un système rapide à représentation à motifs séparés et d'un système lent paramétrique est une architecture d'apprentissage continu publiée et évaluée (NeurIPS 2021) ; le mécanisme « mémoire rapide ⊕ couche paramétrique » n'est donc pas neuf en soi et un test de son sens général ne s"
+    },
+    {
+      "nom": "A Parametric Memory Head for Continual Generative Retrieval (PAMT)",
+      "url": "https://staff.fnwi.uva.nl/m.derijke/wp-content/papercite-data/pdf/mekonnen-2026-parametric.pdf",
+      "categorie": "article",
+      "description": "Étudie une tête mémoire paramétrique ajoutée à un système de récupération pour améliorer la rétention sur des tranches antérieures de corpus, avec un impact minimal sur la récupération courante — mesure précisément la même grandeur (rétention antérieure vs coût sur le courant) que la 287.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T13:45:30+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Critique",
+      "tour": 4,
+      "lu": true,
+      "claim": "Une tête mémoire paramétrique ajoutée à un système non paramétrique améliore la rétention sur les tranches antérieures avec un impact minimal sur la performance courante : le SIGNÉ de l'effet « couche paramétrique ⇒ meilleure rétention antérieure » est donc déjà établi, ce qui interdit à la 287 de l"
+    },
+    {
+      "nom": "Online continual learning with no task boundaries (Purushwalkam & Gupta, arXiv:1903.08671)",
+      "url": "https://arxiv.org/html/1903.08671v2",
+      "categorie": "etude",
+      "description": "Source sur l'apprentissage en ligne sans frontière de tâche (task-free / online continual learning) : montre que le régime sans frontière est plus dur que le régime task-incremental et que les méthodes à frontière explicite (task labels) ne s'y transposent pas directement. Utile pour cadrer I2(1) : l'absence de frontière est un régime distinct, pas une simplification.",
+      "statut": "SOURCE_LUE",
+      "date_verification": "2026-12-12T13:50:50+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 1,
+      "lu": true
+    },
+    {
+      "nom": "Gradient based sample selection for online continual learning (arXiv:1903.08671)",
+      "url": "https://arxiv.org/abs/1903.08671",
+      "categorie": "etude",
+      "description": "Source I1 désignée par la mission (ch. 8). Sélection d'exemples sous rejeu en apprentissage continuel en ligne : montre que la sélection des échantillons rejoués (et donc l'exploitation de la passe de rejeu) est un levier documenté, distinct du simple volume de rejeu. À lire avant toute citation de contenu précis — ici je ne cite que son existence et son titre, vérifiés par l'URL.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-12T15:24:53+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 1,
+      "lu": true,
+      "claim": "Le régime « sans frontière de tâche » est plus difficile que le régime task-incremental : une couche en ligne dans p002 (qui segmente en étapes) ne teste donc pas le vrai régime task-free."
+    },
+    {
+      "nom": "UniMem: Complementary Episodic-to-Parametric Memory for Boundary-Agnostic Task Streams (EMNLP 2026)",
+      "url": "https://aclanthology.org/2026.emnlp-main.1490.pdf",
+      "categorie": "article",
+      "description": "UniMem : en régime boundary-agnostic, la décision « accès épisodique ou paramétrique » est un routage appris (routing tokens) plus sentinelle de nouveauté calibrée, et non une règle de priorité fixe. Utile : la forme « priorité fixe table-d'abord » que teste notre composition est déjà tranchée dans la littérature ; ce qui reste ouvert est notre propre sollicitation des composants.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T14:21:12+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 2,
+      "lu": true,
+      "claim": "La sélection entre mémoire épisodique et mémoire paramétrique en régime sans frontières de tâche est apprise par des routing tokens et une sentinelle de nouveauté calibrée, les deux mémoires étant sollicitées selon la requête."
+    },
+    {
+      "nom": "Exploring the Stability Gap in Continual Learning: The Role of the Classification Head (WACV 2025)",
+      "url": "https://hyper.ai/en/papers/wacv__2025__Lapacz_Exploring_the_Stability_Gap_in_Continual_Learning_The_Role_of_WACV_2025_paper",
+      "categorie": "article",
+      "description": "Isole la contribution de la TÊTE de classification (vs backbone) au stability gap, via un nearest-mean classifier diagnostique. Pertinent : notre pente intra-version v007 (retention -0.5) est comparée à un phénomène documenté, et la question « la tête paramétrique dégrade-t-elle ce qui est déjà en mémoire » y est traitée pour la tête linéaire.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T14:20:13+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 1,
+      "lu": true,
+      "claim": "Le stability gap est attribuable en partie à la tête de classification linéaire, isolable par un classifieur nearest-mean ; le rôle de la tête est donc un facteur déjà identifié, non un signe à re-démontrer."
+    },
+    {
+      "nom": "Similarity-Based Adaptation for Task-Aware and Task-Free Continual Learning (JAIR)",
+      "url": "https://www.jair.org/index.php/jair/article/download/15693/27042/39481",
+      "categorie": "article",
+      "description": "Méthode de CL task-aware et task-free fondée sur la similarité (mémoire épisodique + adaptation par similarité). Antériorité directe de la famille « décision par similarité en mémoire » en régime sans frontière de tâche.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T14:20:15+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 1,
+      "lu": true,
+      "claim": "La décision par similarité sur des motifs mémorisés est une stratégie publiée en régime task-free ; ce n'est donc pas la règle de voisinage elle-même qui est à tester, mais la composition avec une tête paramétrique et son coût."
+    },
+    {
+      "nom": "Exploring the Stability Gap in Continual Learning: The Role of the Classification Head (WACV 2025, page officielle)",
+      "url": "https://openaccess.thecvf.com/content/WACV2025/html/Lapacz_Exploring_the_Stability_Gap_in_Continual_Learning_The_Role_of_WACV_2025_paper.html",
+      "categorie": "article",
+      "description": "Version HTML de la même contribution WACV 2025 (l'URL PDF a rendu 404). Le nearest-mean classifier y est introduit comme diagnostic attribuant séparément backbone et tête de classification dans le stability gap.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T14:21:13+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 2,
+      "lu": true,
+      "claim": "Le nearest-mean classifier permet d'attribuer séparément au backbone et à la tête de classification leur contribution au stability gap en apprentissage continu."
+    },
+    {
+      "nom": "UniMem: Complementary Episodic-to-Parametric Memory for Boundary-Agnostic Task Streams (EMNLP 2026)",
+      "url": "https://ar5iv.labs.arxiv.org/html/2607.26017",
+      "categorie": "article",
+      "description": "Antériorité directe sur la question « priorité fixe table-d'abord vs routage » : UniMem route dynamiquement entre mémoire épisodique et paramétrique (épisodique pour le nouveau, paramétrique pour le récurrent) en régime boundary-agnostic. Sert à confiner la question 289 : la forme « règle de priorité fixe » n'est pas à re-tester comme signe.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T14:21:27+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 2,
+      "lu": true,
+      "claim": "En régime boundary-agnostic, la littérature ne pose pas une règle de priorité fixe entre mémoire épisodique et paramétrique : elle apprend un routage dynamique (épisodique pour le nouveau, paramétrique pour le récurrent)."
+    },
+    {
+      "nom": "How Memory Systems Break in Production — Field Guide to AI Memory (failure modes)",
+      "url": "https://www.memoryplugin.com/wiki/failure-modes.html",
+      "categorie": "methodologie",
+      "description": "Documente un mode de défaillance silencieuse directement pertinent pour le diagnostic 289 : la fusion de scores entre échelles incompatibles (échelle de sortie vs seuil de décision) produit des résultats faux sans erreur. Appuie le contrôle (c) de la Critique : un plancher −1.0000 pile est compatible avec un désaccord d'échelle, pas avec un oubli d'apprentissage.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T14:21:28+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 2,
+      "lu": true,
+      "claim": "Une fusion/comparaison de scores entre échelles incompatibles est un mode de défaillance silencieuse documenté : le système tourne, produit des sorties, et se trompe systématiquement sans lever d'erreur."
+    },
+    {
+      "nom": "Exploring the Stability Gap in Continual Learning: The Role of the Classification Head (Lapacz et al., WACV 2025)",
+      "url": "https://arxiv.org/html/2411.04723",
+      "categorie": "article",
+      "description": "Introduit le nearest-mean classifier (NMC) comme outil de diagnostic pour attribuer séparément l'effet du backbone et de la tête linéaire sur le stability gap. Utile ici : fournit la méthode d'attribution d'un effondrement de précision entre représentation et tête, et la conclusion que la tête est le facteur dominant.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T14:21:56+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 3,
+      "lu": true,
+      "claim": "Le NMC attribue séparément backbone et tête de classification dans le stability gap, et la tête (recalibrage du classifieur) en est le facteur dominant — donc un effondrement de précision en régime sans frontière se diagnostique en séparant représentation et décision, pas en re-mesurant la compositi"
+    },
+    {
+      "nom": "Scientific Debugging (CMU 15-213, lecture design & debugging)",
+      "url": "https://www.cs.cmu.edu/~213/lectures/08-design-debugging.pdf",
+      "categorie": "methodologie",
+      "description": "Méthodologie de débogage scientifique : formuler l'hypothèse de défaut, prédire ce qui serait observé, puis discriminer par une observation ciblée (rasoir d'Occam pour ordonner les hypothèses). Utile pour cadrer la mission 289 : attribution d'un plancher de métrique à un défaut de code nommé, avant toute nouvelle mesure.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T14:22:00+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 3,
+      "lu": true,
+      "claim": "Le débogage scientifique exige une hypothèse de défaut falsifiable et une prédiction discriminante avant toute observation ; plusieurs hypothèses concurrentes se départagent par une observation ciblée chacune, et le rasoir d'Occam ordonne les hypothèses (défaut simple avant explication complexe)."
+    },
+    {
+      "nom": "UCSD CSE 15L — The Scientific Debugging Method",
+      "url": "https://cseweb.ucsd.edu/classes/wi10/cse15L/c/method.php",
+      "categorie": "methodologie",
+      "description": "Méthode de débogage scientifique : observer un symptôme mesurable, formuler une hypothèse falsifiable, faire une PRÉDICTION avant observation, puis comparer. Utilisée pour cadrer la méthode de la 289 (prédictions écrites avant lecture du code).",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T14:22:16+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 3,
+      "lu": true,
+      "claim": "Une hypothèse de défaut n'est testable que si une prédiction est formulée AVANT l'observation : « si la prédiction est fausse, l'hypothèse est incorrecte » — c'est la règle d'écriture des prédictions discriminantes de la 289."
+    },
+    {
+      "nom": "Debugging Neural Networks — Tai Bui (phases/03-deep-learning-core)",
+      "url": "https://taibui.dev/phases/03-deep-learning-core/13-debugging-neural-networks",
+      "categorie": "methodologie",
+      "description": "Fiche de méthode de débogage : distinguer les défaillances silencieuses (courbe plate, encodage) et utiliser le test « overfit one batch » pour vérifier que la boucle d'apprentissage est correcte avant d'attribuer un zéro à un mécanisme. Sert de méthode pour la lecture statique de la 289, pas d'explication du zéro.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-12T14:23:02+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 4,
+      "lu": true,
+      "claim": "Un modèle défaillant peut s'exécuter sans erreur et produire des prédictions plausibles tout en étant silencieusement faux — donc un −1.0000 exact sur toutes les métriques de précision est compatible avec un défaut de décodage/forme et n'implique pas un défaut d'apprentissage."
+    },
+    {
+      "nom": "Mind the Gap: Why Neural Memory Fails Under Semantic Density (arXiv:2601.15313)",
+      "url": "https://arxiv.org/html/2601.15313v1",
+      "categorie": "article",
+      "description": "Article récent analysant pourquoi une mémoire neuronale échoue quand les représentations doivent servir à la fois le stockage épisodique rapide et l'apprentissage sémantique lent. Utile au novelty-check de la 289 : il documente le mécanisme « une seule représentation ne peut pas servir les deux régimes », ce qui est une antériorité de mécanisme (pas de notre zéro).",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-12T14:23:01+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 4
+    },
+    {
+      "nom": "ColonelAdaptAI — prototype buffer size ablation (Discover Computing, Springer)",
+      "url": "https://link.springer.com/article/10.1007/s10791-026-10485-3",
+      "categorie": "etude",
+      "description": "Ablation de la taille du buffer de prototypes en apprentissage continu ; piste pour situer notre régime « table saturée + couche ajoutée » — NON LUE, statut [URL_OK] seulement.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-12T14:23:31+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 5
+    },
+    {
+      "nom": "Zeller — Delta Debugging (Wikipedia, référence méthodologique)",
+      "url": "https://en.wikipedia.org/wiki/Delta_debugging",
+      "categorie": "methodologie",
+      "description": "Delta debugging (Zeller 1999) : isoler la cause d'un écart entre versions par réduction systématique des circonstances induisant l'échec — cadre méthodologique applicable à l'attribution des signatures v009/v011/v012. Piste non lue.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-12T14:23:35+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 5
+    },
+    {
+      "nom": "Sparse Distributed Memory is a Continual Learner (Bricken & Pehlevan, ICLR 2023)",
+      "url": "https://arxiv.org/html/2303.11934v1",
+      "categorie": "article",
+      "description": "Piste prioritaire d'I3 : mémoire associative à adressage clairsemé comme apprenant continu. Pertinent pour la question « ajouter un composant paramétrique à une mémoire associative saturée change-t-il l'acquisition ? » car il traite la mémoire associative elle-même comme le substrat continu, sans couche paramétrique ajoutée.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-12T14:30:55+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 1
+    },
+    {
+      "nom": "SDMLP modularity limitations (AAAI, article 39960)",
+      "url": "https://ojs.aaai.org/index.php/AAAI/article/view/39960/43921",
+      "categorie": "article",
+      "description": "Article AAAI qui critique la modularité rigide des SDMLP (Top-K construisant des sous-réseaux par tâche) et pointe l'isolation des sous-réseaux clairsemés. C'est le contre-exemple le plus proche : il documente un cas où le composant paramétrique clairsemé NUIT (isolation) plutôt qu'il n'aide — pertinent pour ne pas présupposer le signe de l'effet.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T14:32:47+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 4,
+      "lu": true,
+      "claim": "Le couplage mémoire clairsemée + composant paramétrique n'a pas un signe univoque : la modularité rigide des SDMLP isole les sous-réseaux et dégrade l'usage partagé — le signe dépend de la règle de couplage, pas de la seule présence d'une couche."
+    },
+    {
+      "nom": "Little By Little: Continual Learning via Incremental Mixture of Rank-1 Associative Memory Experts (ICML 2026)",
+      "url": "https://icml.cc/virtual/2026/poster/64295",
+      "categorie": "article",
+      "description": "Piste pour l'antériorité de la question « ajouter un composant paramétrique à une mémoire associative par motifs, en régime saturé » : mélange incrémental d'experts de mémoire associative rank-1 pour l'apprentissage continu. Non lue — statut piste seulement.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-12T14:24:49+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 6
+    },
+    {
+      "nom": "Online Task-free Continual Learning with Dynamic Sparse Distributed Memory (DSDM, ECCV 2022)",
+      "url": "https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136850721.pdf",
+      "categorie": "article",
+      "description": "Antériorité sur le régime task-free/online (celui de notre couche en ligne sans frontière de tâche) avec une mémoire associative clairsemée : borne le caractère neuf du régime et fournit un point de comparaison sur la saturation de la table.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-12T14:30:55+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 1
+    },
+    {
+      "nom": "Sparse Distributed Memory is a Continual Learner (Bricken et al., ICLR 2023)",
+      "url": "https://arxiv.org/abs/2303.11934",
+      "categorie": "article",
+      "description": "Article fondateur de la famille SDM/SDMLP : une mémoire associative clairsemée (Top-K, L2, poids positifs) rend un MLP continuel. Utile pour établir l'antériorité de la famille « mémoire associative + composant paramétrique » et pour distinguer ce qui est établi (résilience à l'oubli catastrophique) de ce qui ne l'est pas (effet d'un ajout de couche sur une table SATURÉE à capacité fixe).",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T14:32:45+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 4,
+      "lu": true,
+      "claim": "La famille mémoire associative (SDM) + composant paramétrique (MLP) est publiée et établie comme mécanisme de continual learning ; l'article ne traite pas du régime « table à capacité fixe saturée + ajout d'une couche linéaire » à budget d'état constant."
+    },
+    {
+      "nom": "Factual recall in linear associative memories: sharp asymptotics and mechanistic insights (NeurIPS 2026)",
+      "url": "https://arxiv.org/html/2605.10795v1",
+      "categorie": "etude",
+      "description": "Étude théorique du rappel dans une mémoire associative linéaire (p embeddings en R^d mappés par une couche linéaire) : seuils de capacité et régime de saturation. Pertinente pour la question « ajouter un composant paramétrique à une mémoire associative saturée change-t-il l'acquisition ? » — c'est la famille exacte (mémoire associative + couche linéaire) et elle quantifie le régime saturé.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T14:33:28+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 5,
+      "lu": true,
+      "claim": "Dans une mémoire associative linéaire, le rappel exact dépend d'un seuil de capacité exprimé en fonction de p et d ; au-delà (régime saturé), la récupération se dégrade de façon structurée et non par un « zéro » global — un ajout de capacité paramétrique n'est donc pas neutre par construction."
+    },
+    {
+      "nom": "DRIFT: A Benchmark for Task-Free Continual Graph Learning with Continuous Distribution Shifts",
+      "url": "https://arxiv.org/pdf/2605.12998v1",
+      "categorie": "article",
+      "description": "Argumente que les benchmarks CL usuels supposent des distributions qui basculent instantanément d'une tâche à l'autre, ce qui simplifie l'évaluation ; propose des shifts continus. Utile pour cadrer ce que p002 (5 tâches discrètes, frontières nettes) ne mesure pas.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-12T15:13:44+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 1
+    },
+    {
+      "nom": "Online Continual Learning With Natural Distribution Shifts: An Empirical Study With Visual Data (ICCV 2021)",
+      "url": "https://openaccess.thecvf.com/content/ICCV2021/papers/Cai_Online_Continual_Learning_With_Natural_Distribution_Shifts_An_Empirical_Study_ICCV_2021_paper.pdf",
+      "categorie": "etude",
+      "description": "Référence établie sur le régime en ligne à dérive naturelle : le flux est testé puis ajouté, sans frontières de tâche. Sert d'antériorité pour tout fil « régime en ligne sans frontière ».",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-12T15:13:46+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 1
+    },
+    {
+      "nom": "Learn the Time to Learn: Replay Scheduling in Continual Learning (arXiv:2209.08660)",
+      "url": "https://arxiv.org/abs/2209.08660",
+      "categorie": "etude",
+      "description": "Étude du calendrier de rejeu en apprentissage continuel : les auteurs montrent qu'un calendrier appris (MCTS puis politique) bat les calendriers fixes, sans coût computationnel supplémentaire. Pertinent pour 292 : il établit que le REJEU PLANIFIÉ FIXE n'est pas optimal — donc qu'un contraste « politique d'apprentissage sous rejeu fixe p002 » n'a de valeur que s'il teste ce que la littérature ne tranche pas (exploitation des passes reçues par une mémoire à capacité bornée, à budget d'exemples identique).",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T15:16:16+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 4,
+      "lu": true,
+      "claim": "Les calendriers de rejeu appris surpassent les calendriers fixes (rejeu uniforme de toutes les tâches vues) sans surcoût computationnel ; autrement dit, la supériorité d'un calendrier de rejeu non uniforme sur un calendrier fixe est déjà établie en littérature."
+    },
+    {
+      "nom": "WritePolicyBench: Benchmarking Memory Write Policies under Byte Budgets",
+      "url": "https://arxiv.org/html/2602.02574v1",
+      "categorie": "etude",
+      "description": "Banc de comparaison des politiques d'écriture de mémoire sous budget d'octets ; pertinent pour la question 292 (politique d'écriture d'une mémoire bornée) — mais lu seulement en résumé de recherche.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-12T15:16:35+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 4
+    },
+    {
+      "nom": "Integrating Curricula with Replays: Its Effects on Continual Learning (Zhang, arXiv:2307.05747)",
+      "url": "https://arxiv.org/abs/2307.05747",
+      "categorie": "etude",
+      "description": "Étude systématique de l'effet de la STRUCTURE des passes de rejeu (fréquence d'interleaving, séquence, sélection d'exemples) sur l'oubli catastrophique en apprentissage continuel. Pertinente pour I1 : la question « une candidate exploite-t-elle mieux les passes de rejeu reçues » relève d'un effet documenté de la structure du rejeu.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T15:24:50+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 1,
+      "lu": true,
+      "claim": "La structure des passes de rejeu (fréquence d'interleaving et séquence des exemples rejoués) modifie mesurablement l'oubli et le transfert en apprentissage continuel : le rejeu n'est pas un simple « plus d'exemples » mais un signal dont la forme compte."
+    },
+    {
+      "nom": "Continual Learning Exam: Benchmarking Long-Horizon Experiential Learning in LLM Agents",
+      "url": "https://arxiv.org/html/2610.33956v1",
+      "categorie": "etude",
+      "description": "Benchmark 2026 qui distingue explicitement « état persistant » (sauvegarde/reprise) de « capacité qui progresse par l'expérience » — exactement la distinction que le laboratoire doit faire entre persistance du prototype et progression de compétence.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T16:44:02+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 1,
+      "lu": true,
+      "claim": "Un état persistant assure la continuité d'exécution mais n'établit pas à lui seul qu'un agent devient plus capable par l'expérience ; l'amélioration cumulative doit être évaluée séparément de la simple reprise d'état."
+    },
+    {
+      "nom": "Continual Learning Exam: Benchmarking Long-Horizon RSI and Experiential Learning in LLM Agents (arXiv:2610.33956)",
+      "url": "https://arxiv.org/abs/2610.33956",
+      "categorie": "etude",
+      "description": "Source de référence pour distinguer persistance d'état et progression par l'expérience : la continuité d'exécution n'implique pas l'amélioration cumulative, qui doit être évaluée séparément.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T16:44:29+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 1,
+      "lu": true,
+      "claim": "Un état persistant assure la continuité d'exécution mais n'établit pas à lui seul que l'agent devient plus capable par l'expérience ; l'amélioration cumulative doit être évaluée séparément de la reprise d'état."
+    },
+    {
+      "nom": "Transfer Learning with Sparse Associative Memories (arXiv:1904.02420)",
+      "url": "https://arxiv.org/html/1904.02420v3",
+      "categorie": "etude",
+      "description": "Étudie le transfert d'une mémoire associative sparse vers une nouvelle tâche et l'oubli catastrophique associé — utile pour cadrer les contre-exemples (interférence négative) du transfert sur mémoire associative.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T16:44:29+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 1,
+      "lu": true,
+      "claim": "Le transfert depuis une mémoire associative préalable vers une nouvelle tâche peut être positif ou négatif (interférence), et l'oubli catastrophique provient de l'écrasement des poids antérieurs : le signe du transfert n'est pas garanti."
+    },
+    {
+      "nom": "Humans and neural networks show similar patterns of transfer and interference during continual learning (Nature Human Behaviour, 2025)",
+      "url": "https://www.nature.com/articles/s41562-025-02318-y",
+      "categorie": "etude",
+      "description": "Étude qui fait varier systématiquement la similarité entre deux règles de tâche (Same / Near / Far) chez l'humain et chez des réseaux artificiels en apprentissage continual : le transfert est positif quand les tâches sont proches et devient coût (interférence) quand elles s'éloignent. Sert au novelty-check de la question « le signe du transfert dépend-il du recouvrement ? ».",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T16:45:06+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 2,
+      "lu": true,
+      "claim": "Le signe du transfert entre une tâche apprise et une tâche nouvelle n'est pas une constante : il dépend de la similarité entre les deux tâches — plus les tâches sont proches, plus l'apprentissage de la seconde est rapide (transfert), plus elles sont éloignées, plus le coût d'interférence domine. Un "
+    },
+    {
+      "nom": "Rethinking Transfer in Continual Learning: A Replay-Based Realisation (arXiv:2607.15587)",
+      "url": "https://arxiv.org/pdf/2607.15587v1",
+      "categorie": "etude",
+      "description": "Article qui conditionne la valeur du transfert (forward transfer) au budget de données cible : avec des données abondantes la tâche sature seule et « il ne reste rien à fournir au passé ». C'est exactement l'argument de plafond que le laboratoire a mesuré dans 357 (acquisition=1.0 dès le pas 0) : le transfert n'est mesurable qu'à budget serré.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T16:46:06+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 3,
+      "lu": true,
+      "claim": "Sous budget de données cible abondant, une tâche sature seule et le transfert depuis le passé n'a rien à apporter ; la valeur du transfert ne se mesure qu'à budget contraint."
+    },
+    {
+      "nom": "A Theory of Transfer Learning with Applications to Active Learning (MLJ 2012)",
+      "url": "https://www.cs.cmu.edu/~jgc/ATheoryofTransferLearningwithApplicationstoActiveLearningMLJ2012.pdf",
+      "categorie": "etude",
+      "description": "Théorie du transfert : l'utilité se mesure typiquement par la RÉDUCTION du nombre d'exemples d'entraînement nécessaires sur la tâche cible — c'est-à-dire à budget serré, pas à budget abondant. Appuie la même conclusion que arXiv:2607.15587 pour la question testée (mesure du transfert à budget d'exemples apparié et contraignant).",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-12T16:46:11+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 3
+    },
+    {
+      "nom": "A Theory for Knowledge Transfer in Continual Learning (Prado et al., PMLR v199, 2022)",
+      "url": "https://proceedings.mlr.press/v199/prado22a/prado22a.pdf",
+      "categorie": "etude",
+      "description": "Théorie du transfert avant en apprentissage continuel : le transfert positif n'est attendu que si la tâche cible et les tâches sources sont reliées et que le nombre d'exemples est suffisamment grand ; utilisé pour l'antériorité de la question testée (transfert à budget d'exemples contraint sur tâche cible).",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-12T16:46:32+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 3
+    },
+    {
+      "nom": "Accuracy and capacity of Modern Hopfield networks with synaptic noise (arXiv:2503.00241)",
+      "url": "https://arxiv.org/html/2503.00241v1",
+      "categorie": "etude",
+      "description": "Résultats de capacité/récupération des réseaux de Hopfield modernes : la précision de rappel dépend du nombre de motifs stockés relativement à la dimension et du bruit — support pour le fait que 4 motifs sur dim 32 avec bruit 2 bits est très en dessous du seuil de non-trivialité (plafond).",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-12T16:46:33+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 3
+    },
+    {
+      "nom": "Gradient Episodic Memory for Continual Learning (Lopez-Paz & Ranzato, NeurIPS 2017)",
+      "url": "https://arxiv.org/pdf/1706.08840",
+      "categorie": "article",
+      "description": "Définit le cadre formel de l'évaluation en apprentissage continuel : matrice R_{i,j} des précisions de test sur la tâche i après apprentissage jusqu'à la tâche j, accuracy moyenne ACC, backward transfer BWT. Chaque case est une précision de test d'une tâche DONNÉE, mesurée sur l'ensemble de test de cette tâche — donc un dénominateur fixe par tâche.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T16:47:01+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Critique",
+      "tour": 3,
+      "lu": true,
+      "claim": "La rétention et le transfert rétrograde se mesurent sur la matrice R_{i,j} : précision de test de la tâche i après apprentissage jusqu'à j. Le dénominateur est l'ensemble de test de la tâche i, fixé, et non l'ensemble des tâches vues ; comparer la performance d'une tâche à travers les étapes suppose"
+    },
+    {
+      "nom": "Gradient Episodic Memory for Continual Learning (Lopez-Paz & Ranzato, NeurIPS 2017)",
+      "url": "https://papers.neurips.cc/paper_files/paper/2017/file/f87522788a2be2d171666752f97ddebb-Paper.pdf",
+      "categorie": "etude",
+      "description": "Source méthodologique de la convention de mesure de rétention par tâche : matrice R_{i,j} (précision sur le test de la tâche j après apprentissage jusqu'à la tâche i), dont dérivent ACC et BWT. Établit que la rétention à dénominateur FIXE par tâche est une convention déjà établie, indépendamment du prototype memoire-test.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T16:55:16+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 1,
+      "lu": true,
+      "claim": "La rétention continue est mesurée par une matrice R_{i,j} où chaque tâche a son propre ensemble de test, évalué après chaque étape d'apprentissage : le dénominateur par tâche est fixe et indépendant des exemples vus ensuite (ACC = (1/T)·Σ_i R_{T,i} ; BWT = (1/(T−1))·Σ_{i<T} (R_{T,i} − R_{i,i}))."
+    },
+    {
+      "nom": "Gradient Episodic Memory for Continual Learning (Lopez-Paz & Ranzato, NeurIPS 2017) — arXiv:1706.08840v6",
+      "url": "https://arxiv.org/pdf/1706.08840v6",
+      "categorie": "etude",
+      "description": "Source de la convention de mesure de la rétention continue : matrice R_{i,j} = précision sur le jeu de TEST de la tâche j après apprentissage de la tâche i, dénominateur fixe par tâche, plus ACC et BWT. Sert au niveau 1 (convention établie) de I1(c), et non à l'effet sur le prototype plafonné.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-12T16:56:31+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 3,
+      "lu": true,
+      "claim": "La rétention continue se mesure par une matrice R_{i,j} sur un jeu de test FIXE par tâche (évalué après l'apprentissage de chaque tâche i), avec ACC = (1/T)Σ_i R_{T,i} et BWT = (1/(T−1))Σ_{i<T}(R_{T,i}−R_{i,i}) ; le dénominateur par tâche est donc indépendant des exemples vus ensuite."
     }
   ],
   "pistes": [
@@ -11298,6 +12146,14 @@
       "statut": "active",
       "notes": "Les trois verrous non résolus de 275 (rts_denominateur non attesté, acquisition de 357 auto-référentielle, dossier de run de v006 non adressable) ne doivent PAS devenir un fil d'instrumentation séparé (I5 : un fil d'instrumentation sans lien au fond est une impasse). La solution retenue : chaque candidate publie elle-même le dénominateur et le support qu'elle emploie, et la mission 277 exige que ces valeurs figurent dans les métriques de la candidate. À vérifier à la prochaine session : si v007 ne publie pas rts_denominateur_effectif et capacite_effective, la mission est INCOMPLETE même si le runner la déclare évaluée.",
       "date": "2026-12-11T15:31:24+00:00",
+      "agent": "Documentaliste",
+      "tour": 1
+    },
+    {
+      "titre": "Diagnostic du zéro v009/v011/v012 par lecture statique du code (pas par 3e soumission)",
+      "statut": "active",
+      "notes": "Le prochain pas sur le fil « table de motifs ⊕ couche linéaire » est une LECTURE : historique/v012/code.py (et v011, v009) — présence de W/b dans etat_vers, entraînement effectif de la couche, règle de priorité I4 (table trouve-t-elle un motif sous p002 ?), recalcul SHA256 contre 570da171eab8ca87. Une 3e candidate n'est légitime que si la lecture ne départage pas les cinq mécanismes.",
+      "date": "2026-12-12T14:20:19+00:00",
       "agent": "Documentaliste",
       "tour": 1
     }
@@ -15923,6 +16779,231 @@
         "avertissements": 0,
         "livrable": null,
         "gate": "LIVRABLE_REJECTED"
+      }
+    },
+    {
+      "date": "2026-12-12T08:31:51+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_280_2026-12-12T08-31-51.md",
+      "cout_estime_usd": 1.6191,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": "LIVRABLE_OK",
+        "gate": "LIVRABLE_OK"
+      }
+    },
+    {
+      "date": "2026-12-12T08:48:01+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_281_2026-12-12T08-48-01.md",
+      "cout_estime_usd": 1.5948,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_OK"
+      }
+    },
+    {
+      "date": "2026-12-12T08:58:53+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_282_2026-12-12T08-58-53.md",
+      "cout_estime_usd": 1.7058,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": "LIVRABLE_OK",
+        "gate": "LIVRABLE_OK"
+      }
+    },
+    {
+      "date": "2026-12-12T12:24:40+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_283_2026-12-12T12-24-40.md",
+      "cout_estime_usd": 2.2728,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_HOLD"
+      }
+    },
+    {
+      "date": "2026-12-12T12:36:33+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_284_2026-12-12T12-36-33.md",
+      "cout_estime_usd": 1.9327,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": "LIVRABLE_OK",
+        "gate": "LIVRABLE_HOLD"
+      }
+    },
+    {
+      "date": "2026-12-12T13:41:30+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_285_2026-12-12T13-41-30.md",
+      "cout_estime_usd": 2.6003,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_HOLD"
+      }
+    },
+    {
+      "date": "2026-12-12T13:50:38+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_286_2026-12-12T13-50-38.md",
+      "cout_estime_usd": 1.7832,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": "LIVRABLE_OK",
+        "gate": "LIVRABLE_HOLD"
+      }
+    },
+    {
+      "date": "2026-12-12T14:19:56+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_287_2026-12-12T14-19-56.md",
+      "cout_estime_usd": 1.2355,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_OK"
+      }
+    },
+    {
+      "date": "2026-12-12T14:30:38+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_288_2026-12-12T14-30-38.md",
+      "cout_estime_usd": 1.6816,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": "LIVRABLE_OK",
+        "gate": "LIVRABLE_OK"
+      }
+    },
+    {
+      "date": "2026-12-12T14:43:33+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_289_2026-12-12T14-43-33.md",
+      "cout_estime_usd": 1.8467,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_OK"
+      }
+    },
+    {
+      "date": "2026-12-12T15:13:28+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_290_2026-12-12T15-13-28.md",
+      "cout_estime_usd": 1.9044,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_OK"
+      }
+    },
+    {
+      "date": "2026-12-12T15:24:35+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_291_2026-12-12T15-24-35.md",
+      "cout_estime_usd": 1.5934,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": "LIVRABLE_OK",
+        "gate": "LIVRABLE_OK"
+      }
+    },
+    {
+      "date": "2026-12-12T16:43:46+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_292_2026-12-12T16-43-46.md",
+      "cout_estime_usd": 2.1643,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_OK"
+      }
+    },
+    {
+      "date": "2026-12-12T16:54:42+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_293_2026-12-12T16-54-42.md",
+      "cout_estime_usd": 1.6873,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": "LIVRABLE_OK",
+        "gate": "LIVRABLE_OK"
+      }
+    },
+    {
+      "date": "2026-12-12T17:45:37+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_294_2026-12-12T17-45-37.md",
+      "cout_estime_usd": 2.4691,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_OK"
       }
     }
   ]

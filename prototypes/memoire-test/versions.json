@@ -27,7 +27,8 @@
         "par": "operateur",
         "motif": "bootstrap opérateur 10/12/2026 : capacité bornée + éviction LRU, mesurée sous p001 — référence initiale de l axe B ; la prochaine candidature (v003+) sera comparée mécaniquement à cette référence",
         "date": "2026-12-10T14:05:18+00:00"
-      }
+      },
+      "remplacee_par": "v007"
     },
     {
       "version": "v003",
@@ -119,7 +120,7 @@
     },
     {
       "version": "v007",
-      "statut": "evaluee",
+      "statut": "reference",
       "mission": "277",
       "date": "2026-12-11T16:22:26+00:00",
       "hash_code": "5d59ce82be76b883",
@@ -135,6 +136,178 @@
           "cout": -0.0
         },
         "passe_regle": true
+      },
+      "motif_echec": null,
+      "promotion": {
+        "par": "operateur",
+        "motif": "Vérification opérateur du 12/12/2026 (mission 279 renvoyée à lopérateur par I6) : retention_t1_fixe finale 6/12 vs 0/12 (v002) sur 12 essais fixes, graines 0/1/2, témoin sans_memoire conforme 0/12, pas de censure — rétention de v007 établie hors runner. Banc : verif-279-operateur/metrics.json.",
+        "date": "2026-12-12T08:16:03+00:00"
+      }
+    },
+    {
+      "version": "v008",
+      "statut": "evaluee",
+      "mission": "281",
+      "date": "2026-12-12T08:38:36+00:00",
+      "hash_code": "28213e1a481249ee",
+      "protocole": "p002",
+      "resultats": "historique/v008/resultats.json",
+      "comparaison": {
+        "vs": "v007",
+        "deltas": {
+          "acquisition": 0.0,
+          "retention": -0.13815789473684212,
+          "retention_tache_suivie": -0.42857142857142855,
+          "generalisation": 0.0,
+          "cout": -0.0
+        },
+        "passe_regle": false
+      },
+      "motif_echec": null,
+      "promotion": null
+    },
+    {
+      "version": "v009",
+      "statut": "evaluee",
+      "mission": "283",
+      "date": "2026-12-12T09:08:49+00:00",
+      "hash_code": "66e415ab85d4df2f",
+      "protocole": "p002",
+      "resultats": "historique/v009/resultats.json",
+      "comparaison": {
+        "vs": "v007",
+        "deltas": {
+          "acquisition": 0.0,
+          "retention": 0.0,
+          "retention_tache_suivie": -0.14285714285714285,
+          "generalisation": 0.0,
+          "cout": -0.0
+        },
+        "passe_regle": false
+      },
+      "motif_echec": null,
+      "promotion": null
+    },
+    {
+      "version": "v010",
+      "statut": "executee_echec",
+      "mission": "283",
+      "date": "2026-12-12T12:12:56+00:00",
+      "hash_code": "07f1f976f7ed18ee",
+      "protocole": "p002",
+      "resultats": null,
+      "comparaison": null,
+      "motif_echec": "\"/usr/lib/python3/dist-packages/numpy/core/shape_base.py\", line 289, in vstack\n    return _nx.concatenate(arrs, 0, dtype=dtype, casting=casting)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: all the input array dimensions except for the concatenation axis must match exactly, but along dimension 1, the array at index 0 has size 32 and the array at index 1 has size 64",
+      "promotion": null
+    },
+    {
+      "version": "v011",
+      "statut": "evaluee",
+      "mission": "287",
+      "date": "2026-12-12T14:01:41+00:00",
+      "hash_code": "74319a2b74f9664d",
+      "protocole": "p002",
+      "resultats": "historique/v011/resultats.json",
+      "comparaison": {
+        "vs": "v007",
+        "deltas": {
+          "acquisition": -1.0,
+          "retention": -1.0,
+          "retention_tache_suivie": -1.0,
+          "generalisation": -1.0,
+          "cout": -0.0
+        },
+        "passe_regle": false
+      },
+      "motif_echec": null,
+      "promotion": null
+    },
+    {
+      "version": "v012",
+      "statut": "evaluee",
+      "mission": "287",
+      "date": "2026-12-12T14:13:55+00:00",
+      "hash_code": "570da171eab8ca87",
+      "protocole": "p002",
+      "resultats": "historique/v012/resultats.json",
+      "comparaison": {
+        "vs": "v007",
+        "deltas": {
+          "acquisition": 0.0,
+          "retention": -1.0,
+          "retention_tache_suivie": -1.0,
+          "generalisation": 0.0,
+          "cout": -0.0
+        },
+        "passe_regle": false
+      },
+      "motif_echec": null,
+      "promotion": null
+    },
+    {
+      "version": "v013",
+      "statut": "evaluee",
+      "mission": "292",
+      "date": "2026-12-12T16:34:11+00:00",
+      "hash_code": "413d47fbbbafd5d4",
+      "protocole": "p002",
+      "resultats": "historique/v013/resultats.json",
+      "comparaison": {
+        "vs": "v007",
+        "deltas": {
+          "acquisition": 0.0,
+          "retention": 0.0,
+          "retention_tache_suivie": -0.42857142857142855,
+          "generalisation": 0.0,
+          "cout": -0.0
+        },
+        "passe_regle": false
+      },
+      "motif_echec": null,
+      "promotion": null
+    },
+    {
+      "version": "v014",
+      "statut": "executee_echec",
+      "mission": "294",
+      "date": "2026-12-12T17:05:59+00:00",
+      "hash_code": "7c6c68635ca74ca4",
+      "protocole": "p002",
+      "resultats": null,
+      "comparaison": null,
+      "motif_echec": "\"/usr/lib/python3/dist-packages/numpy/core/shape_base.py\", line 289, in vstack\n    return _nx.concatenate(arrs, 0, dtype=dtype, casting=casting)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: all the input array dimensions except for the concatenation axis must match exactly, but along dimension 1, the array at index 0 has size 32 and the array at index 1 has size 64",
+      "promotion": null
+    },
+    {
+      "version": "v015",
+      "statut": "executee_echec",
+      "mission": "294",
+      "date": "2026-12-12T17:30:50+00:00",
+      "hash_code": "86596ac5bf9ea6d3",
+      "protocole": "p002",
+      "resultats": null,
+      "comparaison": null,
+      "motif_echec": "\"/usr/lib/python3/dist-packages/numpy/core/shape_base.py\", line 289, in vstack\n    return _nx.concatenate(arrs, 0, dtype=dtype, casting=casting)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: all the input array dimensions except for the concatenation axis must match exactly, but along dimension 1, the array at index 0 has size 32 and the array at index 1 has size 64",
+      "promotion": null
+    },
+    {
+      "version": "v016",
+      "statut": "evaluee",
+      "mission": "294",
+      "date": "2026-12-12T17:36:37+00:00",
+      "hash_code": "ffabcc276f69dd86",
+      "protocole": "p002",
+      "resultats": "historique/v016/resultats.json",
+      "comparaison": {
+        "vs": "v007",
+        "deltas": {
+          "acquisition": -0.6,
+          "retention": -0.36184210526315796,
+          "retention_tache_suivie": 0.07142857142857142,
+          "generalisation": -0.8,
+          "cout": -0.0
+        },
+        "passe_regle": false
       },
       "motif_echec": null,
       "promotion": null

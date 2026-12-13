@@ -70,3 +70,60 @@ la DISPONIBILITÉ d'une implémentation (chercher_web + proposer_ressource),
 et élit UN composant à intégrer pour la proposition constructive — le
 critère : la version composée gagne une compétence que la table seule n'a
 pas. Une candidature de politique d'éviction isolée est refusée (I5).
+
+## E. Motivation intrinsèque : le progrès d'apprentissage, pas la surprise (12/12/2026)
+
+Consigne Christophe : la curiosité doit récompenser la COMPRÉHENSION — un
+phénomène aléatoire surprend indéfiniment sans rien apprendre. À intégrer
+DIRECTEMENT depuis leurs publications (jamais re-découvrir) :
+
+10. **Progrès d'apprentissage comme boussole** — Oudeyer, Kaplan, Hafner
+    (2007), « Intrinsic motivation systems for autonomous mental
+    development » : l'agent mesure où sa compréhension PROGRESSE et s'y
+    dirige (ni le déjà-su, ni l'incompréhensible) — le principe de la
+    zone proximale de développement, mécanisé. Candidat pour la faculté
+    « Motivation intrinsèque » d'AMBITION.md §12.
+11. **Agents autotéliques + modèles de langage** (travaux ~2023, équipe
+    d'Oudeyer et consorts) : des buts GÉNÉRÉS par l'agent lui-même servent
+    de curriculum auto-déterminé — c'est le mécanisme candidat pour
+    « l'IA se fixe ses propres objectifs » (AMBITION.md §7, après la
+    découverte des régularités d'un environnement simple). Implémentations
+    publiées à identifier (chercher_web + proposer_ressource).
+
+Règle d'usage : ces composants s'intègrent À la suite des architectures
+A-D, quand l'objet a une mémoire, une plasticité et une anticipation
+mesurables — une motivation sans objet à orienter est une instrumentation
+sans lien au fond (I5).
+
+## F. Axe majeur proposé : Transformer formé de zéro, apprentissage développemental (12/12/2026, Christophe)
+
+Même structure (GPT/Transformer), autre processus d'apprentissage dès la
+naissance — cf. AMBITION.md §14. Travaux et implémentations à INTÉGRER
+directement, jamais redécouvrir :
+
+12. **nanoGPT** (Andrej Karpathy) — implémentation minimale et éprouvée
+    pour entraîner de petits Transformers depuis zéro, CPU-compatible :
+    le substrat expérimental de l'axe.
+13. **BabyLM** (2023-2026) — entraîner des modèles de langage avec
+    beaucoup moins de données, méthodes inspirées du développement
+    humain. À étudier EN PRIORITÉ ; résultat 2025 : les méthodes
+    progressives testées n'ont généralement pas apporté les bénéfices
+    espérés — la question reste ouverte, et nos hypothèses devront être
+    plus précises qu'un simple curriculum (consolidation, plasticité
+    sélective, sélection propre des données, révision).
+14. **CurLL** (2025) — entraîner un Transformer par étapes de
+    développement, mesurer rétention et transfert des compétences.
+15. **Active Curriculum Language Modeling** (2025) — programme
+    d'apprentissage adapté activement.
+16. **Learning from Correction** (2026) — 58 M de paramètres depuis zéro,
+    corrections adaptées aux productions du modèle.
+17. **Nested Learning** (Google, 2025) — organisation de l'apprentissage
+    à plusieurs échelles temporelles.
+
+Règle d'usage : si l'axe est activé, la première mission est une
+STRATÉGIE (pas une étude) : définir le protocole A/B à la naissance
+(mêmes poids initiaux, mêmes ressources, régimes contrastés), les
+métriques (perplexité, rétention, transfert, vitesse d'apprentissage sur
+tâche nouvelle — l'expérience décisive d'AMBITION.md §7), et l'échelle de
+départ (quelques centaines de milliers de paramètres, puis montée
+progressive).

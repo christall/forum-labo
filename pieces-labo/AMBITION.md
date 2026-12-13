@@ -1,7 +1,7 @@
 # Ambition fondamentale du laboratoire de recherche IA
 
 Référence stratégique permanente — fixée par Christophe, enrichie le
-08/12/2026. Ce document exprime une ambition scientifique de long terme :
+08/12/2026 et le 12/12/2026. Ce document exprime une ambition scientifique de long terme :
 une destination et des principes de recherche, jamais une feuille de route
 figée, jamais des conclusions imposées. Les quatre catégories de missions
 (stratégie, désignation, étude, méta-évaluation) s'y réfèrent. Seul
@@ -23,6 +23,12 @@ artificielles capables :
   l'expérience ;
 - de coopérer avec d'autres structures ou intelligences artificielles
   complémentaires.
+
+Cette destination relève de l'**intelligence artificielle
+développementale** (12/12/2026) : ne plus seulement fabriquer une
+intelligence, mais fabriquer une machine capable de **développer sa propre
+intelligence** — des facultés élémentaires données à la naissance, des
+connaissances acquises par l'expérience (cf. §12-13).
 
 L'objectif est la **progression effective des capacités fonctionnelles par
 l'expérience**, pas la seule accumulation d'informations. Nous ne
@@ -126,6 +132,18 @@ des comparaisons entre architectures, une montée en échelle compatible
 avec les ressources. Évaluer les structures par leur adéquation à des
 fonctions, pas seulement par la préservation des acquis.
 
+**Expérience décisive (12/12/2026, Christophe)** : sur UNE même IA, sans
+modification de son code — la sauvegarder, la redémarrer, lui présenter un
+environnement INÉDIT, et constater qu'elle **réutilise ses acquis pour
+apprendre plus rapidement**. C'est la mesure cible de « apprendre à
+apprendre ». Avant elle : la découverte des régularités d'un environnement
+simple (petit monde virtuel d'objets interactifs, sans explication de
+leurs propriétés — certains objets se déplacent, certaines actions ont
+toujours le même effet, d'autres événements sont imprévisibles, une
+connaissance acquise peut devenir fausse si l'environnement change), puis
+l'exploitation de ces relations pour des objectifs que l'IA se fixe
+elle-même.
+
 ## 8. Principes scientifiques permanents
 
 Assimiler les connaissances existantes avant de prétendre en produire ;
@@ -173,3 +191,72 @@ initiatives indépendantes et les projets open source poursuivant des
 objectifs similaires : architectures, mécanismes d'apprentissage,
 résultats effectivement démontrés, limites, possibilités de réutilisation
 — sans lancer immédiatement un chantier de veille exhaustive.
+
+## 12. Facultés innées, connaissances acquises (12/12/2026, Christophe)
+
+Ce que nous donnons à la naissance : un ensemble de **facultés
+élémentaires, plutôt qu'un stock de connaissances** — l'équivalent
+fonctionnel d'un équipement inné.
+
+| Faculté | Fonction |
+|---|---|
+| Perception | Recevoir des informations de l'environnement |
+| Mémoire | Conserver les expériences |
+| Plasticité | Modifier son état interne |
+| Anticipation | Prédire les événements |
+| Action | Expérimenter sur son environnement |
+| Auto-évaluation | Mesurer ses erreurs et ses progrès |
+| Motivation intrinsèque | Orienter ses apprentissages |
+
+Ceci est une **trajectoire scientifique possible, PAS un ordre
+pédagogique obligatoire** : le laboratoire découvre par l'expérience si
+certaines facultés doivent se développer simultanément plutôt que
+successivement. Les connaissances, elles, sont ACQUISES : la jeune IA les
+découvre progressivement, dans un monde structuré où chaque compétence
+déverrouille la suivante — jamais un menu donné d'avance, jamais tout à
+portée d'un coup. Le laboratoire lui-même reste une **analogie** de cette
+future IA, pas encore une démonstration de son fonctionnement.
+
+## 13. La curiosité récompense la compréhension, pas seulement la surprise (12/12/2026, Christophe)
+
+Un phénomène totalement aléatoire peut surprendre indéfiniment une IA sans
+jamais rien lui apprendre : la motivation intrinsèque doit favoriser le
+**progrès d'apprentissage** (aller là où la compréhension progresse —
+ni le déjà-su, ni l'incompréhensible) plutôt que la seule erreur de
+prédiction. Ces travaux existent — motivation intrinsèque et développement
+mental autonome (Oudeyer, Kaplan, Hafner, 2007) ; agents autotéliques
+associés à des modèles de langage (2023) — **nous devons les exploiter
+directement, pas les redécouvrir** (principe §8).
+
+## 14. Axe majeur proposé : Transformer formé de zéro, apprentissage développemental (12/12/2026, Christophe)
+
+**Conserver la structure, changer le mode d'apprentissage.** Partir d'une
+architecture de type GPT/Transformer (implémentation existante : nanoGPT —
+Karpathy ; quelques centaines de milliers de paramètres au départ, CPU),
+poids initialisés aléatoirement, et expérimenter un AUTRE processus de
+développement de son intelligence — pas un corpus indifférencié, mais :
+expériences progressives, difficulté adaptée aux compétences acquises,
+alternance expérience/consolidation, plasticité sélective, curiosité
+(sélection progressive de ses propres apprentissages), désapprentissage
+(révision des connaissances devenues fausses), apprentissage permanent.
+
+**La grande question scientifique** : deux modèles strictement identiques
+à la naissance, à ressources comparables — l'un entraîné
+conventionnellement, l'autre développementalement. Lequel apprend le
+mieux, conserve le mieux, généralise le mieux, et devient le plus capable
+d'apprendre des choses nouvelles ? La méthode évolue ensuite selon les
+résultats.
+
+À intégrer directement, jamais redécouvrir : **BabyLM** (2023-2026 — à
+étudier en priorité, y compris son résultat 2025 : les méthodes
+progressives testées n'ont généralement pas apporté les bénéfices
+espérés — la question reste ouverte), CurLL (2025), Active Curriculum
+Language Modeling (2025), Learning from Correction (2026), Nested
+Learning (Google, 2025). Statut : axe majeur — décision de Christophe sur
+le moment de l'activation (immédiatement, ou au bilan des ~10 premières
+missions constructives du laboratoire principal).
+
+Variante secondaire (piste antérieure du 12/12, NON lancée) : partir d'un
+modèle préentraîné ouvert (Llama/Qwen/DeepSeek/Mistral) et travailler le
+mode d'apprentissage par-dessus — moins contrôlable, moins originale ;
+réévaluée au même bilan.

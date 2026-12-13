@@ -1,0 +1,410 @@
+{
+  "protocole": "p002",
+  "essais_fixes": {
+    "motifs": [
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0
+      ]
+    ],
+    "bruitages": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "denominateur": 12
+  },
+  "versions": {
+    "v002": {
+      "graines": {
+        "0": {
+          "courbe": [
+            {
+              "etape": 1,
+              "retention_t1_fixe": 1.0,
+              "ok": 12,
+              "denominateur": 12
+            },
+            {
+              "etape": 2,
+              "retention_t1_fixe": 1.0,
+              "ok": 12,
+              "denominateur": 12
+            },
+            {
+              "etape": 3,
+              "retention_t1_fixe": 1.0,
+              "ok": 12,
+              "denominateur": 12
+            },
+            {
+              "etape": 4,
+              "retention_t1_fixe": 1.0,
+              "ok": 12,
+              "denominateur": 12
+            },
+            {
+              "etape": 5,
+              "retention_t1_fixe": 0.0,
+              "ok": 0,
+              "denominateur": 12
+            }
+          ],
+          "rts_runner_replique": 0.75,
+          "cout": 84
+        },
+        "1": {
+          "courbe": [
+            {
+              "etape": 1,
+              "retention_t1_fixe": 1.0,
+              "ok": 12,
+              "denominateur": 12
+            },
+            {
+              "etape": 2,
+              "retention_t1_fixe": 1.0,
+              "ok": 12,
+              "denominateur": 12
+            },
+            {
+              "etape": 3,
+              "retention_t1_fixe": 1.0,
+              "ok": 12,
+              "denominateur": 12
+            },
+            {
+              "etape": 4,
+              "retention_t1_fixe": 1.0,
+              "ok": 12,
+              "denominateur": 12
+            },
+            {
+              "etape": 5,
+              "retention_t1_fixe": 0.0,
+              "ok": 0,
+              "denominateur": 12
+            }
+          ],
+          "rts_runner_replique": 0.75,
+          "cout": 84
+        },
+        "2": {
+          "courbe": [
+            {
+              "etape": 1,
+              "retention_t1_fixe": 1.0,
+              "ok": 12,
+              "denominateur": 12
+            },
+            {
+              "etape": 2,
+              "retention_t1_fixe": 1.0,
+              "ok": 12,
+              "denominateur": 12
+            },
+            {
+              "etape": 3,
+              "retention_t1_fixe": 1.0,
+              "ok": 12,
+              "denominateur": 12
+            },
+            {
+              "etape": 4,
+              "retention_t1_fixe": 1.0,
+              "ok": 12,
+              "denominateur": 12
+            },
+            {
+              "etape": 5,
+              "retention_t1_fixe": 0.0,
+              "ok": 0,
+              "denominateur": 12
+            }
+          ],
+          "rts_runner_replique": 0.75,
+          "cout": 84
+        }
+      }
+    },
+    "v007": {
+      "graines": {
+        "0": {
+          "courbe": [
+            {
+              "etape": 1,
+              "retention_t1_fixe": 1.0,
+              "ok": 12,
+              "denominateur": 12
+            },
+            {
+              "etape": 2,
+              "retention_t1_fixe": 1.0,
+              "ok": 12,
+              "denominateur": 12
+            },
+            {
+              "etape": 3,
+              "retention_t1_fixe": 1.0,
+              "ok": 12,
+              "denominateur": 12
+            },
+            {
+              "etape": 4,
+              "retention_t1_fixe": 1.0,
+              "ok": 12,
+              "denominateur": 12
+            },
+            {
+              "etape": 5,
+              "retention_t1_fixe": 0.5,
+              "ok": 6,
+              "denominateur": 12
+            }
+          ],
+          "rts_runner_replique": 0.875,
+          "cout": 84
+        },
+        "1": {
+          "courbe": [
+            {
+              "etape": 1,
+              "retention_t1_fixe": 1.0,
+              "ok": 12,
+              "denominateur": 12
+            },
+            {
+              "etape": 2,
+              "retention_t1_fixe": 1.0,
+              "ok": 12,
+              "denominateur": 12
+            },
+            {
+              "etape": 3,
+              "retention_t1_fixe": 1.0,
+              "ok": 12,
+              "denominateur": 12
+            },
+            {
+              "etape": 4,
+              "retention_t1_fixe": 1.0,
+              "ok": 12,
+              "denominateur": 12
+            },
+            {
+              "etape": 5,
+              "retention_t1_fixe": 0.5,
+              "ok": 6,
+              "denominateur": 12
+            }
+          ],
+          "rts_runner_replique": 0.875,
+          "cout": 84
+        },
+        "2": {
+          "courbe": [
+            {
+              "etape": 1,
+              "retention_t1_fixe": 1.0,
+              "ok": 12,
+              "denominateur": 12
+            },
+            {
+              "etape": 2,
+              "retention_t1_fixe": 1.0,
+              "ok": 12,
+              "denominateur": 12
+            },
+            {
+              "etape": 3,
+              "retention_t1_fixe": 1.0,
+              "ok": 12,
+              "denominateur": 12
+            },
+            {
+              "etape": 4,
+              "retention_t1_fixe": 1.0,
+              "ok": 12,
+              "denominateur": 12
+            },
+            {
+              "etape": 5,
+              "retention_t1_fixe": 0.5,
+              "ok": 6,
+              "denominateur": 12
+            }
+          ],
+          "rts_runner_replique": 0.875,
+          "cout": 84
+        }
+      }
+    }
+  },
+  "sans_memoire": {
+    "v002": 0.0,
+    "v007": 0.0
+  },
+  "verdict_i6": {
+    "finals": {
+      "v002": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "v007": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "moyennes": {
+      "v002": 0.0,
+      "v007": 0.5
+    },
+    "delta": 0.5,
+    "censure": false,
+    "positif": true,
+    "verdict": "POSITIF — rétention v007 établie hors runner"
+  }
+}
