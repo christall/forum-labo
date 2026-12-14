@@ -1,10 +1,10 @@
 {
-  "mission": "294",
+  "mission": "313",
   "status": "LIVRABLE_OK",
   "verdicts": {
-    "P1": "REFUTEE"
+    "P1": "SOUTENUE"
   },
-  "cout": 1.3251,
+  "cout": 0.8977,
   "arret": false,
-  "horodatage": "2026-12-12T17:45:39+00:00"
+  "horodatage": "2026-12-13T20:12:39+00:00"
 }

@@ -311,6 +311,28 @@
       },
       "motif_echec": null,
       "promotion": null
+    },
+    {
+      "version": "v017",
+      "statut": "evaluee",
+      "mission": "298",
+      "date": "2026-12-13T13:12:04+00:00",
+      "hash_code": "a0c4bd8185df3e9d",
+      "protocole": "p002",
+      "resultats": "historique/v017/resultats.json",
+      "comparaison": {
+        "vs": "v007",
+        "deltas": {
+          "acquisition": -0.75,
+          "retention": -1.0,
+          "retention_tache_suivie": -1.0,
+          "generalisation": -0.75,
+          "cout": -0.0
+        },
+        "passe_regle": false
+      },
+      "motif_echec": null,
+      "promotion": null
     }
   ]
 }

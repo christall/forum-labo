@@ -90,15 +90,21 @@ def extraire_decisions(texte):
 
 
 def session_en_cours():
+    # 13/12/2026 : scopée par RÉPERTOIRE DE TRAVAIL (cwd) — une session
+    # forum.py d'un AUTRE thème (formation-scientifique, recherche-ia…)
+    # ne bloque plus la boucle de CE thème. Avant : toute session headless
+    # bloquait tout lancement (exclusion mutuelle involontaire).
     for p in pathlib.Path("/proc").iterdir():
         if not p.name.isdigit():
             continue
         try:
             cmd = (p / "cmdline").read_bytes().decode(errors="replace")
+            cwd = os.readlink(p / "cwd")
         except OSError:
             continue
         if "forum.py" in cmd and "--headless" in cmd:
-            return p.name
+            if cwd == str(THEME):
+                return p.name
     return None
 
 

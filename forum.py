@@ -302,7 +302,7 @@ def initialiser_fichiers_memoire(config):
             ecrire_json(chemin, [])
 
 
-def resume_memoire(memoire, limite):
+def resume_memoire(memoire, limite, outils_experimentaux=False):
     """Résumé compact de la mémoire, injecté dans le contexte de chaque agent.
     Borné pour ne pas faire exploser la taille du prompt."""
     non_vide = any(memoire.get(cle) for cle in
@@ -328,7 +328,7 @@ def resume_memoire(memoire, limite):
             # consultée cette session — afficher l'étiquette héritée sans la
             # faire passer pour une validation de la session courante. Gate
             # sur outils_experimentaux : Relaiflow garde son affichage exact.
-            if etat["config"]["forum"].get("outils_experimentaux"):
+            if outils_experimentaux:
                 lignes.append(f"- {r['nom']} : {r['url']} "
                               f"[héritée de mémoire — session antérieure, "
                               f"non consultée cette session]")
@@ -665,7 +665,8 @@ def system_prompt(agent, etat):
                                        ctx.get("max_tokens_memoire_longue", 1500))
     else:
         partie_memoire = resume_memoire(
-            etat["memoire"], etat["config"]["memoire"]["limite_resume"])
+            etat["memoire"], etat["config"]["memoire"]["limite_resume"],
+            bool(etat["config"]["forum"].get("outils_experimentaux")))
     parties = [base.strip(),
                f"## Mission du forum\n{etat['config']['mission'].strip()}",
                regles_communes()]
@@ -1303,6 +1304,65 @@ OUTILS_EXPERIMENTAUX = [
             "version": {"type": "string", "description": "Version à restaurer (ex. « v001 »)."},
             "motif": {"type": "string", "description": "Motif de la restauration (consigné, jamais vide)."},
         }, "required": ["nom", "version", "motif"]}}},
+    {"type": "function", "function": {
+        "name": "consulter_patrimoine",
+        "description": ("Consulte le PATRIMOINE SCIENTIFIQUE PARTAGÉ du laboratoire "
+                        "(fiches de connaissances capitalisées par le thème Formation, "
+                        "partagées entre TOUS les thèmes) : recherche par mots-clés "
+                        "(requete=...) ou lecture d'une fiche entière (fiche=<id>). "
+                        "Déterministe, zéro appel modèle. Avant de re-chercher un "
+                        "mécanisme sur le web ou de le re-découvrir, consulter d'abord "
+                        "le patrimoine."),
+        "parameters": {"type": "object", "properties": {
+            "requete": {"type": "string", "description": "Mots-clés (ex. « motivation intrinsèque », « consolidation »). Omettre pour lister les fiches."},
+            "fiche": {"type": "string", "description": "Identifiant d'une fiche (ex. « f1723...-ab12cd ») pour la lire en entier."},
+        }, "required": []}}},
+    {"type": "function", "function": {
+        "name": "soumettre_fiche",
+        "description": ("Capitalise une connaissance ÉTUDIÉE dans le patrimoine "
+                        "scientifique partagé : une fiche structurée (concept, "
+                        "fonctionnement, conditions d'efficacité, limites, relations, "
+                        "intérêt pour l'ambition, sources). VALIDATION MÉCANIQUE "
+                        "fail-closed : au moins une source réellement LUE "
+                        "(SOURCE_LUE/CLAIM_SUPPORTE — une URL qui répond n'est pas une "
+                        "lecture) ; une fiche décrit ce qui a été compris, jamais un "
+                        "copier-coller ; pas de doublon de titre. La fiche devient "
+                        "consultable par tous les thèmes."),
+        "parameters": {"type": "object", "properties": {
+            "titre": {"type": "string", "description": "Titre court et précis (ex. « Motivation intrinsèque par progrès d'apprentissage »)."},
+            "concept": {"type": "string", "description": "Le concept ou mécanisme, en une synthèse dense (20+ caractères)."},
+            "fonctionnement": {"type": "string", "description": "Comment ça marche : le détail mécanique (40+ caractères)."},
+            "conditions": {"type": "string", "description": "Conditions connues d'efficacité (ou « non établies »)."},
+            "limites": {"type": "string", "description": "Limites connues et contradictions éventuelles."},
+            "relations": {"type": "string", "description": "Relations avec d'autres connaissances (mécanismes, architectures, fonctions)."},
+            "interet_ambition": {"type": "string", "description": "En quoi cette connaissance sert l'ambition (AMBITION.md) — une phrase."},
+            "domaines": {"type": "array", "items": {"type": "string"}, "description": "Domaines de classement (ex. [\"motivation intrinsèque\", \"apprentissage continu\"])."},
+            "sources": {"type": "array", "items": {"type": "object", "properties": {
+                "url": {"type": "string"},
+                "etat": {"type": "string", "enum": ["SOURCE_LUE", "CLAIM_SUPPORTE", "URL_OK", "DEPRECIEE"]},
+                "note": {"type": "string"}}}, "description": "Sources de la fiche — au moins une SOURCE_LUE ou CLAIM_SUPPORTE."},
+        }, "required": ["titre", "concept", "fonctionnement", "relations", "sources"]}}},
+    {"type": "function", "function": {
+        "name": "reviser_fiche",
+        "description": ("Révise une fiche existante du patrimoine : modifier (corriger "
+                        "ou compléter des champs, ajouter des sources), deprecier (fiche "
+                        "erronée ou obsolète — reste consultable mais n'est plus une "
+                        "connaissance active), rehabiliter (réexamen justifié), fusionner "
+                        "(déprécie cette fiche au profit d'une fiche cible), confiance "
+                        "(niveau : etabli | rapporte | hypothese | speculation). "
+                        "Historique append-only avec justification obligatoire — "
+                        "l'équivalent du « désapprendre pour mieux réapprendre » du "
+                        "patrimoine."),
+        "parameters": {"type": "object", "properties": {
+            "fiche": {"type": "string", "description": "Identifiant de la fiche à réviser."},
+            "action": {"type": "string", "enum": ["modifier", "deprecier", "rehabiliter", "fusionner", "confiance"]},
+            "justification": {"type": "string", "description": "Pourquoi cette révision (consignée, ≥10 caractères)."},
+            "champs": {"type": "object", "description": "Pour modifier : champs à corriger (titre, concept, fonctionnement, conditions, limites, relations, interet_ambition, domaines)."},
+            "sources_ajoutees": {"type": "array", "items": {"type": "object"}, "description": "Pour modifier : sources à ajouter (mêmes règles que soumettre_fiche)."},
+            "niveau": {"type": "string", "enum": ["etabli", "rapporte", "hypothese", "speculation"], "description": "Pour confiance."},
+            "cible": {"type": "string", "description": "Pour fusionner : identifiant de la fiche qui absorbe celle-ci."},
+            "remplacee_par": {"type": "string", "description": "Pour deprecier : identifiant de la fiche qui remplace celle-ci (optionnel)."},
+        }, "required": ["fiche", "action", "justification"]}}},
 ]
 
 # ------------------------------------------------------------ appels aux modèles
@@ -4922,6 +4982,412 @@ def outil_restaurer_version(arguments, etat, agent, tour):
             f"référence courante (motif consigné : {motif[:200]}).")
 
 
+def _chemin_patrimoine():
+    """Patrimoine scientifique PARTAGÉ : /home/ubuntu/forum-themes/patrimoine
+    pour tout thème vivant sous forum-themes/ (labo-autonome, formation…),
+    sinon patrimoine/ du thème lui-même (thèmes hors forum-themes — le
+    canonique relaiflow n'utilise pas ces outils)."""
+    parent = Path(DOSSIER).parent
+    if parent.name == "forum-themes":
+        return parent / "patrimoine"
+    return Path(DOSSIER) / "patrimoine"
+
+
+def _charger_index_patrimoine():
+    chemin = _chemin_patrimoine() / "index.json"
+    if not chemin.is_file():
+        return []
+    try:
+        with open(chemin, encoding="utf-8") as f:
+            donnees = json.load(f)
+        return donnees.get("fiches", []) if isinstance(donnees, dict) else []
+    except (json.JSONDecodeError, OSError):
+        return []
+
+
+def outil_consulter_patrimoine(arguments, etat, agent, tour):
+    """Recherche par mots-clés dans le patrimoine partagé, ou lecture d'une
+    fiche entière par identifiant. Déterministe, zéro appel modèle."""
+    fiche_id = str(arguments.get("fiche") or "").strip()
+    index = _charger_index_patrimoine()
+    if not index:
+        return ("[PATRIMOINE] Aucune fiche dans le patrimoine partagé "
+                f"({_chemin_patrimoine()}). Le thème Formation n'a pas encore "
+                "capitalisé de connaissance.")
+    if fiche_id:
+        entree = next((e for e in index if str(e.get("id")) == fiche_id), None)
+        if entree is None:
+            return ("[PATRIMOINE] Fiche " + fiche_id + " introuvable. "
+                    "Identifiants disponibles : "
+                    + ", ".join(str(e.get("id")) for e in index[:50]))
+        chemin = _chemin_patrimoine() / "fiches" / str(entree.get("fichier", ""))
+        if not chemin.is_file():
+            return ("[PATRIMOINE] Fiche " + fiche_id
+                    + " indexée mais fichier absent : " + chemin.name)
+        contenu = chemin.read_text(encoding="utf-8")
+        if len(contenu) > 12000:
+            contenu = contenu[:12000] + "\n… [tronqué]"
+        banniere = ""
+        if entree.get("statut") == "depreciee":
+            banniere = ("[FICHE DÉPRÉCIÉE — " + str(entree.get("raison_depreciation", ""))[:200]
+                        + (" — remplacée par : " + str(entree.get("remplacee_par"))
+                           if entree.get("remplacee_par") else "")
+                        + "] Ne pas citer comme connaissance active.\n\n")
+        return "[PATRIMOINE] Fiche " + fiche_id + " :\n" + banniere + contenu
+    requete = model_canonique.normaliser(str(arguments.get("requete") or "")).lower()
+    if not requete:
+        return ("[PATRIMOINE] " + str(len(index)) + " fiche(s). Utilisez "
+                "requete=<mots-clés> pour chercher, ou fiche=<id> pour lire "
+                "une fiche entière. Dernières fiches : "
+                + ", ".join(str(e.get("id")) for e in index[-10:]))
+    mots = [m for m in re.split(r"[^a-z0-9]+", requete) if len(m) >= 3]
+    if not mots:
+        return "[PATRIMOINE] Requête vide après normalisation — précisez des mots-clés."
+    resultats = []
+    for e in index:
+        if e.get("statut") == "depreciee":
+            continue
+        texte = model_canonique.normaliser(
+            " ".join(str(e.get(k) or "") for k in ("titre", "concept", "domaines")))
+        score = sum(1 for m in mots if m in texte)
+        if score:
+            resultats.append((score, e))
+    resultats.sort(key=lambda t: -t[0])
+    if not resultats:
+        return ("[PATRIMOINE] Aucune fiche ne correspond aux mots-clés. "
+                "Essayez d'autres termes, ou consultez sans requête la liste des fiches.")
+    lignes = ["[PATRIMOINE] " + str(len(resultats)) + " correspondance(s), par pertinence :"]
+    for score, e in resultats[:8]:
+        lignes.append("- " + str(e.get("id")) + " [" + str(score) + " mot(s)] : "
+                      + str(e.get("titre")) + " — " + str(e.get("concept"))[:220])
+    lignes.append("Pour lire une fiche entière : consulter_patrimoine(fiche=<id>).")
+    return "\n".join(lignes)
+
+
+def outil_soumettre_fiche(arguments, etat, agent, tour):
+    """L'agent capitalise une connaissance ÉTUDIÉE dans le patrimoine partagé.
+    Validation mécanique fail-closed ; écriture append-only ; anti-doublon
+    par titre normalisé."""
+    def champ(nom):
+        return str(arguments.get(nom) or "").strip()
+
+    titre = champ("titre")
+    concept = champ("concept")
+    fonctionnement = champ("fonctionnement")
+    conditions = champ("conditions")
+    limites = champ("limites")
+    relations = champ("relations")
+    interet = champ("interet_ambition")
+    formulation_mathematique = champ("formulation_mathematique")
+    algorithme = champ("algorithme")
+    hypotheses = champ("hypotheses")
+    resultats_demontres = champ("resultats_demontres")
+    resultats_rapportes = champ("resultats_rapportes")
+    avantages_inconvenients = champ("avantages_inconvenients")
+    implementation = champ("implementation")
+    prerequis = champ("prerequis")
+    type_fiche = champ("type")
+    confiance = champ("confiance")
+    domaines = arguments.get("domaines") or []
+    if isinstance(domaines, str):
+        domaines = [domaines]
+    sources = arguments.get("sources") or []
+    erreurs = []
+    if len(titre) < 8:
+        erreurs.append("titre trop court (<8 caractères)")
+    if not relations.strip():
+        erreurs.append("relations absent — citer les fiches liées du patrimoine "
+                       "(consulter_patrimoine d'abord), ou écrire « aucune identifiée »")
+    if len(concept) < 20:
+        erreurs.append("concept trop court (<20 caractères — décrire le mécanisme, pas un slogan)")
+    if len(fonctionnement) < 40:
+        erreurs.append("fonctionnement trop court (<40 caractères — le « comment ça marche » est le cœur de la fiche)")
+    if len(titre) > 200 or len(concept) > 3000 or len(fonctionnement) > 8000:
+        erreurs.append("champ hors bornes (titre ≤200, concept ≤3000, fonctionnement ≤8000)")
+    for nom_extra in ("formulation_mathematique", "algorithme", "hypotheses",
+                      "resultats_demontres", "resultats_rapportes",
+                      "avantages_inconvenients", "implementation", "prerequis"):
+        if len(locals()[nom_extra]) > 8000:
+            erreurs.append(nom_extra + " hors borne (≤8000)")
+    TYPES_FICHES = ("cartographie", "synthese_domaine", "synthese_comparative",
+                    "fiche_concept", "developpement_mathematique",
+                    "description_algorithmique", "resultats", "reference",
+                    "implementation")
+    if type_fiche and type_fiche not in TYPES_FICHES:
+        erreurs.append("type inconnu : " + type_fiche + " — " + ", ".join(TYPES_FICHES))
+    CONFIANCE_NIVEAUX = ("etabli", "rapporte", "discute", "hypothese",
+                         "interpretation_agent", "speculation")
+    if confiance and confiance not in CONFIANCE_NIVEAUX:
+        erreurs.append("confiance inconnue : " + confiance + " — "
+                       + ", ".join(CONFIANCE_NIVEAUX))
+    relations_typees = arguments.get("relations_typees") or []
+    TYPES_RELATIONS = ("prerequis", "filiation", "equivalence", "ressemblance",
+                       "difference", "complement", "compatibilite",
+                       "limite_commune", "contradiction",
+                       "theorie_implementation", "structure_fonction")
+    relations_valides = []
+    for rt in relations_typees:
+        if not isinstance(rt, dict):
+            continue
+        cible = str(rt.get("cible") or "").strip()
+        typ = str(rt.get("type") or "").strip()
+        note = str(rt.get("note") or "").strip()
+        if not cible or typ not in TYPES_RELATIONS or not note:
+            erreurs.append("relation_typee invalide : {cible, type, note} requis — "
+                           "type ∈ " + ", ".join(TYPES_RELATIONS))
+            continue
+        relations_valides.append({"cible": cible, "type": typ, "note": note[:400]})
+    sources_valides = []
+    for s in sources:
+        if not isinstance(s, dict):
+            continue
+        url = str(s.get("url") or "").strip()
+        etat_s = str(s.get("etat") or "").strip()
+        note = str(s.get("note") or "").strip()
+        if not url.startswith(("http://", "https://")):
+            continue
+        if etat_s not in ("SOURCE_LUE", "CLAIM_SUPPORTE", "URL_OK", "DEPRECIEE"):
+            etat_s = "URL_OK"
+        profondeur = str(s.get("profondeur") or "").strip()
+        if profondeur not in ("identifie", "resume", "lecture_partielle",
+                              "integral", "verifie"):
+            profondeur = "identifie"
+        sources_valides.append({"url": url, "etat": etat_s, "note": note[:300],
+                                "profondeur": profondeur})
+    if not sources_valides:
+        erreurs.append("aucune source valide (sources[] avec url http(s) requise)")
+    if not any(s["etat"] in ("SOURCE_LUE", "CLAIM_SUPPORTE") for s in sources_valides):
+        erreurs.append("aucune source réellement LUE (au moins une SOURCE_LUE ou CLAIM_SUPPORTE — une URL qui répond n'est pas une lecture)")
+    if erreurs:
+        return "[FICHE REFUSÉE] " + "; ".join(erreurs) + "."
+    plafond = 0
+    try:
+        plafond = int((etat.get("config") or {}).get("forum", {})
+                      .get("max_fiches_par_session", 0) or 0)
+    except (TypeError, ValueError):
+        plafond = 0
+    deja = int(etat.get("fiches_soumises", 0) or 0)
+    if plafond and deja >= plafond:
+        return ("[FICHE REFUSÉE — PLAFOND DE SESSION ATTEINT] " + str(plafond)
+                + " fiche(s) maximum pour cette session (quota mécanique). "
+                "Enrichir les fiches existantes plutôt que d'en créer de nouvelles.")
+    index = _charger_index_patrimoine()
+    titre_norm = model_canonique.normaliser(titre)
+    doublon = next((e for e in index
+                    if model_canonique.normaliser(str(e.get("titre") or "")) == titre_norm),
+                   None)
+    if doublon is not None:
+        return ("[FICHE REFUSÉE] une fiche porte déjà ce titre : "
+                + str(doublon.get("id"))
+                + " — enrichir la fiche existante plutôt que d'en créer une seconde.")
+    base = _chemin_patrimoine()
+    (base / "fiches").mkdir(parents=True, exist_ok=True)
+    fiche_id = ("f" + str(int(datetime.datetime.now().timestamp()))
+                + "-" + uuid.uuid4().hex[:6])
+    slug = (re.sub(r"[^a-z0-9]+", "-", titre_norm.lower())[:60].strip("-")
+            or "fiche")
+    nom_agent = agent.get("nom", "agent") if isinstance(agent, dict) else "agent"
+    entree = {"id": fiche_id, "titre": titre, "concept": concept,
+              "domaines": [str(d).strip() for d in domaines if str(d).strip()],
+              "fichier": fiche_id + "-" + slug + ".json",
+              "sources": sources_valides,
+              "ajoutee_par": nom_agent,
+              "date": datetime.datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+              "statut": "active", "version": 1,
+              "type": type_fiche or "fiche_concept"}
+    if confiance:
+        entree["confiance"] = confiance
+    fiche = dict(entree)
+    fiche.update({"fonctionnement": fonctionnement, "conditions": conditions,
+                  "limites": limites, "relations": relations,
+                  "interet_ambition": interet,
+                  "formulation_mathematique": formulation_mathematique,
+                  "algorithme": algorithme, "hypotheses": hypotheses,
+                  "resultats_demontres": resultats_demontres,
+                  "resultats_rapportes": resultats_rapportes,
+                  "avantages_inconvenients": avantages_inconvenients,
+                  "implementation": implementation,
+                  "prerequis": prerequis,
+                  "relations_typees": relations_valides})
+    with open(base / "fiches" / entree["fichier"], "w", encoding="utf-8") as f:
+        json.dump(fiche, f, ensure_ascii=False, indent=2)
+    with open(base / "index.json", "w", encoding="utf-8") as f:
+        json.dump({"fiches": index + [entree]}, f, ensure_ascii=False, indent=2)
+    etat["fiches_soumises"] = deja + 1
+    emettre(etat, "fiche_soumise", agent=nom_agent, tour=tour,
+            id=fiche_id, titre=titre[:120], sources=len(sources_valides))
+    nb_lues = sum(1 for s in sources_valides
+                  if s["etat"] in ("SOURCE_LUE", "CLAIM_SUPPORTE"))
+    return ("[FICHE ENREGISTRÉE] " + fiche_id + " — « " + titre + " » (sources : "
+            + str(len(sources_valides)) + ", dont réellement lues : " + str(nb_lues)
+            + "). Consultable par tous les thèmes via consulter_patrimoine.")
+
+
+ACTIONS_REVISION = ("modifier", "deprecier", "rehabiliter", "fusionner", "confiance")
+
+
+def _valider_champ_fiche(nom, valeur, erreurs):
+    texte = str(valeur or "").strip()
+    bornes = {"titre": (8, 200), "concept": (20, 3000),
+              "fonctionnement": (40, 8000), "conditions": (0, 3000),
+              "limites": (0, 3000), "relations": (1, 3000),
+              "interet_ambition": (0, 2000),
+              "formulation_mathematique": (0, 8000),
+              "algorithme": (0, 8000), "hypotheses": (0, 8000),
+              "resultats_demontres": (0, 8000),
+              "resultats_rapportes": (0, 8000),
+              "avantages_inconvenients": (0, 8000),
+              "implementation": (0, 8000), "prerequis": (0, 8000)}
+    mini, maxi = bornes[nom]
+    if len(texte) < mini:
+        erreurs.append(nom + " trop court (<" + str(mini) + " caractères)")
+    if len(texte) > maxi:
+        erreurs.append(nom + " hors borne (≤" + str(maxi) + ")")
+
+
+def outil_reviser_fiche(arguments, etat, agent, tour):
+    """Révision d'une fiche du patrimoine : corriger/compléter, fusionner,
+    déprécier, réhabiliter, réviser le niveau de confiance. Historique
+    append-only avec justification — la matérialisation du « désapprendre
+    pour mieux réapprendre » (fiches dépréciées : consultables, jamais
+    citées comme connaissances actives)."""
+    fiche_id = str(arguments.get("fiche") or "").strip()
+    action = str(arguments.get("action") or "").strip()
+    justification = str(arguments.get("justification") or "").strip()
+    if not fiche_id:
+        return "[RÉVISION REFUSÉE] fiche (identifiant) requis."
+    if action not in ACTIONS_REVISION:
+        return ("[RÉVISION REFUSÉE] action inconnue : " + action
+                + " — actions possibles : " + ", ".join(ACTIONS_REVISION))
+    if len(justification) < 10:
+        return "[RÉVISION REFUSÉE] justification requise (≥10 caractères, consignée dans l'historique)."
+    index = _charger_index_patrimoine()
+    entree = next((e for e in index if str(e.get("id")) == fiche_id), None)
+    if entree is None:
+        return "[RÉVISION REFUSÉE] fiche " + fiche_id + " introuvable."
+    base = _chemin_patrimoine()
+    chemin_fiche = base / "fiches" / str(entree.get("fichier", ""))
+    if not chemin_fiche.is_file():
+        return "[RÉVISION REFUSÉE] fichier de la fiche absent : " + chemin_fiche.name
+    try:
+        fiche = json.loads(chemin_fiche.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return "[RÉVISION REFUSÉE] fichier de fiche illisible."
+    nom_agent = agent.get("nom", "agent") if isinstance(agent, dict) else "agent"
+    maintenant = datetime.datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+    avant = {"statut": entree.get("statut", "active"),
+             "confiance": entree.get("confiance"),
+             "version": entree.get("version", 1)}
+    modifications = []
+    if action == "deprecier":
+        if entree.get("statut") == "depreciee":
+            return "[RÉVISION REFUSÉE] la fiche est déjà dépréciée."
+        entree["statut"] = "depreciee"
+        entree["raison_depreciation"] = justification
+        entree["remplacee_par"] = (str(arguments.get("remplacee_par") or "").strip()
+                                   or None)
+        modifications.append("statut → depreciee")
+    elif action == "rehabiliter":
+        if entree.get("statut") != "depreciee":
+            return "[RÉVISION REFUSÉE] la fiche n'est pas dépréciée."
+        entree["statut"] = "active"
+        entree.pop("raison_depreciation", None)
+        entree.pop("remplacee_par", None)
+        modifications.append("statut → active")
+    elif action == "fusionner":
+        cible = str(arguments.get("cible") or "").strip()
+        if not cible:
+            return "[RÉVISION REFUSÉE] fusionner exige l'identifiant de la fiche cible (cible=...)."
+        if cible == fiche_id:
+            return "[RÉVISION REFUSÉE] fusionner une fiche avec elle-même est sans objet."
+        if not any(str(e.get("id")) == cible for e in index):
+            return "[RÉVISION REFUSÉE] fiche cible " + cible + " introuvable."
+        if entree.get("statut") == "depreciee":
+            return "[RÉVISION REFUSÉE] la fiche est déjà dépréciée."
+        entree["statut"] = "depreciee"
+        entree["raison_depreciation"] = "Fusionnée dans " + cible + " : " + justification
+        entree["remplacee_par"] = cible
+        modifications.append("statut → depreciee (fusionnée dans " + cible + ")")
+    elif action == "confiance":
+        niveau = str(arguments.get("niveau") or "").strip()
+        if niveau not in ("etabli", "rapporte", "discute", "hypothese",
+                          "interpretation_agent", "speculation"):
+            return ("[RÉVISION REFUSÉE] niveau de confiance inconnu : " + niveau
+                    + " — etabli | rapporte | discute | hypothese | "
+                      "interpretation_agent | speculation.")
+        entree["confiance"] = niveau
+        fiche["confiance"] = niveau
+        modifications.append("confiance → " + niveau)
+    else:
+        champs = arguments.get("champs") or {}
+        if not isinstance(champs, dict) or not champs:
+            return "[RÉVISION REFUSÉE] modifier exige champs={...} avec au moins un champ à corriger."
+        erreurs = []
+        for nom in ("titre", "concept", "fonctionnement", "conditions",
+                    "limites", "relations", "interet_ambition",
+                    "formulation_mathematique", "algorithme", "hypotheses",
+                    "resultats_demontres", "resultats_rapportes",
+                    "avantages_inconvenients", "implementation", "prerequis"):
+            if nom in champs and str(champs[nom] or "").strip():
+                _valider_champ_fiche(nom, champs[nom], erreurs)
+        if erreurs:
+            return "[RÉVISION REFUSÉE] " + "; ".join(erreurs) + "."
+        for nom in ("titre", "concept", "fonctionnement", "conditions",
+                    "limites", "relations", "interet_ambition",
+                    "formulation_mathematique", "algorithme", "hypotheses",
+                    "resultats_demontres", "resultats_rapportes",
+                    "avantages_inconvenients", "implementation", "prerequis"):
+            if nom in champs and str(champs[nom] or "").strip():
+                valeur = str(champs[nom]).strip()
+                fiche[nom] = valeur
+                entree[nom] = valeur
+                modifications.append(nom + " corrigé")
+        domaines = champs.get("domaines")
+        if domaines is not None:
+            if isinstance(domaines, str):
+                domaines = [domaines]
+            entree["domaines"] = [str(d).strip() for d in domaines if str(d).strip()]
+            modifications.append("domaines")
+        sources_ajoutees = arguments.get("sources_ajoutees") or []
+        if sources_ajoutees:
+            valides = []
+            for s in sources_ajoutees:
+                if not isinstance(s, dict):
+                    continue
+                url = str(s.get("url") or "").strip()
+                etat_s = str(s.get("etat") or "").strip()
+                note = str(s.get("note") or "").strip()
+                if not url.startswith(("http://", "https://")):
+                    continue
+                if etat_s not in ("SOURCE_LUE", "CLAIM_SUPPORTE", "URL_OK", "DEPRECIEE"):
+                    etat_s = "URL_OK"
+                valides.append({"url": url, "etat": etat_s, "note": note[:300]})
+            if not valides:
+                return "[RÉVISION REFUSÉE] sources_ajoutees sans URL http(s) valide."
+            fiche["sources"] = list(fiche.get("sources") or []) + valides
+            entree["sources"] = fiche["sources"]
+            modifications.append(str(len(valides)) + " source(s) ajoutée(s)")
+        if not modifications:
+            return "[RÉVISION REFUSÉE] aucun changement effectif — vérifier les champs fournis."
+    entree["version"] = int(entree.get("version", 1)) + 1
+    fiche["version"] = entree["version"]
+    fiche["statut"] = entree.get("statut", "active")
+    (base / "historique").mkdir(parents=True, exist_ok=True)
+    with open(base / "historique" / (fiche_id + ".jsonl"), "a", encoding="utf-8") as f:
+        f.write(json.dumps({"date": maintenant, "agent": nom_agent, "tour": tour,
+                            "action": action, "justification": justification,
+                            "modifications": modifications, "avant": avant},
+                           ensure_ascii=False) + "\n")
+    with open(chemin_fiche, "w", encoding="utf-8") as f:
+        json.dump(fiche, f, ensure_ascii=False, indent=2)
+    with open(base / "index.json", "w", encoding="utf-8") as f:
+        json.dump({"fiches": index}, f, ensure_ascii=False, indent=2)
+    emettre(etat, "fiche_revisee", agent=nom_agent, tour=tour,
+            id=fiche_id, action=action, version=entree["version"])
+    return ("[FICHE RÉVISÉE] " + fiche_id + " (version " + str(entree["version"])
+            + ") : " + "; ".join(modifications) + ". Historique consigné.")
+
+
 def executer_outil(nom, arguments, etat, agent, tour):
     """Aiguille un appel d'outil vers le bon gestionnaire. Renvoie le texte
     résultat qui sera renvoyé au modèle."""
@@ -4958,6 +5424,25 @@ def executer_outil(nom, arguments, etat, agent, tour):
                 if _lire_registre_meta() else "[REGISTRE MÉTA] vide.")
     if nom == "lire_archives":
         return outil_lire_archives(arguments, etat, agent, tour)
+    if nom in ("consulter_patrimoine", "soumettre_fiche", "reviser_fiche"):
+        # 13/12/2026 : interrupteur pour la MESURE §9 (agents avec/sans
+        # patrimoine) — désactivable par config forum.patrimoine_actif: false.
+        actif = True
+        try:
+            actif = bool((etat.get("config") or {}).get("forum", {})
+                         .get("patrimoine_actif", True))
+        except (TypeError, ValueError):
+            actif = True
+        if not actif:
+            return ("[PATRIMOINE DÉSACTIVÉ] Les outils du patrimoine sont "
+                    "désactivés pour cette session (config forum.patrimoine_actif: "
+                    "false) — répondre sans consulter le patrimoine.")
+    if nom == "consulter_patrimoine":
+        return outil_consulter_patrimoine(arguments, etat, agent, tour)
+    if nom == "soumettre_fiche":
+        return outil_soumettre_fiche(arguments, etat, agent, tour)
+    if nom == "reviser_fiche":
+        return outil_reviser_fiche(arguments, etat, agent, tour)
     if nom == "lire_resultats":
         return outil_lire_resultats(arguments, etat, agent, tour)
     if nom == "lire_prototype":
