@@ -779,6 +779,42 @@
       "verifie_par": "controleur",
       "propose_par": "Documentaliste",
       "tour": 5
+    },
+    {
+      "nom": "nanoGPT (karpathy) — dépôt officiel, licence MIT",
+      "url": "https://github.com/karpathy/nanoGPT",
+      "categorie": "outil",
+      "description": "Implémentation de référence d'un Transformer décodeur minimal (GPT) entraîné de zéro, désignée par le programme §2 comme base du banc T0. La page du dépôt affiche « MIT license » et le commit cc11744 ajoute le fichier LICENSE portant « MIT License — Copyright (c) 2022 Andrej Karpathy ». Sert au novelty-check externe : existence, licence, et point de départ d'implémentation pour T0.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-14T15:47:59+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 5
+    },
+    {
+      "nom": "karpathy/nanoGPT — model.py (GPTConfig)",
+      "url": "https://github.com/karpathy/nanoGPT/blob/master/model.py",
+      "categorie": "outil",
+      "description": "Code du Transformer décodeur nanoGPT (licence MIT, torch seul). GPTConfig par défaut : block_size 1024, vocab_size 50304, n_layer 12, n_head 12, n_embd 768 (~124 M paramètres) — donc le programme T0 (~0,3–1 M param., contexte 64–128) exige un GPTConfig réduit explicite, pas les défauts.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-14T16:09:17+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 2,
+      "lu": true,
+      "claim": "GPTConfig de nanoGPT a pour défauts block_size=1024, vocab_size=50304, n_layer=12, n_head=12, n_embd=768 ; toute configuration T0 (~0,3–1 M paramètres, contexte 64–128) doit donc être passée explicitement."
+    },
+    {
+      "nom": "karpathy/nanoGPT — model.py (licence MIT, GPTConfig)",
+      "url": "https://raw.githubusercontent.com/karpathy/nanoGPT/master/model.py",
+      "categorie": "outil",
+      "description": "Fichier modèle de nanoGPT (style décodeur GPT, licence MIT) servant de référence architecturale au petit Transformer du banc T0 ; à lire avant de reprendre sa config (I1).",
+      "statut": "SOURCE_LUE",
+      "date_verification": "2026-12-14T15:34:56+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 1,
+      "lu": true
     }
   ],
   "sources_reflexion": [
@@ -4087,17 +4123,17 @@
       "claim": "Dans OpenBLAS, GEMM_MULTITHREAD_THRESHOLD est homogène à une taille de matrice dans gemv.c (élevé au carré) mais à un nombre d'opérations flottantes dans gemm.c : le seuil de dispatch dépend du chemin appelé et n'a pas d'unité unique."
     },
     {
-      "nom": "PyTorch — Reproducibility (documentation officielle, notes/randomness)",
+      "nom": "PyTorch — Reproducibility (torch.use_deterministic_algorithms)",
       "url": "https://docs.pytorch.org/docs/stable/notes/randomness.html",
-      "categorie": "article",
-      "description": "Doc officielle PyTorch sur la reproductibilité : sources de non-déterminisme contrôlables (seed torch.manual_seed, flags cuDNN/deterministic), cadre explicitement conditionnel (plateforme, device, version). Première recherche du volet « pipelines de données » de 124 : la réponse de l'écosystème est une CHECKLIST de forçage du déterminisme, pas une méthode d'attribution de la variabilité dans une pile par défaut.",
+      "categorie": "methodologie",
+      "description": "Note officielle de reproductibilité PyTorch : torch.use_deterministic_algorithms() force des algorithmes déterministes là où ils existent et lève une erreur sinon ; le déterminisme bit-à-bit n'est pas promis entre versions/plateformes. Borne la portée du critère T0 « deux exécutions même graine → mêmes courbes ».",
       "statut": "CLAIM_SUPPORTE",
-      "date_verification": "2026-12-04T09:35:56+00:00",
+      "date_verification": "2026-12-14T16:09:17+00:00",
       "verifie_par": "controleur",
-      "propose_par": "Documentaliste",
-      "tour": 4,
+      "propose_par": "Concepteur",
+      "tour": 2,
       "lu": true,
-      "claim": "La doc officielle PyTorch cadre la reproductibilité comme limitée « for a specific platform, device, and PyTorch release » et propose des contrôles (seeds multiples, use_deterministic_algorithms) — elle documente comment FORCER le déterminisme, jamais comment ATTRIBUER une divergence bit-à-bit à un "
+      "claim": "torch.use_deterministic_algorithms() rend déterministes les opérations qui disposent d'une implémentation déterministe et lève une erreur sinon ; la reproductibilité bit-à-bit n'est pas garantie entre versions ou plateformes, ce qui borne la portée du critère « même graine → mêmes courbes »."
     },
     {
       "nom": "OpenBLAS USAGE.md (OpenMathLib/OpenBLAS, branche develop)",
@@ -12755,6 +12791,122 @@
       "verifie_par": "controleur",
       "propose_par": "Documentaliste",
       "tour": 5
+    },
+    {
+      "nom": "torch.use_deterministic_algorithms — PyTorch documentation",
+      "url": "https://docs.pytorch.org/docs/stable/generated/torch.use_deterministic_algorithms.html",
+      "categorie": "methodologie",
+      "description": "Documentation officielle PyTorch du drapeau de déterminisme, base de l'invariant I3. À lire de première main pour statuer sur la portée CPU mono-thread.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-14T15:37:50+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 8
+    },
+    {
+      "nom": "PyTorch — Reproducibility (notes/randomness)",
+      "url": "https://docs.pytorch.org/docs/2.14/notes/randomness.html",
+      "categorie": "methodologie",
+      "description": "Documentation officielle PyTorch sur la reproductibilité : sources de non-déterminisme (RNG multiples, opérations atomiques), portée de torch.use_deterministic_algorithms, et limite explicite (résultats non garantis entre versions/plateformes). Utile pour écrire le critère A3 du banc T0 sans sur-promesse.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-14T15:10:08+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 5,
+      "lu": true,
+      "claim": "PyTorch ne garantit pas des résultats identiques entre versions, commits ou plateformes, même à graine identique ; use_deterministic_algorithms(True) est un garde-fou qui n'assure pas à lui seul la reproductibilité complète."
+    },
+    {
+      "nom": "RepDL: Bit-level Reproducible Deep Learning Training and Inference (arXiv:2510.09180v1)",
+      "url": "https://arxiv.org/abs/2510.09180v1",
+      "categorie": "article",
+      "description": "Article Microsoft Research (Xie, Zhang, Chen, 10/10/2025) sur la reproductibilité bit-à-bit de l'entraînement DL. Pertinent pour le risque de cadrage : la littérature viserait le bit-à-bit (au-delà d'un seuil toléré), ce qui interroge I4.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-14T15:36:34+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 5
+    },
+    {
+      "nom": "Generative Curriculum Learning (Jha et al., arXiv:2612.04319)",
+      "url": "https://arxiv.org/abs/2612.04319",
+      "categorie": "article",
+      "description": "Abstract lu (v1, 2 déc. 2026) : la conclusion sur le curriculum prescrit en pré-entraînement LLM est l'INCONSISTANCE entre corpus (un méthode gagne +6 pp sur un corpus, en perd autant sur un autre ; seul l'échantillonnage uniforme est robuste au choix du corpus), et la proposition est de générer les données selon une progression écrite DANS les données (grades 1→7), ce qui bat l'uniforme de 3-6 pp à 0,6B et 1,7B. Pertinent pour T0 : l'échec du curriculum sur corpus arbitraire est le régime PRESCRIT (fiche f1797157482-c8931f), pas le régime MESURÉ ; et l'article montre qu'écrire la progression dans les données change le résultat — un point à contrôler dans le design T0.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-14T15:57:18+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 1,
+      "lu": true,
+      "claim": "Sur corpus arbitraire, les méthodes de curriculum prescrit pour le pré-entraînement LLM sont inconsistantes d'un corpus à l'autre (+6 pp sur l'un, -6 pp sur l'autre) et seul l'échantillonnage uniforme est robuste au choix du corpus ; en revanche, un ordre de difficulté écrit DANS les données synthét"
+    },
+    {
+      "nom": "Curriculum Learning for LLM Pretraining: An Analysis of Learning Dynamics (alphaXiv 2601.21698)",
+      "url": "https://www.alphaxiv.org/abs/2601.21698",
+      "categorie": "etude",
+      "description": "Étude récente sur l'ordre des données de pré-entraînement d'un Transformer (14M–1B paramètres, 300B tokens) : analyse de la dynamique d'apprentissage sous curriculum. Candidat de novelty-check pour Q1 (curriculum émergent sur Transformer de zéro) : à lire avant tout verdict d'ouverture — la question « ordre des données à budget égal » est précisément celle du programme T0.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-14T15:48:29+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 6
+    },
+    {
+      "nom": "Beyond Random Sampling: Efficient Language Model Pretraining via Curriculum Learning (arXiv:2506.11300)",
+      "url": "https://ar5iv.labs.arxiv.org/html/2506.11300",
+      "categorie": "etude",
+      "description": "Comparaison de curricula PRESCRITS (pacing functions, ordre strict) contre échantillonnage aléatoire pour le pré-entraînement de modèles de langue, à difficulté partitionnée. Pertinent pour Q1 : établit ce qui est déjà fait pour les curricula prescrits à grande échelle, et borne ce qui reste ouvert (émergent, budget de tokens compté, petite échelle).",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-14T15:46:07+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 1
+    },
+    {
+      "nom": "TinyLibrary: Do Age-Graded Curricula Help Small Vision-Language Models? (BabyLM 2026)",
+      "url": "https://aclanthology.org/2026.babylm-main.27.pdf",
+      "categorie": "etude",
+      "description": "Compare cinq ordonnancements curriculaires à budget de tokens apparié sur des modèles entraînés de zéro — confirme la convention d'appariement en tokens et l'échec des curricula prescrits à petite échelle. Borne le novelty-check de Q1.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-14T15:46:08+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 1
+    },
+    {
+      "nom": "Beyond Random Sampling: Efficient Language Model Pretraining via Curriculum Learning (arXiv 2506.11300)",
+      "url": "https://www.alphaxiv.org/overview/2506.11300",
+      "categorie": "etude",
+      "description": "Travail sur le curriculum en pré-entraînement de LM (groupes de difficulté, pacing functions, comparaison à l'échantillonnage aléatoire). Antériorité directe candidate pour Q1 : établit déjà des gains de curriculum prescrit à grande échelle — ce qui borne ce qui reste ouvert (curriculum ÉMERGENT par progrès, petite échelle).",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-14T15:48:31+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 6
+    },
+    {
+      "nom": "PyTorch — Reproducibility (notes officielles)",
+      "url": "https://pytorch.org/docs/stable/notes/randomness.html",
+      "categorie": "methodologie",
+      "description": "Documentation officielle PyTorch sur la reproductibilité : graines, torch.use_deterministic_algorithms, et la liste explicite de ce que le déterminisme ne couvre PAS (opérations sans version déterministe, non-associativité du flottant, variabilité entre versions/plateformes). Sert à écrire le critère d'acceptation du banc T0 dans sa PORTÉE RÉELLE, sans sur-promesse (« même graine → mêmes courbes » conditionnel).",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-14T16:08:43+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 1,
+      "lu": true,
+      "claim": "torch.use_deterministic_algorithms garantit le déterminisme des opérations couvertes mais ne couvre pas la non-associativité du flottant ni toutes les opérations, et la reproductibilité bit-à-bit n'est pas promise entre versions ou plateformes différentes."
+    },
+    {
+      "nom": "What Do Language Models Learn and When? The Implicit Curriculum Hypothesis (arXiv:2604.08510)",
+      "url": "https://ar5iv.labs.arxiv.org/html/2604.08510",
+      "categorie": "etude",
+      "description": "Étude sur l'ordre d'émergence des compétences en pré-entraînement (curriculum implicite) ; candidate pour le novelty-check de la question « curriculum émergent vs prescrit » du programme T0. Extrait lu seulement (résumé de recherche), pas le texte intégral.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-14T16:09:42+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 3
     }
   ],
   "pistes": [
@@ -18420,6 +18572,81 @@
       "rapport": "rapport.md",
       "archive": "rapport_313_2026-12-13T20-12-38.md",
       "cout_estime_usd": 2.0411,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": "LIVRABLE_OK",
+        "gate": "LIVRABLE_OK"
+      }
+    },
+    {
+      "date": "2026-12-14T15:19:03+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_314_2026-12-14T15-19-03.md",
+      "cout_estime_usd": 1.6707,
+      "integrite": {
+        "derive": "DRIFT_MAJOR",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": "LIVRABLE_OK",
+        "gate": "LIVRABLE_REJECTED"
+      }
+    },
+    {
+      "date": "2026-12-14T15:45:28+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_315_2026-12-14T15-45-28.md",
+      "cout_estime_usd": 1.6539,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_HOLD"
+      }
+    },
+    {
+      "date": "2026-12-14T15:57:01+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_316_2026-12-14T15-57-01.md",
+      "cout_estime_usd": 2.0491,
+      "integrite": {
+        "derive": "DRIFT_MINOR",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": "LIVRABLE_OK",
+        "gate": "LIVRABLE_HOLD"
+      }
+    },
+    {
+      "date": "2026-12-14T16:07:56+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_317_2026-12-14T16-07-56.md",
+      "cout_estime_usd": 1.658,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_OK"
+      }
+    },
+    {
+      "date": "2026-12-14T16:20:10+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_318_2026-12-14T16-20-10.md",
+      "cout_estime_usd": 2.0971,
       "integrite": {
         "derive": "DRIFT_NONE",
         "conflits": 0,

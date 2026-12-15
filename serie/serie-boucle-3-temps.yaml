@@ -170,13 +170,14 @@ missions:
     contrat_obligatoire: false
     gate_propositions: ["P1"]
     arret_precoce_designation: true
-    arret_precoce_designation: true
-    arret_precoce_designation: true
-    arret_precoce_designation: true
-    arret_precoce_designation: true
-    arret_precoce_designation: true
-    arret_precoce_designation: true
-    arret_precoce_designation: true
-    arret_precoce_designation: true
-    arret_precoce_designation: true
+  # 14/12/2026 : DÉSIGNATION 314 — PHASE 0 du programme (banc T0)
+  - id: "314"
+    fichier: mission-314-designation.md
+    role: designation
+    tours: 8
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
     arret_precoce_designation: true

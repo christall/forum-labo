@@ -1,8 +1,8 @@
-# SYNTHESE-TECHNIQUE — état après mission 311
+# SYNTHESE-TECHNIQUE — état après mission 314
 
-Format imposé : un chapitre par structure testée ; une propriété par ligne avec son résultat. Acquis antérieurs détaillés : SYNTHESE-BANALISEE.md.
+Format imposé : un chapitre par structure testée ; une propriété par ligne avec son résultat. Détails : SYNTHESE-BANALISEE.md.
 
-Note 311 : mission de DÉSIGNATION et de BILAN (quota 0, aucune expérience relue, couverture_preuves N_A). Livrable : LIVRABLE_HOLD — P1 finale SOUTENUE (9 décisions, dernière par la Critique) ; tous gates PASS sauf inference_validation HOLD (deux inférences implicites, VALIDATED par l'arbitre) ; DRIFT_NONE ; MODEL_OK ×15 ; 51 appels modèles, 7 recherches web, 0,5927 USD ; aucun incident. Prototype INCHANGÉ (v007 référence). Objet désigné (proposition 312) : candidate v018 sous p002, éviction hybride fréquence+récence, critère principal = ÉROSION INTRA-VERSION comparée à v007 ; banc isolé de distance de pile HORS PÉRIMÈTRE.
+Note 314 : mission de DÉSIGNATION et de BILAN (quota 0, aucune expérience relue, couverture_preuves N_A). Livrable : LIVRABLE_REJECTED — P1 SOUTENUE (Concepteur), deux composants bloquants : drift DRIFT_MAJOR et active_question_alignment MISALIGNED (la pièce finale ne traite pas la dernière question active). Autres gates PASS ; MODEL_OK ×24 ; 52 appels, 8 recherches web, 0,5318 USD ; aucun incident ; aucune inférence déclarée. Prototype INCHANGÉ (v007 référence). Note d'opérateur (14/12/2026) : fil memoire-test CLOS (v007 archivée) ; la boucle reprend sur la PHASE 0 du PROGRAMME-RECHERCHE-20261214.md — CONSTRUIRE LE BANC T0 (chapitre 13).
 
 ## Chapitre 1 — tanh 6→2 avec mémoire KV fusionnée
 
@@ -55,10 +55,10 @@ Propriétés testées et résultats :
 ![v001 — table associative illimitée + consolidation](schema-prototype-v001.svg)
 
 ![v002 — capacité bornée + éviction LRU sur l'écriture](schema-prototype-v002.svg)
-Structure et fonctionnement : prototype memoire-test sous p002 (capacité 12 ; 5 tâches ; 4 motifs/tâche ; 3 pas/tâche ; dim 32 ; bruit 2 bits ; seeds [0,1,2] ; rejeu_plan [[2,1],[3,1]] ; hash_runner d9a3dc34c264f576). Table associative bornée à 12 clés (1-PPV Hamming). v007 RÉFÉRENCE ; v003/v004/v005/v006/v008/v009/v011/v012/v013/v016/v017 evaluee ; v010/v014/v015 executee_echec. Final v007 : acquisition=1.0, generalisation=1.0, retention=0.7917, retention_tache_suivie=0.875, cout=84.0. Référence au 311 : INCHANGÉE.
+Structure et fonctionnement : prototype memoire-test sous p002 (capacité 12 ; 5 tâches ; 4 motifs/tâche ; 3 pas/tâche ; dim 32 ; bruit 2 bits ; seeds [0,1,2] ; rejeu_plan [[2,1],[3,1]] ; hash_runner d9a3dc34c264f576). Table associative bornée à 12 clés (1-PPV Hamming). v007 RÉFÉRENCE ; v003–v006, v008, v009, v011–v013, v016, v017 evaluee ; v010/v014/v015 executee_echec. Final v007 : acquisition=1.0, generalisation=1.0, retention=0.7917, retention_tache_suivie=0.875, cout=84.0. Référence au 314 : INCHANGÉE — fil CLOS par décision d'opérateur, v007 archivée.
 Propriétés testées et résultats :
 - Cardinal de TABLE (357, VALID) — 4 → 8 → 12, plafonné à 12 ; témoin table_vierge = [0,0,0] ; round-trip 12/12.
-- Instrumentation de l'éviction (n_evictions) — NON TESTÉE dans 357 (R293) ; 359 INVALID ; instrumentée en 375/377 (chapitre 11).
+- Instrumentation de l'éviction (n_evictions) — NON TESTÉE dans 357 (R293) ; 359 INVALID ; instrumentée en 375/377 (ch. 11).
 - acquisition comme rétention dans 357 — INVALIDE_METHODOLOGIQUEMENT (auto-référentielle).
 - cout de 357 — INVALIDE comme coût : CARDINAL ⇒ retiré des garde-fous (270) ; ≠ cout du registre p002 (R295).
 - retention de 357 (266) — ensemble CROISSANT sur table plafonnée ⇒ décroissance ATTENDUE PAR CONSTRUCTION.
@@ -68,7 +68,7 @@ Propriétés testées et résultats :
 - v008 evaluee (281) — Hopfield moderne : retention −0.1382, rts −0.4286 ⇒ domination RÉFUTÉE.
 - Bancs 358 et 359 (279) — EXPERIMENT_INVALID ; 359 : boucle d'entraînement défaillante (R299) ; témoin de hasard = DIVERSITÉ (R300).
 - Pente intra-version de v007 (282) — retention −0.5000, rts −0.5000 : phénomène GÉNÉRIQUE (stability gap) ; mesure à dénominateur CONSTANT NON DISPONIBLE (arXiv:2606.27634 [CLAIM_SUPPORTE]).
-- Érosion intra-version de v007 RELUE en 311 sur la source de vérité (lire_prototype) — CONFIRMÉE : delta 1re→dernière = −0.5000 sur retention ET sur retention_tache_suivie sous p002 (hash_runner d9a3dc34c264f576) ⇒ CRITÈRE PRINCIPAL de la proposition 312.
+- Érosion intra-version de v007 RELUE en 311 sur la source de vérité — CONFIRMÉE : −0.5000 sur retention ET retention_tache_suivie, 1re→dernière étape sous p002.
 - v013 evaluee (292) — rts −0.4286, autres 0.0000 ⇒ NON AMÉLIORANTE ; FAITS DE RUNNER.
 - v014 et v015 (294) — executee_echec, même ligne shape_base.py:289 ; disparition en v016 n'établit PAS la cause (R308).
 - v016 evaluee (294) — RÉGRESSION TRIPLE : acq −0.6, retention −0.3618, gen −0.8 (R307).
@@ -78,9 +78,10 @@ Propriétés testées et résultats :
 - Lisibilité de etat/v007/ (299) — NI ÉTABLIE NI EXCLUE (R267).
 - retention comme décrue d'oubli PURE (299) — NON : inclut la tâche 1 REJOUÉE.
 - Capacité 12 pour 5×4 motifs sous p002 — borne LITTÉRAIRE non testée (ICLR 2026 [URL_OK]) ; NON TESTÉ.
-- Production d'une SÉRIE PAR ÉTAPE par soumettre_candidature (311) — NON ATTESTÉE par retour d'outil ⇒ exigence de rapport avec repli explicite, pas garantie de production.
+- Production d'une SÉRIE PAR ÉTAPE par soumettre_candidature (311) — NON ATTESTÉE par retour d'outil.
+- Érosion intra-version visée par la proposition 312 (v018, éviction hybride) — NON TESTÉE ; fil CLOS en 314.
 
-## Chapitre 6 — bancs hors runner, artefact 363 et missions de désignation 285–299
+## Chapitre 6 — bancs hors runner, artefact 363 et désignations 285–299
 Structure et fonctionnement : banc base FIXE vs CROISSANTE sur v007 (285) ; artefact 363 (286/291/292) ; table de motifs ⊕ couche linéaire, v009–v012 (287) ; désignations 288–292 ; proposition 296 (295, 296) ; v017 (298) ; proposition 300 (299).
 Propriétés testées et résultats :
 - Témoin d'appariement I5 du banc 285 — ÉCHOUÉ ⇒ fil CLOS comme NON TESTABLE.
@@ -90,7 +91,7 @@ Propriétés testées et résultats :
 - 291 — novelty-check CONDUIT : arXiv:2209.08660 [CLAIM_SUPPORTE] ; motif INVALID « métrique déclarée jamais écrite » CONFIRMÉ sur six bancs.
 - 292 (366, VALID) — fil « table⊕couche / v008–v013 » CLOS par NÉGATIF PROPRE.
 - 295 — DÉRIVE : décrue déjà tranchée (282) reproposée, quota 0 ; novelty-check SOURCÉ (arXiv:2407.09702, arXiv:2605.10236v4).
-- 296 — P1 NON_CONCLUANTE ×24, LIVRABLE_OK ; « capacité binaire bornée à O(d) » RÉFUTÉ ; ESN et Avalanche NON EXÉCUTÉS ; statuts invalides prononcés en séance NON RETENUS (R231).
+- 296 — P1 NON_CONCLUANTE ×24, LIVRABLE_OK ; « capacité binaire bornée à O(d) » RÉFUTÉ ; ESN et Avalanche NON EXÉCUTÉS ; statuts invalides en séance NON RETENUS (R231).
 - 298 (v017) — AUCUN chiffre opposable ; cause du zéro INCONNUE ; attribution via v016 RÉFUTÉE.
 - 299 — CONSTRUCTIF ; matrice R rétrospective DÉJÀ ÉTABLIE et STANDARD (GEM, pyCLAD, srvCodes, GradMem) ; LIVRABLE_HOLD sur inference_validation.
 
@@ -140,41 +141,55 @@ Propriétés testées et résultats :
 - evaluer() de 373 — COMPARE v[:dim_valeur] seulement (R314).
 - PPV sur clés PARTIELLEMENT ABSENTES (373) — valeur stockée PARTAGÉE entre clés : un gain de rétention PPV n'est pas établi comme gain de mémoire (R313).
 - bruit_cle ∈ {0,2} dans 373 — ALGÉBRIQUEMENT NEUTRALISÉ : n'agit pas sur famille_correcte (R312) ; moyennes par cellule coïncidentes ⇒ INDISCERNABILITÉ AGRÉGÉE, pas résultat.
-- Question 304 — NON TESTÉE et NON RÉFUTÉE ; décision P1 ABSENTE au format canonique ⇒ HOLD ×2 ; les huit conditions minimales d'un banc recevable sont énoncées (dénominateur fixe et publié, séparation présentes/évincées, témoin paramètre exécuté, valeur d'exemplaire discriminante, rng par évaluation, politique v007 fixe, chaque métrique déclarée réellement écrite).
+- Question 304 — NON TESTÉE et NON RÉFUTÉE ; décision P1 ABSENTE au format canonique ⇒ HOLD ×2 ; huit conditions minimales d'un banc recevable énoncées.
 
-## Chapitre 11 — banc d'écriture N items dans une table bornée à capacité fixe (12, politique v007), rétention à dénominateur fixe et publié : expériences 375, 376, 377 (mission 308)
-Structure et fonctionnement : N ∈ {12, 24, 48, 96} items écrits successivement dans une table bornée à capacité FIXE 12 sous politique v007 ; rétention mesurée sur un ensemble de requêtes à cardinal FIXE et PUBLIÉ (n_indices_retention = 12) avec comptage SÉPARÉ présentes / évincées. Univers de clés balayé : n_cles_distinctes_max ∈ {24, 96} (375) et M (377) ; 3 graines. VALID relues : 375 (24 lignes) et 377 (48 lignes) ; 376 citée par les inférences. Chiffres de banc ; ne sont PAS des résultats du prototype. Livrable : LIVRABLE_HOLD.
+## Chapitre 11 — banc d'écriture N items dans une table bornée à capacité fixe 12 (politique v007) : expériences 375, 376, 377 (mission 308)
+Structure et fonctionnement : N ∈ {12, 24, 48, 96} items écrits successivement dans une table bornée à capacité FIXE 12 sous politique v007 ; rétention mesurée sur un ensemble de requêtes à cardinal FIXE et PUBLIÉ (n_indices_retention = 12), comptage SÉPARÉ présentes / évincées ; univers de clés n_cles_distinctes_max ∈ {24, 96} (375) et M (377) ; 3 graines. VALID relues : 375 (24 lignes), 377 (48 lignes). Chiffres de banc ; ne sont PAS des résultats du prototype. Livrable : LIVRABLE_HOLD.
 Propriétés testées et résultats :
-- Mécanisme d'éviction actionné par N (375) — VALIDÉ : n_evictions croît de 0 à 84 avec N ⇒ le banc est VALIDE.
+- Mécanisme d'éviction actionné par N (375) — VALIDÉ : n_evictions croît de 0 à 84 avec N.
 - Rétention des clés PRÉSENTES mesurable à dénominateur fixe (375) — NON : n_cles_presentes ∈ {0,1,2,3,4} sur 12 requêtes constantes, dénominateur EFFECTIF moyen 4,6 ⇒ INSTRUMENT AVEUGLE (R306).
-- Les trois retention_presentes = 0.0 de 375 — PAS une érosion : elles coïncident exactement avec n_cles_presentes = 0 (dénominateur nul → convention 0.0).
+- Les trois retention_presentes = 0.0 de 375 — PAS une érosion : coïncident avec n_cles_presentes = 0 (dénominateur nul → convention 0.0).
 - Récupération conditionnelle des présentes (375) — 1.0 sur toutes les conditions non dégénérées (5/5, 4/4, 5/5, 4/4, 6/6, 5/5, 4/4, 3/3).
-- retention_presentes de 376 (48/48 lignes) — 1.0 PAR CONSTRUCTION de la comparaison à la dernière valeur ⇒ mécanisme d'érosion TOUJOURS NON ACTIONNÉ.
-- Levier de densité bruit_cle ∈ {0,2} dans 376 — INERTE (métriques identiques graine par graine).
-- Tirage des clés dans 376 — CORRECT : n_cles_presentes varie réellement avec M (7 vs 1 à N = 96).
-- retention_evincees ≡ 0 pour N > N0 — RÉFUTÉE : à M=24, temoin=0, la colonne vaut 0.25/0.333/0.417 (N=24), 0.417/0.5/0.583 (N=48), 0.5/0.5/0.333 (N=96) et le numérateur reconstruit varie avec la graine (R320).
-- Statut interprétatif de retention_evincees — GRIEF D'INTERPRÉTATION, pas identité arithmétique : mélange clés évincées avant et après réécriture ⇒ pas d'interprétation de COURBE.
+- retention_presentes de 376 (48/48 lignes) — 1.0 PAR CONSTRUCTION (comparaison à la dernière valeur) ⇒ érosion TOUJOURS NON ACTIONNÉE.
+- densité bruit_cle ∈ {0,2} dans 376 — INERTE (métriques identiques graine par graine).
+- Tirage des clés dans 376 — CORRECT : n_cles_presentes varie avec M (7 vs 1 à N = 96).
+- retention_evincees ≡ 0 pour N > N0 — RÉFUTÉE : à M=24, temoin=0, 0.25/0.333/0.417 (N=24), 0.417/0.5/0.583 (N=48), 0.5/0.5/0.333 (N=96) ; numérateur reconstruit variant avec la graine (R320).
+- Statut de retention_evincees — GRIEF D'INTERPRÉTATION : mélange clés évincées avant/après réécriture ⇒ pas d'interprétation de COURBE.
 - Identification des graines dans 377 — NON ATTESTÉE : seed = None sur 48/48 lignes.
-- Décroissance de la rétention en fonction du NOMBRE D'ÉCRITURES — NON TESTÉE : aucun bras de 377 ne porte le critère I6 ⇒ ni confirmée, ni réfutée.
-- Désambiguïsation volume d'écritures vs working set (arXiv:1804.01972) — ALTERNATIVE FALSIFIANTE NON TESTÉE : manipulation séparée des deux axes ABSENTE de 377.
+- Décroissance de la rétention en NOMBRE D'ÉCRITURES — NON TESTÉE : aucun bras de 377 ne porte le critère I6.
+- Désambiguïsation volume d'écritures vs working set (arXiv:1804.01972) — ALTERNATIVE FALSIFIANTE NON TESTÉE.
 - Budget d'octets compté — NON MANIPULÉ dans 308.
-- Témoin « sans mémoire » de 377 — compteurs identiques au bras normal ⇒ ce n'est PAS un témoin de la variable manipulée (R319/R321).
-- Décision P1 de la mission 308 — ABSENTE au format canonique ⇒ HOLD ×2 ; convergence des trois rôles vers NON_CONCLUANTE, sans verdict mécanique.
-- Statut du livrable 308 — LIVRABLE_HOLD ; DRIFT_NONE ; MODEL_OK ×36 ; inference_validation PASS ; claims_experimentales PASS ; 173 appels, 7 recherches web, 1,6338 USD ; 375 et 377 relues, 103 VALID non relues ni écartées.
-- Ressources 308 — deux [CLAIM_SUPPORTE] (Folli/Leonetti/Ruocco 2019, PMC7515255 ; arXiv:1804.01972) ; un [URL_INVALIDE] (DIP MIT ISCA 2007, HTTP 404).
-- Leçons 308 — R317 satisfaite ; R318 NON APPLIQUÉE ; R319/R321 : le témoin de 377 n'en est pas un ; R320 appliquée, elle a réfuté la thèse « retention_evincees ≡ 0 ».
+- Témoin « sans mémoire » de 377 — compteurs identiques au bras normal ⇒ PAS un témoin de la variable manipulée (R319/R321).
+- Décision P1 de la mission 308 — ABSENTE au format canonique ⇒ HOLD ×2.
+- Statut du livrable 308 — LIVRABLE_HOLD ; DRIFT_NONE ; MODEL_OK ×36 ; 173 appels, 7 recherches web, 1,6338 USD ; 375 et 377 relues, 103 VALID non relues ni écartées.
+- Ressources 308 — deux [CLAIM_SUPPORTE] (Folli et al. 2019, PMC7515255 ; arXiv:1804.01972) ; un [URL_INVALIDE] (DIP MIT ISCA 2007, 404).
+- Leçons 308 — R317 satisfaite ; R318 NON APPLIQUÉE ; R319/R321 ; R320 appliquée.
 
 ## Chapitre 12 — désignation de la suite et proposition 312 (mission 311)
-Structure et fonctionnement : mission de DÉSIGNATION et de BILAN — quota 0, aucune expérience relue (couverture_preuves N_A ; 66 VALID non relues ni écartées, aucune écartée avec motif). Sources vivantes relues : les deux synthèses, patrimoine (fiches dépréciées exclues), inventaire, lire_prototype(memoire-test). Objet désigné (proposition 312) : candidate v018 sous p002, éviction HYBRIDE fréquence+récence (compteurs à décroissance, mécanisme de cascade multi-échelles), évaluée sur p002 avec l'ÉROSION INTRA-VERSION comme critère principal (delta 1re→dernière de retention et retention_tache_suivie, comparé à v007 = −0.5000 / −0.5000) ; banc isolé de distance de pile HORS PÉRIMÈTRE ; régime A/B déclaré.
+Structure et fonctionnement : mission de DÉSIGNATION et de BILAN — quota 0, aucune expérience relue (N_A ; 66 VALID non relues ni écartées). Objet désigné (proposition 312) : candidate v018 sous p002, éviction HYBRIDE fréquence+récence, critère principal = ÉROSION INTRA-VERSION comparée à v007 (−0.5000 / −0.5000) ; banc isolé de distance de pile HORS PÉRIMÈTRE ; régime A/B.
 Propriétés testées et résultats :
-- Bilan des acquis (I1) — LU SUR LES SOURCES VIVANTES ⇒ état REPRIS, non ré-établi ; prototype INCHANGÉ (v007 référence).
-- Érosion intra-version de v007 relue sur la source de vérité (lire_prototype) — ÉTABLIE : retention −0.5000 et retention_tache_suivie −0.5000 entre première et dernière étape sous p002 ⇒ critère principal de la 312 retenu sur pièce, pas sur souvenir.
-- Verdict de constructivité du segment écoulé (I1) — CONSTRUCTIF rendu explicitement : le banc 379 a produit un défaut d'instrument VÉRIFIÉ (R325–R330), soit un obstacle réel franchi, et la désignation vise un artefact du prototype (v018), pas un banc isolé.
-- Novelty-check de la QUESTION TESTÉE (I2) — CONDUIT ET SOURCÉ : famille « hybrid » fréquence+récence CATALOGUÉE (A Taxonomy of Cache Replacement Policies, arXiv:2112.06671 [URL_OK] ; PURL 10113803 [URL_NON_CONFIRMEE, timed out]) ⇒ l'expérience ne doit PAS re-démontrer « l'hybride bat LRU » ; mécanisme de cascade multi-échelles DOCUMENTÉ (Fusi, Drew & Abbott, Neuron 2005 [CLAIM_SUPPORTE]) ; règle de décroissance de type ACT-R récence × fréquence pondérée par l'âge [CLAIM_SUPPORTE].
-- Antériorité de la rétention d'une table bornée — ÉTABLIE (Ding & Zhong, TR741 [CLAIM_SUPPORTE] ; Byrne, arXiv:1804.01972 [CLAIM_SUPPORTE]) : la quantité canonique est une courbe en CAPACITÉ / distance de réutilisation, pas une fonction du nombre d'écritures ⇒ le volet « distance de pile » de la piste concurrente est écarté comme détail d'instrument.
-- Originalité du volet « lecture par 1-PPV » — BORNÉE : le cache à clés approximatives avec erreur contrôlée est déjà traité (Rossi et al., INFOCOM 2022 [CLAIM_SUPPORTE], deux URL) ⇒ non retenu comme objet.
-- Inférence « la 312 doit viser une version candidate v018 mesurée sur p002 avec l'érosion intra-version comme critère » — VÉRIFIÉE (arbitre et Critique), sur périmètre déclaré : lecture du protocole et des métriques de v007, aucune mesure nouvelle.
-- Inférence « la courbe rétention×distance sur la table isolée mesure une forme déjà prédite par la théorie » — RETIRÉE à la demande de son auteur, sans jugement de fond.
-- Deux inférences opérationnelles implicites (restriction de la question testée à « notre érosion » ; absence d'attestation de production d'une série par étape) — restées OUVERTES au gate (inference_validation HOLD) puis VALIDATED par l'arbitre ⇒ blocage de FORME, pas de fond.
-- Statut du livrable 311 — LIVRABLE_HOLD (seul composant bloquant : inference_validation) ; DRIFT_NONE ; MODEL_OK ×15 ; P1 SOUTENUE (9 décisions, dernière par la Critique) ; 51 appels modèles, 7 recherches web, 0,5927 USD ; aucun incident ; aucun agent invité ni retiré ; aucune expérience relue (quota 0).
-- Limite de la session 311 — le Model Guardian est déterministe et conservateur ; l'arbitre signale que la pièce renvoie le corps de la 312 au tour 4 sans le réécrire ⇒ la complétude matérielle de la proposition reste à confirmer au lancement.
+- Bilan des acquis (I1) — LU SUR LES SOURCES VIVANTES ⇒ état REPRIS ; prototype INCHANGÉ (v007 référence).
+- Érosion intra-version de v007 relue sur la source de vérité — ÉTABLIE : −0.5000 sur retention et retention_tache_suivie, 1re→dernière étape sous p002.
+- Verdict de constructivité du segment écoulé (I1) — CONSTRUCTIF : le banc 379 a produit un défaut d'instrument VÉRIFIÉ (R325–R330).
+- Novelty-check de la QUESTION TESTÉE (I2) — CONDUIT ET SOURCÉ : famille « hybrid » CATALOGUÉE (arXiv:2112.06671 [URL_OK] ; PURL 10113803 [URL_NON_CONFIRMEE]) ⇒ ne PAS re-démontrer « l'hybride bat LRU » ; cascade multi-échelles DOCUMENTÉE (Fusi, Drew & Abbott 2005 [CLAIM_SUPPORTE]) ; décroissance type ACT-R [CLAIM_SUPPORTE].
+- Antériorité de la rétention d'une table bornée — ÉTABLIE (Ding & Zhong TR741 ; Byrne arXiv:1804.01972 [CLAIM_SUPPORTE]) : courbe en CAPACITÉ / distance de réutilisation.
+- Originalité du volet « lecture par 1-PPV » — BORNÉE (Rossi et al., INFOCOM 2022 [CLAIM_SUPPORTE]).
+- Inférence « la 312 vise v018 avec l'érosion intra-version comme critère » — VÉRIFIÉE par l'arbitre.
+- Inférence « la courbe rétention×distance mesure une forme déjà prédite » — RETIRÉE à la demande de son auteur.
+- Deux inférences opérationnelles implicites — OUVERTES au gate puis VALIDATED par l'arbitre ⇒ blocage de FORME.
+- Statut du livrable 311 — LIVRABLE_HOLD (seul bloquant : inference_validation) ; DRIFT_NONE ; MODEL_OK ×15 ; P1 SOUTENUE (9 décisions) ; 51 appels, 7 recherches web, 0,5927 USD.
+- Limite de la session 311 — le Model Guardian est déterministe et conservateur ; la complétude matérielle de la 312 restait à confirmer au lancement (non lancée : fil clos en 314).
+
+## Chapitre 13 — banc T0 (phase 0 du programme) : proposition 315 (mission 314)
+Structure et fonctionnement : mission de DÉSIGNATION et de BILAN — quota 0, aucune expérience relue (N_A ; 66 VALID non relues ni écartées). Note d'opérateur (14/12/2026) : fil memoire-test CLOS (v007 archivée) ; la boucle reprend sur la PHASE 0 du PROGRAMME-RECHERCHE-20261214.md — CONSTRUIRE LE BANC T0 (budget 15–30 $, 2–3 jours). Objet proposé (proposition 315, P1 SOUTENUE) : petit Transformer décodeur style nanoGPT (licence MIT, ~0,3–1 M paramètres, contexte 64–128, CPU, torch CPU), entraîné de ZÉRO ; tâches synthétiques graduables (copie de séquences, Dyck/parenthèses équilibrées, arithmétique modulaire) ; protocole VERSIONNÉ (dimensions, pas, graines, métriques) ; baseline « ordre aléatoire » reproduite et publiée ; coût mesuré en tokens/exemples (pas en secondes) ; critère d'acceptation : même graine → mêmes courbes, et la baseline dépasse le hasard de façon nette sur au moins une tâche ; livrable banc-t0/ + rapport T0. Régime déclaré : A (développement).
+Propriétés testées et résultats :
+- Bilan des acquis (I1) — LU SUR LES SOURCES VIVANTES ⇒ état REPRIS ; prototype INCHANGÉ (v007 référence) ; fil memoire-test CLOS par décision d'opérateur.
+- Verdict de constructivité du segment écoulé (I1) — RENDU EXPLICITEMENT dans la pièce (CONSTRUCTIF pour le segment 311, dont le livrable 312 n'a pas été exécuté) ; la 315 est une CORRECTION DE CAP sur consigne d'opérateur.
+- Novelty-check sourcé (I2) — CONDUIT : nanoGPT (karpathy/nanoGPT, licence MIT) [URL_OK] ; model.py — GPTConfig par défaut block_size 1024, vocab_size 50304, n_layer 12, n_head 12, n_embd 768 (≈124 M paramètres) ⇒ les valeurs du programme (0,3–1 M, contexte 64–128) exigent un GPTConfig RÉDUIT EXPLICITE [URL_OK] ; PyTorch Reproducibility [CLAIM_SUPPORTE] ; torch.use_deterministic_algorithms [URL_OK].
+- Antériorité de la question testée — PARTIELLEMENT ÉTABLIE : « même graine → mêmes courbes » n'est promettable que dans la portée réelle de torch.use_deterministic_algorithms (sources de non-déterminisme multiples, limite entre versions/plateformes) ⇒ critère d'acceptation écrit sans sur-promesse [CLAIM_SUPPORTE].
+- Tâche Dyck — NON TESTÉE ; statut laissé EXPLICITEMENT OUVERT dans la pièce (à matérialiser dans le protocole).
+- Nombre de graines tenable dans le budget — EXPLICITEMENT OUVERT ; ne pas lire comme un acquis.
+- Lecture de nanoGPT (model.py : licence, dépendances, config, GPTConfig) — NON FAITE : obligatoire avant toute expérience (invariant d'étude préalable), reste à faire au lancement.
+- Baseline « ordre aléatoire » — NON TESTÉE : à reproduire et publier ; coût en tokens/exemples, pas en secondes.
+- Statut du livrable 314 — LIVRABLE_REJECTED ; P1 SOUTENUE (Concepteur) ; bloquants : drift DRIFT_MAJOR et active_question_alignment MISALIGNED (la pièce ne traite pas la question active : le mécanisme de désignation par novelty-check sourcé) ; tous autres gates PASS ; MODEL_OK ×24 ; 52 appels, 8 recherches web, 0,5318 USD ; aucun incident ; aucune inférence déclarée ; quota 0, aucune expérience relue.
+- Limite de la session 314 — le Model Guardian est déterministe et conservateur ; l'arbitre note que la pièce est cohérente en interne mais que c'est la complétude du modèle 315 qui est contrôlée, non le mécanisme de désignation visé par la question active.

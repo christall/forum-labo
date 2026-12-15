@@ -12,14 +12,6 @@
 - Décrue intra-version de rétention sous p002 : instrumentaire (matrice R) vs réelle — Le runner publie un delta intra-version de rétention −0.5 (v007, première→dernière étape). Deux lectures concurrentes : (a) le runner n'évalue pas rétrospectivement à chaque étape (pas de matrice R[i,
 - Rétention d'une table bornée : courbe en DISTANCE DE PILE (clés distinctes interposées), pas en nombre d'écritures — Les missions 304 et 308 ont échoué trois fois (371-373, 375-377) à produire un signal de rétention parce que l'axe manipulé (nombre d'écritures N, densité bruit_cle) n'est pas l'axe de la littérature
 
-## CORRECTIONS FACTUELLES
-- DOI A-Lab : 10.1038/s41586-025-09992-y n'est pas un mauvais ID — c'est l'Author Correction (Nature 650(8100), E1, 19/01/2026) elle-même (Critique t5, fil 142).
-- `lire_resultats` fonctionne sur 343 (224 lignes, fenêtre 60/224) : l'échec déclaré par la Critique au t2 dépendait du filtre `valeurs_a=`. Un outil qui échoue sur un filtre n'est pas une preuve d'absence (R267). Retour acté par la Critique elle-même au t3 (Documentaliste t3, Concepteur t3, Critique t3).
-- Session 323 (t7) — « La signature de `repondre` reste non établie » était FAUX : la preuve était au registre (code exécuté de 357). Les tours 5-8 l'ont répété à tort jusqu'au t8.
-- Session 298 (t6→t7) — La hiérarchisation « bug de clé (b) plus vraisemblable que non-convergence (a) » pour expliquer le zéro de v017 était FAUSSE : v011 porte déjà quatre deltas à −1.0000 exact sans cause établie. Retirée par la Critique (t7 §1) et le Concepteur (t7 §1), confirmée au t8.
-- Session 298 (t8) — La conclusion « la borne exacte CLASSE v017 comme absence d'écriture atteignable » (tirée de v016 par Documentaliste et Concepteur) est une SURINTERPRÉTATION : v016 est une éviction (mission 294), v017 une écriture par perte (mission 298) — conclusion croisée entre bras interdite par I8 (Critique t8 §1). Formulation défendable : « le zéro exact n'est pas une signature imposée par le runner ; sa cause reste inconnue pour v017 ».
-[…suite tronquée au budget de contexte…]
-
 ## PISTES ÉCARTÉES
 - Fil collapse / dose appariée (missions 114→118) (raison : Anti-entonnoir I2 : cinq missions consécutives P1 NON_CONCLUANTE (114→118), et 272 (EXPERIMENT_VALID, dev-20261203-010850-845103, relu par graine) ne montre qu')
 - Fil audit contrat↔metrics.json (missions 130-137) — déclaré clos (raison : Quatre missions consécutives d'audit d'écart nom-déclaré↔nom-écrit (284, 286, 287, 289 VALID ; 285, 288 INVALID sur R160/R167). Novelty-check du jour : la détec)

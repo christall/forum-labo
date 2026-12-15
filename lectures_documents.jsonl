@@ -1,0 +1,7 @@
+{"date": "2026-12-14T15:57:12+00:00", "tour": 1, "agent": "Documentaliste", "url": "https://arxiv.org/abs/2612.04319", "longueur_texte": 5244, "max_caracteres": 6000, "simulation": false}
+{"date": "2026-12-14T15:57:15+00:00", "tour": 1, "agent": "Documentaliste", "url": "https://arxiv.org/abs/2506.11300", "longueur_texte": 4962, "max_caracteres": 5000, "simulation": false}
+{"date": "2026-12-14T15:57:44+00:00", "tour": 2, "agent": "Documentaliste", "url": "https://arxiv.org/abs/2612.04319", "longueur_texte": 5244, "max_caracteres": 12000, "simulation": false}
+{"date": "2026-12-14T15:57:47+00:00", "tour": 2, "agent": "Documentaliste", "url": "https://raw.githubusercontent.com/karpathy/nanoGPT/master/model.py", "longueur_texte": 14188, "max_caracteres": 9000, "simulation": false}
+{"date": "2026-12-14T15:57:47+00:00", "tour": 2, "agent": "Documentaliste", "url": "https://raw.githubusercontent.com/karpathy/nanoGPT/master/LICENSE", "longueur_texte": 1071, "max_caracteres": 2000, "simulation": false}
+{"date": "2026-12-14T16:20:28+00:00", "tour": 1, "agent": "Documentaliste", "url": "https://aclanthology.org/2026.babylm-main.27.pdf", "longueur_texte": 58861, "max_caracteres": 6000, "simulation": false}
+{"date": "2026-12-14T16:20:38+00:00", "tour": 1, "agent": "Documentaliste", "url": "https://aclanthology.org/2026.eacl-long.271.pdf", "longueur_texte": 65598, "max_caracteres": 5000, "simulation": false}

@@ -1363,6 +1363,18 @@ OUTILS_EXPERIMENTAUX = [
             "cible": {"type": "string", "description": "Pour fusionner : identifiant de la fiche qui absorbe celle-ci."},
             "remplacee_par": {"type": "string", "description": "Pour deprecier : identifiant de la fiche qui remplace celle-ci (optionnel)."},
         }, "required": ["fiche", "action", "justification"]}}},
+    {"type": "function", "function": {
+        "name": "lire_document",
+        "description": ("Lit le TEXTE d'une URL (lecture seule) : récupère la page HTML ou le "
+                        "PDF d'une source en ACCÈS LIBRE (arXiv, HAL, cours publiés, revues "
+                        "ouvertes) et renvoie son texte extrait, tronqué. Sert à la lecture "
+                        "réelle des sources (profondeur integral/verifie) — chercher_web ne "
+                        "rend que des extraits. Ne collecte rien, n'installe rien. Ne pas "
+                        "utiliser sur un accès restreint."),
+        "parameters": {"type": "object", "properties": {
+            "url": {"type": "string", "description": "URL http(s) du document (page HTML ou PDF)."},
+            "max_caracteres": {"type": "integer", "description": "Longueur maximale du texte renvoyé (défaut 6000, max 20000)."},
+        }, "required": ["url"]}}},
 ]
 
 # ------------------------------------------------------------ appels aux modèles
@@ -1695,6 +1707,108 @@ def outil_chercher_web(arguments, etat, agent, tour):
     for i, r in enumerate(resultats, 1):
         lignes.append(f"{i}. {r['titre']}\n   URL : {r['url']}\n   {r['extrait']}")
     return "\n".join(lignes)
+
+
+def _texte_depuis_html(html):
+    """Extrait le texte visible d'une page HTML (stdlib seulement) : retire
+    script/style, insère des sauts de ligne aux frontières de blocs."""
+    from html.parser import HTMLParser
+    blocs = {"p", "br", "div", "li", "tr", "h1", "h2", "h3", "h4", "h5",
+             "h6", "section", "article", "blockquote", "pre", "table"}
+
+    class _Extracteur(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.morceaux = []
+            self.ignorer = 0
+
+        def handle_starttag(self, tag, attrs):
+            if tag in ("script", "style", "noscript"):
+                self.ignorer += 1
+            elif tag in blocs:
+                self.morceaux.append("\n")
+
+        def handle_endtag(self, tag):
+            if tag in ("script", "style", "noscript") and self.ignorer:
+                self.ignorer -= 1
+            elif tag in blocs:
+                self.morceaux.append("\n")
+
+        def handle_data(self, data):
+            if not self.ignorer:
+                self.morceaux.append(data)
+
+    extracteur = _Extracteur()
+    try:
+        extracteur.feed(html)
+    except Exception:
+        pass
+    return "".join(extracteur.morceaux)
+
+
+def outil_lire_document(arguments, etat, agent, tour):
+    """Outil lire_document — récupère le TEXTE d'une URL (HTML ou PDF, accès
+    libre), lecture seule. Donne aux agents le corps des sources que
+    chercher_web ne rend qu'en snippets (14/12/2026)."""
+    url = str(arguments.get("url") or "").strip()
+    if not url.startswith(("http://", "https://")):
+        return f"ERREUR : URL invalide (« {url} ») — une URL http(s) est attendue."
+    try:
+        maxc = int(arguments.get("max_caracteres") or 6000)
+    except (TypeError, ValueError):
+        maxc = 6000
+    maxc = max(500, min(maxc, 20000))
+    cle = (agent["nom"], tour)
+    deja = etat.setdefault("lectures_par_agent_tour", {}).get(cle, 0)
+    reglages = etat["config"].get("lecture_document") or {}
+    limite = reglages.get("max_lectures_par_agent_tour", 4)
+    if deja >= limite:
+        return (f"Limite atteinte : {limite} lectures de document max par agent "
+                f"et par tour (contexte préservé).")
+    if etat["simulation"]:
+        texte = "Texte simulé (mode simulation)."
+        entete = "simulation"
+    else:
+        try:
+            reponse = httpx.get(
+                url, follow_redirects=True, timeout=40,
+                headers={"User-Agent": "forum-multi-agents/1.0 (lecture documentaire)"})
+        except Exception as e:
+            return f"ERREUR de lecture du document : {e}"
+        if reponse.status_code >= 400:
+            return (f"ERREUR de lecture : HTTP {reponse.status_code} sur {url} "
+                    "(accès restreint ou inexistant ?).")
+        type_contenu = (reponse.headers.get("content-type") or "").lower()
+        if "pdf" in type_contenu or url.lower().split("?")[0].endswith(".pdf"):
+            try:
+                import io
+                import pypdf
+            except ImportError:
+                return ("ERREUR : lecture PDF indisponible sur ce serveur — "
+                        "utiliser la version HTML (arXiv : ar5iv.labs.arxiv.org/html/...).")
+            try:
+                lecteur = pypdf.PdfReader(io.BytesIO(reponse.content))
+                texte = "\n".join((p.extract_text() or "")
+                                  for p in lecteur.pages[:60])
+                entete = f"PDF, {len(lecteur.pages)} page(s)"
+            except Exception as e:
+                return f"ERREUR : PDF illisible ({e})."
+        else:
+            texte = _texte_depuis_html(reponse.text)
+            entete = f"HTML, HTTP {reponse.status_code}"
+    texte = re.sub(r"[ \t]+", " ", texte)
+    texte = re.sub(r"\n\s*\n+", "\n\n", texte).strip()
+    ajouter_ligne_jsonl(DOSSIER / etat["config"]["logs"].get(
+        "lectures_documents", "lectures_documents.jsonl"), {
+            "date": maintenant(), "tour": tour, "agent": agent["nom"],
+            "url": url, "longueur_texte": len(texte), "max_caracteres": maxc,
+            "simulation": etat["simulation"]})
+    etat["lectures_par_agent_tour"][cle] = deja + 1
+    if not texte:
+        return "Document vide (aucun texte exploitable)."
+    tronque = " (tronqué)" if len(texte) > maxc else ""
+    return (f"Texte de {url} — {entete}, {len(texte)} caractères{tronque} :\n\n"
+            + texte[:maxc])
 
 
 MOTS_VIDES = {
@@ -5459,6 +5573,8 @@ def executer_outil(nom, arguments, etat, agent, tour):
         return outil_resoudre_inference(arguments, etat, agent, tour)
     if nom == "chercher_web":
         return outil_chercher_web(arguments, etat, agent, tour)
+    if nom == "lire_document":
+        return outil_lire_document(arguments, etat, agent, tour)
     if nom == "inviter_agent":
         return outil_inviter_agent(arguments, etat, agent, tour)
     if nom == "proposer_ressource":
