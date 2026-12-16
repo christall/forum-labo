@@ -1,0 +1,51 @@
+# Porte 1 — Audit de la mission 327 (Q4, transfert A→B)
+
+## Ce qui est solide
+- **Le budget de 20 $ convient.** Le modèle a ~0,4 M paramètres et chaque exécution dure 120 s au plus. Il faut compter 2 paires × 3 graines × 2 bras, plus les exécutions A, soit environ 20 exécutions. Ce volume tient largement dans le plafond, avec de la marge pour relancer.
+- **L'architecture du design est bonne.** Les bras sont appariés par graine, avec une init identique entre les bras. Le cycle sauvegarde → redémarrage du processus → apprentissage de B respecte la lettre d'AMBITION §7. La métrique principale (tokens effectifs pour atteindre le seuil) est bien choisie. Un négatif propre est accepté comme résultat valide.
+- **Le banc T0 est reproductible bit à bit** et le témoin gelé est OK. C'est la bonne base.
+
+## Ce qui empêche l'approbation en l'état
+Les critères « écrits avant exécution » ne le sont pas encore. Il manque le seuil, les tâches et la règle de dispersion. Une porte d'audit ne peut pas valider des critères qui restent à choisir.
+
+1. **Le seuil n'a pas de valeur.** Avec des plafonds de 0,74 à 0,84 à 1500 pas, un seuil mal placé produit soit des bras « depuis-zéro » qui n'atteignent jamais le seuil, soit une saturation dès les premiers pas. Dans les deux cas, la mesure ne distingue rien. Ce qu'il faut corriger :
+   - fixer une valeur numérique par paire ;
+   - la choisir pour que le bras depuis-zéro l'atteigne entre 30 % et 70 % du budget B, à partir des courbes de l'exp. 384 déjà disponibles, sans nouvelle dépense ;
+   - fixer le pas d'évaluation (la résolution en tokens) et la taille du jeu de test retenu ;
+   - définir le traitement d'un bras qui n'atteint pas le seuil (cas censuré) : il compte pour le budget total, et il est signalé.
+
+2. **Les tâches B proposées ne sont pas inédites.** Passer de 8 à 16 paires de parenthèses, ou de la profondeur 2 à 4, garde la même grammaire. Sur ce banc, les missions 325 et 326 ont même montré que ces axes changent à peine la difficulté (0,837 contre 0,808). Un « positif » mesurerait alors surtout de l'entraînement prolongé sur la même distribution, pas un transfert vers un environnement inédit au sens de §7. Ce qu'il faut corriger :
+   - garder au plus une paire « proche » de ce type, comme référence ;
+   - ajouter au moins une paire dont la tâche B est réellement différente, sur le même vocabulaire et le même code (par exemple : Dyck → copie ou inversion de séquence, Dyck → parité ou comptage, ou Dyck à 1 type de parenthèses → 2 types avec étiquetage différent) ;
+   - le verdict POSITIF exige ≥ 2 paires, dont au moins une paire non triviale.
+
+3. **Il n'y a pas de mesure à zéro pas sur B.** Il faut mesurer la précision du modèle « après-A » sur B avant tout apprentissage. Si elle dépasse déjà le seuil, la paire est déclarée non informative, et non positive.
+
+4. **Il n'y a pas de témoin de « démarrage à chaud générique ».** Sans lui, on ne distingue pas un vrai transfert d'un simple effet d'optimisation (calibrage des normes, sortie de la phase initiale). Correction recommandée : un bras « après-A′ », où A′ est une tâche sans structure (tokens aléatoires ou séquences mélangées), avec le même budget que A. Ce bras coûte peu et rentre dans les 20 $.
+
+5. **Le protocole de redémarrage n'est pas spécifié.** Il faut déclarer :
+   - si l'état de l'optimiseur est sauvegardé et rechargé (Adam) ou remis à zéro ;
+   - si le calendrier de taux d'apprentissage et le warmup repartent à zéro sur B, de la même façon dans les deux bras ;
+   - une vérification d'intégrité : le hash des poids nommés après rechargement doit être identique au hash avant sauvegarde. Sans elle, le redémarrage n'est pas prouvé.
+
+6. **« Au-delà de la dispersion » n'est pas défini.** Avec 3 graines, il faut une règle écrite. Proposition :
+   - pour chaque paire, le ratio tokens→seuil (après-A / depuis-zéro) est inférieur à 1 pour les 3 graines ;
+   - la différence moyenne appariée dépasse 2 écarts-types des différences ;
+   - l'effet doit aussi être supérieur à celui du bras A′, si ce bras est retenu.
+
+   La règle doit être publiée avec les valeurs par graine.
+
+## Ce qu'il faut pour repasser la porte
+Une mission 327 révisée qui fixe par écrit :
+- les paires (A, B), dont au moins une hors grammaire ;
+- les seuils numériques et la façon dont ils ont été tirés de l'exp. 384 ;
+- le pas d'évaluation ;
+- les règles de censure et de mesure à zéro pas ;
+- le protocole optimiseur / calendrier de taux / hash de rechargement ;
+- la règle statistique ;
+- le bras témoin A′.
+
+Le budget reste à 20 $, sans changement. La révision ne demande que de l'écriture, aucune dépense.
+
+VERDICT: REFUSE
+RAISON: Le budget (20 $) et l'architecture (bras appariés par graine, sauvegarde/redémarrage, tokens→seuil) sont adéquats, mais les critères ne sont pas écrits avant exécution : pas de seuil numérique, tâches B non inédites (même grammaire Dyck, sans difficulté différenciée selon 325/326), pas de mesure à zéro pas sur B, pas de témoin de démarrage à chaud générique, protocole optimiseur/hash de redémarrage non spécifié, et « au-delà de la dispersion » non défini. Il faut réviser la mission 327 sur ces six points puis la resoumettre au même budget.

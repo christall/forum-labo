@@ -718,6 +718,16 @@ def verifier_lancabilite_plan(code, plan, fournis_automatiques=()):
     return (not raisons), raisons, False
 
 
+def _nom_racine_subscript(noeud):
+    """Nom racine d'une cible en indice (blocs[i][cle] -> 'blocs').
+    15/12/2026 (mission 325, exp 385) : le compteur ne voyait que
+    `d[k] -= ...` (valeur = Name) et manquait les sous-indices IMBRIQUÉS
+    `blocs[i][cle] -= ...` -> faux BLOQUE apprentissage_reel sur 'blocs'."""
+    while isinstance(noeud, ast.Subscript):
+        noeud = noeud.value
+    return noeud.id if isinstance(noeud, ast.Name) else None
+
+
 def _analyse_ast_experience(code):
     """Statique (jamais exécuté) : ce que le code fait réellement aux noms —
     écritures par nom (assignation directe, écriture d'indice, +=), attributs
@@ -741,15 +751,17 @@ def _analyse_ast_experience(code):
                     if isinstance(sous, ast.Name) and isinstance(sous.ctx, ast.Store):
                         assignations[sous.id] += 1
                     elif (isinstance(sous, ast.Subscript)
-                          and isinstance(sous.ctx, ast.Store)
-                          and isinstance(sous.value, ast.Name)):
-                        ecritures_indice[sous.value.id] += 1
+                          and isinstance(sous.ctx, ast.Store)):
+                        racine = _nom_racine_subscript(sous.value)
+                        if racine:
+                            ecritures_indice[racine] += 1
         elif isinstance(noeud, ast.AugAssign):
             if isinstance(noeud.target, ast.Name):
                 aug[noeud.target.id] += 1
-            elif (isinstance(noeud.target, ast.Subscript)
-                  and isinstance(noeud.target.value, ast.Name)):
-                ecritures_indice[noeud.target.value.id] += 1
+            elif isinstance(noeud.target, ast.Subscript):
+                racine = _nom_racine_subscript(noeud.target.value)
+                if racine:
+                    ecritures_indice[racine] += 1
         elif (isinstance(noeud, ast.Attribute)
               and isinstance(noeud.value, ast.Name)
               and noeud.value.id == "args"

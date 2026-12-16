@@ -1316,6 +1316,8 @@ OUTILS_EXPERIMENTAUX = [
         "parameters": {"type": "object", "properties": {
             "requete": {"type": "string", "description": "Mots-clés (ex. « motivation intrinsèque », « consolidation »). Omettre pour lister les fiches."},
             "fiche": {"type": "string", "description": "Identifiant d'une fiche (ex. « f1723...-ab12cd ») pour la lire en entier."},
+            "filtre": {"type": "string", "enum": ["sans_confiance", "sans_type", "toutes"], "description": "Optionnel (sans requete ni fiche) : liste compacte des fiches concernées — sans_confiance = pas de champ confiance ; sans_type = pas de champ type ; toutes = toutes. Paginé 60 par page (page=)."},
+            "page": {"type": "integer", "description": "Pour filtre : numéro de page (défaut 0)."},
         }, "required": []}}},
     {"type": "function", "function": {
         "name": "soumettre_fiche",
@@ -1357,9 +1359,9 @@ OUTILS_EXPERIMENTAUX = [
             "fiche": {"type": "string", "description": "Identifiant de la fiche à réviser."},
             "action": {"type": "string", "enum": ["modifier", "deprecier", "rehabiliter", "fusionner", "confiance"]},
             "justification": {"type": "string", "description": "Pourquoi cette révision (consignée, ≥10 caractères)."},
-            "champs": {"type": "object", "description": "Pour modifier : champs à corriger (titre, concept, fonctionnement, conditions, limites, relations, interet_ambition, domaines)."},
-            "sources_ajoutees": {"type": "array", "items": {"type": "object"}, "description": "Pour modifier : sources à ajouter (mêmes règles que soumettre_fiche)."},
-            "niveau": {"type": "string", "enum": ["etabli", "rapporte", "hypothese", "speculation"], "description": "Pour confiance."},
+            "champs": {"type": "object", "description": "Pour modifier : champs à corriger (titre, concept, fonctionnement, conditions, limites, relations, interet_ambition, domaines, type — type ∈ cartographie | synthese_domaine | synthese_comparative | fiche_concept | developpement_mathematique | description_algorithmique | resultats | reference | implementation)."},
+            "sources_ajoutees": {"type": "array", "items": {"type": "object"}, "description": "Pour modifier : sources à ajouter, avec profondeur (mêmes règles que soumettre_fiche, y compris le champ profondeur). Une source dont l'URL est déjà citée par la fiche REMPLACE l'ancienne entrée (jamais de doublon) : rappeler avec la profondeur la plus avancée obtenue, pas besoin de répéter l'ancienne entrée partielle."},
+            "niveau": {"type": "string", "enum": ["etabli", "rapporte", "discute", "hypothese", "interpretation_agent", "speculation"], "description": "Pour confiance."},
             "cible": {"type": "string", "description": "Pour fusionner : identifiant de la fiche qui absorbe celle-ci."},
             "remplacee_par": {"type": "string", "description": "Pour deprecier : identifiant de la fiche qui remplace celle-ci (optionnel)."},
         }, "required": ["fiche", "action", "justification"]}}},
@@ -1367,13 +1369,17 @@ OUTILS_EXPERIMENTAUX = [
         "name": "lire_document",
         "description": ("Lit le TEXTE d'une URL (lecture seule) : récupère la page HTML ou le "
                         "PDF d'une source en ACCÈS LIBRE (arXiv, HAL, cours publiés, revues "
-                        "ouvertes) et renvoie son texte extrait, tronqué. Sert à la lecture "
-                        "réelle des sources (profondeur integral/verifie) — chercher_web ne "
-                        "rend que des extraits. Ne collecte rien, n'installe rien. Ne pas "
-                        "utiliser sur un accès restreint."),
+                        "ouvertes) et renvoie son texte extrait, tronqué à 20000 caractères par "
+                        "appel. Sert à la lecture réelle des sources (profondeur integral/"
+                        "verifie) — chercher_web ne rend que des extraits. Pour un document plus "
+                        "long que la fenêtre renvoyée, rappeler avec offset=<valeur indiquée dans "
+                        "la réponse précédente> pour lire la suite — la réponse dit explicitement "
+                        "s'il reste du texte et quel offset utiliser. Ne collecte rien, n'installe "
+                        "rien. Ne pas utiliser sur un accès restreint."),
         "parameters": {"type": "object", "properties": {
             "url": {"type": "string", "description": "URL http(s) du document (page HTML ou PDF)."},
             "max_caracteres": {"type": "integer", "description": "Longueur maximale du texte renvoyé (défaut 6000, max 20000)."},
+            "offset": {"type": "integer", "description": "Position de départ (en caractères) dans le texte extrait — pour lire la suite d'un document déjà commencé (défaut 0)."},
         }, "required": ["url"]}}},
 ]
 
@@ -1758,6 +1764,11 @@ def outil_lire_document(arguments, etat, agent, tour):
     except (TypeError, ValueError):
         maxc = 6000
     maxc = max(500, min(maxc, 20000))
+    try:
+        offset = int(arguments.get("offset") or 0)
+    except (TypeError, ValueError):
+        offset = 0
+    offset = max(0, offset)
     cle = (agent["nom"], tour)
     deja = etat.setdefault("lectures_par_agent_tour", {}).get(cle, 0)
     reglages = etat["config"].get("lecture_document") or {}
@@ -1802,13 +1813,23 @@ def outil_lire_document(arguments, etat, agent, tour):
         "lectures_documents", "lectures_documents.jsonl"), {
             "date": maintenant(), "tour": tour, "agent": agent["nom"],
             "url": url, "longueur_texte": len(texte), "max_caracteres": maxc,
-            "simulation": etat["simulation"]})
+            "offset": offset, "simulation": etat["simulation"]})
     etat["lectures_par_agent_tour"][cle] = deja + 1
     if not texte:
         return "Document vide (aucun texte exploitable)."
-    tronque = " (tronqué)" if len(texte) > maxc else ""
-    return (f"Texte de {url} — {entete}, {len(texte)} caractères{tronque} :\n\n"
-            + texte[:maxc])
+    if offset >= len(texte):
+        return (f"Texte de {url} — {entete}, {len(texte)} caractère(s) au total : "
+                f"offset {offset} est au-delà de la fin du document, rien à lire ici.")
+    fenetre = texte[offset:offset + maxc]
+    fin_fenetre = offset + len(fenetre)
+    reste = len(texte) - fin_fenetre
+    if reste > 0:
+        suite = (f" — il reste {reste} caractère(s) : rappeler avec "
+                 f"offset={fin_fenetre} pour lire la suite")
+    else:
+        suite = " — fin du document atteinte"
+    return (f"Texte de {url} — {entete}, {len(texte)} caractères au total, "
+            f"fenêtre [{offset}:{fin_fenetre}]{suite} :\n\n" + fenetre)
 
 
 MOTS_VIDES = {
@@ -3616,6 +3637,16 @@ def outil_soumettre_developpement(arguments, etat, agent, tour):
             sonde = None
         if not sonde or not sonde.get("succes"):
             detail = ((sonde or {}).get("stderr") or "").strip()[-400:]
+            if not detail:
+                # 15/12/2026 (mission 321) : sur un TIMEOUT du bac à sable,
+                # le backend renvoie stderr="" et raisons_echec=
+                # ["timeout dépassé (120s)"] — n'afficher que stderr donnait
+                # « échec sans message » et cachait que le code avait juste
+                # dépassé la limite de temps (les agents de 321 ont arrêté
+                # de resoumettre sans savoir pourquoi).
+                raisons = (sonde or {}).get("raisons_echec") or []
+                detail = " ; ".join(
+                    str(r).strip() for r in raisons if str(r).strip())[-400:]
             return (f"[SONDE ÉCHOUÉE — L'INTERFACE DU CODE NE FONCTIONNE PAS À "
                     f"L'EXÉCUTION] {detail or 'échec sans message'} — corrigez le "
                     f"code avant de soumettre ; AUCUNE exécution du plan n'a été "
@@ -5128,6 +5159,51 @@ def outil_consulter_patrimoine(arguments, etat, agent, tour):
         return ("[PATRIMOINE] Aucune fiche dans le patrimoine partagé "
                 f"({_chemin_patrimoine()}). Le thème Formation n'a pas encore "
                 "capitalisé de connaissance.")
+    filtre = str(arguments.get("filtre") or "").strip()
+    if filtre in ("sans_confiance", "sans_type", "toutes") and not fiche_id:
+        try:
+            page = int(arguments.get("page") or 0)
+        except (TypeError, ValueError):
+            page = 0
+        page = max(0, page)
+        par_page = 40
+        cibles = []
+        for e in index:
+            chemin = _chemin_patrimoine() / "fiches" / str(e.get("fichier", ""))
+            try:
+                full = json.loads(chemin.read_text(encoding="utf-8"))
+            except Exception:  # noqa: BLE001
+                continue
+            et = full.get("type")
+            cf = full.get("confiance")
+            if filtre == "sans_confiance" and cf:
+                continue
+            if filtre == "sans_type" and et:
+                continue
+            srcs = full.get("sources") or []
+            prof = collections.Counter(s.get("profondeur") or "-" for s in srcs)
+            profil = "src=%d[int=%d,part=%d,autre=%d]" % (
+                len(srcs), prof.get("integral", 0), prof.get("lecture_partielle", 0),
+                len(srcs) - prof.get("integral", 0) - prof.get("lecture_partielle", 0))
+            extrait = re.sub(r"\s+", " ", str(full.get("concept") or ""))[:180]
+            cibles.append((e.get("id"), str(e.get("titre") or "")[:90],
+                           et or "-", cf or "-", profil, extrait))
+        total = len(cibles)
+        debut = page * par_page
+        lignes = ["[PATRIMOINE] filtre " + filtre + " : " + str(total)
+                  + " fiche(s) — page " + str(page) + " ("
+                  + str(debut) + ".." + str(min(debut + par_page, total)) + ")"]
+        for i, titre, et, cf, profil, extrait in cibles[debut:debut + par_page]:
+            lignes.append("- " + str(i) + " | " + titre + " | type=" + str(et)
+                          + " | confiance=" + str(cf) + " | " + profil
+                          + " | " + extrait)
+        if debut + par_page < total:
+            lignes.append("... page suivante : filtre=" + filtre
+                          + " page=" + str(page + 1))
+        lignes.append("Étiqueter : reviser_fiche(fiche=<id>, action=\"confiance\", "
+                      "niveau=..., justification=...) ou action=\"modifier\", "
+                      "champs={\"type\": ...}.")
+        return "\n".join(lignes)
     if fiche_id:
         entree = next((e for e in index if str(e.get("id")) == fiche_id), None)
         if entree is None:
@@ -5462,6 +5538,22 @@ def outil_reviser_fiche(arguments, etat, agent, tour):
                 domaines = [domaines]
             entree["domaines"] = [str(d).strip() for d in domaines if str(d).strip()]
             modifications.append("domaines")
+        if "type" in champs and str(champs["type"] or "").strip():
+            # 15/12/2026 : le type de fiche n'était modifiable ni à la création
+            # seulement — les fiches anciennes sans champ type restaient sans
+            # étiquette ; accepté par 'modifier' comme les autres champs.
+            type_v = str(champs["type"]).strip()
+            TYPES_FICHES_R = ("cartographie", "synthese_domaine",
+                              "synthese_comparative", "fiche_concept",
+                              "developpement_mathematique",
+                              "description_algorithmique", "resultats",
+                              "reference", "implementation")
+            if type_v not in TYPES_FICHES_R:
+                return ("[RÉVISION REFUSÉE] type inconnu : " + type_v
+                        + " — " + ", ".join(TYPES_FICHES_R))
+            fiche["type"] = type_v
+            entree["type"] = type_v
+            modifications.append("type corrigé")
         sources_ajoutees = arguments.get("sources_ajoutees") or []
         if sources_ajoutees:
             valides = []
@@ -5475,10 +5567,25 @@ def outil_reviser_fiche(arguments, etat, agent, tour):
                     continue
                 if etat_s not in ("SOURCE_LUE", "CLAIM_SUPPORTE", "URL_OK", "DEPRECIEE"):
                     etat_s = "URL_OK"
-                valides.append({"url": url, "etat": etat_s, "note": note[:300]})
+                source_ajoutee = {"url": url, "etat": etat_s, "note": note[:300]}
+                profondeur = str(s.get("profondeur") or "").strip()
+                if profondeur in ("identifie", "resume", "lecture_partielle",
+                                  "integral", "verifie"):
+                    source_ajoutee["profondeur"] = profondeur
+                valides.append(source_ajoutee)
             if not valides:
                 return "[RÉVISION REFUSÉE] sources_ajoutees sans URL http(s) valide."
-            fiche["sources"] = list(fiche.get("sources") or []) + valides
+            # 15/12/2026 (demande Christophe : « garder la science, pas
+            # l'histoire ») : une source déjà citée pour cette URL est
+            # REMPLACÉE par la nouvelle entrée, jamais dupliquée — sinon une
+            # lecture partielle ancienne reste visible à côté de la lecture
+            # intégrale qui l'a complétée, pour toujours. L'historique de la
+            # révision (append-only, ci-dessous) garde la trace si besoin.
+            par_url = {str(s0.get("url") or ""): s0
+                       for s0 in (fiche.get("sources") or [])}
+            for nv in valides:
+                par_url[nv["url"]] = nv
+            fiche["sources"] = list(par_url.values())
             entree["sources"] = fiche["sources"]
             modifications.append(str(len(valides)) + " source(s) ajoutée(s)")
         if not modifications:

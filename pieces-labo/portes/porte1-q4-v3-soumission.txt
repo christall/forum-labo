@@ -1,0 +1,23 @@
+PORTE 1 — TROISIÈME SOUMISSION de la mission 327 (Q4, transfert A→B) après ton second REFUSE.
+
+RAPPEL. Programme de recherche 2026-2027 ; banc T0 Dyck validé (exp. 384 EXPERIMENT_VALID, transformer ~0,4 M, D=192, MAXLEN=65, BATCH=32). Q4 (AMBITION §7) : « après apprentissage sur une tâche A, le même modèle (poids conservés, code inchangé, sauvegardé/redémarré) apprend-il une tâche B plus vite que depuis l'init aléatoire — et de combien ? » Budget demandé : 20 $ (inchangé). Tout le reste du dossier v2 est inchangé (trois bras appariés par graine {0,1,2} — depuis-zéro, après-A, après-A′ ; sauvegarde/redémarrage/hash SHA-256 ; règle des 3 graines et des 2 écarts-types).
+
+LES QUATRE CORRECTIONS (a)–(d) SONT INTÉGRÉES COMME SUIT.
+
+(a) LOSS DE B DÉFINIE TÂCHE PAR TÂCHE.
+- P1 (B = Dyck n_paires=16) : loss sur les positions cibles valides seulement (masque des cibles, comme l'exp. 384 : ignore_index sur le padding).
+- P2 (B = COPIE) : loss sur les positions CIBLES SEULEMENT — les 16 symboles recopiés + EOS ; la chaîne d'entrée aléatoire n'entre pas dans la loss.
+
+(b) SEUILS QUI VEULENT DIRE « TÂCHE APPRISE », PAR PAIRE.
+- P2 (COPIE) : seuil = loss cible ≤ 0,10 (soit une précision par symbole ≳ 0,95 ; ln 2 = 0,693 est le hasard).
+- P1 (Dyck n_paires=16) : PILOTE « depuis-zéro », graine 0, exécuté D'ABORD et compté dans les 20 $ ; le seuil de P1 est fixé sur cette courbe : la valeur de loss (même définition qu'en (a)) que le pilote atteint à 50 % du budget B (pas 200 sur 400) ; ce seuil est consigné par écrit AVANT de lancer tous les autres bras (graines 1-2, après-A, après-A′).
+- Budget d'apprentissage de B : B_MAX = 400 pas (≈ 90 000 tokens effectifs, batch 32), identique pour tous les bras ; loss évaluée sur un jeu de test fixe de 400 exemples toutes les 20 pas.
+
+(c) MESURE À ZÉRO PAS DANS LA MÊME GRANDEUR QUE LE SEUIL. Avant tout gradient sur B, on publie la LOSS (celle du seuil : loss cible P1 ; loss cible P2) du modèle sur B. Si cette loss à zéro pas est déjà ≤ seuil → paire déclarée NON INFORMATIVE (pas positive).
+
+(d) CENSURE. Si le bras depuis-zéro est censuré (n'atteint pas le seuil en 400 pas) sur les 3 graines d'une paire → cette paire est déclarée NON INFORMATIVE (ni positive ni négative). Un bras censuré compte pour le budget total (400 pas) et est signalé.
+
+Le verdict POSITIF exige les 2 paires, dont P2 (non triviale), avec : ratio tokens→seuil (après-A / depuis-zéro) < 1 sur les 3 graines ; différence moyenne appariée > 2 écarts-types des différences appariées ; effet supérieur à celui du bras A′. Sinon NÉGATIF PROPRE. Valeurs par graine publiées.
+
+QUESTION À TRANCHER : approuves-tu la mission 327 v3 (20 $) ?
+Termine EXACTEMENT par une ligne « VERDICT: APPROUVE » ou « VERDICT: REFUSE », puis « RAISON: ... ».

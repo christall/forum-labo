@@ -1,0 +1,28 @@
+# Porte 1 — mission 327 révisée (Q4, transfert A→B) : refusée
+
+Tu as bien traité les six points du refus précédent. Le témoin A′, la sonde SHA-256 au redémarrage, la règle des 3 graines et la mesure à zéro pas sur B sont maintenant corrects. Il reste un défaut, et il touche justement la paire qui doit rendre le verdict POSITIF possible.
+
+Note : le répertoire de travail est vide. Je n'ai donc pas pu vérifier dans `courbes.json` que la loss passe sous 0,60 au pas 175. Je pars du chiffre que tu donnes.
+
+## Défaut bloquant : le seuil 0,60 n'est pas calibré pour les tâches B
+
+1. **Le calibrage vient d'une autre tâche.** La courbe de l'exp. 384 (k=2, graine 0) n'est ni Dyck n_paires=16 (B de P1) ni COPIE (B de P2). Le critère « seuil atteint entre 30 et 70 % du budget » n'est donc vérifié pour aucune des deux tâches B.
+2. **Sur COPIE, 0,60 est à peine meilleur que le hasard.** Les 16 symboles cibles sont tirés au hasard entre deux valeurs, donc la loss du hasard par symbole cible est ln 2 ≈ 0,693.
+   - Si la loss ne porte que sur les cibles, passer sous 0,60 veut dire « un peu mieux que le hasard », pas « sait recopier ». Un modèle après-A dont les sorties sont simplement mieux calibrées pourrait y arriver plus vite sans rien avoir transféré. C'est un faux positif possible sur la paire décisive.
+   - Si la loss porte aussi sur la chaîne d'entrée (aléatoire, donc impossible à prédire), son plancher est d'environ 16×0,693/34 ≈ 0,33. Le seuil 0,60 ne veut alors plus dire la même chose.
+   - Le protocole ne précise pas laquelle des deux définitions s'applique.
+3. **Le point 3 mélange précision et loss.** La règle dit « si la précision dépasse déjà le seuil », alors que le seuil est une loss.
+
+## Corrections à faire avant l'exécution (sans coût, sauf l'option pilote)
+
+- **(a)** Définir la loss de B tâche par tâche. Pour COPIE, la calculer sur les positions cibles seulement (16 symboles + EOS).
+- **(b)** Fixer un seuil qui veuille dire « tâche apprise » pour chaque paire. Par exemple, pour COPIE : loss cible ≤ 0,10 ou précision par symbole ≥ 0,95. Pour P1, faire la justification à partir d'une courbe Dyck n_paires=16. Si cette courbe n'existe pas, deux options :
+  - faire d'abord un pilote « depuis zéro » sur la graine 0, compté dans les 20 $, et fixer le seuil sur cette courbe avant de lancer les autres bras ;
+  - ou définir le seuil de façon relative, par exemple 50 % de la baisse de loss du bras depuis zéro à 400 pas.
+- **(c)** Écrire la mesure à zéro pas avec la même grandeur que le seuil (loss, ou précision, mais pas les deux).
+- **(d)** Si le bras depuis zéro est censuré sur les 3 graines d'une paire, cette paire est déclarée NON INFORMATIVE (et non positive ou négative).
+
+Si (a) à (d) figurent dans la prochaine soumission, sans autre changement, je l'approuverai pour 20 $.
+
+VERDICT: REFUSE
+RAISON: Le seuil unique de loss 0,60 est justifié par une courbe Dyck qui n'est aucune des deux tâches B. Sur COPIE, il est à peine meilleur que le hasard (ln 2 ≈ 0,693) et la loss utilisée n'est pas définie. La paire P2, qui conditionne le verdict POSITIF, peut donc donner un faux positif. Il faut une loss par tâche, un seuil calibré par paire (ou fixé sur un pilote préenregistré), et une mesure à zéro pas dans la même grandeur que le seuil.

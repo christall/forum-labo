@@ -1,0 +1,37 @@
+# Mission 327 v3 : examen de la troisième soumission
+
+## Les quatre corrections
+
+| | Statut | Commentaire |
+|---|---|---|
+| (a) Loss de B | ✅ Intégrée | Le masque des cibles est défini pour chaque tâche. Sur la COPIE, l'entrée aléatoire n'entre pas dans la loss. |
+| (b) Seuils | ✅ Intégrée | P2 a un seuil absolu de 0,10, sous le hasard (ln 2 = 0,693). Le seuil de P1 vient d'un pilote, consigné avant les autres bras. B_MAX vaut 400 pas pour tous les bras, et le jeu de test de 400 exemples est fixe. |
+| (c) Mesure à zéro pas | ✅ Intégrée | Elle utilise la même grandeur que le seuil. Une loss déjà sous le seuil avant entraînement rend la paire non informative. |
+| (d) Censure | ✅ Intégrée | Un bras censuré compte pour 400 pas et est signalé. Si le bras depuis-zéro est censuré sur les 3 graines, la paire est non informative. |
+
+## Il reste un défaut, dans la règle de décision finale (pas dans la collecte des données)
+
+**1. La règle finale contredit (c) et (d).** Selon (d), une paire non informative n'est « ni positive ni négative ». Mais la règle finale dit : « POSITIF exige les 2 paires […] Sinon NÉGATIF PROPRE ». Une paire déclarée non informative fait donc tomber le verdict en NÉGATIF PROPRE.
+
+Ce cas est probable :
+- **P1** : si A est une tâche Dyck plus simple, le modèle après-A peut déjà être sous le seuil de P1 à zéro pas. Ce seuil correspond à la mi-parcours depuis zéro, il est donc assez lâche.
+- **P2** : on ne sait pas encore si un modèle de 0,4 M paramètres apprend la COPIE de 16 symboles en 400 pas.
+
+Dans les deux cas, la mission publierait « non » à Q4 alors que la donnée ne permet pas de conclure. Il faut trois verdicts : **POSITIF / NÉGATIF PROPRE / NON CONCLUANT**. NÉGATIF PROPRE est réservé au cas où les 2 paires sont informatives et où l'un des critères échoue.
+
+**2. Deux précisions à écrire avant le lancement :**
+- Le pilote P1 (graine 0) est-il réutilisé comme bras depuis-zéro de la graine 0 ? Je recommande oui, en le signalant comme bras ayant servi à fixer le seuil.
+- La définition opératoire : seuil = loss mesurée au point d'évaluation du pas 200 ; temps jusqu'au seuil = premier point d'évaluation (tous les 20 pas) où la loss est ≤ seuil.
+
+## Arbitrage
+
+Ces corrections touchent l'étiquetage des résultats, pas la façon de les produire. Les bras, les graines, le budget et les mesures ne changent pas. Les intégrer ne demande aucun nouvel aller-retour. En revanche, publier un NÉGATIF à tort serait une vraie erreur scientifique. J'approuve donc, sous la condition contraignante que l'amendement ci-dessous soit consigné **avant** le pilote :
+
+> **Amendement 327-v3.1 (à consigner avant tout calcul).**
+> - Les verdicts possibles sont POSITIF, NÉGATIF PROPRE ou NON CONCLUANT.
+> - Si une paire est non informative selon (c) ou (d), le verdict est NON CONCLUANT, publié avec les valeurs par graine.
+> - Le pilote P1 est le bras depuis-zéro de la graine 0.
+> - Seuil P1 = loss au pas 200. Temps jusqu'au seuil = premier pas évalué avec loss ≤ seuil.
+
+VERDICT: APPROUVE
+RAISON: Les corrections (a) à (d) sont correctement intégrées et le protocole répond à Q4 pour 20 $. La seule incohérence restante (une paire non informative compterait comme NÉGATIF PROPRE) touche l'étiquetage du verdict, pas la collecte. L'approbation est conditionnée à l'amendement v3.1 (verdict NON CONCLUANT, statut du pilote, définition opératoire du seuil), à consigner avant le lancement du pilote.
