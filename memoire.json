@@ -5991,17 +5991,17 @@
       "claim": "Dans les systèmes à mémoire externe clé-valeur, le rejeu est typiquement déterministe et non contingent, et ces systèmes ne réalisent pas la consolidation paramétrique que la théorie CLS attribue au rejeu — la composition mémoire externe × rejeu dans les poids n'est donc pas établie par ces architec"
     },
     {
-      "nom": "Equal-Byte evaluation protocol / budget d'évaluation en apprentissage continu (MDPI, Machine Learning and Knowledge Extraction 8(7):212)",
+      "nom": "Polu, Vaida & Syal (2026), An Equal-Byte Non-Inferiority Protocol for Storage-Aware, Reproducible Evaluation of Replay-Based Continual Learning, MAKE 8(7) 212",
       "url": "https://www.mdpi.com/2504-4990/8/7/212",
-      "categorie": "methodologie",
-      "description": "Source déjà capitalisée (fiche f1797165737-74f37b) : la convention d'appariement par nombre d'exemplaires est dominante mais structurellement limitante ; le protocole Equal-Byte apparie en octets. Pertinent pour la clause « cout comme métrique de contrôle » : p002 compte des exemples vus, pas des octets — la 314 doit le dire.",
-      "statut": "URL_OK",
-      "date_verification": "2026-12-13T20:03:05+00:00",
+      "categorie": "etude",
+      "description": "Source lue (fenêtre [0:6000] du HTML) : protocole de non-infériorité à budget d'octets apparié, marge Δ_NI = 0,05 sous Holm–Bonferroni, dix graines par cellule, et NÉGATIF PROPRE : une mémoire de consolidation à deux niveaux échoue la non-infériorité face à la meilleure baseline par buffer à tous les budgets. Antériorité directe du design de la feuille 336 — et contre-exemple à citer : la consolidation à deux niveaux n'est pas supposée gagnante.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-16T21:38:01+00:00",
       "verifie_par": "controleur",
       "propose_par": "Documentaliste",
-      "tour": 4,
+      "tour": 1,
       "lu": true,
-      "claim": "Les comparaisons publiées d'apprentissage continu apparient le nombre d'exemplaires stockés (200/500/1000) et non les octets ; le protocole proposé tient le total d'octets stockés constant entre tous les concurrents à chaque budget testé et fixe une marge de non-infériorité en exactitude moyenne au "
+      "claim": "Un protocole d'évaluation à budget d'octets apparié (marge de non-infériorité pré-enregistrée, dix graines par cellule, sélection de la meilleure baseline d'un pool pré-enregistré) est publié ; et il rend un verdict NÉGATIF : une mémoire de consolidation à deux niveaux, à budget d'octets égal, est b"
     },
     {
       "nom": "van de Ven, Tuytelaars & Tolias 2020 — Three scenarios for continual learning (arXiv:1904.07734)",
@@ -13032,6 +13032,95 @@
       "tour": 7,
       "lu": true,
       "claim": "Sur des Transformers de ~1B paramètres, un pré-entraînement sur un langage formel hiérarchique (dont 1-Dyck) réduit le budget de tokens nécessaire d'environ 33 % pour atteindre la même loss sur de la langue naturelle, et les têtes d'attention acquises restent cruciales."
+    },
+    {
+      "nom": "Steinberg & Sompolinsky 2022 — Associative memory of structured knowledge (bioRxiv 2022.02.22.481380v5)",
+      "url": "https://www.biorxiv.org/content/10.1101/2022.02.22.481380v5.full",
+      "categorie": "article",
+      "description": "Modèle de mémoire associative de structures relationnelles (binding VSA/HRR + réseau récurrent, motifs binarisés stockés comme points fixes) : rappel à partir d'un indice PARTIEL (sous-ensemble des relations), avec dictionnaire de « clean-up ». Pertinent pour l'étape 3 : (a) le rappel à indice partiel y est DÉJÀ ÉTABLI dans un modèle attracteur ; (b) le texte déclare que capacité extensive et rappel partiel sont « adversely affected by correlations across memorized patterns » — la corrélation/recouvrement est donc un axe identifié, ce qui conditionne le cadrage « non établi » de la rétention sous recouvrement ; (c) les structures sont stockées comme un seul point fixe (séquence = un attracteur), ce qui distingue ce cadre d'une mémoire de transitions.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-16T20:54:26+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 4,
+      "lu": true,
+      "claim": "Dans un réseau récurrent à mémoire associative stockant des structures relationnelles binarisées (binding VSA/HRR), les structures mémorisées sont récupérables à partir d'indices partiels (sous-ensemble des relations), à condition d'une opération de « clean-up » contre un dictionnaire ; et la capaci"
+    },
+    {
+      "nom": "Hu, Petty, Shi, Merrill & Linzen — Between Circuits and Chomsky: Pre-pretraining on Formal Languages Imparts Linguistic Biases (arXiv:2502.19249)",
+      "url": "https://arxiv.org/html/2502.19249v1",
+      "categorie": "etude",
+      "description": "Étude sur le pré-entraînement de Transformers sur langages formels (dont 1-Dyck) avant le langage naturel : le transfert positif est réel, mesuré, et dépend de la position du langage à l'intersection hiérarchie de Chomsky × complexité de circuit. Utile au novelty-check de la question « apprentissage préalable A → transfert sur B » (bras après-A vs depuis_zéro).",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-16T21:28:42+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 1,
+      "lu": true,
+      "claim": "Un pré-entraînement sur un langage formel (1-Dyck, k-Shuffle Dyck) avant l'apprentissage d'une cible procure un transfert positif MESURABLE : 33 % d'économie de tokens pour une loss égale et une meilleure généralisation linguistique sur un modèle 1B, avec réutilisation mécanistique des têtes d'atten"
+    },
+    {
+      "nom": "Bielmeier & Friedland (2025), Effects of Feature Correlations on Associative Memory Capacity (arXiv:2508.01395)",
+      "url": "https://ar5iv.labs.arxiv.org/html/2508.01395",
+      "categorie": "etude",
+      "description": "Étude empirique de la capacité d'une Dense Associative Memory en fonction de la séparation des motifs mesurée en distance de Hamming (corrélations de traits). Pertinente pour la mission 339 : elle établit, sur un modèle associatif dense, que la capacité croît avec la séparation et que les corrélations réduisent la capacité à séparation constante. C'est une antériorité PARTIELLE sur la question « recouvrement des clés vs rétention » — mais sur la CAPACITÉ de stockage d'un modèle de Hopfield dense, pas sur la pente de rétention d'une table bornée à éviction.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-16T21:38:46+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 2,
+      "lu": true,
+      "claim": "Dans une Dense Associative Memory (modèle attention-like de Hopfield dense), la capacité de stockage croît exponentiellement avec la séparation des motifs mesurée en distance de Hamming ; les corrélations de traits ne changent pas cette relation mais réduisent légèrement la capacité à séparation con"
+    },
+    {
+      "nom": "Bielmeier & Friedland (2025), Effects of Feature Correlations on Associative Memory Capacity (arXiv:2508.01395v1)",
+      "url": "https://arxiv.org/pdf/2508.01395v1",
+      "categorie": "etude",
+      "description": "Étude de la capacité d'une Dense Associative Memory en fonction de la séparation des motifs mesurée en distance de Hamming ; fournit la définition opératoire du recouvrement (distance de Hamming) utilisée par la littérature et montre que la capacité croît exponentiellement avec la séparation et que les corrélations la réduisent à séparation constante.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-16T21:38:58+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Concepteur",
+      "tour": 2,
+      "lu": true,
+      "claim": "La distance de Hamming entre motifs est la métrique de séparation utilisée dans la littérature de la mémoire associative pour identifier les motifs recouvrants ; la capacité d'une mémoire associative dense croît exponentiellement avec la séparation des motifs et les corrélations de caractéristiques "
+    },
+    {
+      "nom": "Kang et al. (2026) — Retain or Consolidate? Budget-Dependent Operator Selection for Language Agent Memory (arXiv:2607.17545)",
+      "url": "https://ar5iv.labs.arxiv.org/html/2607.17545",
+      "categorie": "article",
+      "description": "Étude lue (fenêtre [0:6000] sur 68933) : la préférence entre rétention (garder les enregistrements bruts) et consolidation (fusion/résumé/réécriture) dépend de la PRESSION DE BUDGET — consolidation gagnante jusqu'à +48 points sous budget serré, rétention préférable sous budget large (crossover reproductible sur LongMemEval et LoCoMo), l'axe étant la longueur d'évidence relative au budget, pas un seuil fixe.",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-16T21:39:23+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 3,
+      "lu": true,
+      "claim": "La comparaison rétention vs consolidation n'est pas universellement tranchée : elle dépend du rapport entre taille de l'évidence et budget disponible (crossover budget-dépendant), établi sur des mémoires d'agents langagiers à tokens, non sur une table bornée à clés binaires recouvrantes."
+    },
+    {
+      "nom": "Dynamic Capacity Estimation in Hopfield Networks (Sarup & Seok, NeurIPS 2017, arXiv:1709.05340)",
+      "url": "https://ar5iv.labs.arxiv.org/html/1709.05340",
+      "categorie": "etude",
+      "description": "Étude de capacité d'un réseau de Hopfield : la capacité est définie comme le nombre maximal de motifs stockés rappelables, réduite par la corrélation et le biais des motifs (Löwe). Utile pour distinguer la capacité effective (n motifs stockés) du mécanisme de consolidation, et pour le contrôle « capacité égalisée ».",
+      "statut": "CLAIM_SUPPORTE",
+      "date_verification": "2026-12-16T22:05:25+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 9,
+      "lu": true,
+      "claim": "La capacité d'une mémoire associative est réduite par la corrélation entre motifs stockés (résultats de Löwe) ; la capacité est une quantité qui dépend de la géométrie des motifs stockés, pas du mécanisme de rappel — d'où la nécessité de publier n_cles_en_table séparément de la rétention."
+    },
+    {
+      "nom": "Universal Hopfield Networks: A General Framework for Single-Shot Associative Memory Models (Millidge, Salvatori, Dubova, arXiv:2202.14037)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7614148",
+      "categorie": "article",
+      "description": "Cadre unifié des modèles de mémoire associative à récupération en un pas ; discute la capacité et la sensibilité à la fonction de similarité (produit scalaire vs Hamming). Piste pour la forme de la courbe de rappel en fonction de la séparation des clés — à lire avant de citer.",
+      "statut": "URL_OK",
+      "date_verification": "2026-12-16T22:06:16+00:00",
+      "verifie_par": "controleur",
+      "propose_par": "Documentaliste",
+      "tour": 11
     }
   ],
   "pistes": [
@@ -18936,6 +19025,156 @@
         "avertissements": 0,
         "livrable": null,
         "gate": "LIVRABLE_OK"
+      }
+    },
+    {
+      "date": "2026-12-16T14:37:13+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_330_2026-12-16T14-37-13.md",
+      "cout_estime_usd": 2.0701,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_HOLD"
+      }
+    },
+    {
+      "date": "2026-12-16T16:24:50+00:00",
+      "tours": 6,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_331_2026-12-16T16-24-50.md",
+      "cout_estime_usd": 1.9859,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_HOLD"
+      }
+    },
+    {
+      "date": "2026-12-16T16:45:43+00:00",
+      "tours": 4,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_332_2026-12-16T16-45-43.md",
+      "cout_estime_usd": 1.4506,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_OK"
+      }
+    },
+    {
+      "date": "2026-12-16T17:06:35+00:00",
+      "tours": 4,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_333_2026-12-16T17-06-35.md",
+      "cout_estime_usd": 1.267,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_OK"
+      }
+    },
+    {
+      "date": "2026-12-16T21:03:19+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_334_2026-12-16T21-03-19.md",
+      "cout_estime_usd": 1.6295,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_HOLD"
+      }
+    },
+    {
+      "date": "2026-12-16T21:15:59+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_335_2026-12-16T21-15-59.md",
+      "cout_estime_usd": 1.6478,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_OK"
+      }
+    },
+    {
+      "date": "2026-12-16T21:26:09+00:00",
+      "tours": 4,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_336_2026-12-16T21-26-09.md",
+      "cout_estime_usd": 1.3639,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_OK"
+      }
+    },
+    {
+      "date": "2026-12-16T21:36:32+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_337_2026-12-16T21-36-32.md",
+      "cout_estime_usd": 1.4819,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": "LIVRABLE_OK",
+        "gate": "LIVRABLE_HOLD"
+      }
+    },
+    {
+      "date": "2026-12-16T21:47:13+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_338_2026-12-16T21-47-13.md",
+      "cout_estime_usd": 1.5755,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": "LIVRABLE_OK",
+        "gate": "LIVRABLE_OK"
+      }
+    },
+    {
+      "date": "2026-12-16T22:13:55+00:00",
+      "tours": 8,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_339_2026-12-16T22-13-55.md",
+      "cout_estime_usd": 2.0881,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_HOLD"
       }
     }
   ]

@@ -368,7 +368,9 @@ class ExecutionLocaleBubblewrap:
         if spec.dossier_etat is not None:
             # 09/12/2026 (prototypes A/B) : dossier DURABLE en lecture-
             # écriture pour les états appris — créé par le backend (jamais
-            # par le code candidat), survivant entre exécutions.
+            # par le code candidat), survivant entre exécutions. Chemin
+            # ABSOLU inchangé (soumettre_candidature transmet ce même
+            # chemin en paramètre --sauver-etat à son runner de confiance).
             spec.dossier_etat.mkdir(parents=True, exist_ok=True)
             cmd += ["--bind", str(spec.dossier_etat), str(spec.dossier_etat)]
         cmd += ["--bind", str(spec.dossier_sortie), str(spec.dossier_sortie),
@@ -384,7 +386,20 @@ class ExecutionLocaleBubblewrap:
                 "--unshare-net",
                 "--unshare-user", "--unshare-pid", "--unshare-ipc",
                 "--unshare-uts", "--unshare-cgroup",
-                "--die-with-parent",
+                "--die-with-parent"]
+        if spec.dossier_etat is not None:
+            # 16/12/2026 (déblocage Q4, I2(g)) : lié EN PLUS sous un nom
+            # littéral FIXE relatif au dossier de travail (<dossier_sortie>/
+            # etat) — APRÈS le bind de dossier_sortie (l'ordre compte : le
+            # point de montage doit déjà être visible dans l'espace de noms
+            # bwrap). Le code candidat peut ainsi faire open("etat/<nom>")
+            # en chemin PUREMENT littéral, accepté par valider_code_candidat
+            # SANS aucune exception nouvelle dans le contrôle statique — le
+            # bind absolu ci-dessus reste inchangé pour soumettre_candidature.
+            (spec.dossier_sortie / "etat").mkdir(parents=True, exist_ok=True)
+            cmd += ["--bind", str(spec.dossier_etat),
+                    str(spec.dossier_sortie / "etat")]
+        cmd += [
                 # 09/12/2026 (prototypes) : script_principal ne s'applique
                 # qu'à l'origine "nouveau" (le code candidat vit dans le
                 # dossier de travail) ; origine "valide" exécute le banc.

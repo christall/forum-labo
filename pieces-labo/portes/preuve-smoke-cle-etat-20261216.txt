@@ -1,0 +1,14 @@
+PREUVE SMOKE cle_etat — VM forum, redémarrage de processus réel entre deux soumissions
+horodatage exécution 1 (écriture checkpoint) : 2026-12-16T14:02:51.267206+00:00 — PID intra-namespace 2
+horodatage exécution 2 (relecture + recalcule) : 2026-12-16T14:02:51.320843+00:00 — PID intra-namespace 2
+fin de la seconde exécution : 2026-12-16T14:02:51.372047+00:00
+SHA-256 consigné par le processus 1 : af1909413b96cbb29927b3a67f3a8879c801a37be383e5f9b31df5fa8d10fa2b
+SHA-256 recalé par le processus 2   : af1909413b96cbb29927b3a67f3a8879c801a37be383e5f9b31df5fa8d10fa2b
+empreintes identiques : True
+succès des deux exécutions bwrap : True / True
+manifeste du dossier d'exécution 1 (sha256_manifeste) : c77c1b2e2bf0af220fba872581c92eefa19706afd747390b7a875d7711e2b793
+manifeste du dossier d'exécution 2 (sha256_manifeste) : 624c0e1c6c653b0f86ff3acf1734687d49bd797029eaee68864aff8ebb4eda0a
+NOTE : « PID intra-namespace » = PID vu par le script DANS le namespace PID de bwrap
+(--unshare-pid, chaque exécution a son namespace) — l'identité distincte des deux
+processus OS est attestée par les deux invocations bwrap séparées, les deux dossiers
+de travail r1/r2 et les deux sha256_manifeste distincts ci-dessus.

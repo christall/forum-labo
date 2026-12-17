@@ -879,6 +879,7 @@ OUTILS_EXPERIMENTAUX = [
             "script": {"type": "string", "description": "Nom du script dans banc/ (ex. « plasticite.py »), jamais un chemin."},
             "parametres": {"type": "object", "description": "Paramètres déclarés pour cet essai (clé/valeur)."},
             "hypothese_id": {"type": "integer", "description": "Identifiant de l'hypothèse du registre à laquelle cet essai se rattache."},
+            "cle_etat": {"type": "string", "description": "Optionnel — pour un REDÉMARRAGE DE PROCESSUS RÉEL entre deux soumissions (jamais subprocess, interdit) : donnez la MÊME cle_etat + le MÊME hypothese_id à deux appels séparés (ex. phase A puis phase B). Chaque exécution reçoit alors un sous-dossier littéral `etat/` dans son dossier de travail, qui survit entre les deux appels, chacun un processus OS distinct — y écrire/lire avec un chemin littéral ('etat/checkpoint.npz'). Aucun argparse requis. Lettres/chiffres/tiret/underscore, 60 caractères max."},
             "rattachement_hors_cycle": {"type": "boolean", "description": "À mettre à true SEULEMENT pour rattacher volontairement l'essai à une hypothèse DÉJÀ tranchée (confirmee/refutee/retractee) d'un AUTRE cycle (réplication) — sinon refusé sans rien consommer, car l'expérience serait invisible de l'inventaire du cycle courant et ne compterait au gate que pour cette ancienne hypothèse."},
             "contrat": {"type": "object", "description": "Contrat expérimental en 10 points (optionnel mais fortement recommandé) : phenomene, variables_manipulees [{nom, valeurs[≥2]}], variables_controlees, phases [{nom, poids_concernes?}], temoins [{nom, parametre, valeur}], metriques [{nom, moment, definition}], predictions_falsifiables, criteres_validite, criteres_soutien, criteres_refutation, criteres_ouverte — les quatre criteres_* sont des LISTES de chaînes (une par critère, entre crochets), jamais une chaîne unique. EXEMPLE pour poids_concernes : phases: [{nom: \"phase1\", poids_concernes: [\"W\", \"b\"]}] — une LISTE de noms de variables Python, JAMAIS une phrase (« tous les poids », « W1,b1,W2,b2 » sont refusés). Sans contrat, l'exécution est enregistrée EXECUTED_UNVALIDATED : elle ne peut étayer AUCUNE conclusion. Plafond : 1 exécution principale + 1 par témoin + 1 par valeur contrastée, doublons retirés, au plus 10 — au-delà, le contrat est refusé avant toute exécution."},
             "justification": {"type": "string", "description": "Pourquoi cet essai, par rapport à quelle hypothèse."},
@@ -913,6 +914,7 @@ OUTILS_EXPERIMENTAUX = [
         "parameters": {"type": "object", "properties": {
             "instructions": {"type": "string", "description": "Ce que le code doit faire, précisément. JAMAIS vide : si un contrat est fourni, les instructions peuvent le résumer (le contrat sert alors de secours), mais une chaîne vide fait refuser la soumission. Y inclure : utiliser argparse pour chaque variable manipulée/témoin (--<nom>), importer _labo et attester phases/métriques/graines (ex. _labo.phase('phase1')), écrire les métriques dans metrics.json. IMPORTANT : l'exécution principale est lancée SANS argument — chaque --<nom> doit avoir un default, et le script doit boucler lui-même sur sa grille de valeurs (un required=True fait échouer l'exécution avant la première attestation). OBSERVER LE PROTOTYPE (09/12/2026) : quand un prototype permanent existe, le backend fournit `code_proto.py` (le code de la référence courante) — le banc peut faire `import code_proto` (interface canonique creer/apprendre/repondre/etat_vers/etat_depuis) ; importlib reste interdit ; une variable d'étude du module (ex. MEMOIRE_TEST_CAPACITE) se pose via os.environ AVANT l'import, dans le main."},
             "hypothese_id": {"type": "integer", "description": "Identifiant de l'hypothèse du registre concernée."},
+            "cle_etat": {"type": "string", "description": "Optionnel — pour un REDÉMARRAGE DE PROCESSUS RÉEL entre deux soumissions (jamais subprocess, interdit) : donnez la MÊME cle_etat + le MÊME hypothese_id à deux appels séparés (ex. phase A puis phase B). Chaque exécution reçoit alors un sous-dossier littéral `etat/` dans son dossier de travail, qui survit entre les deux appels, chacun un processus OS distinct — la consigne exacte est rappelée dans les instructions transmises au dev-agent. Lettres/chiffres/tiret/underscore, 60 caractères max."},
             "rattachement_hors_cycle": {"type": "boolean", "description": "À mettre à true SEULEMENT pour rattacher volontairement l'expérience à une hypothèse DÉJÀ tranchée (confirmee/refutee/retractee) d'un AUTRE cycle (réplication) — sinon refusé sans rien consommer, car l'expérience serait invisible de l'inventaire du cycle courant et ne compterait au gate que pour cette ancienne hypothèse."},
             "contrat": {"type": "object", "description": "Contrat expérimental en 10 points (optionnel mais fortement recommandé, À REMPLIR AVANT le développement) : phenomene, variables_manipulees [{nom, valeurs[≥2]}], variables_controlees, phases [{nom, poids_concernes?}], temoins [{nom, parametre, valeur}], metriques [{nom, moment}], predictions_falsifiables, criteres_validite, criteres_soutien, criteres_refutation, criteres_ouverte — les quatre criteres_* sont des LISTES de chaînes (une par critère, entre crochets), jamais une chaîne unique. EXEMPLE pour poids_concernes : phases: [{nom: \"phase1\", poids_concernes: [\"W\", \"b\"]}] — une LISTE de noms de variables Python, JAMAIS une phrase (« tous les poids », « W1,b1,W2,b2 » sont refusés). Après exécution, le code est vérifié mécaniquement contre ce contrat (phases attestées, poids réellement modifiés, paramètres lus, témoins exécutés, moments des métriques) : EXPERIMENT_VALID ou EXPERIMENT_INVALID. Sans contrat, l'exécution est enregistrée EXECUTED_UNVALIDATED et ne peut étayer AUCUNE conclusion scientifique."},
             "correction": {"type": "object", "description": "À fournir UNIQUEMENT si cette soumission est une reprise technique d'une soumission précédente de la même session (mission : au plus 2 corrections techniques) : cause (ce qui a échoué), correction (ce qui change), trace (comment vérifier que c'est corrigé). Chaque champ doit être non vide, sinon la soumission est refusée sans rien consommer."},
@@ -2314,6 +2316,33 @@ def _nom_script_valide(nom):
     return bool(re.match(r"^[A-Za-z0-9_]+\.py$", nom or ""))
 
 
+def _cle_etat_valide(cle):
+    """Clé d'état simple (dossier_etat partagé entre deux soumissions
+    séparées, même hypothese_id) — même charset anti-traversée que
+    _nom_script_valide."""
+    return bool(re.match(r"^[A-Za-z0-9_-]{1,60}$", cle or ""))
+
+
+def _dossier_etat_partage(hypothese_id, cle_etat):
+    """Chemin DURABLE (créé par le backend, jamais par le code candidat —
+    cf. SpecExperience.dossier_etat) partagé entre deux soumissions qui
+    donnent la MÊME hypothese_id + cle_etat. 16/12/2026 (déblocage Q4,
+    I2(g)) : deux soumissions séparées = deux exécutions bwrap = deux
+    PROCESSUS OS réels — c'est le mécanisme qui permet un redémarrage de
+    processus réel entre deux phases (checkpoint puis rechargement) sans
+    jamais autoriser subprocess/chemin dynamique dans le code candidat lui-
+    même (interdits par valider_code_candidat). Monté sous le nom littéral
+    `etat/` du dossier de travail de CHAQUE exécution (cf.
+    ExecutionLocaleBubblewrap.executer) : le code candidat y accède par un
+    chemin purement littéral, accepté tel quel par le contrôle statique.
+    Scopé par hypothese_id pour qu'une cle_etat neuve reparte toujours d'un
+    dossier vide — jamais de contamination avec un essai abandonné sur la
+    même hypothèse."""
+    return DOSSIER / "experiences_labo" / "etat" / str(int(hypothese_id)) / cle_etat
+
+
+
+
 # ------------------------------------------------- thème « audit » (27/11/2026)
 
 # Même structure que RACINE_THEMES/NOM_PRINCIPAL/THEME_VALIDE dans admin.py
@@ -2820,7 +2849,8 @@ def _verifier_rapport_anti_fabrication(etat, rapport):
     violations = model_canonique.verifier_claims_experimentales(
         [{"agent": "rapport", "texte": rapport}],
         etat.get("hypotheses_avec_experience_valide", set()),
-        etat.get("experiences_valides", set()))
+        etat.get("experiences_valides", set()),
+        etat.get("versions_evaluees", set()))
     if not violations:
         return []
     detail = "; ".join(f"{v['agent']} : {v['extrait']!r}" for v in violations)
@@ -3060,6 +3090,25 @@ def outil_demander_experience(arguments, etat, agent, tour):
                     f"--out) : {sorted(params_autorises)}. Corrigez le contrat "
                     f"(variables_manipulees/temoins) ou le choix du script.")
 
+    # 16/12/2026 (déblocage Q4, I2(g)) : même mécanisme que dans
+    # soumettre_developpement — cf. ce correctif pour le détail complet.
+    # Aucune exigence d'argparse : le backend monte le dossier durable sous
+    # le nom littéral `etat/` du dossier de travail (chemin purement
+    # littéral, accepté tel quel par le contrôle statique).
+    cle_etat = arguments.get("cle_etat")
+    dossier_etat = None
+    if cle_etat:
+        if not arguments.get("hypothese_id"):
+            return ("ERREUR : cle_etat exige hypothese_id — l'état partagé "
+                    "entre soumissions doit être rattaché à une hypothèse "
+                    "enregistrée.")
+        if not _cle_etat_valide(cle_etat):
+            return (f"ERREUR : cle_etat invalide ({cle_etat!r}) — lettres, "
+                    "chiffres, tiret ou underscore uniquement, 60 "
+                    "caractères maximum.")
+        dossier_etat = _dossier_etat_partage(
+            arguments["hypothese_id"], cle_etat)
+
     # 23/11/2026 (crash 024bis) : l'horodatage à la SECONDE faisait entrer
     # en collision deux demander_experience rapprochés (le banc neuro tourne
     # en moins d'une seconde) → FileExistsError au mkdir exist_ok=False.
@@ -3086,7 +3135,7 @@ def outil_demander_experience(arguments, etat, agent, tour):
         backend,
         lambda dossier, params: sandbox_experience.SpecExperience(
             origine="valide", dossier_sortie=dossier, script_path=script_path,
-            parametres=params),
+            parametres=params, dossier_etat=dossier_etat),
         plan, dossier_sortie)
     # 23/11/2026 (audit 032) : rendre le CODE EXÉCUTÉ relisible pour les runs
     # de BANC — voir_code ne trouvait _candidat.py que dans les soumissions de
@@ -3292,6 +3341,28 @@ def outil_soumettre_developpement(arguments, etat, agent, tour):
         return ("ERREUR : aucun agent de développement configuré (config.yaml: dev_agent) "
                 "— soumettre_developpement n'est pas encore opérationnel sur ce thème.")
 
+    # 16/12/2026 (déblocage Q4, I2(g)) : cle_etat optionnelle — partage un
+    # dossier durable avec une AUTRE soumission (même hypothese_id) pour
+    # simuler un redémarrage de processus réel entre deux phases, sans
+    # jamais passer par subprocess/chemin dynamique dans le code candidat
+    # (interdits par le contrôle statique, cf. valider_code_candidat).
+    # Validé AVANT consommation de quota, même sémantique que les refus de
+    # contrat/correction plus bas.
+    cle_etat = arguments.get("cle_etat")
+    dossier_etat = None
+    if cle_etat:
+        if not arguments.get("hypothese_id"):
+            return ("ERREUR : cle_etat exige hypothese_id — l'état partagé "
+                    "entre soumissions doit être rattaché à une hypothèse "
+                    "enregistrée.")
+        if not _cle_etat_valide(cle_etat):
+            return (f"ERREUR : cle_etat invalide ({cle_etat!r}) — lettres, "
+                    "chiffres, tiret ou underscore uniquement, 60 "
+                    "caractères maximum.")
+        dossier_etat = _dossier_etat_partage(
+            arguments["hypothese_id"], cle_etat)
+
+
     # Quota mécanique de soumissions (19/11/2026, recommandation ① de
     # l'audit 014) : le plafond « au plus 3 soumissions » de la mission
     # n'existait qu'en prose et n'était JAMAIS compté — les agents l'ont cru
@@ -3480,6 +3551,30 @@ def outil_soumettre_developpement(arguments, etat, agent, tour):
                      "metrics.json sous le MÊME nom exact — une métrique attestée "
                      "mais absente du fichier rend l'expérience INVALIDE (vécu sur "
                      "les exp 242 et 253).")
+    if dossier_etat:
+        # 16/12/2026 (déblocage Q4, I2(g)) : explique au dev-agent comment
+        # utiliser le dossier d'état partagé — cf. _dossier_etat_partage.
+        instructions += ("\n\nÉTAT PARTAGÉ ENTRE SOUMISSIONS (cle_etat="
+                         f"{cle_etat!r}, hypothese_id="
+                         f"{arguments.get('hypothese_id')}) : le dossier de "
+                         "travail de CETTE exécution contient un sous-"
+                         "dossier LITTÉRAL `etat/` (déjà créé) qui SURVIT "
+                         "entre CET appel et une AUTRE soumission future "
+                         "donnant la MÊME cle_etat et le même hypothese_id "
+                         "— chaque soumission tourne dans un PROCESSUS OS "
+                         "RÉEL séparé (bac à sable relancé à chaque fois) : "
+                         "c'est le mécanisme à utiliser pour un vrai "
+                         "redémarrage de processus entre deux phases (ex. "
+                         "écrire `etat/checkpoint.npz` à la première "
+                         "soumission, le relire à la seconde). Écrire/lire "
+                         "avec un chemin LITTÉRAL ('etat/checkpoint.npz' ou "
+                         "os.path.join('etat', 'checkpoint.npz')), JAMAIS un "
+                         "nom construit dynamiquement — les chemins non "
+                         "littéraux sont refusés par le contrôle statique. "
+                         "Aucun argparse requis pour ce dossier. N'utilisez "
+                         "JAMAIS subprocess pour ça — interdit, et inutile : "
+                         "la séparation de processus est déjà garantie par "
+                         "ce mécanisme.")
     if contrat:
         instructions += ("\n\nPROTOCOLE DE PREUVE (obligatoire, le code sera vérifié "
                          "mécaniquement contre le contrat) : importer _labo (fourni dans "
@@ -3668,7 +3763,7 @@ def outil_soumettre_developpement(arguments, etat, agent, tour):
         backend,
         lambda dossier, params: sandbox_experience.SpecExperience(
             origine="nouveau", dossier_sortie=dossier, code=code_principal,
-            parametres=params, fichiers=fichiers_banc),
+            parametres=params, fichiers=fichiers_banc, dossier_etat=dossier_etat),
         plan, dossier_sortie)
     resultat_principal = next(e for e in executions if e.get("principal"))
 
@@ -4758,6 +4853,29 @@ def _prototypes_actifs(etat):
     expérimentaux ET la clé forum.prototypes — jamais ailleurs."""
     return (bool(etat["config"]["forum"].get("outils_experimentaux"))
             and bool(etat["config"]["forum"].get("prototypes")))
+
+
+def _versions_evaluees():
+    """11/12/2026 (marqueur ##V<id>#EVALUEE#) : les versions de statut
+    evaluee/reference de TOUS les prototypes — le fait vérifié du marqueur
+    de version. Lecture seule, jamais d'écriture."""
+    versions = set()
+    racine = prototype_support.racine_prototypes(DOSSIER)
+    if not racine.is_dir():
+        return versions
+    for dossier in racine.iterdir():
+        if not dossier.is_dir():
+            continue
+        try:
+            donnees = prototype_support.charger_versions(DOSSIER, dossier.name)
+        except prototype_support.ErreurPrototype:
+            continue
+        for v in donnees.get("versions", []):
+            if v.get("statut") in ("evaluee", "reference"):
+                m = re.match(r"v(\d+)", str(v.get("version", "")))
+                if m:
+                    versions.add(int(m.group(1)))
+    return versions
 
 
 def _prototype_chemin(etat, nom):
@@ -8933,6 +9051,7 @@ def main():
         # SEO, inférences — mais ne décide jamais le statut). LIEU UNIQUE :
         # model_canonique.composants_gate. Le finaliseur LLM commente le
         # résultat dans le rapport, il ne le produit pas.
+        etat["versions_evaluees"] = _versions_evaluees()
         etat["gate_final"] = model_canonique.composants_gate(etat, contributions)
         emettre(etat, "gate_final", statut=etat["gate_final"]["statut"],
                 composants={cle: c["statut"]

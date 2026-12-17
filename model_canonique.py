@@ -1918,6 +1918,11 @@ def _inferences_bloquantes(arbitrage, registre):
 # l'interprétation scientifique — même frontière qu'avant.
 _RE_MARQUEUR_CLAIM = re.compile(r"##[Hh](\d+)#(CONFIRMEE|REFUTEE)#")
 _RE_MARQUEUR_EXPERIENCE = re.compile(r"##[Ee](\d+)#(VALID|INVALID)#")
+# 11/12/2026 (rejet de la 277) : marqueur des VERSIONS du prototype — la
+# preuve d'un résultat sur une version est versions.json (statut evaluee
+# ou reference), pas le registre des expériences. « ##V007#EVALUEE# »
+# déclare « la version 007 est évaluée (comparaison mécanique calculée) ».
+_RE_MARQUEUR_VERSION = re.compile(r"##[Vv](\d+)#EVALUEE#")
 _RE_EXPERIENCE_ID = re.compile(
     r"\bexp[eé]riences?\s*\(?\s*(?:n[o°]\s*)?(\d+)"
     r"((?:\s*\bet\b\s*\d+)*)\)?", re.I)
@@ -1927,7 +1932,8 @@ _FENETRE_PROXIMITE_CLAIM = 120  # caractères avant/après le numéro d'hypothè
 
 
 def verifier_claims_experimentales(contributions, hypotheses_avec_experience_valide,
-                                   experiences_valides=None):
+                                   experiences_valides=None,
+                                   versions_evaluees=None):
     """Anti-fabrication par FORMAT MARQUÉ (09/12/2026, décision Christophe) :
     une affirmation de résultat n'est lue par le gate QUE sous sa forme
     déclarée — ##H<id>#CONFIRMEE#/REFUTEE# ou ##E<id>#VALID#/INVALID# (cf.
@@ -1948,6 +1954,7 @@ def verifier_claims_experimentales(contributions, hypotheses_avec_experience_val
     {agent, hypothese_id|experience_id, extrait} — vide si rien à signaler."""
     hypotheses_valides = hypotheses_avec_experience_valide or set()
     experiences_valides = experiences_valides or set()
+    versions_evaluees = versions_evaluees or set()
     violations = []
     for c in contributions or []:
         texte = c["texte"] if isinstance(c, dict) else str(c)
@@ -1974,11 +1981,22 @@ def verifier_claims_experimentales(contributions, hypotheses_avec_experience_val
             extrait = texte[max(0, m.start() - 60):m.end() + 60].strip()
             violations.append({"agent": agent, "experience_id": eid,
                                "extrait": extrait[:200]})
+        for m in _RE_MARQUEUR_VERSION.finditer(texte):
+            vid = int(m.group(1))
+            # ##V<id>#EVALUEE# exige que la version existe avec le statut
+            # evaluee ou reference dans versions.json (le fait vérifié par
+            # l'appelant) — une déclaration sans version évaluée est une
+            # violation, comme pour H et E.
+            if vid in versions_evaluees:
+                continue
+            extrait = texte[max(0, m.start() - 60):m.end() + 60].strip()
+            violations.append({"agent": agent, "version_id": vid,
+                               "extrait": extrait[:200]})
     return violations
 
 
 def rejouer_soupcon_gate(composant, extrait, hypotheses_valides=None,
-                         experiences_valides=None):
+                         experiences_valides=None, versions_evaluees=None):
     """05/12/2026 (demande Christophe : « le labo pourrait-il repérer un
     défaut de ce genre et suspendre son travail en indiquant un soupçon ? ») :
     rejeu DÉTERMINISTE d'un composant du gate sur un extrait contesté par un
@@ -1998,10 +2016,11 @@ def rejouer_soupcon_gate(composant, extrait, hypotheses_valides=None,
         violations = verifier_claims_experimentales(
             [{"agent": "extrait", "texte": str(extrait or "")}],
             hypotheses_avec_experience_valide=set(hypotheses_valides or ()),
-            experiences_valides=set(experiences_valides or ()))
+            experiences_valides=set(experiences_valides or ()),
+            versions_evaluees=set(versions_evaluees or ()))
         if violations:
             ids = [v.get("hypothese_id") or v.get("experience_id")
-                   for v in violations]
+                   or v.get("version_id") for v in violations]
             return ("confirme", "l'extrait déclenche une violation sur "
                     f"{ids} — le signalement du gate semble correct sur "
                     "cet extrait ; le soupçon reste consigné pour "
@@ -2816,7 +2835,8 @@ def composants_gate(etat, contributions=None):
     if (etat.get("config") or {}).get("forum", {}).get("outils_experimentaux"):
         claims_violations = verifier_claims_experimentales(
             contributions, etat.get("hypotheses_avec_experience_valide", set()),
-            etat.get("experiences_valides", set()))
+            etat.get("experiences_valides", set()),
+            etat.get("versions_evaluees", set()))
         if claims_violations:
             def _libelle(v):
                 if "hypothese_id" in v:

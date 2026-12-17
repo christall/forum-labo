@@ -1,0 +1,19 @@
+# Série Q4 — paire P1 (16/12/2026, opérateur, après Porte v3.2 APPROUVÉE).
+# Mission unique en mode surveillé (--une-seule) : pilote P1 + bras
+# depuis-zéro et après-A (cle_etat) sur 3 graines, verdict P1.
+# La suite (331 : graines restantes, puis A′ et P2) repartira avec le même
+# protocole, sans redébat.
+budget_max_usd: 14.9
+arret_si: ["LIVRABLE_REJECTED"]
+missions:
+  - id: "330"
+    fichier: mission-330-proposition.md
+    role: etude
+    tours: 8
+    max_soumissions_developpement: 6
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+    extension_etude: true
+    suivant_si: {}

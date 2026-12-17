@@ -1,0 +1,24 @@
+# Porte 1 : examen de l'amendement v3.2 (cle_etat à la place du sous-processus interne)
+
+## Sur le fond
+
+**Ce que l'exigence protégeait.** « Checkpoint + redémarrage processus réel + SHA-256 identique » ne visait pas à faire lancer un sous-processus. Elle visait à garantir que le bras après-A ne reçoit de A **que ce qui est sérialisé** dans le checkpoint. Rien d'autre ne doit passer : pas d'état d'optimiseur resté en mémoire, pas d'état RNG, pas de cache ni de variable globale. Le SHA-256 vérifie en plus que le fichier relu est bien celui qui a été écrit.
+
+**v3.2 protège la même chose, et un peu mieux.** Chaque soumission tourne dans un processus neuf lancé par le harnais, donc l'isolement mémoire ne dépend plus du code généré. Le contrôle statique reste entier : pas de `subprocess`, des chemins littéraux. Le SHA-256 est recalculé par un processus distinct de celui qui l'a produit, donc l'exigence est vérifiable mécaniquement. Je ne vois aucun affaiblissement scientifique. Le changement est purement mécanique, comme annoncé.
+
+## Conditions d'approbation (à consigner avant tout calcul)
+
+1. **Symétrie des bras.** Le bras après-A′ passe par le même mécanisme en deux soumissions, avec checkpoint, cle_etat, SHA-256 et processus neuf. Sinon, la différence entre après-A et après-A′ mélangerait l'effet du transfert et l'effet du redémarrage.
+2. **Clés uniques et état vierge.** Il faut une cle_etat distincte par couple (bras, graine), et jamais réutilisée depuis les missions 327-329. La soumission 1 vérifie que `etat/` est vide au départ et s'arrête sinon. Cela évite de relire par erreur un checkpoint resté d'une tentative avortée.
+3. **Canal unique.** La soumission 2 ne lit que `etat/checkpoint.npz` et `etat/sha256-checkpoint.txt`. Le contenu du checkpoint est fixé à l'avance et doit correspondre à ce que v3.1 définit comme transféré : poids seuls, ou poids + état d'optimiseur. Aucun autre fichier de `etat/` ne peut influencer B.
+4. **Échec et invalidité.**
+   - Si les empreintes SHA diffèrent ou si la soumission 2 plante, le bras est INVALIDE. Il n'est jamais compté comme NÉGATIF PROPRE ni comme censure.
+   - On relance alors la paire entière, sous une nouvelle cle_etat.
+   - Le nombre de relances autorisées est fixé à l'avance (par exemple 1 par graine). Au-delà, la graine compte dans NON CONCLUANT.
+5. **Quota et budget.** Le décompte est de 3 soumissions depuis-zéro + 3 × 2 × 2 soumissions après-A/A′ = 15 soumissions, plus d'éventuelles relances. Il faut vérifier que ce total tient dans le quota de session et dans les 20 $ **avant** de lancer P1. Sinon, on réduit ce qui avait été prévu au départ, jamais en cours de route.
+6. **Traçabilité.** Le test de l'opérateur sur la VM n'est pas encore une preuve versée au dossier : je n'ai pas pu le vérifier. Ses journaux doivent y être joints : identifiants des deux processus, les deux empreintes, horodatages. Chaque exécution réelle doit aussi publier les deux empreintes côte à côte.
+
+Le reste de v3.1 n'est pas touché : pilote P1, seuils, temps-à-seuil, censure, trois verdicts, règle des 3 graines et des 2 écarts-types.
+
+VERDICT: APPROUVE
+RAISON: Deux soumissions séparées via cle_etat assurent le redémarrage dans un vrai processus neuf, lancé par le harnais plutôt que par le code, et le SHA-256 est recalculé de façon vérifiable. L'exigence v3.1 est donc remplie sans toucher au contrôle statique. L'approbation vaut sous les conditions 1 à 6, en particulier la symétrie du mécanisme pour après-A′ et la règle « invalide ≠ négatif ».

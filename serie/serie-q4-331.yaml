@@ -1,0 +1,17 @@
+# Série Q4 — paire P1, mission 331 (16/12/2026, opérateur) : correction du
+# pilote 388 (diagnostic fourni) puis bras après-A via cle_etat.
+# Mode surveillé (--une-seule), même protocole que la 330.
+budget_max_usd: 14.0
+arret_si: ["LIVRABLE_REJECTED"]
+missions:
+  - id: "331"
+    fichier: mission-331-proposition.md
+    role: etude
+    tours: 6
+    max_soumissions_developpement: 6
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+    extension_etude: true
+    suivant_si: {}

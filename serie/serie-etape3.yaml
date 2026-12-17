@@ -1,0 +1,93 @@
+# Série ÉTAPE 3 — structure neuronale fonctionnelle (16/12/2026, opérateur) :
+# GO de Christophe pour l'étape 3 (arbitrage rendu après la méta 231).
+# Première mission : 334 STRATÉGIE étape 3 (feuille de route : fonction, design
+# initial, baselines, objectif chiffré). La suite (désignation → premier
+# prototype → boucle 3 temps) s'enchaîne en mode ouvert.
+budget_max_usd: 10.0
+arret_si: ["LIVRABLE_REJECTED"]
+mode_ouvert: true
+missions_ouvertes_max: 16
+reglages_ouvert:
+  tours: 8
+  max_soumissions_developpement: 6
+  interdire_proposer_hypothese: false
+  contrat_impose: false
+  contrat_obligatoire: false
+  gate_propositions: ["P1"]
+  extension_etude: true
+designation:
+  fichier: mission-designation.md
+  role: designation
+  tours: 8
+  max_soumissions_developpement: 0
+  interdire_proposer_hypothese: true
+  contrat_impose: false
+  contrat_obligatoire: false
+  gate_propositions: ["P1"]
+  arret_precoce_designation: true
+missions:
+  - id: "334"
+    fichier: mission-334-strategie-etape3.md
+    role: etude
+    tours: 8
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+  # 16/12/2026 : REPRISE 335 — la 334 a fini HOLD sans décision ; l'opérateur tranche (xvi)-(xviii).
+  - id: "335"
+    fichier: mission-335-strategie-etape3-reprise.md
+    role: etude
+    tours: 8
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+  # 16/12/2026 : RÉDACTION 336 — la 335 a rendu SOUTENUE sans écrire la feuille ; un seul livrable, 4 tours.
+  - id: "336"
+    fichier: mission-336-strategie-etape3-redaction.md
+    role: etude
+    tours: 4
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+  # 16/12/2026 : DÉSIGNATION 337 — après la feuille de route étape 3 (336 SOUTENUE
+  # avec feuille écrite) : produit la proposition de la première mission constructive.
+  - id: "337"
+    fichier: mission-337-designation.md
+    role: designation
+    tours: 8
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+    arret_precoce_designation: true
+  # 16/12/2026 : DÉSIGNATION 338 (reprise) — la proposition Q4 de la 337 est rejetée
+  # (hors cadre étape 3) ; cadre = feuille 336 ; proposition attendue : 339 (mission constructive).
+  - id: "338"
+    fichier: mission-338-designation.md
+    role: designation
+    tours: 8
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+    arret_precoce_designation: true
+  # 16/12/2026 : ÉTUDE 339 — proposition du labo (désignation 338, reformatée template) :
+  # première mission constructive du prototype de mémoire associative (p003, kv_table, 4×5).
+  - id: "339"
+    fichier: mission-339-proposition.md
+    role: etude
+    tours: 8
+    max_soumissions_developpement: 6
+    interdire_proposer_hypothese: false
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+    extension_etude: true
