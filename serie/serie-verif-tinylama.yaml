@@ -1,0 +1,17 @@
+# Série VÉRIFICATION TINYLLAMA (17/12/2026, opérateur) : le labo contrôle les
+# deux fiches TinyLlama contre les données brutes de
+# pieces-labo/TINYLLAMA-DONNEES-20261217.md.
+budget_max_usd: 10.0
+arret_si: ["LIVRABLE_REJECTED"]
+missions:
+  - id: "343"
+    fichier: mission-343-verif-tinylama.md
+    role: etude
+    tours: 6
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+    extension_etude: false
+    suivant_si: {}

@@ -211,14 +211,21 @@ class SpecExperience:
     script_path: Path = None
     code: str = None
     parametres: dict = dataclasses.field(default_factory=dict)
-    timeout_s: int = 120
-    # 1024 Mo depuis le 19/11/2026 (était 512) : mesuré sur la VM — un
-    # import torch 2.15 CPU + mini-SGD culmine à ~620 Mo d'espace
-    # d'adressage (VmPeak) ; 512 Mo tuait l'import (MemoryError vérifié).
-    # 1024 = marge pour les grilles/tables mémoire du labo, en restant
-    # sous la RAM totale de la VM (1,9 Go, pas de swap) : un script hors
-    # de contrôle échoue proprement au lieu d'emporter l'hôte.
-    memoire_mo: int = 1024
+    # 900 s depuis le 17/12/2026 (était 120) : la VM est passée à 4 vCPU
+    # (Comfort 4-8-80) et le banc mesuré fait ~163 s pour 1500 pas d'un
+    # Transformer 1,4 M params — le plafond de 120 s tuait des exécutions
+    # LÉGITIMES (phase A de Q4, missions 321/322/333). 900 s = marge pour
+    # les campagnes de 10 000 pas (~18 min mesurées à 4 cœurs), sans
+    # laisser une boucle infinie tourner indéfiniment.
+    timeout_s: int = 900
+    # 2048 Mo depuis le 17/12/2026 (était 1024, lui-même 512 avant le
+    # 19/11/2026) : mesuré — import torch + mini-SGD culmine à ~620 Mo
+    # d'espace d'adressage (VmPeak) ; 512 tuait l'import (MemoryError
+    # vérifié). La VM a maintenant 7,6 Go de RAM : 2048 = marge pour les
+    # grilles/tables mémoire et les modèles plus gros, en restant sous la
+    # RAM totale — un script hors de contrôle échoue proprement au lieu
+    # d'emporter l'hôte.
+    memoire_mo: int = 2048
     reseau: bool = False
     # 09/12/2026 (prototypes A/B) : fichiers supplémentaires écrits dans le
     # dossier de travail (nom -> contenu) — ex. le runner d'évaluation et le
@@ -743,6 +750,53 @@ def _nom_racine_subscript(noeud):
     return noeud.id if isinstance(noeud, ast.Name) else None
 
 
+def _nom_racine_cible(noeud):
+    """Nom racine d'une cible d'écriture quelconque : indices ET attributs,
+    imbriqués (`modele.blocs[i].weight` -> 'modele'). 17/12/2026 (exp 388,
+    391) : une écriture d'ATTRIBUT (`tok_emb.weight -= ...`) modifie bien
+    l'objet nommé mais n'était comptée nulle part -> faux BLOQUE."""
+    while isinstance(noeud, (ast.Subscript, ast.Attribute)):
+        noeud = noeud.value
+    return noeud.id if isinstance(noeud, ast.Name) else None
+
+
+def _fonctions_ecrivant_parametres(arbre):
+    """17/12/2026 (exp 391) : le contrôle d'apprentissage est LEXICAL — une
+    écriture déléguée à une fonction utilitaire (`def inserer(table, ...):
+    table[k] = v` appelée avec `inserer(table_rapide, ...)`) ne portait le nom
+    déclaré NULLE PART, d'où un faux BLOQUE « l'apprentissage déclaré n'a pas
+    lieu » sur du code pourtant correct (4e récidive de cette classe).
+
+    Renvoie {nom_fonction: (params, params_dont_le_CONTENU_est_modifié)} —
+    seules les écritures d'indice, d'attribut et les `+=` comptent : une
+    assignation simple du paramètre (`table = {}`) rebind le nom local et ne
+    modifie PAS l'objet de l'appelant, elle ne crédite donc rien."""
+    resultat = {}
+    for noeud in ast.walk(arbre):
+        if not isinstance(noeud, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        a = noeud.args
+        params = [p.arg for p in
+                  (getattr(a, "posonlyargs", []) + a.args + a.kwonlyargs)]
+        ecrits = set()
+        for sous in ast.walk(noeud):
+            if isinstance(sous, ast.Assign):
+                cibles = sous.targets
+            elif isinstance(sous, ast.AugAssign):
+                cibles = [sous.target]
+            else:
+                continue
+            for cible in cibles:
+                if isinstance(cible, ast.Name):
+                    continue  # rebind local : ne modifie pas l'objet appelant
+                racine = _nom_racine_cible(cible)
+                if racine in params:
+                    ecrits.add(racine)
+        if ecrits:
+            resultat[noeud.name] = (params, ecrits)
+    return resultat
+
+
 def _analyse_ast_experience(code):
     """Statique (jamais exécuté) : ce que le code fait réellement aux noms —
     écritures par nom (assignation directe, écriture d'indice, +=), attributs
@@ -755,9 +809,12 @@ def _analyse_ast_experience(code):
         return {"erreur": "code non parsable"}
     assignations = collections.Counter()
     ecritures_indice = collections.Counter()
+    ecritures_attribut = collections.Counter()
+    ecritures_deleguees = collections.Counter()
     aug = collections.Counter()
     args_lus = set()
     flags = set()
+    fonctions_ecrivantes = _fonctions_ecrivant_parametres(arbre)
 
     for noeud in ast.walk(arbre):
         if isinstance(noeud, ast.Assign):
@@ -770,6 +827,11 @@ def _analyse_ast_experience(code):
                         racine = _nom_racine_subscript(sous.value)
                         if racine:
                             ecritures_indice[racine] += 1
+                    elif (isinstance(sous, ast.Attribute)
+                          and isinstance(sous.ctx, ast.Store)):
+                        racine = _nom_racine_cible(sous.value)
+                        if racine:
+                            ecritures_attribut[racine] += 1
         elif isinstance(noeud, ast.AugAssign):
             if isinstance(noeud.target, ast.Name):
                 aug[noeud.target.id] += 1
@@ -777,6 +839,10 @@ def _analyse_ast_experience(code):
                 racine = _nom_racine_subscript(noeud.target.value)
                 if racine:
                     ecritures_indice[racine] += 1
+            elif isinstance(noeud.target, ast.Attribute):
+                racine = _nom_racine_cible(noeud.target.value)
+                if racine:
+                    ecritures_attribut[racine] += 1
         elif (isinstance(noeud, ast.Attribute)
               and isinstance(noeud.value, ast.Name)
               and noeud.value.id == "args"
@@ -790,8 +856,23 @@ def _analyse_ast_experience(code):
                 if (isinstance(a0, ast.Constant) and isinstance(a0.value, str)
                         and a0.value.startswith("--")):
                     flags.add(a0.value.lstrip("-"))
+            # 17/12/2026 (exp 391) : écriture DÉLÉGUÉE — un nom passé à une
+            # fonction locale qui modifie le contenu de ce paramètre est
+            # réellement modifié, même si son nom n'apparaît dans aucune
+            # cible d'affectation.
+            elif isinstance(f, ast.Name) and f.id in fonctions_ecrivantes:
+                params, ecrits = fonctions_ecrivantes[f.id]
+                for i, argument in enumerate(noeud.args):
+                    if (isinstance(argument, ast.Name) and i < len(params)
+                            and params[i] in ecrits):
+                        ecritures_deleguees[argument.id] += 1
+                for kw in noeud.keywords:
+                    if (kw.arg in ecrits and isinstance(kw.value, ast.Name)):
+                        ecritures_deleguees[kw.value.id] += 1
     return {"assignations": dict(assignations),
             "ecritures_indice": dict(ecritures_indice),
+            "ecritures_attribut": dict(ecritures_attribut),
+            "ecritures_deleguees": dict(ecritures_deleguees),
             "aug": dict(aug),
             "args_lus": args_lus,
             "flags": flags}
@@ -982,6 +1063,8 @@ def verifier_experience(contrat, dossier_principal, code, executions):
         for nom in p.get("poids_concernes") or []:
             ecritures = (statique["assignations"].get(nom, 0)
                          + statique["ecritures_indice"].get(nom, 0)
+                         + statique.get("ecritures_attribut", {}).get(nom, 0)
+                         + statique.get("ecritures_deleguees", {}).get(nom, 0)
                          + statique["aug"].get(nom, 0))
             if ecritures <= 1:
                 ajout("apprentissage_reel", "BLOQUE",

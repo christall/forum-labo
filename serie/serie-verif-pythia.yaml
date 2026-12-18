@@ -1,0 +1,17 @@
+# Série VÉRIFICATION PYTHIA (17/12/2026, opérateur) : le labo contrôle les
+# trois fiches « résultats mesurés » écrites par l'opérateur, contre les
+# données brutes de pieces-labo/PYTHIA-DONNEES-20261217.md.
+budget_max_usd: 10.0
+arret_si: ["LIVRABLE_REJECTED"]
+missions:
+  - id: "342"
+    fichier: mission-342-verif-pythia.md
+    role: etude
+    tours: 6
+    max_soumissions_developpement: 0
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+    extension_etude: false
+    suivant_si: {}

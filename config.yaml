@@ -1,46 +1,43 @@
 titre: Laboratoire autonome — thème jumeau (recherche-ia)
 mission: |
-  # Mission 339 — PROPOSITION DU LABO (reformatée en template par l'opérateur ; cadre = feuille de route 336) — première mission constructive du prototype
+  # Mission 343 — VÉRIFICATION des deux fiches TinyLlama (écrites par l'opérateur, à contrôler sans déférence)
 
   ## MODÈLE CANONIQUE DE LA MISSION
 
   ### Question exacte
 
-  > À budget d'octets apparié par composant, la pente de rétention d'un prototype de mémoire associative de séquences à état fixe + consolidation est-elle moins raide que celle de kv_table quand la distance de Hamming entre clés décroît (4 points × 5 graines) ?
+  > Les deux fiches TinyLlama du patrimoine (dynamiques d'un même modèle sur 3T tokens ; raisonnement codable vs savoir factuel) sont-elles exactes au regard des données brutes de pieces-labo/TINYLLAMA-DONNEES-20261217.md — chaque chiffre cité est-il retrouvé et rejoué, et les corrections, relations et confiances sont-elles posées ?
 
   ### Invariants
 
-  I1. ÉTAT = LES SOURCES VIVANTES : lire d'abord `SYNTHESE-TECHNIQUE.md`, `SYNTHESE-BANALISEE.md`, `lire_prototype(memoire-test)`, `inventaire_experiences`. Ne pas ré-établir l'état depuis zéro.
+  I1. ÉTAT — lire d'abord `lire_archives(fichier="TINYLLAMA-DONNEES-20261217.md")` (méthode + sections + séries brutes en §6) puis `consulter_patrimoine` sur les deux fiches : f1797507352-3440ff (« Dynamiques d'un même modèle sur 3T tokens… ») et f1797507352-610f21 (« Raisonnement codable vs savoir factuel… »). Écrites par l'OPÉRATEUR : les vérifier comme n'importe quelle fiche, jamais par déférence.
 
-  I2. ÉTUDE PRÉALABLE OBLIGATOIRE, AVANT TOUTE EXPÉRIENCE : (1) au moins une [SOURCE_LUE] réellement lue, contenu résumé en une phrase ; (2) `chercher_web` + `proposer_ressource` sur la QUESTION TESTÉE, verdict écrit (déjà établi / partiellement établi / ouvert) ; (3) n'exécuter que sur un aspect NON établi. Le novelty-check de la désignation 338 a établi : l'appariement en octets est DÉJÀ ÉTABLI comme norme (Polu, Vaida & Syal 2026, MAKE 8(7) 212 [CLAIM_SUPPORTE]) ; la question « consolidation à deux niveaux vs baseline, à budget d'octets égal » est PARTIELLEMENT ÉTABLIE — ce protocole rend un négatif propre (consolidation battue par la meilleure baseline par buffer à tous les budgets, sur Split-CIFAR-100 et 50 puzzles ARC), donc sur des bancs perceptifs/ARC, **jamais** sur une mémoire associative de séquences à clés recouvrantes ; la distance de Hamming est la métrique de séparation de la littérature (Bielmeier & Friedland 2025, arXiv:2508.01395v1 [CLAIM_SUPPORTE] : capacité croissante avec la séparation, réduite par les corrélations à séparation constante) — elle est CITÉE, pas inventée. Reste OUVERT : la pente de rétention d'une table bornée à éviction vs une consolidation à état fixe, à budget apparié par composant, sous recouvrement gradué. La mission relit ces sources et écrit son propre verdict.
+  I2. VÉRIFICATION CHIFFRÉE — rejouer avec `calculer` au minimum : (a) la moyenne avg de chaque checkpoint GPT4All (§1 : 46,11 / 48,28 / 50,22 / 51,29 / 51,64 / 53,86 / 52,97) ; (b) la baisse boolq −5,38 entre 2,5T et 3T (63,21 → 57,83) ; (c) les gains 103B→3T du §3 (HellaSwag +15,7 ; boolq −1,83) ; (d) les séries instruct-eval §5 (HumanEval 5,49→9,15 ; MMLU 26,45→25,92). Toute divergence → reviser_fiche avec le chiffre correct et le signaler dans la décision.
 
-  I3. LE NÉGATIF PUBLIÉ EST UN CONTRE-EXEMPLE À INTÉGRER, pas une raison de ne pas tester : la proposition ne présume PAS que la consolidation gagne. Critère de clôture écrit d'avance : si la pente de rétention du prototype n'est pas moins raide que celle de `kv_table` au point de recouvrement le plus fort, le fil se ferme sur un négatif propre ; pas d'affinage du même contraste (anti-re-mesurage, anti-entonnoir).
+  I3. ATTENTION AU PIÈGE bos_id : la fiche déclare la tranche 2T→2,5T suspecte (issue bos_id documentée au README). Vérifier que cette réserve est présente dans la fiche, et qu'aucune conclusion ne s'appuie sur cette tranche sans la mentionner.
 
-  I4. BUDGET D'OCTETS PAR COMPOSANT PUBLIÉ (R326, R329, R330) : `octets_cles`, `octets_valeurs`, `octets_metadonnees`, `octets_total` publiés séparément AVANT tout usage de `octets_total` comme preuve d'appariement ; un compteur qui sature (identique pour deux valeurs distinctes de la variable manipulée) est un indice d'éviction, jamais une preuve de coût apparié. DÉNOMINATEUR EFFECTIF PUBLIÉ ET CONSTANT (R306) ; un zéro coïncidant avec un dénominateur nul est une CONVENTION (R320).
+  I4. COMPLÉTION — poser les `relations_typees` manquantes vers les fiches Pythia (f1797502724-77a61b, f1797502724-c0337c, f1797502724-ce42dc) et vers la fiche jumelle ; ajuster la `confiance` si la vérification le justifie (`rapporte` → `etabli` SEULEMENT si les chiffres ont été réellement rejoués).
 
-  I5. RÉGIME DÉCLARÉ : **(A) DÉVELOPPEMENT** pour la première version fonctionnelle du prototype, **(B) EXPLORATION** pour la comparaison des pentes. Les exigences du régime C ne s'appliquent pas. Un résultat exploratoire n'est JAMAIS présenté comme une preuve qualifiée.
+  I5. DÉCISION P1 sur sa propre ligne, jamais en gras, au format EXACT « DECISION P1 : <SOUTENUE | REFUTEE | NON_CONCLUANTE | NON_TESTEE | INVALIDE_METHODOLOGIQUEMENT> — justification » : SOUTENUE si les deux fiches sont exactes après vérification et complétées ; NON_CONCLUANTE si un chiffre ne peut pas être vérifié (dire lequel et pourquoi).
 
-  I6. PERTINENCE : cette mission sert la finalité parce qu'elle mesure l'ACCUMULATION SANS TOUT RÉAPPRENDRE sur le seul terrain où le monolithe perd (NOTE-ASSEMBLAGES-APPRENTISSAGE-20261216.md §4.4, §5), au moyen du plus petit assemblage à deux vitesses dont les briques sont certifiées.
-
-  I7. FORMAT DES RÉSULTATS : toute affirmation de résultat s'écrit uniquement sous forme marquée (##H<id>#CONFIRMEE#, ##E<id>#VALID#…) ; une affirmation non marquée n'est pas opposable. Citer le chemin du dossier d'expérience et le SHA256 du manifeste.
+  I6. PÉRIMÈTRE ET RÉGIME — aucune nouvelle fiche hors des deux cibles, aucune expérience, aucune hypothèse, aucune modification de code. Seuls outils : lire_archives, consulter_patrimoine, reviser_fiche, calculer.
 
   ### Hors périmètre
 
-  Bras Q4 du transfert Dyck (ligne CLÔTURÉE le 16/12) ; toute re-mesure du banc Dyck ; réouverture du fil memoire-test (v008–v017, référence v007 gelée) ; création d'un second prototype pour la même fonction ; comparaison à un pool de baselines (hors périmètre : la baseline est `kv_table`, décision 336) ; nouvelle hypothèse (interdiction mécanique).
+  Créer de nouvelles fiches ; exécuter une expérience ; proposer une hypothèse ; modifier le code ; publier un nouveau résultat.
 
   ### Ce que vous avez à faire
 
-  1. Lire les sources vivantes (I1) et écrire le verdict d'antériorité (I2), en citant Bielmeier & Friedland pour la définition du recouvrement.
-  2. Construire le banc : recouvrement gradué des clés **défini comme distance de Hamming entre clé requêtée et clé stockée la plus proche**, 4 points (distances {0, d/4, d/2, 3d/4} sur clés binaires de longueur fixe d), 5 graines, budget d'octets apparié par composant, dénominateur effectif constant ; bras = prototype (état fixe + consolidation, **acception B** : vitesse de consolidation par rejeu, couplage rapide→lent, fiche `f1797167586-6a2f50`), `kv_table`, réseau + rejeu. Déclarer l'acception avant tout résultat.
-  3. Publier, **par point de recouvrement et avant toute conclusion** : nombre de clés distinctes réellement en table à la mesure, dénominateur de requêtes, distance de Hamming minimale entre clés écrites, compteur d'évictions ; plus les compteurs `octets_*` par composant.
-  4. Opérationnaliser (a1) : **pente = régression linéaire de la rétention sur les 4 points, estimée par graine**, comparée entre bras à budget apparié ; (a1) = pente(prototype) < pente(`kv_table`) au point le plus fort, IC 95 % bootstrap stratifié par graine ne recouvrant pas 0. La différence au seul point extrême est un second critère, pas le critère.
-  5. Écrire le verdict de clôture (I3) et la version candidate (N = 6 au total, critères a1/a2/b).
+  1. Lire l'archive de données + les deux fiches (I1).
+  2. Rejouer les quatre contrôles obligatoires (I2) et vérifier la réserve bos_id (I3).
+  3. Corriger les écarts par reviser_fiche, compléter relations/confiance (I4).
+  4. Rendre la décision P1 (I5).
 
   ### Contraintes
 
-  Quota de développement : celui de la session, non dépassé. Aucune nouvelle hypothèse hors registre. Toute exécution par `soumettre_developpement` consomme le quota une seule fois ; ne pas resoumettre sans raison nouvelle. Vérifier les noms de métriques par leur contenu avant exécution (R314, R295). Ne jamais écrire la forme exacte « DECISION ARRET : » dans la proposition. Citer chemins et SHA256 dans tout rapport de résultat.
+  Quota de développement : 0. Aucun marqueur de résultat scientifique (##H/##E/##V). Les corrections passent par reviser_fiche avec justification ; l'historique est préservé. Le fichier de données se lit par `lire_archives(fichier="TINYLLAMA-DONNEES-20261217.md")`.
 forum:
-  tours: 8
+  tours: 6
   temperature: 0.8
   max_tokens_reponse: 6000
   max_allers_retours_outils: 16
@@ -82,7 +79,7 @@ forum:
   # fourni par l'agent — en 014f les contrats agents valides en forme
   # étaient incohérents avec le script du dev agent (--mem vs --witness,
   # poids t/o/u jamais modifiés) → 2× EXPERIMENT_INVALID.
-  max_soumissions_developpement: 6
+  max_soumissions_developpement: 0
   inventaire_experiences: true
   couverture_preuves:
     requise: false
@@ -103,8 +100,8 @@ forum:
     max_tokens: 8192  # 30/11 : défaut 2500 tronquait la réécriture des synthèses → retry aveugle (17 appels) ; 8192 = plafond sortie deepseek-chat, doc complet + marge
   soumettre_obligatoire: true
   arret_precoce_designation: false  # 01/12 : arrêt précoce mécanique des désignations (tours adaptatifs)
-  extension_etude: true  # 01/12 : extension bornée des études (+4 tours max)
-  interdire_proposer_hypothese: false
+  extension_etude: false  # 01/12 : extension bornée des études (+4 tours max)
+  interdire_proposer_hypothese: true
   # Contrat canonique = transcription mécanique de « L'expérience exigée »
   # de la mission (2 phases + table mémoire gelée + 5 témoins appariés).
   # Appliqué automatiquement quand l'agent ne fournit pas de contrat ;

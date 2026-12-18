@@ -91,3 +91,27 @@ missions:
     contrat_obligatoire: false
     gate_propositions: ["P1"]
     extension_etude: true
+  # 17/12/2026 : CORRECTION 340 — exp 391 INVALID (ecriture via fonction helper,
+  # denominateur_requetes=1) + decision non rendue ; question et design inchanges.
+  - id: "340"
+    fichier: mission-340-proposition.md
+    role: etude
+    tours: 6
+    max_soumissions_developpement: 6
+    interdire_proposer_hypothese: false
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+    extension_etude: true
+  # 17/12/2026 : EXECUTION 341 — la 340 a specifie sans soumettre ; 3 tours, quota 2,
+  # soumission imperative au tour 1 (correctif apprentissage_reel deploye le 17/12).
+  - id: "341"
+    fichier: mission-341-proposition.md
+    role: etude
+    tours: 3
+    max_soumissions_developpement: 2
+    interdire_proposer_hypothese: true
+    contrat_impose: false
+    contrat_obligatoire: false
+    gate_propositions: ["P1"]
+    extension_etude: false

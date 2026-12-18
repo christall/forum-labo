@@ -19176,6 +19176,66 @@
         "livrable": null,
         "gate": "LIVRABLE_HOLD"
       }
+    },
+    {
+      "date": "2026-12-17T08:21:46+00:00",
+      "tours": 6,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_340_2026-12-17T08-21-46.md",
+      "cout_estime_usd": 1.6868,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_OK"
+      }
+    },
+    {
+      "date": "2026-12-17T08:54:31+00:00",
+      "tours": 3,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_341_2026-12-17T08-54-31.md",
+      "cout_estime_usd": 1.3927,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_HOLD"
+      }
+    },
+    {
+      "date": "2026-12-17T10:31:58+00:00",
+      "tours": 6,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_342_2026-12-17T10-31-58.md",
+      "cout_estime_usd": 1.811,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_OK"
+      }
+    },
+    {
+      "date": "2026-12-17T11:46:38+00:00",
+      "tours": 6,
+      "nb_agents": 3,
+      "rapport": "rapport.md",
+      "archive": "rapport_343_2026-12-17T11-46-38.md",
+      "cout_estime_usd": 1.6512,
+      "integrite": {
+        "derive": "DRIFT_NONE",
+        "conflits": 0,
+        "avertissements": 0,
+        "livrable": null,
+        "gate": "LIVRABLE_OK"
+      }
     }
   ]
 }

@@ -1,8 +1,10 @@
 {
-  "mission": "339",
-  "status": "LIVRABLE_HOLD",
-  "verdicts": {},
-  "cout": 0.9987,
+  "mission": "343",
+  "status": "LIVRABLE_OK",
+  "verdicts": {
+    "P1": "NON_CONCLUANTE"
+  },
+  "cout": 0.5363,
   "arret": false,
-  "horodatage": "2026-12-16T22:13:56+00:00"
+  "horodatage": "2026-12-17T11:46:39+00:00"
 }

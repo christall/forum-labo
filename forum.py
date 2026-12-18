@@ -538,17 +538,25 @@ def outil_calculer(arguments, etat, agent, tour):
             return ("ERREUR : dossier relatif attendu (sous experiences_labo/) — "
                     "pas un chemin absolu.")
         chemin = DOSSIER / dossier_arg
-    if chemin is None:
-        return "ERREUR : experience_id OU dossier relatif exigé."
-    fichier = chemin / "metrics.json"
-    if not fichier.is_file():
-        return (f"ERREUR : metrics.json absent de {chemin} — vérifie le "
-                "dossier (lire_resultats pour lister les données).")
+    # 17/12/2026 : mode CALCULETTE PURE (ni experience_id ni dossier) — une
+    # mission de vérification de fiches n'a ni expérience au registre ni
+    # metrics.json, et l'outil refusait de servir : le Critique de la 343 a
+    # fait l'arithmétique à la main, s'est trompé de 10 sur une somme, et a
+    # rendu un NON_CONCLUANTE artefactuel. Sans source, DONNEES est vide et
+    # AUCUN dossier n'est monté — strictement moins de capacité que le mode
+    # archivé, l'agent fournit ses nombres dans son code.
+    fichier = None
+    if chemin is not None:
+        fichier = chemin / "metrics.json"
+        if not fichier.is_file():
+            return (f"ERREUR : metrics.json absent de {chemin} — vérifie le "
+                    "dossier (lire_resultats pour lister les données).")
+    source = (f"json.load(open({json.dumps(str(fichier))}, encoding='utf-8'))"
+              if fichier is not None else "[]")
     enveloppe = (
         "import json, math, statistics\n"
         "import numpy as np\n"
-        f"_BRUT = json.load(open({json.dumps(str(fichier))}, "
-        "encoding='utf-8'))\n"
+        f"_BRUT = {source}\n"
         "if isinstance(_BRUT, dict):\n"
         "    COLS = _BRUT.get('colonnes') or []\n"
         "    LIGNES = _BRUT.get('lignes') or []\n"
@@ -602,7 +610,7 @@ def outil_calculer(arguments, etat, agent, tour):
     # (mécanisme dossiers_lecture du backend).
     if not getattr(backend, "dossiers_lecture", None):
         backend.dossiers_lecture = []
-    if str(chemin) not in backend.dossiers_lecture:
+    if chemin is not None and str(chemin) not in backend.dossiers_lecture:
         backend.dossiers_lecture = list(backend.dossiers_lecture) + [str(chemin)]
     try:
         spec = sandbox_experience.SpecExperience(
@@ -1075,10 +1083,17 @@ OUTILS_EXPERIMENTAUX = [
         }, "required": ["id", "verdict", "justification"]}}},
     {"type": "function", "function": {
         "name": "calculer",
-        "description": ("Exécute un CALCUL python (numpy) sur un metrics.json "
-                        "archivé — SANS consommer le quota de développement : ce "
-                        "n'est pas une expérience, rien n'entre au registre. Le "
-                        "code reçoit DONNEES (le metrics.json chargé), lignes(), "
+        "description": ("Exécute un CALCUL python (numpy) — SANS consommer le "
+                        "quota de développement : ce n'est pas une expérience, "
+                        "rien n'entre au registre. DEUX usages : (1) sur un "
+                        "metrics.json archivé (experience_id ou dossier) ; "
+                        "(2) en CALCULETTE PURE, sans aucune source — tu écris "
+                        "tes nombres dans le code. N'additionne JAMAIS une "
+                        "colonne de fiche ou d'archive à la main : passe-la ici "
+                        "(une somme fausse de 10 a déjà produit un verdict "
+                        "erroné). Le "
+                        "code reçoit DONNEES (le metrics.json chargé, vide en "
+                        "calculette pure), lignes(), "
                         "colonne(nom) et ic_bootstrap(valeurs) pré-définis — "
                         "utilise-les au lieu de réinventer le bootstrap. À "
                         "utiliser dès qu'un chiffre doit être vérifié (moyenne, "
