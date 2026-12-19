@@ -5165,6 +5165,31 @@ def outil_soumettre_candidature(arguments, etat, agent, tour):
     prototype_support.statuer(DOSSIER, nom, version, "executee",
                               resultats=f"historique/{version}/resultats.json")
 
+    # 17/12/2026 : GARDE « mesure non informative » — une acquisition au
+    # niveau du hasard n'est pas une régression, c'est une panne silencieuse.
+    # Sans ce contrôle elle entrait dans la pareto et comptait comme une
+    # « version évaluée sans promotion » (diagnostic de stagnation faussé).
+    informativite = prototype_support.mesure_informative(
+        resultats["final"], proto_conf)
+    if not informativite["informative"]:
+        prototype_support.statuer(
+            DOSSIER, nom, version, "executee",
+            motif_echec="mesure non informative : " + informativite["motif"])
+        emettre(etat, "candidature_non_informative", agent=agent["nom"],
+                tour=tour, nom=nom, version=version,
+                acquisition=resultats["final"].get("acquisition"))
+        return "\n".join([
+            f"[CANDIDATURE {version} — AUCUNE MESURE] (prototype {nom})",
+            "final : " + ", ".join(f"{k}={v}"
+                                   for k, v in resultats["final"].items()),
+            informativite["motif"] + ".",
+            "Ce n'est PAS une régression de compétence : ton code s'exécute "
+            "mais ne restitue pas ce qu'il vient d'apprendre — corrige "
+            "l'apprentissage/la restitution avant de comparer quoi que ce "
+            "soit à la référence. La version reste `executee` (résultats "
+            "archivés), elle n'est pas comptée comme une évaluation.",
+            texte_quota()])
+
     comparaison = None
     try:
         versions = prototype_support.charger_versions(DOSSIER, nom)

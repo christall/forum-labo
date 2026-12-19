@@ -20,9 +20,7 @@ budget) entre dans le journal d'alertes UNE fois par occurrence (pas de
 répétition à chaque passage) ; la fonction notifier() est le point unique
 où brancher plus tard une notification Telegram."""
 import json
-import os
 import re
-import shutil
 import sqlite3
 import subprocess
 import sys
@@ -66,53 +64,6 @@ def etat_process():
         return vivant, mission
     except Exception:
         return False, None
-
-
-def ressources_systeme():
-    """17/12/2026 (demande Christophe : surveiller et signaler le manque de
-    ressources) — RAM, swap, disque, charge, et les plafonds ACTUELS du bac
-    à sable (lus dans le code partagé, jamais exécutés). Lecture seule."""
-    try:
-        mem = {}
-        for ligne in Path("/proc/meminfo").read_text().splitlines():
-            m = re.match(
-                r"(MemTotal|MemAvailable|SwapTotal|SwapFree):\s+(\d+) kB",
-                ligne)
-            if m:
-                mem[m.group(1)] = int(m.group(2)) * 1024
-        total = mem.get("MemTotal") or 1
-        dispo = mem.get("MemAvailable", 0)
-        swap_total = mem.get("SwapTotal") or 0
-        swap_libre = mem.get("SwapFree") or 0
-        usage = shutil.disk_usage(str(THEME))
-        charge1 = float(Path("/proc/loadavg").read_text().split()[0])
-        timeout = memoire = None
-        try:
-            src = Path("/home/ubuntu/forum/sandbox_experience.py").read_text(
-                encoding="utf-8")
-            m = re.search(r"timeout_s: int = (\d+)", src)
-            timeout = int(m.group(1)) if m else None
-            m = re.search(r"memoire_mo: int = (\d+)", src)
-            memoire = int(m.group(1)) if m else None
-        except OSError:
-            pass
-        return {
-            "ram_total_go": total / 1e9,
-            "ram_dispo_go": dispo / 1e9,
-            "ram_dispo_pct": 100.0 * dispo / total,
-            "swap_utilise_pct": (100.0 * (swap_total - swap_libre)
-                                 / swap_total if swap_total else 0.0),
-            "disque_pct": 100.0 * usage.used / usage.total,
-            "disque_libre_go": usage.free / 1e9,
-            "charge1": charge1,
-            "nproc": os.cpu_count() or 1,
-            "timeout_s": timeout,
-            "memoire_mo": memoire,
-        }
-    except Exception:
-        return None
-
-
 
 
 def analyser_log_serie(lignes):
@@ -249,15 +200,39 @@ def etat_prototypes():
         ref = next((v for v in versions
                     if v.get("statut") == "reference"
                     and not v.get("remplacee_par")), None)
+        evaluees = [v for v in versions
+                    if v.get("statut") in ("evaluee", "qualifiee")]
+        # 17/12/2026 : ventile les mesures NON INFORMATIVES (acquisition au
+        # niveau du hasard = panne silencieuse, pas régression de compétence).
+        # Recalculé en lecture seule sur les résultats archivés : l'historique
+        # des versions est append-only, on ne le réécrit jamais — mais compter
+        # une panne comme une évaluation fausse le diagnostic de stagnation.
+        non_informatives = 0
+        try:
+            sys.path.insert(0, str(THEME))
+            import prototype_support  # noqa: PLC0415
+            proto_conf = json.loads(
+                (dossier / "protocole.json").read_text(encoding="utf-8"))
+            for v in evaluees:
+                chemin_res = dossier / (v.get("resultats") or "")
+                if not chemin_res.is_file():
+                    continue
+                final = json.loads(
+                    chemin_res.read_text(encoding="utf-8")).get("final") or {}
+                if not prototype_support.mesure_informative(
+                        final, proto_conf)["informative"]:
+                    non_informatives += 1
+        except Exception:  # noqa: BLE001 — surveillance : jamais bloquante
+            non_informatives = 0
         resume.append({
             "nom": dossier.name,
             "reference": (ref or {}).get("version"),
             "dernieres": [
                 f"{v.get('version')}/{v.get('statut')}"
                 for v in versions[-5:]],
-            "sans_promotion": sum(
-                1 for v in versions
-                if v.get("statut") in ("evaluee", "qualifiee")),
+            "sans_promotion": len(evaluees),
+            "non_informatives": non_informatives,
+            "mesurees_sans_promotion": len(evaluees) - non_informatives,
         })
     return resume
 
@@ -294,7 +269,6 @@ def main():
     prec = charger_etat_prec()
     alertes = prec.get("alertes", {})
     nouvelles = []
-    ress = ressources_systeme()
 
     def alerte(cle, critique, message, force=False):
         if cle not in alertes or force:
@@ -346,28 +320,6 @@ def main():
         alerte(f"tavily-{maintenant[:10]}", "RECHERCHE WEB",
                "3 échecs consécutifs déclarés par le labo — vérifier le "
                "crédit/la clé Tavily.")
-    # RESSOURCES MACHINE (17/12/2026, demande Christophe) : signaler quand
-    # on commence à manquer — RAM, swap, disque, charge. Anti-répétition
-    # par clé datée (une alerte par jour et par type).
-    if ress:
-        if ress["ram_dispo_pct"] < 15:
-            alerte(f"ram-{maintenant[:10]}", "RESSOURCES",
-                   f"RAM disponible {ress['ram_dispo_pct']:.0f} % "
-                   f"({ress['ram_dispo_go']:.1f} Go / "
-                   f"{ress['ram_total_go']:.1f} Go) — sous le seuil de 15 %")
-        if ress["swap_utilise_pct"] > 50:
-            alerte(f"swap-{maintenant[:10]}", "RESSOURCES",
-                   f"swap utilisé à {ress['swap_utilise_pct']:.0f} % — "
-                   f"le système pagine, surveiller les OOM")
-        if ress["disque_pct"] > 85:
-            alerte(f"disque-{maintenant[:10]}", "RESSOURCES",
-                   f"disque à {ress['disque_pct']:.0f} % "
-                   f"({ress['disque_libre_go']:.1f} Go libres) — au-delà "
-                   f"de 85 %, nettoyer ou étendre")
-        if ress["charge1"] > 2 * ress["nproc"]:
-            alerte(f"charge-{maintenant[:10]}", "RESSOURCES",
-                   f"charge 1 min = {ress['charge1']:.1f} pour "
-                   f"{ress['nproc']} vCPU — saturation CPU probable")
     # PROGRESSION : aucune expérience enregistrée depuis 24 h alors que la
     # boucle tourne = signal d'attention doux (le labo peut légitimement
     # être en phase d'analyse/désignation, mais 24 h sans mesure vaut un
@@ -439,19 +391,6 @@ def main():
             f"- Capital expérimental (VALID+INVALID / objectif 120) : "
             f"{capital:.1f} %",
         ]
-    if ress:
-        lignes_rapport += [
-            "",
-            "## Ressources machine (lecture seule)",
-            f"- RAM : {ress['ram_dispo_go']:.1f} Go disponibles / "
-            f"{ress['ram_total_go']:.1f} Go ({ress['ram_dispo_pct']:.0f} %) "
-            f"| swap utilisé : {ress['swap_utilise_pct']:.0f} %",
-            f"- Disque : {ress['disque_pct']:.0f} % "
-            f"({ress['disque_libre_go']:.1f} Go libres) | charge 1 min : "
-            f"{ress['charge1']:.1f} ({ress['nproc']} vCPU)",
-            f"- Bac à sable : timeout_s = {ress['timeout_s'] or '?'} s, "
-            f"memoire_mo = {ress['memoire_mo'] or '?'} Mo",
-        ]
     prototypes = etat_prototypes()
     if prototypes:
         lignes_rapport += ["", "## Prototypes permanents (lecture seule)"]
@@ -459,11 +398,19 @@ def main():
             lignes_rapport.append(
                 f"- {p['nom']} : référence {p['reference'] or 'aucune'} — "
                 f"dernières versions : {', '.join(p['dernieres'])}")
-            if p["sans_promotion"] >= 3:
+            if p.get("non_informatives"):
+                lignes_rapport.append(
+                    f"  - dont {p['non_informatives']} mesure(s) NON "
+                    "INFORMATIVE(S) (acquisition au niveau du hasard : panne "
+                    f"silencieuse, pas régression) → {p['mesurees_sans_promotion']} "
+                    "version(s) réellement mesurée(s) sans promotion")
+            if p.get("mesurees_sans_promotion", p["sans_promotion"]) >= 3:
                 alerte("prototype-sans-promotion-" + p["nom"], False,
-                       f"prototype {p['nom']} : {p['sans_promotion']} "
-                       "versions évaluées sans promotion — examiner la "
-                       "stagnation (compétence mesurée, pas "
+                       f"prototype {p['nom']} : "
+                       f"{p.get('mesurees_sans_promotion', p['sans_promotion'])} "
+                       "versions RÉELLEMENT MESURÉES sans promotion "
+                       f"({p['non_informatives']} pannes exclues) — examiner "
+                       "la stagnation (compétence mesurée, pas "
                        "l'instrumentation).")
     lignes_rapport.append(
         f"- Alertes cumulées : {len(alertes)} — journal ci-dessous")

@@ -219,6 +219,47 @@ def comparer_finaux(final_nouveau, final_reference, metriques):
     return deltas
 
 
+def plancher_hasard(protocole):
+    """Niveau d'acquisition qu'atteint un mécanisme qui n'apprend RIEN.
+    Par défaut 1/motifs_par_tache (un code qui répond toujours le même motif
+    tombe juste une fois sur `motifs_par_tache`) ; surchargeable par la clé
+    `plancher_acquisition` du protocole (versionnée, justifiée, comme les
+    seuils)."""
+    if protocole.get("plancher_acquisition") is not None:
+        return float(protocole["plancher_acquisition"])
+    motifs = int(protocole.get("motifs_par_tache") or 0)
+    return 1.0 / motifs if motifs > 0 else 0.0
+
+
+def mesure_informative(final, protocole):
+    """17/12/2026 : une candidature dont l'ACQUISITION (performance sur la
+    tâche qu'elle vient d'apprendre) ne dépasse pas le hasard n'a pas
+    « régressé » — elle n'a rien mesuré du tout. Sans ce contrôle, une panne
+    silencieuse entre dans la comparaison pareto comme une régression de
+    compétence et pollue le diagnostic (vécu sur memoire-test : v011 à 0,0 sur
+    TOUTES les métriques et v017 à 0,25 = 1/4 motifs, comptées comme des
+    évaluations parmi les « 11 versions sans promotion »).
+
+    Ce que le contrôle refuse, énuméré sur l'historique réel de memoire-test :
+    v011 (acquisition 0,0) et v017 (0,25, plancher) — refusées ; v007
+    référence (1,0), v013 (1,0) et v016 (0,4, vraie régression mesurée)
+    — acceptées. Il ne détruit rien : les résultats restent archivés et la
+    version garde le statut `executee` avec son motif, elle n'est simplement
+    pas qualifiée d'évaluation."""
+    acquisition = final.get("acquisition")
+    if acquisition is None:
+        return {"informative": False,
+                "motif": "acquisition absente des résultats finaux"}
+    plancher = plancher_hasard(protocole)
+    if float(acquisition) <= plancher:
+        return {"informative": False, "plancher": plancher,
+                "motif": (f"acquisition {float(acquisition):.4f} au niveau du "
+                          f"hasard ({plancher:.4f}) : le mécanisme ne restitue "
+                          "pas la tâche qu'il vient d'apprendre — mesure non "
+                          "informative, pas une régression")}
+    return {"informative": True, "plancher": plancher, "motif": None}
+
+
 def regle_promotion(final_nouveau, final_reference, metriques):
     """Règle pareto de promotion (anti-régression) : au moins UNE métrique
     améliorée d'au moins son seuil, et AUCUNE dégradée au-delà de son seuil.
