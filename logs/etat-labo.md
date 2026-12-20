@@ -1,5 +1,5 @@
 # État du laboratoire autonome (watchdog, toutes les 10 min)
-Dernier passage : 2026-12-19 04:00:02 UTC
+Dernier passage : 2026-12-20 04:00:02 UTC
 
 ## État courant
 - Boucle : **EN PAUSE — gate LIVRABLE_REJECTED (dans arret_si).**
@@ -16,13 +16,12 @@ Dernier passage : 2026-12-19 04:00:02 UTC
 ## Prototypes permanents (lecture seule)
 - memoire-test : référence v007 — dernières versions : v013/evaluee, v014/executee_echec, v015/executee_echec, v016/evaluee, v017/evaluee
   - dont 2 mesure(s) NON INFORMATIVE(S) (acquisition au niveau du hasard : panne silencieuse, pas régression) → 9 version(s) réellement mesurée(s) sans promotion
-- Alertes cumulées : 4 — journal ci-dessous
+- Alertes cumulées : 3 — journal ci-dessous
 
 ### NOUVEAU ce passage (1)
 - [False] prototype memoire-test : 9 versions RÉELLEMENT MESURÉES sans promotion (2 pannes exclues) — examiner la stagnation (compétence mesurée, pas l'instrumentation).
 
 ## Journal des alertes (récentes d'abord)
-- 2026-12-19 04:00:02 UTC — prototype-sans-promotion-memoire-test
+- 2026-12-20 04:00:02 UTC — prototype-sans-promotion-memoire-test
+- 2026-12-20 00:00:01 UTC — pause-2026-12-20-gate LIVRABLE_REJECTED (dans arret_si).
 - 2026-12-19 00:00:01 UTC — pause-2026-12-19-gate LIVRABLE_REJECTED (dans arret_si).
-- 2026-12-18 00:00:01 UTC — pause-2026-12-18-gate LIVRABLE_REJECTED (dans arret_si).
-- 2026-12-17 08:20:02 UTC — incident-2026-12-17T08:15:07+00:00
